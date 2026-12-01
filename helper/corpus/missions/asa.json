@@ -16,8 +16,8 @@
    "chars": 186
   },
   "unattributed": {
-   "lines": 7,
-   "chars": 490
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 2,
@@ -36,8 +36,8 @@
    "chars": 6
   },
   "silent": {
-   "lines": 0,
-   "chars": 0
+   "lines": 7,
+   "chars": 490
   }
  },
  "voiced": {
@@ -45,9 +45,6 @@
   "chars": 8843
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 7
-  },
   "system": {
    "an instruction or prompt": 1,
    "told to the player about the player": 1
@@ -60,6 +57,9 @@
    "live-only: 7f80, item": 1,
    "live-only: item": 25,
    "punctuation only": 1
+  },
+  "silent": {
+   "silent speaker: ???": 7
   }
  },
  "speakers": {
@@ -92,11 +92,5 @@
    "chars": 293
   }
  },
- "unattributed": [
-  {
-   "zone": 126,
-   "event": 45,
-   "lines": 7
-  }
- ]
+ "unattributed": []
 }

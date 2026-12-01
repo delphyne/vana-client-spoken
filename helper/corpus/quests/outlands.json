@@ -16,8 +16,8 @@
    "chars": 1321
   },
   "unattributed": {
-   "lines": 18,
-   "chars": 1003
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 47,
@@ -36,8 +36,8 @@
    "chars": 16
   },
   "silent": {
-   "lines": 0,
-   "chars": 0
+   "lines": 18,
+   "chars": 1003
   }
  },
  "voiced": {
@@ -45,9 +45,6 @@
   "chars": 56285
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 18
-  },
   "system": {
    "text the cleaner left damaged": 8,
    "told to the player about the player": 39
@@ -61,6 +58,9 @@
    "live-only: item": 107,
    "live-only: number": 13,
    "punctuation only": 4
+  },
+  "silent": {
+   "silent speaker: ???": 18
   }
  },
  "speakers": {
@@ -269,11 +269,5 @@
    "chars": 178
   }
  },
- "unattributed": [
-  {
-   "zone": 250,
-   "event": 273,
-   "lines": 18
-  }
- ]
+ "unattributed": []
 }

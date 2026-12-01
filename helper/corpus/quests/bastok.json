@@ -16,8 +16,8 @@
    "chars": 964
   },
   "unattributed": {
-   "lines": 19,
-   "chars": 1048
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 45,
@@ -36,8 +36,8 @@
    "chars": 75
   },
   "silent": {
-   "lines": 0,
-   "chars": 0
+   "lines": 19,
+   "chars": 1048
   }
  },
  "voiced": {
@@ -45,9 +45,6 @@
   "chars": 191686
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 19
-  },
   "system": {
    "emote or a sentence missing its subject": 17,
    "told to the player about the player": 28
@@ -62,6 +59,9 @@
    "live-only: number": 18,
    "live-only: too many variants": 1,
    "punctuation only": 25
+  },
+  "silent": {
+   "silent speaker: ???": 19
   }
  },
  "speakers": {
@@ -574,16 +574,5 @@
    "chars": 116
   }
  },
- "unattributed": [
-  {
-   "zone": 13,
-   "event": 32001,
-   "lines": 1
-  },
-  {
-   "zone": 236,
-   "event": 252,
-   "lines": 18
-  }
- ]
+ "unattributed": []
 }

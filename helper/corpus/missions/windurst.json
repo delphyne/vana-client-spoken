@@ -16,8 +16,8 @@
    "chars": 985
   },
   "unattributed": {
-   "lines": 57,
-   "chars": 4268
+   "lines": 54,
+   "chars": 4152
   },
   "system": {
    "lines": 109,
@@ -36,8 +36,8 @@
    "chars": 67
   },
   "silent": {
-   "lines": 1,
-   "chars": 6
+   "lines": 4,
+   "chars": 122
   }
  },
  "voiced": {
@@ -46,7 +46,7 @@
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 57
+   "no speaker": 54
   },
   "system": {
    "told to the player about the player": 109
@@ -61,6 +61,7 @@
    "punctuation only": 16
   },
   "silent": {
+   "silent speaker: ???": 3,
    "silent speaker: Mandragora Warden": 1
   }
  },
@@ -478,12 +479,7 @@
   {
    "zone": 206,
    "event": 32001,
-   "lines": 56
-  },
-  {
-   "zone": 242,
-   "event": 335,
-   "lines": 1
+   "lines": 54
   }
  ]
 }

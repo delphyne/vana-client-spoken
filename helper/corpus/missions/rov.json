@@ -16,8 +16,8 @@
    "chars": 44
   },
   "unattributed": {
-   "lines": 12,
-   "chars": 966
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 5,
@@ -36,8 +36,8 @@
    "chars": 20
   },
   "silent": {
-   "lines": 0,
-   "chars": 0
+   "lines": 12,
+   "chars": 966
   }
  },
  "voiced": {
@@ -45,9 +45,6 @@
   "chars": 78396
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 12
-  },
   "system": {
    "emote or a sentence missing its subject": 5
   },
@@ -59,6 +56,9 @@
    "live-only: item": 20,
    "live-only: item, number": 6,
    "stage direction only": 2
+  },
+  "silent": {
+   "silent speaker: ???": 12
   }
  },
  "speakers": {
@@ -183,21 +183,5 @@
    "chars": 43
   }
  },
- "unattributed": [
-  {
-   "zone": 126,
-   "event": 64,
-   "lines": 1
-  },
-  {
-   "zone": 252,
-   "event": 277,
-   "lines": 2
-  },
-  {
-   "zone": 252,
-   "event": 278,
-   "lines": 9
-  }
- ]
+ "unattributed": []
 }

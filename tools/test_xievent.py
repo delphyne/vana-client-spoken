@@ -270,6 +270,15 @@ class Renames(unittest.TestCase):
         self.assertEqual(rows[0]["speaker"], "???")
         self.assertNotIn("renamed_from", rows[0])
 
+    def test_a_block_that_cannot_be_walked_costs_only_itself(self):
+        bad = self.block(b"\xca" + END, actor=0x1000002)        # 0xCA has no handler in the client
+        good = self.block(STRING("Iroha") + RENAME() + SAY + u16(0x8000) + END)
+        with self.assertRaises(DecodeError):
+            self.rows([bad, good])
+        undecoded = []
+        rows = list(xievent.renamed_lines([bad, good], 7, self.NAMES, self.STRS, 16, undecoded))
+        self.assertEqual(([r["speaker"] for r in rows], undecoded), (["Iroha"], [(16, 7)]))
+
     def test_renames_follow_a_retarget(self):
         code = b"\x7a\x02" + actor(0x1000002) + STRING("Tenzen") + RENAME() + END
         self.assertEqual(xievent.renames(self.block(code), 7), {0x1000002: {"Tenzen"}})

@@ -619,20 +619,29 @@ def rov_rows(lsb, missions="rov"):
     return sorted({(r["zone_id"], r["event"]) for r in rows if r["zone_id"] is not None})
 
 
-def renamed_lines(blocks, cs, names, strs, zone=None):
+def renamed_lines(blocks, cs, names, strs, zone=None, undecoded=None):
     """`lines` rows for event cs over its blocks, speakers named as the game
     shows them once the event's renames are applied. A renamed speaker's row
     carries `renamed_from` (the entity list's name); one whose rename cannot
     be settled keeps the list's name and carries `rename_doubt`, the names
     it may take ("?" for one the DATs do not hold). A rename is applied to
     every line of the event, though the game applies it when the opcode
-    runs: a line said before it shows the old name."""
+    runs: a line said before it shows the old name. With `undecoded` (a
+    list), a block the decoder cannot walk is skipped and (zone, cs) is
+    appended to it, rather than the error ending the event's other blocks."""
     shown, doubt = event_renames(blocks, cs)
     as_shown = {**names, **shown}
     for block in blocks:
         if cs not in block["events"]:
             continue
-        for row in lines(block, cs, as_shown, strs, zone):
+        try:
+            rows = lines(block, cs, as_shown, strs, zone)
+        except DecodeError:
+            if undecoded is None:
+                raise
+            undecoded.append((zone, cs))
+            continue
+        for row in rows:
             who = row["speaker_id"]
             if who in shown:
                 row["renamed_from"] = names.get(who, "")

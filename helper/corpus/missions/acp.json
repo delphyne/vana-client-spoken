@@ -16,8 +16,8 @@
    "chars": 392
   },
   "unattributed": {
-   "lines": 21,
-   "chars": 1529
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 2,
@@ -36,8 +36,8 @@
    "chars": 0
   },
   "silent": {
-   "lines": 27,
-   "chars": 1574
+   "lines": 48,
+   "chars": 3103
   }
  },
  "voiced": {
@@ -45,9 +45,6 @@
   "chars": 1464
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 21
-  },
   "system": {
    "an instruction or prompt": 1,
    "told to the player about the player": 1
@@ -60,6 +57,7 @@
    "live-only: item": 1
   },
   "silent": {
+   "silent speaker: ???": 21,
    "silent speaker: NPC01": 10,
    "silent speaker: NPC02": 8,
    "silent speaker: NPC03": 5,
@@ -89,11 +87,5 @@
    "chars": 52
   }
  },
- "unattributed": [
-  {
-   "zone": 245,
-   "event": 10094,
-   "lines": 21
-  }
- ]
+ "unattributed": []
 }

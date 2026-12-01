@@ -315,7 +315,8 @@ def extract(rows, exclude=None, cast_as=None):
 
 
 def decoded(client, found, undecoded):
-    """The decoder's rows for each (zone, event), every block included. An
+    """The decoder's rows for each (zone, event), every block included, the
+    speakers named as the game shows them (a scene's own renames applied). An
     event the decoder cannot walk is skipped and appended to `undecoded`:
     a whole zone always holds a few, and one must not cost the rest."""
     cache = {}
@@ -323,12 +324,7 @@ def decoded(client, found, undecoded):
         if zone not in cache:
             cache[zone] = (client.npcs(zone), client.dialog_bytes(zone), list(client.event_blocks(zone)))
         names, strs, blocks = cache[zone]
-        for block in blocks:
-            if cs in block["events"]:
-                try:
-                    yield from xievent.lines(block, cs, names, strs, zone)
-                except xievent.DecodeError:
-                    undecoded.append((zone, cs))
+        yield from xievent.renamed_lines(blocks, cs, names, strs, zone, undecoded)
 
 
 def rows_of(client, lsb, source, companions_path=COMPANIONS):

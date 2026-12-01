@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 838,
-   "chars": 68246
+   "lines": 846,
+   "chars": 68875
   },
   "narration": {
    "lines": 15,
    "chars": 1915
   },
   "unattributed": {
-   "lines": 8,
-   "chars": 629
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 4,
@@ -41,13 +41,10 @@
   }
  },
  "voiced": {
-  "lines": 853,
-  "chars": 70161
+  "lines": 861,
+  "chars": 70790
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 8
-  },
   "system": {
    "text the cleaner left damaged": 1,
    "told to the player about the player": 3
@@ -76,25 +73,25 @@
    "lines": 71,
    "chars": 5500
   },
+  "Prishe": {
+   "lines": 54,
+   "chars": 4652
+  },
   "Maat": {
    "lines": 52,
    "chars": 4547
-  },
-  "Prishe": {
-   "lines": 51,
-   "chars": 4446
   },
   "Ulmia": {
    "lines": 47,
    "chars": 3109
   },
+  "Ingrid": {
+   "lines": 37,
+   "chars": 2777
+  },
   "Kushdeel": {
    "lines": 34,
    "chars": 3090
-  },
-  "Ingrid": {
-   "lines": 32,
-   "chars": 2354
   },
   "Raqtibahl": {
    "lines": 31,
@@ -293,16 +290,5 @@
    "chars": 61
   }
  },
- "unattributed": [
-  {
-   "zone": 26,
-   "event": 633,
-   "lines": 3
-  },
-  {
-   "zone": 257,
-   "event": 5062,
-   "lines": 5
-  }
- ]
+ "unattributed": []
 }

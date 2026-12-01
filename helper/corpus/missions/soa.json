@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 3316,
-   "chars": 267115
+   "lines": 4495,
+   "chars": 350588
   },
   "narration": {
    "lines": 155,
    "chars": 20129
   },
   "unattributed": {
-   "lines": 1566,
-   "chars": 110301
+   "lines": 282,
+   "chars": 19763
   },
   "system": {
    "lines": 45,
@@ -32,21 +32,21 @@
    "chars": 12440
   },
   "unvoiceable": {
-   "lines": 277,
-   "chars": 196
+   "lines": 282,
+   "chars": 213
   },
   "silent": {
-   "lines": 0,
-   "chars": 0
+   "lines": 105,
+   "chars": 7065
   }
  },
  "voiced": {
-  "lines": 3471,
-  "chars": 287244
+  "lines": 4650,
+  "chars": 370717
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 1566
+   "no speaker": 282
   },
   "system": {
    "a labelled readout": 1,
@@ -66,8 +66,11 @@
    "live-only: item, number": 2,
    "live-only: number": 19,
    "live-only: too many variants": 3,
-   "punctuation only": 18,
+   "punctuation only": 23,
    "stage direction only": 12
+  },
+  "silent": {
+   "silent speaker: ???": 105
   }
  },
  "speakers": {
@@ -75,29 +78,37 @@
    "lines": 1158,
    "chars": 73078
   },
+  "Teodor": {
+   "lines": 328,
+   "chars": 26823
+  },
+  "Morimar": {
+   "lines": 297,
+   "chars": 20227
+  },
   "Levil": {
    "lines": 279,
    "chars": 28922
   },
-  "Ingrid": {
-   "lines": 197,
-   "chars": 18123
+  "Sajj'aka": {
+   "lines": 222,
+   "chars": 18020
   },
-  "Teodor": {
-   "lines": 144,
-   "chars": 13025
+  "Ingrid": {
+   "lines": 214,
+   "chars": 19451
+  },
+  "Fremilla": {
+   "lines": 181,
+   "chars": 13696
   },
   "Hildebert": {
    "lines": 142,
    "chars": 13057
   },
-  "Morimar": {
-   "lines": 117,
-   "chars": 7729
-  },
   "Hades": {
-   "lines": 114,
-   "chars": 6958
+   "lines": 123,
+   "chars": 7076
   },
   "Svenja": {
    "lines": 93,
@@ -115,13 +126,25 @@
    "lines": 67,
    "chars": 9302
   },
+  "Balamor": {
+   "lines": 65,
+   "chars": 4838
+  },
   "Lhe Lhangavo": {
    "lines": 64,
    "chars": 5173
   },
+  "Darrcuiln": {
+   "lines": 56,
+   "chars": 2062
+  },
   "Ploh Trishbahk": {
    "lines": 54,
    "chars": 4554
+  },
+  "August": {
+   "lines": 52,
+   "chars": 2975
   },
   "Tiana": {
    "lines": 52,
@@ -147,6 +170,10 @@
    "lines": 43,
    "chars": 4785
   },
+  "Estienneux": {
+   "lines": 43,
+   "chars": 4382
+  },
   "Andreine": {
    "lines": 42,
    "chars": 4000
@@ -163,17 +190,41 @@
    "lines": 35,
    "chars": 3464
   },
+  "Ygnas": {
+   "lines": 32,
+   "chars": 1274
+  },
   "Kipligg": {
    "lines": 31,
    "chars": 3451
   },
-  "HEISHI_B": {
-   "lines": 28,
-   "chars": 2900
+  "Winged Scourge": {
+   "lines": 30,
+   "chars": 2883
   },
-  "HEISHI_A": {
+  "Cassard": {
+   "lines": 25,
+   "chars": 2539
+  },
+  "Heartwing": {
+   "lines": 23,
+   "chars": 595
+  },
+  "Dhokmak": {
+   "lines": 20,
+   "chars": 575
+  },
+  "Guilberien": {
    "lines": 19,
    "chars": 1731
+  },
+  "Noble Warrior": {
+   "lines": 19,
+   "chars": 1750
+  },
+  "Nyline": {
+   "lines": 18,
+   "chars": 1584
   },
   "Oscairn": {
    "lines": 18,
@@ -183,21 +234,25 @@
    "lines": 17,
    "chars": 1279
   },
+  "Rosulatia": {
+   "lines": 16,
+   "chars": 1185
+  },
   "Elmric": {
    "lines": 15,
    "chars": 1434
-  },
-  "Estienneux": {
-   "lines": 15,
-   "chars": 1482
   },
   "Foss": {
    "lines": 15,
    "chars": 1577
   },
-  "Nyline": {
-   "lines": 15,
-   "chars": 1377
+  "The Keeper": {
+   "lines": 12,
+   "chars": 666
+  },
+  "Kumhau": {
+   "lines": 11,
+   "chars": 1115
   },
   "Dangueubert": {
    "lines": 10,
@@ -206,10 +261,6 @@
   "Wegellion": {
    "lines": 10,
    "chars": 627
-  },
-  "Oshasha": {
-   "lines": 8,
-   "chars": 825
   },
   "Rigobertine": {
    "lines": 8,
@@ -231,9 +282,17 @@
    "lines": 6,
    "chars": 813
   },
+  "Goldpelt": {
+   "lines": 6,
+   "chars": 721
+  },
   "Matildie": {
    "lines": 6,
    "chars": 556
+  },
+  "Pwyll": {
+   "lines": 6,
+   "chars": 395
   },
   "Audibert": {
    "lines": 5,
@@ -247,6 +306,14 @@
    "lines": 5,
    "chars": 620
   },
+  "Cynthia": {
+   "lines": 5,
+   "chars": 376
+  },
+  "Mistdagger": {
+   "lines": 5,
+   "chars": 328
+  },
   "Muruk-Mojiruk": {
    "lines": 5,
    "chars": 477
@@ -254,6 +321,10 @@
   "Yeggha Dolashi": {
    "lines": 4,
    "chars": 268
+  },
+  "Ashrakk": {
+   "lines": 3,
+   "chars": 178
   },
   "Flaviria": {
    "lines": 3,
@@ -267,6 +338,10 @@
    "lines": 3,
    "chars": 362
   },
+  "Yanestra": {
+   "lines": 3,
+   "chars": 117
+  },
   "Reginald": {
    "lines": 2,
    "chars": 132
@@ -275,6 +350,10 @@
    "lines": 2,
    "chars": 343
   },
+  "Volgoi": {
+   "lines": 2,
+   "chars": 61
+  },
   "Yefafa": {
    "lines": 2,
    "chars": 243
@@ -282,119 +361,9 @@
  },
  "unattributed": [
   {
-   "zone": 256,
-   "event": 156,
-   "lines": 1
-  },
-  {
    "zone": 257,
    "event": 1500,
    "lines": 3
-  },
-  {
-   "zone": 257,
-   "event": 1502,
-   "lines": 10
-  },
-  {
-   "zone": 257,
-   "event": 1506,
-   "lines": 6
-  },
-  {
-   "zone": 257,
-   "event": 1507,
-   "lines": 21
-  },
-  {
-   "zone": 257,
-   "event": 1509,
-   "lines": 4
-  },
-  {
-   "zone": 257,
-   "event": 1510,
-   "lines": 5
-  },
-  {
-   "zone": 257,
-   "event": 1511,
-   "lines": 25
-  },
-  {
-   "zone": 257,
-   "event": 1513,
-   "lines": 6
-  },
-  {
-   "zone": 257,
-   "event": 1514,
-   "lines": 70
-  },
-  {
-   "zone": 257,
-   "event": 1515,
-   "lines": 3
-  },
-  {
-   "zone": 257,
-   "event": 1528,
-   "lines": 2
-  },
-  {
-   "zone": 257,
-   "event": 1529,
-   "lines": 1
-  },
-  {
-   "zone": 257,
-   "event": 1532,
-   "lines": 6
-  },
-  {
-   "zone": 257,
-   "event": 1535,
-   "lines": 8
-  },
-  {
-   "zone": 257,
-   "event": 1536,
-   "lines": 7
-  },
-  {
-   "zone": 257,
-   "event": 1537,
-   "lines": 3
-  },
-  {
-   "zone": 257,
-   "event": 1538,
-   "lines": 9
-  },
-  {
-   "zone": 257,
-   "event": 1549,
-   "lines": 28
-  },
-  {
-   "zone": 257,
-   "event": 1550,
-   "lines": 12
-  },
-  {
-   "zone": 257,
-   "event": 1551,
-   "lines": 49
-  },
-  {
-   "zone": 257,
-   "event": 1552,
-   "lines": 1
-  },
-  {
-   "zone": 257,
-   "event": 1555,
-   "lines": 26
   },
   {
    "zone": 258,
@@ -404,47 +373,12 @@
   {
    "zone": 258,
    "event": 343,
-   "lines": 46
-  },
-  {
-   "zone": 258,
-   "event": 352,
-   "lines": 5
-  },
-  {
-   "zone": 258,
-   "event": 353,
-   "lines": 2
+   "lines": 44
   },
   {
    "zone": 258,
    "event": 356,
    "lines": 2
-  },
-  {
-   "zone": 258,
-   "event": 367,
-   "lines": 18
-  },
-  {
-   "zone": 258,
-   "event": 368,
-   "lines": 33
-  },
-  {
-   "zone": 258,
-   "event": 369,
-   "lines": 46
-  },
-  {
-   "zone": 258,
-   "event": 374,
-   "lines": 78
-  },
-  {
-   "zone": 258,
-   "event": 375,
-   "lines": 19
   },
   {
    "zone": 261,
@@ -453,13 +387,8 @@
   },
   {
    "zone": 261,
-   "event": 29,
-   "lines": 11
-  },
-  {
-   "zone": 261,
    "event": 30,
-   "lines": 21
+   "lines": 11
   },
   {
    "zone": 262,
@@ -482,36 +411,6 @@
    "lines": 11
   },
   {
-   "zone": 263,
-   "event": 4,
-   "lines": 3
-  },
-  {
-   "zone": 267,
-   "event": 29,
-   "lines": 11
-  },
-  {
-   "zone": 267,
-   "event": 30,
-   "lines": 6
-  },
-  {
-   "zone": 267,
-   "event": 31,
-   "lines": 13
-  },
-  {
-   "zone": 267,
-   "event": 33,
-   "lines": 8
-  },
-  {
-   "zone": 267,
-   "event": 58,
-   "lines": 10
-  },
-  {
    "zone": 270,
    "event": 29,
    "lines": 6
@@ -520,106 +419,26 @@
    "zone": 270,
    "event": 30,
    "lines": 11
-  },
-  {
-   "zone": 270,
-   "event": 34,
-   "lines": 16
-  },
-  {
-   "zone": 270,
-   "event": 36,
-   "lines": 4
-  },
-  {
-   "zone": 273,
-   "event": 7,
-   "lines": 2
   },
   {
    "zone": 273,
    "event": 8,
-   "lines": 9
-  },
-  {
-   "zone": 273,
-   "event": 9,
-   "lines": 23
-  },
-  {
-   "zone": 277,
-   "event": 1,
-   "lines": 47
-  },
-  {
-   "zone": 277,
-   "event": 2,
-   "lines": 14
+   "lines": 5
   },
   {
    "zone": 277,
    "event": 3,
-   "lines": 21
-  },
-  {
-   "zone": 277,
-   "event": 4,
-   "lines": 97
-  },
-  {
-   "zone": 281,
-   "event": 3,
-   "lines": 40
-  },
-  {
-   "zone": 281,
-   "event": 4,
-   "lines": 4
+   "lines": 1
   },
   {
    "zone": 281,
    "event": 10,
-   "lines": 21
+   "lines": 17
   },
   {
    "zone": 281,
    "event": 11,
-   "lines": 16
-  },
-  {
-   "zone": 282,
-   "event": 1,
-   "lines": 30
-  },
-  {
-   "zone": 282,
-   "event": 2,
-   "lines": 126
-  },
-  {
-   "zone": 282,
-   "event": 3,
-   "lines": 121
-  },
-  {
-   "zone": 282,
-   "event": 4,
-   "lines": 4
-  },
-  {
-   "zone": 282,
-   "event": 5,
-   "lines": 37
-  },
-  {
-   "zone": 282,
-   "event": 6,
-   "lines": 42
-  },
-  {
-   "zone": 282,
-   "event": 7,
-   "lines": 68
+   "lines": 13
   },
   {
    "zone": 284,

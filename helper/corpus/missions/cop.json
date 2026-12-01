@@ -16,8 +16,8 @@
    "chars": 4046
   },
   "unattributed": {
-   "lines": 69,
-   "chars": 4038
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 57,
@@ -36,8 +36,8 @@
    "chars": 213
   },
   "silent": {
-   "lines": 0,
-   "chars": 0
+   "lines": 69,
+   "chars": 4038
   }
  },
  "voiced": {
@@ -45,9 +45,6 @@
   "chars": 339598
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 69
-  },
   "system": {
    "an instruction or prompt": 9,
    "told to the player about the player": 48
@@ -62,6 +59,9 @@
    "live-only: too many variants": 9,
    "punctuation only": 50,
    "stage direction only": 1
+  },
+  "silent": {
+   "silent speaker: ???": 69
   }
  },
  "speakers": {
@@ -426,111 +426,5 @@
    "chars": 120
   }
  },
- "unattributed": [
-  {
-   "zone": 4,
-   "event": 33,
-   "lines": 4
-  },
-  {
-   "zone": 9,
-   "event": 2,
-   "lines": 1
-  },
-  {
-   "zone": 13,
-   "event": 32001,
-   "lines": 1
-  },
-  {
-   "zone": 14,
-   "event": 155,
-   "lines": 1
-  },
-  {
-   "zone": 14,
-   "event": 160,
-   "lines": 2
-  },
-  {
-   "zone": 23,
-   "event": 32001,
-   "lines": 1
-  },
-  {
-   "zone": 25,
-   "event": 7,
-   "lines": 2
-  },
-  {
-   "zone": 25,
-   "event": 8,
-   "lines": 1
-  },
-  {
-   "zone": 25,
-   "event": 12,
-   "lines": 8
-  },
-  {
-   "zone": 28,
-   "event": 5,
-   "lines": 15
-  },
-  {
-   "zone": 33,
-   "event": 1,
-   "lines": 16
-  },
-  {
-   "zone": 34,
-   "event": 3,
-   "lines": 1
-  },
-  {
-   "zone": 35,
-   "event": 203,
-   "lines": 1
-  },
-  {
-   "zone": 35,
-   "event": 204,
-   "lines": 4
-  },
-  {
-   "zone": 36,
-   "event": 3,
-   "lines": 1
-  },
-  {
-   "zone": 36,
-   "event": 6,
-   "lines": 1
-  },
-  {
-   "zone": 107,
-   "event": 906,
-   "lines": 2
-  },
-  {
-   "zone": 184,
-   "event": 25,
-   "lines": 1
-  },
-  {
-   "zone": 184,
-   "event": 36,
-   "lines": 2
-  },
-  {
-   "zone": 237,
-   "event": 897,
-   "lines": 3
-  },
-  {
-   "zone": 239,
-   "event": 473,
-   "lines": 1
-  }
- ]
+ "unattributed": []
 }

@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 3434,
-   "chars": 259142
+   "lines": 3454,
+   "chars": 261173
   },
   "narration": {
    "lines": 12,
    "chars": 541
   },
   "unattributed": {
-   "lines": 34,
-   "chars": 2441
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 17,
@@ -32,22 +32,19 @@
    "chars": 4790
   },
   "unvoiceable": {
-   "lines": 225,
-   "chars": 462
+   "lines": 223,
+   "chars": 457
   },
   "silent": {
-   "lines": 7,
-   "chars": 354
+   "lines": 21,
+   "chars": 764
   }
  },
  "voiced": {
-  "lines": 3446,
-  "chars": 259683
+  "lines": 3466,
+  "chars": 261714
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 34
-  },
   "system": {
    "told to the player about the player": 17
   },
@@ -60,12 +57,13 @@
    "live-only: 7f80, item": 7,
    "live-only: item": 41,
    "live-only: number": 14,
-   "punctuation only": 84
+   "punctuation only": 82
   },
   "silent": {
    "silent speaker: 1": 2,
    "silent speaker: 2": 3,
-   "silent speaker: 4": 2
+   "silent speaker: 4": 2,
+   "silent speaker: ???": 14
   }
  },
  "speakers": {
@@ -168,6 +166,10 @@
   "Flit": {
    "lines": 20,
    "chars": 1514
+  },
+  "Lysithea": {
+   "lines": 20,
+   "chars": 2031
   },
   "Cait Sith Coig": {
    "lines": 17,
@@ -522,66 +524,5 @@
    "chars": 186
   }
  },
- "unattributed": [
-  {
-   "zone": 82,
-   "event": 3,
-   "lines": 2
-  },
-  {
-   "zone": 84,
-   "event": 3,
-   "lines": 1
-  },
-  {
-   "zone": 85,
-   "event": 1,
-   "lines": 1
-  },
-  {
-   "zone": 85,
-   "event": 2,
-   "lines": 2
-  },
-  {
-   "zone": 85,
-   "event": 6,
-   "lines": 4
-  },
-  {
-   "zone": 89,
-   "event": 26,
-   "lines": 2
-  },
-  {
-   "zone": 89,
-   "event": 27,
-   "lines": 1
-  },
-  {
-   "zone": 89,
-   "event": 28,
-   "lines": 11
-  },
-  {
-   "zone": 89,
-   "event": 39,
-   "lines": 6
-  },
-  {
-   "zone": 136,
-   "event": 19,
-   "lines": 2
-  },
-  {
-   "zone": 137,
-   "event": 23,
-   "lines": 1
-  },
-  {
-   "zone": 138,
-   "event": 3,
-   "lines": 1
-  }
- ]
+ "unattributed": []
 }
