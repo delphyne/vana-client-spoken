@@ -1,0 +1,60 @@
+name = "Spoken"
+version = "0.1.0"
+description = "Reads NPC dialogue aloud from installed audio packs. Work in progress."
+authors = ["delphyne"]
+# automation: auto-advance confirms a line when its audio has finished, from the frame handler rather than from a
+#   key you press. Nothing else acts on the game.
+permissions = ["automation"]
+
+[settings.enabled]
+type = "bool"
+default = true
+label = "Speak Dialogue"
+help = "Play the audio of each NPC line an installed pack has. A line no pack has is silent."
+
+[settings.narration]
+type = "bool"
+default = true
+label = "Speak Narration"
+help = "Also speak lines with no speaker (a scene's narration)."
+
+[settings.auto_advance]
+type = "bool"
+default = false
+label = "Auto-Advance"
+help = "Confirm a line that waits for you once its audio, and any other line still sounding, has finished."
+
+[settings.volume]
+type = "int"
+default = 100
+min = 0
+max = 100
+step = 5
+label = "Voice Volume"
+help = "Volume of the spoken lines, on top of the game's effects volume."
+
+[settings.log]
+type = "bool"
+default = false
+label = "Log Missed Lines"
+help = "Write every line no pack could speak to misses.jsonl in the mod's data folder, with where it happened."
+
+[settings.mode]
+type = "enum"
+default = "audio"
+options = ["audio", "helper"]
+label = "Mode"
+help = "audio plays installed packs. helper writes each line to queue.jsonl for the developer's live speech helper."
+
+[commands.spoken]
+help = "Spoken: shows these forms."
+args = ""
+forms = [
+  { args = "stop", help = "Stop every line now sounding." },
+  { args = "status", help = "Mode, packs, and the lines now sounding." },
+  { args = "settings", help = "The settings and how to change them." },
+  { args = "packs", help = "The installed audio packs." },
+  { args = "reload", help = "Read the packs again after installing one." },
+  { args = "test <name> : <text>", help = "Speak a line without an NPC." },
+  { args = "debug", help = "Print what happens to each line." },
+]

@@ -1,109 +1,74 @@
-# Spoken for FFXI
+# Spoken for vana-client
 
-> **Work in progress. Not stable, not ready to use.** Nothing here is
-> finished; most of it is scaffolding and notes. Expect it to break, change
-> shape, or do nothing at all. There is no release.
+> **Work in progress. Not usable yet.** The mod is written against two additions to vana-client's mod API that
+> are not in the client yet (see "State"), and there is no audio pack in the new layout. There is no release.
 
-A [Windower 4](https://www.windower.net/) addon for Final Fantasy XI that
-reads NPC dialogue aloud with AI-generated voices, inspired by the
-[Spoken](https://www.curseforge.com/wow/addons/spoken) addon for World of
-Warcraft by rustykey ([source](https://github.com/rusty-key/spoken-wow),
-[site](https://spoken.quest/)). Spoken gives every WoW quest giver a voice
-matched to who they are. The aim here is the same for Vana'diel: when an NPC
-talks, you hear them.
+A [vana-client](https://github.com/lenonk/vana-client) mod for Final Fantasy XI that reads NPC dialogue aloud with
+AI-generated voices, inspired by the [Spoken](https://www.curseforge.com/wow/addons/spoken) addon for World of
+Warcraft by rustykey ([source](https://github.com/rusty-key/spoken-wow), [site](https://spoken.quest/)). When an
+NPC talks, you hear them. It began as a Windower 4 addon,
+[ffxi-spoken](https://github.com/delphyne/ffxi-spoken); this repo carries that project's history and continues it.
 
 ## How it is meant to work
 
-FFXI dialogue is static text from the game's data files, and the chat log
-receives every line with the speaker's name. The addon captures those lines
-and plays the matching pre-rendered audio from downloadable packs, one per
-storyline; a line with no downloaded audio is silent. Controller input is
-observed natively so the reader knows when you have moved on. Nothing is
-generated on the player's machine: the voices are produced ahead of time
-from the game's own text, extracted from the client's data files, and
-shipped as packs. The pack design is in
-[docs/Audio-Packs.md](docs/Audio-Packs.md), the extraction plan in
-[docs/Event-Decoding-Handoff.md](docs/Event-Decoding-Handoff.md), the
-original design record in [docs/Voice-Handoff.md](docs/Voice-Handoff.md),
-and the interim addon-to-helper contract in [docs/Protocol.md](docs/Protocol.md).
+FFXI's dialogue is static text in the game's data files. The mod is told each message the client shows, with its
+speaker, swaps your character's name for `<player>`, looks the speaker and text up in the audio packs installed
+under `audio/`, and plays the file. A line no pack has is silent. Nothing is generated on the player's machine:
+the voices are produced ahead of time from the game's own text and shipped as packs, one per storyline.
 
-Everything below the addon itself is the generation pipeline, run by a
-developer to produce packs.
+- A line is cut only when you move past it or the scene ends. A line that arrives by itself does not cut the one
+  before it: where two people talk over one another, you hear both.
+- Narration (lines with no speaker) is spoken too; there is a setting to switch it off.
+- Auto-advance (off by default) confirms a waiting line once everything sounding has finished.
+- `Log Missed Lines` writes each line no pack has to `misses.jsonl` in the mod's data folder, with the zone, the
+  event, the message id, and the nearest lines the packs do have.
+- Settings are on the mod's page in the client (or `/lua set spoken <key> <value>`): `enabled`, `narration`,
+  `auto_advance`, `volume`, `log`, `mode`. Commands: `//spoken stop | status | settings | packs | reload |
+  test <name> : <text> | debug`.
 
 Two parts:
 
-- **The addon** (`Spoken.lua`, `packs.lua`, `libs/spokenplay.dll`) runs in
-  Windower. It cleans each dialogue line (Shift-JIS, colour codes, prompt
-  markers, element symbols), swaps the player's own name for `<player>`,
-  looks the speaker and text up in the manifests of the packs installed
-  under `audio/`, and plays the file through the native player: a small C
-  module that decodes Opus and plays through winmm from its own thread, so
-  the next line, a release, or zoning cuts the sound at once. A line no pack
-  has is silent; `//spoken log` records each one in `data/misses.jsonl`
-  with the raw bytes, zone, position, target, and the nearest lines the
-  packs do have, so the gap can be traced. It can auto-advance a prompted
-  line when the audio has finished.
-- **The helper** (`helper/spoken_helper.py`) runs on the Linux host and is
-  the developer's live path (`//spoken mode helper`): the addon writes each
-  line to a queue file instead, and the helper synthesises it with a local
-  engine, caches it, plays it, and reports back. Engines:
-  [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (most natural,
-  about fifty voices in one model; roughly a third of realtime on CPU so a
-  long line waits a few seconds, six times faster on an NVIDIA GPU),
-  [Piper](https://github.com/OHF-Voice/piper1-gpl) (near-instant, clear but
-  flat), and espeak-ng as a last resort so the pipeline can be tested
-  without downloading anything.
+- **The mod** (`mod.toml`, `init.lua`, `lib/`).
+- **The pipeline** (`tools/`, `helper/`), run by a developer: it reads the dialogue, the event scripts and the
+  NPC names from the client's data files, works out who says each line, casts a voice for each speaker, and
+  renders packs. `helper/spoken_helper.py` is also the live path behind the `helper` mode: the mod writes each
+  line to a queue file and the helper synthesises and plays it.
 
-Why a helper for live speech rather than doing it all in Lua: Windower's
-Lua can make HTTPS calls but they block the game thread, and the engines
-need a Python environment nobody should have to install to play. Why a
-native module for playback: Windower's own `play_sound` takes only WAV and
-cannot stop a sound.
+The designs: [docs/Audio-Packs.md](docs/Audio-Packs.md) (packs), [docs/Event-Decoding-Handoff.md](docs/Event-Decoding-Handoff.md)
+(who says what), [docs/Voice-Handoff.md](docs/Voice-Handoff.md) (the original record),
+[docs/Protocol.md](docs/Protocol.md) (the helper's files). The docs were written for the Windower addon and are
+being brought over; where one disagrees with this page, this page is newer.
 
-## Status
+## State
 
 | Piece | State |
 | --- | --- |
-| Dialogue capture and cleanup | drafted, tested outside the game; the player's own name becomes `<player>`, the key form pack lines use |
-| Pack playback in the addon | `packs.lua` indexes every installed `audio/<pack>/<version>/manifest.json` at load and `//spoken reload`; a captured line is looked up by speaker and text and played through the native module; misses are silent and, with `//spoken log`, written to `data/misses.jsonl` with everything needed to see why; tested outside the game, not yet in it |
-| Queue file protocol | drafted; helper mode only (`//spoken mode helper`) |
-| Host helper: watch, synthesise, play, stop | works in game with espeak, Piper, and Kokoro |
-| Local TTS engines (Kokoro, Piper) | installed by `make venv` and `make voices`; Kokoro on CUDA with `make venv-cuda` |
-| Designed voices for packs (MOSS-TTS) | in progress: each character's voice is designed from a one-line description by Qwen3-TTS (`helper/voice_designs.yaml`, `make design-voices`) and every line rendered by MOSS-TTS continuing that clip, with the lexicon's IPA (`BACKEND=moss`, `docs/MOSS-Backend-Handoff.md`); no pack built with it yet |
-| Auto-advance via Windower `setkey` | unverified under Wine; parked until the rest is stable |
-| Voice casting per NPC | `helper/cast.py` casts Balloon's 230 portrait NPCs by hand; everyone else is cast by race from `helper/census.json` (13,845 names from LandSandBoat and the client) |
-| Pronunciation lexicon | `helper/lexicon.yaml` with IPA; `make nouns` and `make review-lexicon` build and edit it from the game's text; every proper noun Rhapsodies of Vana'diel speaks is reviewed (64 entries) |
-| Dialogue extraction from the client | dialogue tables and NPC lists decode; `tools/xievent.py` disassembles event bytecode for every zone (4 events of 84,914 still fail, all in an unused zone) and attributes each line to its speaker; `tools/ffxitext.py` cleans the text the way the addon does and expands the client's parameter codes; Rhapsodies resolves to 1,416 pack texts from 31 speakers, 25 lines live-only; Wings of the Goddess (`MISSIONS=wotg`) to 3,588 from 118 speakers, 63 live-only (`docs/Event-Decoding-Handoff.md`) |
-| Pre-generated voice packs | `make pack VERSION=x` builds one from the decoder's corpus (Opus files, manifest, zip) and `make release` publishes it; the manifests and index under `packs/` are committed, the audio is not (`docs/Audio-Packs.md`); Rhapsodies 0.1 is built and installs by unzipping into `audio/` |
-| Native playback module | `libs/spokenplay.dll`: winmm playback of Ogg Opus from a worker thread, with stop, state, and volume (`native/`, `make deps && make native`); plays, stops, and reports errors under the game's Wine prefix from a console (`make native-test`); first in-game run still to do |
-
-## Related
-
-- [Balloon](https://github.com/delphyne/Balloon) (our fork): the on-screen
-  dialogue balloon this grew out of. Its native gamepad module is how a
-  controller advance becomes visible to an addon.
-- [Spoken for WoW](https://github.com/rusty-key/spoken-wow): the inspiration,
-  including how it casts voices and ships pre-generated packs.
-- [Lyre](https://www.curseforge.com/wow/addons/lyre): the live-generation
-  alternative for WoW, closer to the helper design used here.
+| The mod's logic (`lib/`: pack index, the lines sounding, the miss log) | written, tested outside the game |
+| The mod's glue (`init.lua`) | written against the API below, tested against stand-ins; never run in the client |
+| Client: a `message` / `message_end` event per line, with speaker, message id and whole text | not written; vana-client has no per-line event today |
+| Client: `audio.play` returning a handle, `audio.stop` / `playing` / `volume`, Ogg Opus | not written; vana-client plays 16-bit WAV with no stop today |
+| Speaker attribution from the data files | works; names set by a scene itself (the rename opcodes Seekers of Adoulin uses for its cast) are decoded |
+| Pack builder | still writes the Windower addon's layout (`audio/<pack>/<version>/`); the mod reads `audio/<pack>/manifest.json` |
+| Packs | none in the new layout. Rhapsodies of Vana'diel 0.1 exists in the old one |
+| Live speech on a Mac | not written (planned: Kokoro on MLX live, MOSS on MLX for packs) |
 
 ## Development
 
 ```
-make install        # symlink this checkout into Windower's addons folder
-make check          # luacheck plus the Lua and Python tests
-make deps           # cross-build libogg, libopus, opusfile (32-bit, static) into native/deps/
-make native         # build libs/spokenplay.dll with i686-w64-mingw32-gcc against Windower's LuaCore.dll
-make native-test FILE="audio/rhapsodies/0.1/Iroha/<file>.opus" [STOP_MS=1500]   # play it under the game's Wine
+make install        # check, then link this folder into vana-client's mods folder as "spoken"
+make check          # Lua syntax and globals, mod.toml's rules, the Lua and Python tests
 make venv           # Python 3.12 venv with kokoro-onnx and piper-tts (needs uv)
-make venv-cuda      # swap in the CUDA build so Kokoro runs on an NVIDIA GPU
 make voices         # download the Kokoro model and three Piper voices (~500 MB)
-make helper         # run the host helper against ./data; picks the best engine present
-make helper BACKEND=piper   # or kokoro, espeak, none
+make corpus         # extract and class what each storyline says (data/corpus/, never committed)
+make helper         # run the live speech helper; picks the best engine present
 make say TEXT="Welcome to Vana'diel." SPEAKER=Iroha   # hear one line: lexicon, casting, engine
 ```
 
-In game: `//lua load spoken`, then `//spoken help`.
+The Makefile's head lists the rest. The pipeline expects the retail client's files (found under the Lumoria
+flatpak on Linux or a CrossOver bottle on macOS), a [LandSandBoat](https://github.com/LandSandBoat/server) checkout
+at `~/scm/github/LandSandBoat/server` (for which events belong to which mission or quest, and each NPC's race and
+sex: the data files hold neither) and [XiEvents](https://github.com/atom0s/XiEvents) at
+`~/scm/github/atom0s/XiEvents`. The game's text and the audio are never committed.
 
 The engines need onnxruntime, which has no wheel for the system Python yet,
 so `make venv` builds a Python 3.12 venv with
@@ -194,6 +159,3 @@ comparison, `SPEAKER=<NPC name>` to hear it in that character's voice, and
 libraries as pip packages, so nothing is needed system-wide beyond a driver
 that supports CUDA 13. The helper prints which device Kokoro landed on at
 start-up; without CUDA it falls back to the CPU silently.
-
-Windower is found automatically under the Lumoria flatpak; see the Makefile
-for overriding that. `CLAUDE.md` has the layout and conventions.

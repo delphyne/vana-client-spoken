@@ -1,16 +1,20 @@
-# Install Spoken into Windower as a symlink to this checkout, so edits here
-# are live in game after //lua reload spoken.
+# vana-client-spoken: Spoken, a vana-client mod that reads NPC dialogue aloud, and the pipeline that builds its
+# audio packs.
 #
-#   make install     symlink this repo into Windower's addons folder
-#   make uninstall   remove that symlink
-#   make where       print the Windower folder that was found
-#   make test        run the tests under luajit
-#   make lint        run luacheck
-#   make check       both
-#   make deps        cross-build libogg, libopus, and opusfile (32-bit Windows, static) into native/deps/
-#   make native      build libs/spokenplay.dll, the audio player (needs i686-w64-mingw32-gcc and make deps)
-#   make native-test FILE="audio/<pack>/<ver>/<Speaker>/<file>.opus" [STOP_MS=1500] [VOLUME=50]
-#                    play one file through the same code under the game's Wine prefix
+# The mod (mod.toml, init.lua, lib/):
+#   make install     check and test the mod, then link this folder into vana-client's mods folder as "spoken"
+#   make uninstall   remove that link
+#   make check       Lua syntax and stray globals (luac), mod.toml's rules (tools/check.py), then the tests of the
+#                    mod and of the pipeline
+#   make test        the mod's tests alone: test/run.lua under plain Lua (lib/, and init.lua against stand-ins)
+#   make test-python the pipeline's tests alone (helper/ and tools/, unittest)
+#   make stubs       LuaLS stubs of the client's API into stubs/ (and a .luarc.json), for an editor (needs vana-client)
+#
+# tools/check.py uses the standard library only (3.11 or newer, for tomllib).
+#
+# MODS_DIR overrides where the client keeps its mods; MOD_NAME the link's name, which is the mod's id (/lua load spoken).
+#
+# The pipeline (helper/, tools/):
 #   make venv        build .venv (Python 3.12 via uv) with the TTS engines and PyYAML
 #   make venv-cuda   add the CUDA build of onnxruntime so Kokoro runs on an NVIDIA GPU
 #   make voices      download the Kokoro model and a few Piper voices
@@ -80,24 +84,27 @@
 #   make spike-moss [LIMIT=N] [FRESH=1] [INT8=1]
 #                    the same lines through MOSS-TTS-Local, cloned from the Qwen-designed clips, with
 #                    the lexicon's IPA; adds columns to the same page (tools/spike_moss.py)
-#
-# The Windower folder is found automatically: the Lumoria flatpak prefix on
-# Linux, else a plain Wine prefix. Set WINDOWER to point somewhere else:
-#
-#   make install WINDOWER=/path/to/Windower4
 
 REPO := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-NAME := Spoken
 
-# Candidate Windower folders, first match wins.
-CANDIDATES := \
-	$(wildcard $(HOME)/.var/app/net.windower.Lumoria/data/prefixes/*/pfx/drive_c/Windower4) \
-	$(wildcard $(HOME)/.wine/drive_c/Windower4) \
-	$(wildcard $(HOME)/.wine/drive_c/Windower)
-
-WINDOWER ?= $(firstword $(CANDIDATES))
-ADDONS := $(WINDOWER)/addons
-LINK := $(ADDONS)/$(NAME)
+MOD_NAME ?= spoken
+PYTHON ?= python3
+LUA ?= lua
+LUAC ?= luac
+# vana-client, for `make stubs`: the release build in a vana-client checkout beside this one by default.
+VANA_CLIENT_REPO ?= $(CURDIR)/../vana-client
+VANA_CLIENT ?= $(VANA_CLIENT_REPO)/target/release/vana-client
+# vana-client's data folder (dirs::data_dir): macOS ~/Library/Application Support, Linux $XDG_DATA_HOME or
+# ~/.local/share; its mods are in vana-client/mods there.
+UNAME := $(shell uname -s)
+ifeq ($(UNAME),Darwin)
+  DATA_DIR := $(HOME)/Library/Application Support
+else
+  DATA_DIR := $(if $(XDG_DATA_HOME),$(XDG_DATA_HOME),$(HOME)/.local/share)
+endif
+MODS_DIR ?= $(DATA_DIR)/vana-client/mods
+LINK = $(MODS_DIR)/$(MOD_NAME)
+LUA_FILES := init.lua $(wildcard lib/*.lua)
 
 # The TTS engines need onnxruntime, which has no wheel for the system
 # Python yet, so they live in a Python 3.12 venv that uv builds. The helper
@@ -131,67 +138,72 @@ LSB ?= $(HOME)/scm/github/LandSandBoat/server
 # the tools that read the hand-kept YAML files.
 SYS_PY := $(shell python3 -c 'import yaml' 2>/dev/null && echo python3 || echo "$(PY)")
 
-# The player is a 32-bit Windows DLL linked against Windower's LuaCore.dll,
-# like Balloon's gamepad module. Any Lua 5.1 compatible headers will do;
-# LuaJIT's are 5.1. Opus decoding is static: make deps builds the libraries.
-CC32 ?= i686-w64-mingw32-gcc
-LUA_INC ?= $(firstword $(wildcard \
-	/home/linuxbrew/.linuxbrew/include/luajit-2.1 \
-	/usr/include/luajit-2.1 \
-	/usr/include/lua5.1 \
-	/usr/include/lua-5.1))
-LUACORE := $(WINDOWER)/plugins/LuaCore.dll
-DEPS := $(REPO)/native/deps/prefix
-DEP_LIBS := $(DEPS)/lib/libopusfile.a $(DEPS)/lib/libopus.a $(DEPS)/lib/libogg.a
-NATIVE_CFLAGS := -O2 -Wall -Wextra -D_WIN32_WINNT=0x0600 -I$(DEPS)/include -I$(DEPS)/include/opus
-# the Wine prefix two levels above drive_c/Windower4, for running the test exe
-WINEPREFIX := $(abspath $(WINDOWER)/../..)
+.DEFAULT_GOAL := help
+.PHONY: help install uninstall check check-python test test-python stubs helper say venv venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
 
-.PHONY: install uninstall where test lint check helper say venv venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release deps native native-test
+help:
+	@echo "make install     check and test the mod, then link it into $(MODS_DIR) as '$(MOD_NAME)'"
+	@echo "make uninstall   remove that link"
+	@echo "make check       Lua syntax and globals, mod.toml's rules, the mod's tests and the pipeline's"
+	@echo "make test        the mod's tests alone ($(LUA) test/run.lua)"
+	@echo "make test-python the pipeline's tests alone (helper/ and tools/)"
+	@echo "make stubs       LuaLS stubs of the client's API (vana-client: $(VANA_CLIENT))"
+	@echo "The pipeline's targets (venv, corpus, pack, helper, the reviews) are listed at the top of the Makefile."
 
-# Each recipe below is one shell command, so an exit inside it ends the target.
+check-python:
+	@command -v $(PYTHON) >/dev/null || { echo "$(PYTHON) not found: install Python 3.11 or newer" >&2; exit 1; }
+	@$(PYTHON) -I -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "Python 3.11 or newer is needed (tomllib); found " + sys.version.split()[0])'
 
-where:
-	@if [ -z "$(WINDOWER)" ]; then \
-		echo "No Windower install found. Set WINDOWER=/path/to/Windower4." >&2; exit 1; \
-	fi; \
-	echo "$(WINDOWER)"
+check: check-python
+	@if command -v $(LUAC) >/dev/null; then \
+	  for f in $(LUA_FILES); do $(LUAC) -p $$f || exit 1; done && echo "Lua syntax ok" && tools/check-globals.sh $(LUAC); \
+	else \
+	  echo "$(LUAC) not found, Lua syntax not checked"; \
+	fi
+	@$(PYTHON) -I tools/check.py mod.toml
+	@$(MAKE) --no-print-directory test
+	@$(MAKE) --no-print-directory test-python
 
-install:
-	@if [ -z "$(WINDOWER)" ]; then \
-		echo "No Windower install found. Set WINDOWER=/path/to/Windower4." >&2; exit 1; \
-	fi; \
-	if [ ! -d "$(ADDONS)" ]; then \
-		echo "$(ADDONS) is not a directory." >&2; exit 1; \
-	fi; \
-	if [ -L "$(LINK)" ]; then \
-		if [ "$$(readlink -f "$(LINK)")" = "$(REPO)" ]; then \
-			echo "$(LINK) already points here."; exit 0; \
-		fi; \
-		echo "Replacing symlink $(LINK) -> $$(readlink "$(LINK)")"; \
-		unlink "$(LINK)"; \
-	elif [ -e "$(LINK)" ]; then \
-		echo "$(LINK) exists and is not a symlink." >&2; \
-		echo "Move it aside (keep its data/settings.xml if you want it), then rerun." >&2; \
-		exit 1; \
-	fi; \
-	ln -s "$(REPO)" "$(LINK)" && \
-	echo "Installed $(LINK) -> $(REPO)" && \
-	echo "In game: //lua load $(NAME)"
-
-uninstall:
-	@if [ -z "$(WINDOWER)" ]; then \
-		echo "No Windower install found. Set WINDOWER=/path/to/Windower4." >&2; exit 1; \
-	fi; \
-	if [ -L "$(LINK)" ]; then unlink "$(LINK)" && echo "Removed $(LINK)"; \
-	elif [ -e "$(LINK)" ]; then echo "$(LINK) is not a symlink; leaving it." >&2; exit 1; \
-	else echo "Nothing installed at $(LINK)."; fi
-
-TEST_PY ?= $(SYS_PY)
 test:
-	luajit test/test_$(NAME).lua
+	@command -v $(LUA) >/dev/null || { echo "$(LUA) not found: the tests need a Lua 5.4 (or newer) interpreter" >&2; exit 1; }
+	@$(LUA) test/run.lua
+
+# The pipeline's tests need PyYAML: the system python3 when it has it, else the venv's (make venv).
+TEST_PY ?= $(SYS_PY)
+test-python:
+	@$(TEST_PY) -I -c 'import yaml' 2>/dev/null || { echo "$(TEST_PY) has no PyYAML: make venv builds a Python that has" >&2; exit 1; }
 	$(TEST_PY) -I -m unittest discover -s helper -p 'test_*.py'
 	$(TEST_PY) -I -m unittest discover -s tools -p 'test_*.py'
+
+# A link, not a copy: `git pull` here updates the mod, and /lua reload $(MOD_NAME) loads it. An existing link is
+# repointed; anything else under that name is left alone.
+install: check
+	@mkdir -p "$(MODS_DIR)"
+	@if [ -L "$(LINK)" ]; then \
+	  ln -sfn "$(CURDIR)" "$(LINK)" && echo "relinked $(LINK) -> $(CURDIR)"; \
+	elif [ -e "$(LINK)" ]; then \
+	  echo "$(LINK) exists and is not a link: move it away first, or install under another name: make install MOD_NAME=..." >&2; exit 1; \
+	else \
+	  ln -s "$(CURDIR)" "$(LINK)" && echo "linked $(LINK) -> $(CURDIR)"; \
+	fi
+	@echo "In the client: Config > Settings > Mods, switch on Spoken, grant it automation, then /lua load $(MOD_NAME) (or log in again)."
+
+uninstall:
+	@if [ -L "$(LINK)" ] && [ "$$(readlink "$(LINK)")" = "$(CURDIR)" ]; then \
+	  rm "$(LINK)" && echo "removed $(LINK)"; \
+	elif [ -e "$(LINK)" ] || [ -L "$(LINK)" ]; then \
+	  echo "$(LINK) is not a link to this folder; left alone" >&2; exit 1; \
+	else \
+	  echo "$(LINK) is not installed"; \
+	fi
+
+stubs:
+	@[ -x "$(VANA_CLIENT)" ] || { echo "$(VANA_CLIENT) not found: build vana-client, or make stubs VANA_CLIENT_REPO=/path/to/vana-client" >&2; exit 1; }
+	@mkdir -p stubs && "$(VANA_CLIENT)" lua-stubs --out stubs/vana.lua 2>/dev/null
+	@printf '{\n  "runtime.version": "Lua 5.4",\n  "workspace.library": ["stubs"],\n  "workspace.ignoreDir": ["stubs"]\n}\n' > .luarc.json
+	@echo "stubs/vana.lua and .luarc.json written (both ignored by git)"
+
+# The pipeline. Each recipe below is one shell command, so an exit inside it ends the target.
 
 # Run the host-side helper against this checkout's data folder.
 helper:
@@ -364,32 +376,3 @@ voices: venv
 			echo "downloading $$f"; curl -sSL -o "$(VOICES)/kokoro/$$f" "$(KOKORO_URL)/$$f" || exit 1; \
 		fi; \
 	done
-
-lint:
-	luacheck .
-
-check: lint test
-
-deps $(DEP_LIBS):
-	native/build-deps.sh
-
-native: libs/spokenplay.dll
-
-libs/spokenplay.dll: native/spokenplay_lua.c native/spokenplay_core.c native/spokenplay.h $(DEP_LIBS)
-	@if [ -z "$(LUA_INC)" ]; then echo "No Lua 5.1 headers found; set LUA_INC." >&2; exit 1; fi; \
-	if [ ! -f "$(LUACORE)" ]; then echo "$(LUACORE) not found; set WINDOWER." >&2; exit 1; fi; \
-	mkdir -p libs && \
-	$(CC32) $(NATIVE_CFLAGS) -shared -static-libgcc -o $@.tmp native/spokenplay_lua.c native/spokenplay_core.c \
-		-I"$(LUA_INC)" $(DEP_LIBS) "$(LUACORE)" -lwinmm && \
-	echo "imports:" && $(CC32:gcc=objdump) -p $@.tmp | grep 'DLL Name' && \
-	mv -f $@.tmp $@ && \
-	echo "Built $@ (//lua unload spoken before replacing it, then //lua load spoken)"
-
-native/spokenplay_test.exe: native/spokenplay_test.c native/spokenplay_core.c native/spokenplay.h $(DEP_LIBS)
-	$(CC32) $(NATIVE_CFLAGS) -static-libgcc -o $@ native/spokenplay_test.c native/spokenplay_core.c $(DEP_LIBS) -lwinmm
-
-# Windows APIs take forward slashes, so Z:/unix/path works as a path here.
-native-test: native/spokenplay_test.exe
-	@if [ -z "$(FILE)" ]; then echo 'usage: make native-test FILE="audio/rhapsodies/0.1/Iroha/<file>.opus" [STOP_MS=1500] [VOLUME=50]' >&2; exit 1; fi; \
-	flatpak run --env=WINEPREFIX="$(WINEPREFIX)" --env=WINEDEBUG=-all --command=wine net.windower.Lumoria \
-		"Z:$(REPO)/native/spokenplay_test.exe" "Z:$$(realpath "$(FILE)")" $(STOP_MS) $(VOLUME)

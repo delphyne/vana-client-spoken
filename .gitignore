@@ -4,11 +4,12 @@ __pycache__/
 *.pyc
 helper/cache/
 helper/voices/
-.venv/
+.venv
 .venv-qwen/
 .venv-moss/
 .*.kate-swp
 audio/
-native/deps/
-native/*.exe
-libs/*.tmp
+.DS_Store
+build/
+.luarc.json
+stubs/
