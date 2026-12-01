@@ -402,6 +402,102 @@ def lines(block, cs, names, strs, zone=None):
     return [rows[k] for k in sorted(rows, key=lambda k: (k[0], str(k[1])))]
 
 
+# Renames. 0xB4 sub 0 (and 0x13, which also turns '@' into a space) writes the
+# 16 literal bytes at +4 into the string variable named at +2, byte 15 zeroed;
+# 0xB5 sub 0 gives the string variable at +2 to the VM's entity as its name.
+# Read from vana-client's event_vm.rs, which has them from retail (0xB4:
+# FUN_100b0a00; 0xB5: FUN_100b10f0 -> FUN_10093430). Seekers of Adoulin's
+# casts are blank entities named this way: Ceizak event 34 has
+# `b4 00 00 00 "Iroha"` then `b5 00 00 00` in the block of entity 0x11051fc.
+STRING_LITERAL, RENAME = {(0xB4, 0), (0xB4, 0x13)}, (0xB5, 0)
+# 0xB4 sub 1 fills a string variable from one of the event's four string
+# slots, which the server's start packet can set: not in the DATs.
+STRING_FROM_SLOT = (0xB4, 1)
+WILDCARD = 0xFFFE   # an entry the client runs for any event id
+
+
+def string_literal(ins):
+    raw = bytes(ins.data[4:19]).split(b"\0")[0]
+    if ins.sub == 0x13:
+        raw = raw.replace(b"@", b" ")
+    return raw.decode("cp932", "replace")
+
+
+def event_entries(block, cs):
+    """Where the client starts this block for event cs: the block's first
+    entry, which every block taking part runs first, then the event's own
+    entry or the wildcard's. Empty when the block takes no part."""
+    events = block["events"]
+    hit = events.get(cs, events.get(WILDCARD))
+    if hit is None:
+        return []
+    return [next(iter(events.values())), hit]
+
+
+def renames(block, cs):
+    """Who this block renames during event cs: {entity: set of names}.
+
+    A name is a str when the string variable holds one literal on every path
+    walked, and None when it cannot be read from the DATs (filled from an
+    event string slot, or never written here). Variables are the block's
+    own, so the literals are collected over the same walk as the renames;
+    two literals for one variable give two names, and the caller decides."""
+    code = block["code"]
+    literals, slots, uses = {}, set(), []
+    seen, work = set(), [(start, block["actor"]) for start in event_entries(block, cs)]
+    while work:
+        pos, entity = work.pop()
+        if (pos, entity) in seen or pos >= len(code):
+            continue
+        seen.add((pos, entity))
+        try:
+            ins = decode(code, pos)
+        except DecodeError:
+            continue   # the first entry is not walked by `check`; a bad path ends here
+        key = (ins.op, ins.sub)
+        if key in STRING_LITERAL:
+            literals.setdefault(ins.u16(2), set()).add(string_literal(ins))
+        elif key == STRING_FROM_SLOT:
+            slots.add(ins.u16(2))
+        elif key == RENAME:
+            uses.append((entity, ins.u16(2)))
+        elif key == ENTITY_SET:
+            entity = resolve_actor(ins.u32(2), entity)[0]
+        elif key == ENTITY_RESET:
+            entity = block["actor"]
+        for kind, arg in ins.flow():
+            if kind == "next":
+                work.append((ins.end, entity))
+            elif kind in ("jump", "call"):
+                work.append((arg, entity))
+    out = {}
+    for entity, var in uses:
+        names = set(literals.get(var, ()))
+        if var in slots or not names:
+            names.add(None)
+        out.setdefault(entity, set()).update(names)
+    return out
+
+
+def event_renames(blocks, cs):
+    """Renames over every block that takes part in event cs, split into
+    `shown` ({entity: name}, one literal name each) and `doubt` ({entity:
+    names}, more than one name or one the DATs do not hold). An empty name
+    is no rename: the client then falls back to the zone's name list."""
+    found = {}
+    for block in blocks:
+        for entity, names in renames(block, cs).items():
+            found.setdefault(entity, set()).update(names)
+    shown, doubt = {}, {}
+    for entity, names in found.items():
+        names.discard("")
+        if len(names) == 1 and None not in names:
+            shown[entity] = next(iter(names))
+        elif names:
+            doubt[entity] = sorted(n if n is not None else "?" for n in names)
+    return shown, doubt
+
+
 def event_bounds(block, cs):
     start = block["events"][cs]
     later = sorted(o for o in block["events"].values() if o > start)
@@ -425,6 +521,10 @@ def mnemonic(ins):
     if ins.op in MESSAGE_OPS:
         at = MESSAGE_OPS[ins.op][0]
         return f"{name} msg={ins.u16(at):#06x}"
+    if (ins.op, ins.sub) in STRING_LITERAL:
+        return f"STRING var={ins.u16(2):#06x} {string_literal(ins)!r}"
+    if (ins.op, ins.sub) == RENAME:
+        return f"RENAME var={ins.u16(2):#06x}"
     return name
 
 
@@ -519,6 +619,28 @@ def rov_rows(lsb, missions="rov"):
     return sorted({(r["zone_id"], r["event"]) for r in rows if r["zone_id"] is not None})
 
 
+def renamed_lines(blocks, cs, names, strs, zone=None):
+    """`lines` rows for event cs over its blocks, speakers named as the game
+    shows them once the event's renames are applied. A renamed speaker's row
+    carries `renamed_from` (the entity list's name); one whose rename cannot
+    be settled keeps the list's name and carries `rename_doubt`, the names
+    it may take ("?" for one the DATs do not hold). A rename is applied to
+    every line of the event, though the game applies it when the opcode
+    runs: a line said before it shows the old name."""
+    shown, doubt = event_renames(blocks, cs)
+    as_shown = {**names, **shown}
+    for block in blocks:
+        if cs not in block["events"]:
+            continue
+        for row in lines(block, cs, as_shown, strs, zone):
+            who = row["speaker_id"]
+            if who in shown:
+                row["renamed_from"] = names.get(who, "")
+            elif who in doubt:
+                row["rename_doubt"] = doubt[who]
+            yield row
+
+
 def event_lines(client, targets):
     """`lines` rows for each (zone, event) in targets, every block included."""
     cache = {}
@@ -526,9 +648,7 @@ def event_lines(client, targets):
         if zone not in cache:
             cache[zone] = (client.npcs(zone), client.dialog_bytes(zone), list(client.event_blocks(zone)))
         names, strs, blocks = cache[zone]
-        for block in blocks:
-            if cs in block["events"]:
-                yield from lines(block, cs, names, strs, zone)
+        yield from renamed_lines(blocks, cs, names, strs, zone)
 
 
 def rov_lines(client, lsb, missions="rov"):

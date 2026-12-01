@@ -189,5 +189,95 @@ class Speakers(unittest.TestCase):
                          [("narration", "", "zero"), ("narration", "", "one"), ("menu", "", "two")])
 
 
+def STRING(name, var=0, sub=0):
+    return b"\xb4" + bytes([sub]) + u16(var) + name.encode("cp932").ljust(16, b"\0")
+
+
+def RENAME(var=0):
+    return b"\xb5\x00" + u16(var)
+
+
+class Renames(unittest.TestCase):
+    """0xB4 puts a literal in a string variable, 0xB5 names the block's
+    entity with it: how Seekers of Adoulin's blank actors get their names."""
+    NAMES = {0x1000001: "", 0x1000002: "", 0x1000003: "???"}
+    STRS = ["zero", "one", "two", "three"]
+
+    def block(self, code, actor=0x1000001, events=None):
+        return {"actor": actor, "events": events or {7: 0}, "imm": (0, 1, 2, 3), "code": code}
+
+    def rows(self, blocks, cs=7):
+        return list(xievent.renamed_lines(blocks, cs, self.NAMES, self.STRS))
+
+    def test_sizes(self):
+        self.assertEqual(decode(STRING("Iroha")).size, 20)
+        self.assertEqual(decode(RENAME()).size, 4)
+
+    def test_a_block_names_its_own_entity(self):
+        # as Ceizak event 34: each actor's block renames it, another block holds the lines
+        iroha = self.block(STRING("Iroha") + RENAME() + END)
+        balamor = self.block(STRING("Balamor") + RENAME() + END, actor=0x1000002)
+        scene = self.block(b"\x2b" + actor(0x1000001) + u16(0x8000) + b"\x2b" + actor(0x1000002) + u16(0x8001) + END,
+                           actor=0x1000003)
+        rows = self.rows([scene, iroha, balamor])
+        self.assertEqual([(r["speaker"], r["text"]) for r in rows], [("Iroha", "zero"), ("Balamor", "one")])
+        self.assertEqual([r["renamed_from"] for r in rows], ["", ""])
+
+    def test_own_line_after_the_rename(self):
+        rows = self.rows([self.block(STRING("Iroha") + RENAME() + SAY + u16(0x8000) + END)])
+        self.assertEqual(rows[0]["speaker"], "Iroha")
+
+    def test_a_block_without_the_event_takes_no_part(self):
+        other = self.block(STRING("Iroha") + RENAME() + END, events={8: 0})
+        scene = self.block(b"\x2b" + actor(0x1000001) + u16(0x8000) + END, actor=0x1000003)
+        rows = self.rows([scene, other])
+        self.assertEqual(rows[0]["speaker"], "")
+        self.assertNotIn("renamed_from", rows[0])
+
+    def test_the_first_entry_and_the_wildcard_run_too(self):
+        # the first entry runs before the event's own; 0xFFFE stands for any event
+        first = STRING("Iroha") + RENAME() + END
+        code = first + SAY + u16(0x8000) + END
+        rows = self.rows([self.block(code, events={1: 0, 7: len(first)})])
+        self.assertEqual(rows[0]["speaker"], "Iroha")
+        wild = self.block(STRING("Balamor") + RENAME() + END, actor=0x1000002, events={0xFFFE: 0})
+        scene = self.block(b"\x2b" + actor(0x1000002) + u16(0x8000) + END, actor=0x1000003)
+        self.assertEqual(self.rows([scene, wild])[0]["speaker"], "Balamor")
+
+    def test_at_signs_are_spaces_in_sub_0x13(self):
+        rows = self.rows([self.block(STRING("Old@Man", sub=0x13) + RENAME() + SAY + u16(0x8000) + END)])
+        self.assertEqual(rows[0]["speaker"], "Old Man")
+
+    def test_the_name_is_the_variable_renamed_with(self):
+        code = STRING("Iroha", var=1) + STRING("Tenzen", var=2) + RENAME(var=2) + SAY + u16(0x8000) + END
+        self.assertEqual(self.rows([self.block(code)])[0]["speaker"], "Tenzen")
+
+    def test_two_names_are_left_in_doubt(self):
+        # IF: one arm names the entity Iroha, the other Tenzen
+        code = IF(0, 0x1F) + STRING("Iroha") + b"\x01" + u16(0x33) + STRING("Tenzen") + RENAME() + SAY + u16(0x8000) + END
+        self.assertEqual(code.index(STRING("Tenzen")), 0x1F)
+        self.assertEqual(code.index(RENAME()), 0x33)
+        rows = self.rows([self.block(code)])
+        self.assertEqual((rows[0]["speaker"], rows[0]["rename_doubt"]), ("", ["Iroha", "Tenzen"]))
+
+    def test_a_name_from_an_event_string_slot_is_not_in_the_dats(self):
+        code = b"\xb4\x01" + u16(0) + u16(0x8000) + RENAME() + SAY + u16(0x8000) + END
+        rows = self.rows([self.block(code)])
+        self.assertEqual((rows[0]["speaker"], rows[0]["rename_doubt"]), ("", ["?"]))
+
+    def test_an_empty_name_is_no_rename(self):
+        rows = self.rows([self.block(STRING("") + RENAME() + SAY + u16(0x8000) + END, actor=0x1000003)])
+        self.assertEqual(rows[0]["speaker"], "???")
+        self.assertNotIn("renamed_from", rows[0])
+
+    def test_renames_follow_a_retarget(self):
+        code = b"\x7a\x02" + actor(0x1000002) + STRING("Tenzen") + RENAME() + END
+        self.assertEqual(xievent.renames(self.block(code), 7), {0x1000002: {"Tenzen"}})
+
+    def test_disasm_shows_them(self):
+        self.assertEqual(xievent.mnemonic(decode(STRING("Iroha"))), "STRING var=0x0000 'Iroha'")
+        self.assertEqual(xievent.mnemonic(decode(RENAME(3))), "RENAME var=0x0003")
+
+
 if __name__ == "__main__":
     unittest.main()
