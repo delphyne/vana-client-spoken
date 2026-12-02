@@ -617,8 +617,8 @@ def rov_rows(lsb, missions="rov"):
     for lua in sorted(folder.glob("*.lua")):
         rows.extend(rov_events.events_in(lua, ids))
     import extra_scenes   # what LandSandBoat has not scripted, kept by hand
-    return sorted({(r["zone_id"], r["event"]) for r in rows if r["zone_id"] is not None}
-                  | set(extra_scenes.scenes(f"missions/{missions}")))
+    return sorted(({(r["zone_id"], r["event"]) for r in rows if r["zone_id"] is not None}
+                   | set(extra_scenes.scenes(f"missions/{missions}"))) - extra_scenes.rehomed(f"missions/{missions}"))
 
 
 def renamed_lines(blocks, cs, names, strs, zone=None, undecoded=None):

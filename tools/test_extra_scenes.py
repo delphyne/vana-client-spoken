@@ -21,6 +21,11 @@ FILE = {"about": ["..."], "storylines": {
     "missions/soa": [{"name": "A scene in two zones, with a copy", "scenes": [
         {"event": 30044, "zones": [230, 235], "optional": True,
          "copies": [{"event": 30045, "zones": [235], "note": "the option prefilled"}]}]}],
+    "missions/cop": [{"name": "Two towns", "scenes": [{"label": "either town", "either": [
+        {"label": "Selbina", "scenes": [{"zone": 248, "event": 178}, {"zone": 248, "event": 181}]},
+        {"label": "Mhaura", "scenes": [{"zone": 249, "event": 370}]}]}]}],
+    "quests/voidwatch": [{"name": "Norg", "scenes": [{"zone": 252, "event": 262},
+                                                     {"zone": 252, "event": 263, "rehome": True}]}],
     "quests/adoulin": [{"name": "A Quest", "scenes": []}]}}
 
 
@@ -40,7 +45,24 @@ class ExtraScenesTest(unittest.TestCase):
         self.assertEqual(extra_scenes.scenes("missions/rov"), [(261, 34), (230, 7)])
         self.assertEqual(extra_scenes.scenes("missions/soa"), [(230, 30044), (235, 30044), (235, 30045)],
                          "each zone it plays in, and its copy")
-        self.assertEqual(extra_scenes.scenes("missions/cop"), [])
+        self.assertEqual(extra_scenes.scenes("missions/cop"), [(248, 178), (248, 181), (249, 370)], "every way's scenes")
+        self.assertEqual(extra_scenes.scenes("missions/toau"), [])
+
+    def test_a_rehomed_scene_leaves_the_source_the_scripts_gave_it(self):
+        self.assertEqual(extra_scenes.rehomed("missions/rov"), {(252, 263)})
+        self.assertEqual(extra_scenes.rehomed("quests/voidwatch"), set(), "it is at home there")
+        self.assertIn("quests/voidwatch", extra_scenes.sources())
+        lsb = self.dir / "lsb"
+        (lsb / "scripts/missions/rov").mkdir(parents=True)
+        (lsb / "scripts/missions/rov/1_07.lua").write_text("[xi.zone.NORG] = { x = mission:progressEvent(263), y = mission:progressEvent(7) }")
+        (lsb / "scripts/quests").mkdir(parents=True)
+        with unittest.mock.patch.object(corpus.rov_events, "zone_ids", lambda _: {"NORG": 252}):
+            self.assertEqual(corpus.targets(None, lsb, "missions/rov")[0], [(230, 7), (252, 7), (261, 34)],
+                             "the scripts' 252:263 is not Rhapsodies'")
+            self.assertEqual(xievent.rov_rows(lsb), [(230, 7), (252, 7), (261, 34)])
+            self.assertEqual(corpus.targets(None, lsb, "quests/voidwatch"), ([(252, 262), (252, 263)], 0),
+                             "a storyline of our own has no scripts")
+            self.assertIn("quests/voidwatch", corpus.sources(lsb))
 
     def test_no_file_is_no_scenes(self):
         self.assertEqual(extra_scenes.load(self.dir / "absent.json"), {})

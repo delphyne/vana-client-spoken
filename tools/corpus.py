@@ -102,6 +102,7 @@ def sources(lsb=LSB_DEFAULT, companions_path=COMPANIONS):
     out += [f"quests/{p.name}" for p in sorted(quests.iterdir()) if p.is_dir()]
     if any(quests.glob("*.lua")):
         out.append(f"quests/{MISC}")
+    out += [s for s in extra_scenes.sources() if s not in out]   # ones of our own, not a LandSandBoat folder
     out += [f"companions/{name}" for name in companions(companions_path)]
     return out
 
@@ -115,6 +116,8 @@ def scripts_of(lsb, source):
     if kind == "quests" and name == MISC:
         return sorted(root.glob("*.lua"))
     if not (root / name).is_dir():
+        if source in extra_scenes.sources():
+            return []   # a storyline of our own: its scenes are all in the hand-kept file
         raise FileNotFoundError(f"{root / name} is not a LandSandBoat folder")
     return sorted((root / name).rglob("*.lua"))
 
@@ -138,6 +141,7 @@ def targets(client, lsb, source, companions_path=COMPANIONS):
     for lua in scripts:
         found.update((r["zone_id"], r["event"]) for r in rov_events.events_in(lua, ids) if r["zone_id"] is not None)
     found.update(extra_scenes.scenes(source))   # what LandSandBoat has not scripted, kept by hand
+    found -= extra_scenes.rehomed(source)       # and what it lists here that belongs elsewhere
     return sorted(found), len(scripts)
 
 

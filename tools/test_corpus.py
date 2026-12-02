@@ -136,6 +136,12 @@ class Sources(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.lsb = Path(self.dir.name)
+        # the hand-kept scenes beside this repo are not this test's: none (tools/test_extra_scenes.py has them)
+        import os
+        import unittest.mock
+        env = unittest.mock.patch.dict(os.environ, {corpus.extra_scenes.ENV: str(self.lsb / "no-extra-scenes.json")})
+        env.start()
+        self.addCleanup(env.stop)
         (self.lsb / "sql").mkdir()
         (self.lsb / "sql/zone_settings.sql").write_text(
             "INSERT INTO `zone_settings` VALUES (230,'127.0.0.1',54230,'Southern_San_dOria');\n"
