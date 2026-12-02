@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
-"""Host-side helper for the Spoken FFXI addon. Work in progress.
+"""The live speech helper for the Spoken vana-client mod. Work in progress.
 
-Tails data/queue.jsonl, synthesises each dialogue line, plays it, and
-reports progress in data/status.json. See docs/Protocol.md.
+Tails queue.jsonl in the mod's data folder, synthesises each dialogue line to
+a WAV in helper/cache/, and says in status.json which lines are ready; the
+mod plays them itself, through the client, as it plays a pack's lines. See
+docs/Protocol.md.
 
-The helper itself is standard library only; the neural backends need the
-.venv that `make venv` builds (Python 3.12 with kokoro-onnx and piper-tts)
-and the models that `make voices` downloads into helper/voices/. Backends,
-in the order `auto` tries them:
-  kokoro  Kokoro 82M, ~50 voices in one model; most natural; GPU via make venv-cuda
-  piper   Piper, one .onnx per voice; fast, clear, flat
-  espeak  espeak-ng, robotic but installed almost everywhere; for testing
-  none    print what would be spoken and pretend it took a moment
-Not tried by `auto`, because it runs at about 2.4 times real time:
-  moss    MOSS-TTS-Local continuing a designed reference clip per voice, for
-          audio packs (docs/MOSS-Backend-Handoff.md); needs .venv-moss and
-          the clips `make design-voices` makes
+The helper itself is standard library only; the neural backends need a venv
+(`make venv`: Python 3.12 with kokoro-onnx and piper-tts; `make venv-mlx` on
+Apple silicon: mlx-audio as well) and the models that `make voices` downloads
+into helper/voices/ (the MLX ones download themselves on first use).
+Backends, in the order `auto` tries them:
+  kokoro-mlx  Kokoro 82M on Apple silicon's GPU through MLX; about forty
+              times faster than real time on an M4 Max; needs .venv-mlx
+  kokoro      Kokoro 82M through onnxruntime, ~50 voices in one model; most
+              natural; NVIDIA GPU via make venv-cuda, else the CPU
+  piper       Piper, one .onnx per voice; fast, clear, flat
+  espeak      espeak-ng, robotic but installed almost everywhere; for testing
+  none        print what would be spoken
+Not tried by `auto`, because they are far slower than real time:
+  moss        MOSS-TTS-Local continuing a designed reference clip per voice,
+              for audio packs (docs/MOSS-Backend-Handoff.md); needs .venv-moss
+              (torch, NVIDIA) and the clips `make design-voices` makes
+  moss-mlx    the same model through MLX on Apple silicon (helper/moss_mlx.py);
+              needs .venv-mlx and the same clips
 
-    .venv/bin/python -I helper/spoken_helper.py --data ./data [--backend piper]
+    .venv/bin/python -I helper/spoken_helper.py [--profile cutscenes] [--backend piper]
 
 Try a pronunciation or a voice without the game (plays once and exits):
 
@@ -26,9 +34,11 @@ Try a pronunciation or a voice without the game (plays once and exits):
 """
 
 import argparse
+import collections
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -88,6 +98,15 @@ class QueueTail:
 # ---------------------------------------------------------------------------
 # pronunciation
 
+# A backend that is another engine for the same voices: it is cast from, and its lexicon entries are limited by,
+# the family's name (voices.json's sections, the census's pools, a lexicon entry's `backends:`).
+FAMILY = {"kokoro-mlx": "kokoro", "moss-mlx": "moss"}
+
+
+def family(backend_name):
+    return FAMILY.get(backend_name, backend_name)
+
+
 PHONEME_OPEN, PHONEME_CLOSE = "[[", "]]"   # Piper's inline-IPA markup; used as our neutral form too
 PHONEME_BLOCK = re.compile(r"\[\[(.+?)\]\]")
 
@@ -113,7 +132,7 @@ class Lexicon:
 
     def __init__(self, entries=None, backend=None):
         self.entries = {}
-        self.backend = backend
+        self.backend = family(backend) if backend else backend
         for key, value in (entries or {}).items():
             if key.startswith("_"):
                 continue
@@ -464,6 +483,109 @@ class KokoroBackend(Backend):
         return out_path
 
 
+def apple_silicon():
+    return sys.platform == "darwin" and platform.machine() == "arm64"
+
+
+def split_phonemes(phonemes, limit=500):
+    """A phoneme string in pieces of at most `limit` characters (Kokoro takes 510), cut after a sentence's end
+    where there is one, else a clause's, else a space."""
+    out = []
+    while len(phonemes) > limit:
+        head = phonemes[:limit]
+        cut = max(head.rfind(mark) for mark in (". ", "! ", "? ", "… "))
+        if cut < 0:
+            cut = max(head.rfind(", "), head.rfind("; "), head.rfind(": "))
+        if cut < 0:
+            cut = head.rfind(" ") - 1
+        if cut < 0:
+            cut = limit - 2
+        out.append(phonemes[:cut + 1].strip())
+        phonemes = phonemes[cut + 1:].strip()
+    if phonemes:
+        out.append(phonemes)
+    return out
+
+
+class KokoroMlxBackend(Backend):
+    """Kokoro 82M on Apple silicon's GPU through mlx-audio: the live engine on a Mac. The same voices as the
+    kokoro backend, cast from the same section of voices.json, and the same phonemes: the text goes through
+    kokoro-onnx's espeak phonemiser, as it does there, and the model is given the phoneme string. The model and
+    each voice download from Hugging Face on first use."""
+
+    name = "kokoro-mlx"
+    phonemes = True
+    repo = "mlx-community/Kokoro-82M-bf16"
+    rate = 24000
+
+    def __init__(self, voices_dir, voice_map, fallback=None):
+        super().__init__(voices_dir, voice_map, fallback)
+        self._model = None
+        self._tokenizer = None
+        self._packs = {}
+        self.device = "mlx"
+
+    @classmethod
+    def available(cls, voices_dir):
+        if not apple_silicon():
+            return False
+        import importlib.util
+        return all(importlib.util.find_spec(m) is not None for m in ("mlx_audio", "misaki", "kokoro_onnx"))
+
+    def engine(self):
+        if self._model is None:
+            try:
+                from kokoro_onnx.tokenizer import Tokenizer
+                from mlx_audio.tts.utils import load
+            except ImportError as e:
+                raise RuntimeError("mlx-audio is not installed; run make venv-mlx") from e
+            self._model = load(self.repo)
+            self._tokenizer = Tokenizer()
+            print("kokoro: running on mlx")
+        return self._model
+
+    def pack(self, voice):
+        """The voice's style vectors, one per phoneme count."""
+        if voice not in self._packs:
+            from huggingface_hub import snapshot_download
+            from mlx_audio.tts.models.kokoro.pipeline import load_voice_tensor
+            pattern = f"voices/{voice}.safetensors"
+            try:
+                root = snapshot_download(repo_id=self.repo, allow_patterns=[pattern], local_files_only=True)
+                if not (Path(root) / pattern).exists():
+                    raise FileNotFoundError(pattern)
+            except Exception:  # noqa: BLE001 - not downloaded yet, whatever the hub calls that
+                root = snapshot_download(repo_id=self.repo, allow_patterns=[pattern])
+            if not (Path(root) / pattern).exists():
+                raise FileNotFoundError(f"no kokoro voice {voice!r} in {self.repo}")
+            self._packs[voice] = load_voice_tensor(str(Path(root) / pattern))
+        return self._packs[voice]
+
+    def warm_up(self):
+        """Load the model and run it once: the first run compiles, and takes seconds."""
+        model = self.engine()
+        voice = self.voice_map.get("default")
+        if voice and voice != "default":
+            ps = self._tokenizer.phonemize("Ready.", kokoro_lang(voice))
+            model(ps, self.pack(voice)[len(ps) - 1], 1.0, return_output=True)
+
+    def synthesise(self, text, voice, out_path):
+        if voice == "default":
+            raise ValueError("voices.json needs a kokoro default voice")
+        import numpy as np
+        model = self.engine()
+        lang = kokoro_lang(voice)
+        phonemize = lambda part: self._tokenizer.phonemize(part, lang)  # noqa: E731
+        phonemes = splice_phonemes(text, phonemize) if PHONEME_OPEN in text else phonemize(text)
+        pack = self.pack(voice)
+        parts = [np.array(model(ps, pack[len(ps) - 1], 1.0, return_output=True).audio, dtype="float32").reshape(-1)
+                 for ps in split_phonemes(phonemes)]
+        if not parts:
+            raise ValueError("nothing to say")
+        write_wav(out_path, np.concatenate(parts), self.rate)
+        return out_path
+
+
 class MossBackend(Backend):
     """MOSS-TTS-Local continuing a designed reference clip (helper/moss.py).
 
@@ -601,9 +723,73 @@ class MossBackend(Backend):
                 "clips": dict(sorted(self.used.items()))}
 
 
+class MossMlxBackend(MossBackend):
+    """MOSS-TTS-Local through mlx-audio on Apple silicon (helper/moss_mlx.py): the pack engine on a Mac, for
+    packs to listen to before any are paid for. The same clips, casting and `/ipa/` spans as the moss backend.
+    The model and its codec are in memory together, so there are no two passes: a pack build renders line by
+    line. Far slower than real time, so `auto` never picks it."""
+
+    name = "moss-mlx"
+    two_pass = False
+
+    def __init__(self, voices_dir, voice_map, fallback=None, settings=None, engine=None):
+        super().__init__(voices_dir, voice_map, fallback, settings=settings, engine=engine)
+        import moss_mlx  # beside this file
+        self.mlx = moss_mlx
+
+    @property
+    def model_dir(self):
+        return self.voices_dir / "moss"   # the clips are the moss backend's
+
+    @classmethod
+    def available(cls, voices_dir):
+        if not (apple_silicon() and (Path(voices_dir) / "moss" / "refs" / "index.json").exists()):
+            return False
+        import importlib.util
+        return importlib.util.find_spec("mlx_audio") is not None
+
+    def voice_for(self, speaker):
+        voice = Backend.voice_for(self, speaker)
+        if voice == "default":
+            raise ValueError("voices.json needs a moss default voice; run python3 helper/cast.py")
+        return self.mlx.voice_key(voice, self.clip(voice)["sha256"], self.settings)
+
+    def engine(self):
+        if self._engine is None:
+            self._engine = self.mlx.Engine(self.settings)
+        self.device = self._engine.device
+        return self._engine
+
+    def reference(self, voice):
+        """The clip's codes, encoded once a run."""
+        if voice not in self._ref_codes:
+            rec = self.clip(voice)
+            self._ref_codes[voice] = self.engine().encode(self.refs_dir / f"{voice}.wav")
+            self.used[voice] = rec["sha256"]
+        return self._ref_codes[voice]
+
+    def warm_up(self):
+        self.engine().load()
+
+    def engine_record(self):
+        rec = super().engine_record()
+        rec["settings"] = self.mlx.record(self.settings)
+        return rec
+
+    def synthesise(self, text, voice, out_path):
+        name = self.moss.parse_voice_key(voice)
+        rec = self.clip(name)
+        engine = self.engine()
+        samples = engine.generate(self.text(text), self.reference(name), self.index()["calibration"], rec["seed"])
+        write_wav(out_path, samples, engine.rate)
+        return out_path
+
+
 BACKENDS = {"none": NoneBackend, "espeak": EspeakBackend, "piper": PiperBackend, "kokoro": KokoroBackend,
-            "moss": MossBackend}
-AUTO_ORDER = (KokoroBackend, PiperBackend, EspeakBackend, NoneBackend)
+            "kokoro-mlx": KokoroMlxBackend, "moss": MossBackend, "moss-mlx": MossMlxBackend}
+# The first that can run. Kokoro on MLX only says it can on Apple silicon; elsewhere, and on a Mac without
+# .venv-mlx, Kokoro through onnxruntime is next (an NVIDIA GPU when there is one, else the CPU).
+AUTO_ORDER = (KokoroMlxBackend, KokoroBackend, PiperBackend, EspeakBackend, NoneBackend)
 # names a lexicon entry's `backends:` may use: the helper's, and the Qwen3
 # path tools/spike_qwen3.py gives the lexicon's respellings to
 LEXICON_BACKENDS = frozenset(BACKENDS) | {"qwen"}
@@ -622,7 +808,7 @@ def pick_backend(name, voices_dir):
 # playback
 
 def pick_player():
-    for candidate in (["paplay"], ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet"], ["aplay", "-q"]):
+    for candidate in (["afplay"], ["paplay"], ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet"], ["aplay", "-q"]):
         if shutil.which(candidate[0]):
             return candidate
     return None
@@ -631,8 +817,32 @@ def pick_player():
 # ---------------------------------------------------------------------------
 # helper
 
+KEPT = 64   # how many finished lines status.json remembers
+PLAYER_TOKEN = "<player>"   # where the mod puts the player's name in a line's text (lib/text.lua)
+PLAYER_WORD = "adventurer"  # what is said there when the mod does not give the name
+
+
+def mod_data_dir(profile="own"):
+    """The Spoken mod's data folder (its fs.* files) in a vana-client profile: the player's own, or the cutscene
+    player's throwaway one (vana-client-mod-dev-utils' make lsb-play)."""
+    if profile == "cutscenes":
+        base = Path.home() / ".cache" / "vana-cutscenes" / "client"
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support" / "vana-client"
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "vana-client"
+    return base / "mod-data" / "spoken" / "files"
+
+
 class Helper:
-    def __init__(self, data_dir, backend, cache_dir, player, poll_interval=0.1, lexicon=None, lexicon_path=None):
+    """Renders the queue's lines, oldest first, and says which are ready. It plays nothing: the mod plays a ready
+    line's file through the client, where its own rules (who may talk over whom, what a confirm cuts) apply.
+
+    `root` is the mod's folder as the client sees it (this checkout, linked into the client's mods folder): a
+    ready line's file is named relative to it, which is how the mod's audio.play wants it, so the cache must be
+    inside it."""
+
+    def __init__(self, data_dir, backend, cache_dir, root=None, poll_interval=0.05, lexicon=None, lexicon_path=None):
         self.lexicon = lexicon or Lexicon()
         self.lexicon_path = Path(lexicon_path) if lexicon_path else None
         self.lexicon_mtime = self._lexicon_mtime()
@@ -642,12 +852,15 @@ class Helper:
         self.queue = QueueTail(self.data_dir / "queue.jsonl")
         self.status_path = self.data_dir / "status.json"
         self.backend = backend
-        self.cache_dir = Path(cache_dir)
+        self.cache_dir = Path(cache_dir).resolve()
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self.player = player
+        self.root = Path(root).resolve() if root else self.cache_dir.parent
+        self.cache_dir.relative_to(self.root)   # ValueError: the mod could not play a file from there
         self.poll_interval = poll_interval
-        self.playing = None      # (seq, Popen)
-        self.fake_until = None   # (seq, deadline) for the none backend
+        self.todo = collections.deque()             # speak entries not yet rendered
+        self.ready = collections.OrderedDict()      # line id -> file, relative to root
+        self.failed = collections.OrderedDict()     # line id -> why it has no audio
+        self.state, self.current = "idle", None
 
     def _lexicon_mtime(self):
         try:
@@ -674,80 +887,79 @@ class Helper:
         except (ValueError, RuntimeError) as e:
             self.lexicon_error = str(e)
             print(f"lexicon not reloaded: {e}", file=sys.stderr)
-            self.write_status(0, "idle" if not self.playing else "speaking", lexicon_error=self.lexicon_error)
+            self.write_status()
             return False
         self.lexicon_error = None
         print(f"lexicon reloaded: {len(self.lexicon.entries)} entries")
+        self.write_status()
         return True
 
-    def write_status(self, seq, state, **extra):
-        payload = {"seq": seq, "state": state, "backend": self.backend.name, "t": time.time()}
+    def write_status(self):
+        payload = {"state": self.state, "id": self.current, "backend": self.backend.name, "t": time.time(),
+                   "ready": dict(self.ready), "failed": dict(self.failed)}
         if self.lexicon_error:
             payload["lexicon_error"] = self.lexicon_error
-        payload.update(extra)
         fd, tmp = tempfile.mkstemp(dir=self.data_dir, prefix=".status-")
         with os.fdopen(fd, "w") as f:
             json.dump(payload, f)
         os.replace(tmp, self.status_path)
 
-    def stop(self):
-        if self.playing:
-            seq, proc = self.playing
-            if proc.poll() is None:
-                proc.kill()
-                proc.wait()
-            self.playing = None
-        self.fake_until = None
+    def finish(self, line, file=None, why=None):
+        book = self.ready if file else self.failed
+        book[line] = file or why
+        while len(book) > KEPT:
+            book.popitem(last=False)
 
-    def speak(self, entry):
-        self.stop()
-        seq = entry["seq"]
+    def render(self, entry):
+        """One line to a WAV in the cache; its file relative to the root, or raises why it has none."""
         speaker = entry.get("speaker", "")
-        text = strip_directions(entry.get("text", ""))
-        if not text:   # "<Sigh>": nothing to say, so the line is done at once
-            self.write_status(seq, "done", reason="stage direction only")
-            return
+        # A pack says a stand-in word where the player's name goes; live, the name itself can be said.
+        text = entry.get("text", "").replace(PLAYER_TOKEN, entry.get("player") or PLAYER_WORD)
+        text = strip_directions(text)
+        if not text:   # "<Sigh>": nothing to say
+            raise ValueError("stage direction only")
         text = self.lexicon.apply(text, phonemes=self.backend.phonemes)
         voice = self.backend.voice_for(speaker)
         wav = self.cache_dir / f"{cache_key(speaker, text, voice)}.wav"
-        cached = wav.exists()
-        try:
-            if not cached:
-                self.write_status(seq, "generating", cached=False)
-                result = self.backend.synthesise(text, voice, wav)
-                if result is None:
-                    # dry run: pretend it takes about as long as reading it would
-                    self.fake_until = (seq, time.time() + 0.05 * max(1, len(text.split())))
-                    self.write_status(seq, "speaking", cached=False)
-                    return
-        except Exception as e:  # noqa: BLE001 - report everything to the addon
-            self.write_status(seq, "error", message=str(e))
-            return
-        if self.player is None:
-            self.write_status(seq, "error", message="no audio player found")
-            return
-        proc = subprocess.Popen(self.player + [str(wav)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        self.playing = (seq, proc)
-        self.write_status(seq, "speaking", cached=cached)
+        if not wav.exists():
+            tmp = wav.with_name(wav.stem + ".tmp.wav")   # whole files only: the mod may look at any moment
+            if self.backend.synthesise(text, voice, tmp) is None:
+                raise ValueError("the backend makes no audio")
+            tmp.replace(wav)
+        return wav.relative_to(self.root).as_posix()
 
-    def tick(self):
-        self.reload_lexicon()
+    def take(self):
+        """The queue's new entries: lines to render, and what is no longer wanted."""
         for entry in self.queue.poll():
             if entry.get("stop"):
-                self.stop()
-                self.write_status(entry.get("seq", 0), "idle", reason=entry.get("reason"))
-            elif "text" in entry:
-                self.speak(entry)
-        if self.playing:
-            seq, proc = self.playing
-            if proc.poll() is not None:
-                self.playing = None
-                self.write_status(seq, "done" if proc.returncode == 0 else "error",
-                                  message=None if proc.returncode == 0 else f"player exited {proc.returncode}")
-        if self.fake_until and time.time() >= self.fake_until[1]:
-            seq = self.fake_until[0]
-            self.fake_until = None
-            self.write_status(seq, "done")
+                self.todo.clear()
+            elif "cancel" in entry:
+                self.todo = collections.deque(e for e in self.todo if e.get("id") != entry["cancel"])
+            elif "text" in entry and "id" in entry:
+                self.todo.append(entry)
+
+    def tick(self):
+        """One look at the queue and at most one line rendered; True when there was anything to do."""
+        self.reload_lexicon()
+        self.take()
+        if not self.todo:
+            if self.state != "idle":
+                self.state, self.current = "idle", None
+                self.write_status()
+            return False
+        entry = self.todo.popleft()
+        self.state, self.current = "generating", entry["id"]
+        self.write_status()
+        started = time.time()
+        try:
+            self.finish(entry["id"], file=self.render(entry))
+            print(f"{entry['id']} {entry.get('speaker') or '<narrator>'}: ready in {time.time() - started:.2f}s")
+        except Exception as e:  # noqa: BLE001 - report everything to the mod
+            self.finish(entry["id"], why=str(e) or type(e).__name__)
+            print(f"{entry['id']} {entry.get('speaker') or '<narrator>'}: {e}", file=sys.stderr)
+        self.state, self.current = ("generating", self.todo[0]["id"]) if self.todo else ("idle", None)
+        self.write_status()
+        return True
 
     def run(self):
         print(f"spoken helper: backend={self.backend.name} data={self.data_dir}")
@@ -755,15 +967,16 @@ class Helper:
         if warm:
             try:
                 warm()
-            except Exception as e:  # noqa: BLE001 - keep going; speak() will report it
+            except Exception as e:  # noqa: BLE001 - keep going; a line will report it
                 print(f"warm-up failed: {e}", file=sys.stderr)
-        self.write_status(0, "idle")
+        self.write_status()
+        print("ready")
         try:
             while True:
-                self.tick()
-                time.sleep(self.poll_interval)
+                if not self.tick():
+                    time.sleep(self.poll_interval)
         except KeyboardInterrupt:
-            self.stop()
+            pass
 
 
 def census_fallback(path, backend_name):
@@ -775,7 +988,7 @@ def census_fallback(path, backend_name):
     import casting  # beside this file
     with p.open(encoding="utf-8") as f:
         census = json.load(f)
-    return lambda speaker: casting.census_voice(census, speaker, backend_name)
+    return lambda speaker: casting.census_voice(census, speaker, family(backend_name))
 
 
 def load_voice_map(path, backend_name):
@@ -788,7 +1001,7 @@ def load_voice_map(path, backend_name):
     with p.open() as f:
         data = json.load(f)
     if any(isinstance(v, dict) for v in data.values()):
-        return data.get(backend_name, {})
+        return data.get(family(backend_name), {})
     return data
 
 
@@ -830,7 +1043,9 @@ def say(backend, lexicon, player, text, speaker, cache_dir, fresh=False):
 def main(argv=None):
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", default=str(here.parent / "data"), help="the addon's data folder")
+    ap.add_argument("--profile", choices=["own", "cutscenes"], default="own",
+                    help="whose vana-client the mod runs in: the player's own, or the cutscene player's")
+    ap.add_argument("--data", help="the mod's data folder, in place of --profile")
     ap.add_argument("--backend", default="auto", choices=["auto", *BACKENDS])
     ap.add_argument("--voices", default=str(here / "voices"), help="folder with a subfolder of models per backend")
     ap.add_argument("--voice-map", default=str(here / "voices.json"), help="speaker -> voice name, per backend")
@@ -850,8 +1065,9 @@ def main(argv=None):
     lexicon = Lexicon() if args.no_lexicon else Lexicon.load(args.lexicon, backend=backend_cls.name)
     if args.say is not None:
         return say(backend, lexicon, pick_player(), args.say, args.speaker, args.cache, fresh=args.fresh)
-    Path(args.data).mkdir(parents=True, exist_ok=True)
-    Helper(args.data, backend, args.cache, pick_player(), lexicon=lexicon,
+    data = Path(args.data) if args.data else mod_data_dir(args.profile)
+    data.mkdir(parents=True, exist_ok=True)
+    Helper(data, backend, args.cache, root=here.parent, lexicon=lexicon,
            lexicon_path=None if args.no_lexicon else args.lexicon).run()
     return 0
 

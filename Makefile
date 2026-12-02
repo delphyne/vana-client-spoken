@@ -37,12 +37,15 @@
 #                    dialogue with no speaker stops the build, and DRY=1 says where they are)
 #                    (BACKEND=moss runs under .venv-moss; MOSS_TEMPERATURE, MOSS_N_VQ, MOSS_INT8,
 #                    MOSS_CODEC=cpu32|gpu16 tune it, see helper/moss.py)
-#                    build an audio pack: audio/<pack>/<version>/, the zip beside it,
+#                    build an audio pack: audio/<pack>/<generator>/ (the engine's family), the zip beside it,
 #                    and packs/<pack>/<version>/manifest.json plus packs/index.json to commit
-#   make release VERSION=0.1 [PACK=rhapsodies] [GH_REPO=owner/name]
-#                    upload that zip as a GitHub Release (tag <pack>-<version>) with gh
-#   make helper      run the host-side TTS helper against ./data
-#                    (make helper BACKEND=piper to pick an engine)
+#   make release VERSION=0.1 [PACK=rhapsodies] [GENERATOR=kokoro|moss] [GH_REPO=owner/name]
+#                    upload that zip as a GitHub Release (tag <pack>-<generator>-<version>) with gh
+#   make helper      run the live speech helper for the mod's Helper mode ([PROFILE=cutscenes] for the
+#                    cutscene player's client; BACKEND=piper to pick an engine; auto takes Kokoro on MLX on
+#                    Apple silicon)
+#   make venv-mlx    Apple silicon: build .venv-mlx (.venv's packages plus mlx-audio) for the kokoro-mlx
+#                    (live) and moss-mlx (packs) backends
 #   make say TEXT="..." [SPEAKER=Iroha] [RAW=1] [FRESH=1]   speak one line once; FRESH ignores the cache
 #   make venv-qwen   build .venv-qwen (Python 3.12) with qwen-tts (torch, CUDA) and kokoro-onnx
 #   make spike-qwen [LIMIT=N] [RAW=1] [FRESH=1]
@@ -120,7 +123,12 @@ VENV := $(REPO)/.venv
 VENV_QWEN := $(REPO)/.venv-qwen
 VENV_MOSS := $(REPO)/.venv-moss
 MOSS_DIR ?= $(HOME)/scm/github/OpenMOSS/MOSS-TTS
-PY := $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python3)
+# Apple silicon: .venv-mlx (make venv-mlx) is .venv's packages plus mlx-audio, so it is used for everything once
+# it exists; Kokoro and MOSS run on the Mac's GPU from it.
+VENV_MLX := $(REPO)/.venv-mlx
+PY := $(firstword $(wildcard $(VENV_MLX)/bin/python) $(wildcard $(VENV)/bin/python) python3)
+# whose vana-client the helper serves: own (the player's profile) or cutscenes (the cutscene player's)
+PROFILE ?= own
 VOICES := $(REPO)/helper/voices
 PIPER_VOICES ?= en_US-lessac-medium en_US-amy-medium en_GB-alan-medium
 KOKORO_URL := https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
@@ -129,7 +137,8 @@ BACKEND ?= auto
 QUALITY ?= high
 # The moss backend lives in its own venv (torch 2.9.1, transformers 5) with its
 # models under helper/voices/moss/hf; every other backend uses .venv.
-ENGINE_PY := $(if $(filter moss,$(BACKEND)),HF_HOME="$(VOICES)/moss/hf" PYTORCH_ALLOC_CONF=expandable_segments:True $(VENV_MOSS)/bin/python,$(PY))
+# moss-mlx (Apple silicon) keeps the same models folder and runs under .venv-mlx.
+ENGINE_PY := $(if $(filter moss,$(BACKEND)),HF_HOME="$(VOICES)/moss/hf" PYTORCH_ALLOC_CONF=expandable_segments:True $(VENV_MOSS)/bin/python,$(if $(filter moss-mlx,$(BACKEND)),HF_HOME="$(VOICES)/moss/hf" $(VENV_MLX)/bin/python,$(PY)))
 
 # onnxruntime-gpu 1.32 is built against CUDA 13; these pip packages supply the
 # libraries and onnxruntime.preload_dlls() finds them, so no system CUDA is
@@ -144,7 +153,7 @@ LSB ?= $(HOME)/scm/github/LandSandBoat/server
 SYS_PY := $(shell python3 -c 'import yaml' 2>/dev/null && echo python3 || echo "$(PY)")
 
 .DEFAULT_GOAL := help
-.PHONY: help install uninstall enable check check-python test test-python stubs helper say venv venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
+.PHONY: help install uninstall enable check check-python test test-python stubs helper say venv venv-mlx venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
 
 help:
 	@echo "make install     check and test the mod, then link it into $(MODS_DIR) as '$(MOD_NAME)'"
@@ -214,9 +223,18 @@ stubs:
 
 # The pipeline. Each recipe below is one shell command, so an exit inside it ends the target.
 
-# Run the host-side helper against this checkout's data folder.
+# Run the live speech helper for the mod in a vana-client profile (the mod's Mode setting must be Helper).
 helper:
-	$(PY) -I helper/spoken_helper.py --data $(REPO)/data --backend $(BACKEND)
+	$(ENGINE_PY) -I helper/spoken_helper.py --profile $(PROFILE) --backend $(BACKEND)
+
+# Apple silicon: Kokoro (live) and MOSS (packs) on the Mac's GPU through mlx-audio, with everything .venv has.
+# Kokoro's text goes through kokoro-onnx's phonemiser, as on the other backends; misaki is only what mlx-audio's
+# Kokoro imports. The models download from Hugging Face on first use.
+venv-mlx:
+	@if [ "$$(uname -sm)" != "Darwin arm64" ]; then echo "venv-mlx is for Apple silicon; use make venv here" >&2; exit 1; fi; \
+	if [ -z "$(UV)" ]; then echo "uv not found; install it with: brew install uv" >&2; exit 1; fi; \
+	[ -x "$(VENV_MLX)/bin/python" ] || "$(UV)" venv "$(VENV_MLX)" --python 3.12; \
+	"$(UV)" pip install --python "$(VENV_MLX)/bin/python" mlx-audio "misaki[en]" kokoro-onnx piper-tts pyyaml
 
 say:
 	@if [ -z "$(TEXT)" ]; then echo 'usage: make say TEXT="Welcome to Vana'"'"'diel." [SPEAKER=Iroha] [RAW=1]' >&2; exit 1; fi; \
@@ -246,19 +264,22 @@ nouns data/proper_nouns.tsv:
 # index already names. GH_REPO is the owner/name that URL points at.
 PACK ?= rhapsodies
 MISSIONS ?= rov
-GH_REPO ?= delphyne/ffxi-spoken
+GH_REPO ?= delphyne/vana-client-spoken
+# the generator a release is of: the engine's family, as the builder names the pack's folder
+GENERATOR ?= $(if $(filter moss moss-mlx,$(BACKEND)),moss,kokoro)
+RELEASE = $(PACK)-$(GENERATOR)-$(VERSION)
 pack:
 	@if [ -z "$(VERSION)" ]; then echo 'usage: make pack VERSION=0.1 [PACK=rhapsodies] [MISSIONS=rov] [LIMIT=N] [DRY=1] [FORCE=1]' >&2; exit 1; fi; \
 	$(ENGINE_PY) -I tools/build_pack.py $(PACK) $(VERSION) --missions $(MISSIONS) $(foreach s,$(SOURCE),--source $(s)) --backend $(BACKEND) --lsb "$(LSB)" \
 		--repo $(GH_REPO) $(if $(LIMIT),--limit $(LIMIT)) $(if $(DRY),--dry-run) $(if $(FORCE),--force)
 
 release:
-	@if [ -z "$(VERSION)" ]; then echo 'usage: make release VERSION=0.1 [PACK=rhapsodies] [GH_REPO=owner/name]' >&2; exit 1; fi; \
-	test -f audio/$(PACK)-$(VERSION).zip || { echo "audio/$(PACK)-$(VERSION).zip is missing; run make pack first" >&2; exit 1; }; \
-	$(PY) -I tools/build_pack.py $(PACK) $(VERSION) --notes > audio/$(PACK)-$(VERSION).notes && \
-	gh release create $(PACK)-$(VERSION) audio/$(PACK)-$(VERSION).zip \
-		$(wildcard audio/$(PACK)-$(VERSION)-voices.zip) --repo $(GH_REPO) \
-		--title "$(PACK) $(VERSION)" --notes-file audio/$(PACK)-$(VERSION).notes
+	@if [ -z "$(VERSION)" ]; then echo 'usage: make release VERSION=0.1 [PACK=rhapsodies] [GENERATOR=kokoro|moss] [GH_REPO=owner/name]' >&2; exit 1; fi; \
+	test -f audio/$(RELEASE).zip || { echo "audio/$(RELEASE).zip is missing; run make pack first" >&2; exit 1; }; \
+	$(PY) -I tools/build_pack.py $(PACK) $(VERSION) --generator $(GENERATOR) --notes > audio/$(RELEASE).notes && \
+	gh release create $(RELEASE) audio/$(RELEASE).zip \
+		$(wildcard audio/$(RELEASE)-voices.zip) --repo $(GH_REPO) \
+		--title "$(PACK) $(VERSION) ($(GENERATOR) voices)" --notes-file audio/$(RELEASE).notes
 
 # Interactive: a accept, r repeat, j reject and type IPA, s skip, e example, q quit;
 # a Tk window with buttons and an IPA palette when a display is there, else the
@@ -314,10 +335,13 @@ voice-prompts:
 
 # Reference clips for the MOSS backend (docs/MOSS-Backend-Handoff.md), designed
 # by Qwen3 in .venv-qwen. ADOPT=data/spike/ref keeps clips already heard.
+# Under .venv-qwen (torch, NVIDIA) when it is there, else .venv-mlx (Apple silicon, Qwen through mlx-audio).
 design-voices:
-	@test -x "$(VENV_QWEN)/bin/python" || { echo ".venv-qwen is missing; run make venv-qwen" >&2; exit 1; }; \
+	@if [ -x "$(VENV_QWEN)/bin/python" ]; then py="$(VENV_QWEN)/bin/python"; \
+	elif [ -x "$(VENV_MLX)/bin/python" ]; then py="$(VENV_MLX)/bin/python"; \
+	else echo "no Qwen here: run make venv-qwen (NVIDIA) or make venv-mlx (Apple silicon)" >&2; exit 1; fi; \
 	HF_HOME="$(VOICES)/qwen3/hf" PYTORCH_ALLOC_CONF=expandable_segments:True \
-		"$(VENV_QWEN)/bin/python" -I tools/design_voices.py --quality "$(QUALITY)" \
+		"$$py" -I tools/design_voices.py --quality "$(QUALITY)" \
 		$(if $(ONLY),--only "$(ONLY)") $(if $(CHANGED),--changed) $(if $(FRESH),--fresh) $(if $(ADOPT),--adopt "$(ADOPT)")
 
 audit-voices:
@@ -331,6 +355,7 @@ listen-voices:
 # designs and show their prompts; only Audition and Regenerate need Qwen.
 review-voices:
 	@if [ -x "$(VENV_QWEN)/bin/python" ]; then py="$(VENV_QWEN)/bin/python"; \
+	elif [ -x "$(VENV_MLX)/bin/python" ]; then py="$(VENV_MLX)/bin/python"; \
 	elif [ -x "$(VENV)/bin/python" ]; then py="$(VENV)/bin/python"; \
 		echo ".venv-qwen is missing: opening under .venv to edit designs and prompts; auditions need make venv-qwen" >&2; \
 	else echo "no venv: run make venv (to edit) or make venv-qwen (to audition too)" >&2; exit 1; fi; \

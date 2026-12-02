@@ -20,11 +20,14 @@ the voices are produced ahead of time from the game's own text and shipped as pa
   before it: where two people talk over one another, you hear both. Nobody talks over themself, though: a
   speaker's next line waits until their own line has ended.
 - Narration (lines with no speaker) is spoken too; there is a setting to switch it off.
+- A pack can be installed from more than one speech engine at once (`audio/<pack>/<engine>/`), and the Voices
+  setting picks which you hear: ElevenLabs, MOSS or Kokoro, or the best installed. A line the chosen engine's
+  packs lack is spoken from another's.
 - Auto-advance (off by default) confirms a waiting line once everything sounding has finished.
 - `Log Missed Lines` writes each line no pack has to `misses.jsonl` in the mod's data folder, with the zone, the
   event, the message id, and the nearest lines the packs do have.
 - Settings are on the mod's page in the client (or `/lua set spoken <key> <value>`): `enabled`, `narration`,
-  `auto_advance`, `volume`, `log`, `mode`. Commands: `//spoken stop | status | packs | reload |
+  `auto_advance`, `volume`, `log`, `generator`, `mode`. Commands: `//spoken stop | status | packs | reload |
   test <name> : <text> | debug`.
 
 Two parts:
@@ -33,7 +36,7 @@ Two parts:
 - **The pipeline** (`tools/`, `helper/`), run by a developer: it reads the dialogue, the event scripts and the
   NPC names from the client's data files, works out who says each line, casts a voice for each speaker, and
   renders packs. `helper/spoken_helper.py` is also the live path behind the `helper` mode: the mod writes each
-  line to a queue file and the helper synthesises and plays it.
+  line to a queue file, the helper synthesises it, and the mod plays the result as it plays a pack's line.
 
 The designs: [docs/Audio-Packs.md](docs/Audio-Packs.md) (packs), [docs/Event-Decoding-Handoff.md](docs/Event-Decoding-Handoff.md)
 (who says what), [docs/Voice-Handoff.md](docs/Voice-Handoff.md) (the original record),
@@ -45,13 +48,14 @@ being brought over; where one disagrees with this page, this page is newer.
 | Piece | State |
 | --- | --- |
 | The mod's logic (`lib/`: pack index, the lines sounding, the miss log) | written, tested outside the game |
-| The mod's glue (`init.lua`) | written against the API below, tested against stand-ins; never run in the client |
-| Client: a `message` / `message_end` event per line, with speaker, message id and whole text | not written; vana-client has no per-line event today |
-| Client: `audio.play` returning a handle, `audio.stop` / `playing` / `volume`, Ogg Opus | not written; vana-client plays 16-bit WAV with no stop today |
+| The mod's glue (`init.lua`) | written; plays a test scene in the client from a pack |
+| Client: a `message` / `message_end` event per line, with speaker, message id and whole text | on our fork's `mod-message-event` branch, not in a release |
+| Client: `audio.play` returning a handle, `audio.stop` / `playing` / `volume`, Ogg Opus, the `sound_end` event | on our fork's `mod-audio-handles` branch, not in a release |
 | Speaker attribution from the data files | works; names set by a scene itself (the rename opcodes Seekers of Adoulin uses for its cast) are decoded |
-| Pack builder | still writes the Windower addon's layout (`audio/<pack>/<version>/`); the mod reads `audio/<pack>/manifest.json` |
-| Packs | none in the new layout. Rhapsodies of Vana'diel 0.1 exists in the old one |
-| Live speech on a Mac | not written (planned: Kokoro on MLX live, MOSS on MLX for packs) |
+| Pack builder | writes the mod's layout, `audio/<pack>/<generator>/manifest.json`; releases are not set up for it yet |
+| Packs | one test scene, built here with Kokoro and with MOSS. Rhapsodies of Vana'diel 0.1 exists in the Windower addon's layout only |
+| Live speech (helper mode) | written, on Apple silicon too (Kokoro on MLX); not yet tried in the client |
+| Pack engines on a Mac | MOSS and the Qwen3 voice designer run on MLX |
 
 ## Development
 
@@ -62,7 +66,8 @@ make check          # Lua syntax and globals, mod.toml's rules, the Lua and Pyth
 make venv           # Python 3.12 venv with kokoro-onnx and piper-tts (needs uv)
 make voices         # download the Kokoro model and three Piper voices (~500 MB)
 make corpus         # extract and class what each storyline says (data/corpus/, never committed)
-make helper         # run the live speech helper; picks the best engine present
+make venv-mlx       # Apple silicon: the same plus mlx-audio, for Kokoro and MOSS on the Mac's GPU
+make helper         # run the live speech helper (PROFILE=cutscenes for the cutscene player); set the mod's Mode to Helper
 make say TEXT="Welcome to Vana'diel." SPEAKER=Iroha   # hear one line: lexicon, casting, engine
 ```
 

@@ -65,7 +65,7 @@ class HelperTest(unittest.TestCase):
         self.data = Path(self.dir.name) / "data"
         self.data.mkdir()
         backend = sh.NoneBackend(Path(self.dir.name) / "voices", {"default": "narrator", "Iroha": "iroha"})
-        self.helper = sh.Helper(self.data, backend, Path(self.dir.name) / "cache", player=None)
+        self.helper = sh.Helper(self.data, backend, Path(self.dir.name) / "cache")
 
     def tearDown(self):
         self.dir.cleanup()
@@ -77,29 +77,96 @@ class HelperTest(unittest.TestCase):
         with (self.data / "queue.jsonl").open("a") as f:
             f.write(json.dumps(entry) + "\n")
 
-    def test_speak_then_done(self):
-        self.queue({"seq": 1, "speaker": "Iroha", "text": "Hi", "prompted": True})
-        self.helper.tick()
-        self.assertEqual(self.status()["state"], "speaking")
-        self.assertEqual(self.status()["seq"], 1)
-        time.sleep(0.1)
-        self.helper.tick()
-        self.assertEqual(self.status()["state"], "done")
+    def wav_backend(self):
+        """A backend that writes a real (empty) WAV and notes what it was asked for."""
+        made = []
 
-    def test_stop_goes_idle(self):
-        self.queue({"seq": 1, "speaker": "", "text": "Hi there"})
+        def synthesise(text, voice, out):
+            made.append((text, voice))
+            sh.write_wav(out, [0.0] * 10, 24000)
+            return out
+        self.helper.backend.synthesise = synthesise
+        return made
+
+    def test_a_line_is_made_and_named_ready(self):
+        made = self.wav_backend()
+        self.queue({"id": "7-1", "speaker": "Iroha", "text": "Hi", "prompted": True})
+        self.assertTrue(self.helper.tick())
+        status = self.status()
+        self.assertEqual((status["state"], status["backend"], status["failed"]), ("idle", "none", {}))
+        file = status["ready"]["7-1"]
+        self.assertTrue(file.startswith("cache/") and file.endswith(".wav"), file)
+        self.assertTrue((Path(self.dir.name) / file).is_file(), "named relative to the mod's folder")
+        self.assertEqual(made, [("Hi", "iroha")])
+        # the same line again comes from the cache
+        self.queue({"id": "7-2", "speaker": "Iroha", "text": "Hi"})
         self.helper.tick()
-        self.queue({"seq": 2, "stop": True, "reason": "release"})
+        self.assertEqual(self.status()["ready"]["7-2"], file)
+        self.assertEqual(len(made), 1)
+        self.assertFalse(self.helper.tick(), "nothing left to do")
+
+    def test_the_players_name_is_said_where_the_token_is(self):
+        made = self.wav_backend()
+        self.queue({"id": "7-1", "speaker": "", "text": "Welcome, <player>!", "player": "Lion"})
+        self.queue({"id": "7-2", "speaker": "", "text": "Welcome, <player>!"})
         self.helper.tick()
+        self.helper.tick()
+        self.assertEqual([text for text, _ in made], ["Welcome, Lion!", "Welcome, adventurer!"])
+
+    def test_lines_are_made_oldest_first_one_a_tick(self):
+        made = self.wav_backend()
+        for n, text in enumerate(["one", "two", "three"], 1):
+            self.queue({"id": f"7-{n}", "speaker": "", "text": text})
+        self.helper.tick()
+        status = self.status()
+        self.assertEqual((list(status["ready"]), status["state"], status["id"]), (["7-1"], "generating", "7-2"))
+        self.helper.tick()
+        self.helper.tick()
+        self.assertEqual([text for text, _ in made], ["one", "two", "three"])
         self.assertEqual(self.status()["state"], "idle")
-        self.assertEqual(self.status()["reason"], "release")
 
-    def test_newer_line_replaces_current(self):
-        self.queue({"seq": 1, "speaker": "", "text": "one two three four five six"})
+    def test_cancel_and_stop_drop_what_is_not_made_yet(self):
+        made = self.wav_backend()
+        for n in (1, 2, 3):
+            self.queue({"id": f"7-{n}", "speaker": "", "text": f"line {n}"})
+        self.queue({"cancel": "7-1"})
         self.helper.tick()
-        self.queue({"seq": 2, "speaker": "", "text": "x"})
+        self.assertEqual([text for text, _ in made], ["line 2"])
+        self.queue({"stop": True, "reason": "release"})
+        self.queue({"id": "7-4", "speaker": "", "text": "line 4"})
         self.helper.tick()
-        self.assertEqual(self.status()["seq"], 2)
+        self.assertFalse(self.helper.tick())
+        self.assertEqual([text for text, _ in made], ["line 2", "line 4"])
+        self.assertEqual(sorted(self.status()["ready"]), ["7-2", "7-4"])
+
+    def test_a_line_with_no_audio_is_named_failed(self):
+        self.queue({"id": "7-1", "speaker": "", "text": "Hi there"})   # the none backend makes nothing
+        self.helper.backend.synthesise = lambda text, voice, out: None
+        self.helper.tick()
+        self.assertEqual(self.status()["failed"], {"7-1": "the backend makes no audio"})
+
+        def broken(text, voice, out):
+            raise RuntimeError("the model fell over")
+        self.helper.backend.synthesise = broken
+        self.queue({"id": "7-2", "speaker": "", "text": "Hi again"})
+        self.helper.tick()
+        self.assertEqual(self.status()["failed"]["7-2"], "the model fell over")
+
+    def test_status_remembers_only_the_latest_lines(self):
+        self.wav_backend()
+        for n in range(sh.KEPT + 5):
+            self.helper.finish(f"7-{n}", file="cache/x.wav")
+        self.assertEqual(len(self.helper.ready), sh.KEPT)
+        self.assertNotIn("7-0", self.helper.ready)
+
+    def test_the_cache_must_be_inside_the_mods_folder(self):
+        with self.assertRaises(ValueError):
+            sh.Helper(self.data, self.helper.backend, Path(self.dir.name) / "cache", root=self.data)
+
+    def test_mod_data_dir_per_profile(self):
+        self.assertEqual(sh.mod_data_dir("cutscenes"),
+                         Path.home() / ".cache/vana-cutscenes/client/mod-data/spoken/files")
+        self.assertEqual(sh.mod_data_dir().parts[-3:], ("mod-data", "spoken", "files"))
 
     def test_voice_map(self):
         self.assertEqual(self.helper.backend.voice_for("Iroha"), "iroha")
@@ -861,14 +928,15 @@ class DirectionsTest(unittest.TestCase):
             backend = sh.NoneBackend(Path(d) / "voices", {"default": "n"})
             spoken = []
             backend.synthesise = lambda text, voice, out: spoken.append(text)
-            helper = sh.Helper(data, backend, Path(d) / "cache", player=None, lexicon=sh.Lexicon({"Norg": "Nawg"}))
+            helper = sh.Helper(data, backend, Path(d) / "cache", lexicon=sh.Lexicon({"Norg": "Nawg"}))
             with (data / "queue.jsonl").open("a") as f:
-                f.write(json.dumps({"seq": 1, "speaker": "", "text": "<Sigh> Off to Norg."}) + "\n")
-                f.write(json.dumps({"seq": 2, "speaker": "", "text": "<Sob>"}) + "\n")
+                f.write(json.dumps({"id": "1", "speaker": "", "text": "<Sigh> Off to Norg."}) + "\n")
+                f.write(json.dumps({"id": "2", "speaker": "", "text": "<Sob>"}) + "\n")
+            helper.tick()
             helper.tick()
             self.assertEqual(spoken, ["Off to Nawg."])
             status = json.loads((data / "status.json").read_text())
-            self.assertEqual((status["seq"], status["state"], status["reason"]), (2, "done", "stage direction only"))
+            self.assertEqual(status["failed"]["2"], "stage direction only")
 
 
 class LexiconTest(unittest.TestCase):
@@ -956,7 +1024,7 @@ class LexiconTest(unittest.TestCase):
             backend = sh.NoneBackend(Path(d) / "voices", {"default": "n"})
             spoken = []
             backend.synthesise = lambda text, voice, out: spoken.append(text)
-            helper = sh.Helper(data, backend, Path(d) / "cache", player=None,
+            helper = sh.Helper(data, backend, Path(d) / "cache",
                                lexicon=sh.Lexicon.load(lex, backend="none"), lexicon_path=lex)
             lex.write_text("Hmmm:\n    ipa: \"mːm\"\n    backends: [none]\nJeuno: Juno\n", encoding="utf-8")
             os.utime(lex, (time.time() + 5, time.time() + 5))
@@ -997,12 +1065,12 @@ class LexiconTest(unittest.TestCase):
             backend = sh.NoneBackend(Path(d) / "voices", {"default": "n"})
             spoken = []
             backend.synthesise = lambda text, voice, out: spoken.append(text)
-            helper = sh.Helper(data, backend, Path(d) / "cache", player=None,
+            helper = sh.Helper(data, backend, Path(d) / "cache",
                                lexicon=sh.Lexicon.load(lex), lexicon_path=lex)
             lex.write_text("Jeuno: Zhoono\n")
             os.utime(lex, (time.time() + 5, time.time() + 5))  # make the change visible to a coarse mtime
             with (data / "queue.jsonl").open("a") as f:
-                f.write(json.dumps({"seq": 1, "speaker": "", "text": "Off to Jeuno."}) + "\n")
+                f.write(json.dumps({"id": "1", "speaker": "", "text": "Off to Jeuno."}) + "\n")
             helper.lexicon_checked = 0.0
             helper.tick()
             self.assertEqual(spoken, ["Off to Zhoono."])
@@ -1017,7 +1085,7 @@ class LexiconTest(unittest.TestCase):
             os.utime(lex, (time.time() + 15, time.time() + 15))
             helper.lexicon_checked = 0.0
             self.assertTrue(helper.reload_lexicon())
-            helper.write_status(0, "idle")
+            helper.write_status()
             self.assertNotIn("lexicon_error", json.loads((data / "status.json").read_text()))
 
     def test_helper_applies_lexicon_before_caching(self):
@@ -1027,10 +1095,10 @@ class LexiconTest(unittest.TestCase):
             backend = sh.NoneBackend(Path(d.name) / "voices", {"default": "n"})
             spoken = []
             backend.synthesise = lambda text, voice, out: spoken.append(text)
-            helper = sh.Helper(data, backend, Path(d.name) / "cache", player=None,
+            helper = sh.Helper(data, backend, Path(d.name) / "cache",
                                lexicon=sh.Lexicon({"Vana'diel": "Vahna-dee-el"}))
             with (data / "queue.jsonl").open("a") as f:
-                f.write(json.dumps({"seq": 1, "speaker": "", "text": "Vana'diel awaits."}) + "\n")
+                f.write(json.dumps({"id": "1", "speaker": "", "text": "Vana'diel awaits."}) + "\n")
             helper.tick()
             self.assertEqual(spoken, ["Vahna-dee-el awaits."])
         finally:
@@ -1085,6 +1153,34 @@ class BackendTest(unittest.TestCase):
         self.assertFalse(sh.PiperBackend.available(self.voices))
         self.assertFalse(sh.KokoroBackend.available(self.voices))
         self.assertTrue(sh.NoneBackend.available(self.voices))
+
+    def test_mlx_backends_share_their_family(self):
+        self.assertEqual((sh.family("kokoro-mlx"), sh.family("moss-mlx"), sh.family("piper")),
+                         ("kokoro", "moss", "piper"))
+        self.assertEqual(sh.load_voice_map(Path(__file__).parent / "voices.json", "kokoro-mlx"),
+                         sh.load_voice_map(Path(__file__).parent / "voices.json", "kokoro"))
+        lex = sh.Lexicon({"Hmmm": {"ipa": "mːm", "backends": ["kokoro"]}}, backend="kokoro-mlx")
+        self.assertTrue(lex.applies("Hmmm"))
+        self.assertFalse(sh.Lexicon({"Hmmm": {"ipa": "mːm", "backends": ["moss"]}}, backend="kokoro-mlx").applies("Hmmm"))
+        self.assertIs(sh.pick_backend("kokoro-mlx", self.voices), sh.KokoroMlxBackend)
+        self.assertFalse(sh.MossMlxBackend.available(self.voices), "no clips here")
+        import moss
+        import moss_mlx
+        settings = moss.Settings(temperature=0.8, n_vq=16)
+        key = moss_mlx.voice_key("iroha", "abcdef0123456789", settings)
+        self.assertEqual(key, "moss:iroha:abcdef01:t0.8:q16:mlx")
+        self.assertEqual(moss.parse_voice_key(key), "iroha")
+        self.assertNotEqual(key, moss.voice_key("iroha", "abcdef0123456789", settings))
+        self.assertEqual(moss_mlx.record(settings), {"temperature": 0.8, "n_vq": 16})
+
+    def test_split_phonemes(self):
+        self.assertEqual(sh.split_phonemes("short"), ["short"])
+        long = ("aaaa bbbb. " * 60).strip()
+        parts = sh.split_phonemes(long, limit=100)
+        self.assertTrue(all(len(p) <= 100 for p in parts))
+        self.assertTrue(all(p.endswith(".") for p in parts), "cut at sentence ends")
+        self.assertEqual(" ".join(parts), long)
+        self.assertTrue(all(len(p) <= 50 for p in sh.split_phonemes("x" * 180, limit=50)))
 
     def test_explicit_backend_wins(self):
         self.assertIs(sh.pick_backend("none", self.voices), sh.NoneBackend)

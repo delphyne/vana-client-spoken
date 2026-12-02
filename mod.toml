@@ -39,6 +39,13 @@ default = false
 label = "Log Missed Lines"
 help = "Write every line no pack could speak to misses.jsonl in the mod's data folder, with where it happened."
 
+[settings.generator]
+type = "enum"
+default = "auto"
+options = ["auto", "elevenlabs", "moss", "kokoro"]
+label = "Voices"
+help = "Which engine's voices to hear when a pack is installed from more than one (audio/<pack>/<engine>/). auto takes the best installed: ElevenLabs, then MOSS, then Kokoro. A line the chosen engine's packs lack is spoken from another's."
+
 [settings.mode]
 type = "enum"
 default = "audio"

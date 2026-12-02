@@ -184,7 +184,7 @@ class Session:
         self.lines_path = Path(lines) if not Path(lines).exists() else None   # set when the file is not there
         self.moves_path, self.pins_path = Path(moves), Path(pins)
         self.listed_groups = cast_groups()
-        self.engine_factory = engine_factory or (lambda: dv.Qwen())
+        self.engine_factory = engine_factory or dv.make_engine
         self.worker_factory = worker_factory or MossWorker
         self.lexicon_path = Path(lexicon)
         self._lexicon = None

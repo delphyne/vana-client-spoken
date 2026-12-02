@@ -12,12 +12,14 @@ lexicon applied, the speaker's cast voice (voices.json, else the census
 race pool), synthesised through the helper's backend into the helper's WAV
 cache, then encoded to Opus. Writes
 
-    <out>/<pack>.part/                while building
-    <out>/<pack>/                     when done: manifest.json (the version is in it) and
+    <out>/<pack>/<generator>.part/    while building
+    <out>/<pack>/<generator>/         when done: manifest.json (the version is in it) and
         Iroha/i-bid-you-finish-your-tasks.7f3a.opus ...
-    <out>/<pack>-<version>.zip        the same, for a GitHub Release
-    packs/<pack>/<version>/manifest.json   a copy to commit
-    packs/index.json                  current version, URL, and sha256 of each pack
+                                      The generator is the engine's family (kokoro, moss, elevenlabs), a folder of
+                                      the pack so a pack can be installed from several and the player picks one
+    <out>/<pack>-<generator>-<version>.zip   the same, for a GitHub Release
+    packs/<pack>/<generator>/<version>/manifest.json   a copy to commit
+    packs/index.json                  current version, URL, and sha256 of each pack from each generator
 
 The manifest row for a line carries the lookup key (speaker, cleaned
 text), the file, its sha256 and duration, and provenance: the voice, the
@@ -183,17 +185,17 @@ class Builder:
 
     def __init__(self, out_root, pack, version, synth, encode, lexicon, voice_for, cache_dir,
                  player_word=PLAYER_WORD, phonemes=True, game_text=None, log=print, bitrate=BITRATE, engine=None,
-                 source=None, two_pass=None):
+                 source=None, two_pass=None, generator="kokoro"):
         self.root = Path(out_root)
-        self.pack, self.version = pack, version
+        self.pack, self.version, self.generator = pack, version, generator
         self.synth, self.encode, self.lexicon, self.voice_for = synth, encode, lexicon, voice_for
         self.cache = Path(cache_dir)
         self.player_word, self.phonemes, self.game_text, self.log = player_word, phonemes, game_text, log
         self.bitrate, self.engine, self.source = bitrate, engine or {"name": "?"}, source or provenance()
         # the mod's layout: the version is in the manifest, not the path, and an
         # upgrade replaces the folder
-        self.part = self.root / f"{pack}.part"
-        self.final = self.root / pack
+        self.part = self.root / pack / f"{generator}.part"
+        self.final = self.root / pack / generator
         # a backend whose model and codec take turns on the GPU (the moss
         # backend): every missing line goes through generate_codes first,
         # then decode_codes, before the usual loop finds the WAVs cached
@@ -284,7 +286,7 @@ class Builder:
             if n % 25 == 0 or n == len(rows):
                 self.log(f"  {n}/{len(rows)} rendered, {time.time() - started:.0f}s")
         manifest = {
-            "pack": self.pack, "version": self.version,
+            "pack": self.pack, "generator": self.generator, "version": self.version,
             "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "format": {"codec": "opus", "bitrate_kbps": self.bitrate, "channels": 1},
             "engine": self.engine() if callable(self.engine) else self.engine,
@@ -336,13 +338,13 @@ def engine_info(backend):
 
 
 def write_archive(final, zip_path):
-    """The pack's directory as <pack>/... in a zip. Opus does not compress,
-    so entries are stored; returns (sha256, bytes)."""
+    """The pack's directory (<pack>/<generator>) as <pack>/<generator>/... in a zip, to unpack in the mod's audio
+    folder. Opus does not compress, so entries are stored; returns (sha256, bytes)."""
     final, zip_path = Path(final), Path(zip_path)
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:
         for f in sorted(final.rglob("*")):
             if f.is_file():
-                z.write(f, f"{final.name}/{f.relative_to(final).as_posix()}")
+                z.write(f, f"{final.parent.name}/{final.name}/{f.relative_to(final).as_posix()}")
     return sha256_file(zip_path), zip_path.stat().st_size
 
 
@@ -370,20 +372,30 @@ def write_voices_archive(engine, refs_dir, zip_path):
     return sha256_file(zip_path), Path(zip_path).stat().st_size
 
 
-def download_url(repo, pack, version):
-    return f"https://github.com/{repo}/releases/download/{pack}-{version}/{pack}-{version}.zip" if repo else None
+def release_name(pack, generator, version):
+    """What a pack's release is called, as a tag and as the archive's stem: one per generator, so a pack can be
+    released from several."""
+    return f"{pack}-{generator}-{version}"
+
+
+def download_url(repo, pack, generator, version):
+    name = release_name(pack, generator, version)
+    return f"https://github.com/{repo}/releases/download/{name}/{name}.zip" if repo else None
 
 
 def update_index(index_path, manifest, archive_sha256, archive_bytes, url):
-    """packs/index.json: the current version of each pack and where its
-    archive is. Written in full each time; one pack per entry."""
+    """packs/index.json: the current version of each pack from each generator and where its archive is, under
+    "<pack>/<generator>". Written in full each time. (An entry under a bare pack name is from before packs had a
+    generator: the Windower addon's layout.)"""
     index_path = Path(index_path)
     index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {"packs": {}}
-    index["packs"][manifest["pack"]] = {
+    generator = manifest["generator"]
+    index["packs"][f"{manifest['pack']}/{generator}"] = {
+        "pack": manifest["pack"], "generator": generator,
         "version": manifest["version"], "built": manifest["built"], "url": url,
         "sha256": archive_sha256, "bytes": archive_bytes,
         "files": len(manifest["lines"]), "duration": manifest["duration"],
-        "manifest": f"packs/{manifest['pack']}/{manifest['version']}/manifest.json",
+        "manifest": f"packs/{manifest['pack']}/{generator}/{manifest['version']}/manifest.json",
     }
     index["packs"] = dict(sorted(index["packs"].items()))
     index_path.parent.mkdir(parents=True, exist_ok=True)
@@ -396,7 +408,8 @@ def release_notes(manifest, archive_sha256=None):
     for r in manifest["lines"]:
         speakers[r["speaker"]] = speakers.get(r["speaker"], 0) + 1
     eng = manifest["engine"]
-    lines = [f"{manifest['pack']} {manifest['version']}: {len(manifest['lines'])} lines from {len(speakers)} speakers, "
+    lines = [f"{manifest['pack']} {manifest['version']} ({manifest.get('generator', 'kokoro')} voices): "
+             f"{len(manifest['lines'])} lines from {len(speakers)} speakers, "
              f"{manifest['duration'] / 60:.0f} minutes of speech, {manifest['bytes'] / 1e6:.1f} MB of Opus "
              f"at {manifest['format']['bitrate_kbps']} kbps.",
              "",
@@ -406,7 +419,7 @@ def release_notes(manifest, archive_sha256=None):
              f"Skipped: " + ", ".join(f"{v} {k}" for k, v in sorted(manifest["skipped"].items())) + ".",
              "",
              "Unzip into Spoken's audio folder so the pack sits at "
-             f"audio/{manifest['pack']}/manifest.json."]
+             f"audio/{manifest['pack']}/{manifest.get('generator', 'kokoro')}/manifest.json."]
     if archive_sha256:
         lines += ["", f"sha256: {archive_sha256}"]
     return "\n".join(lines) + "\n"
@@ -506,11 +519,14 @@ def main(argv=None):
     ap.add_argument("--repo", default=None, help="GitHub owner/name the archive will be released under")
     ap.add_argument("--packs", default=str(here / "packs"), help="where the committed manifests and index live")
     ap.add_argument("--notes", action="store_true", help="print release notes for an already built version and exit")
+    ap.add_argument("--generator", default="kokoro", help="with --notes: which generator's build (default: %(default)s)")
     args = ap.parse_args(argv)
 
     if args.notes:
-        manifest = json.loads((Path(args.packs) / args.pack / args.version / "manifest.json").read_text(encoding="utf-8"))
-        entry = json.loads((Path(args.packs) / "index.json").read_text(encoding="utf-8"))["packs"].get(args.pack, {})
+        kept = Path(args.packs) / args.pack / args.generator / args.version / "manifest.json"
+        manifest = json.loads(kept.read_text(encoding="utf-8"))
+        entry = json.loads((Path(args.packs) / "index.json").read_text(encoding="utf-8"))["packs"].get(
+            f"{args.pack}/{args.generator}", {})
         sha = entry.get("sha256") if entry.get("version") == args.version else None
         print(release_notes(manifest, sha), end="")
         return 0
@@ -539,8 +555,8 @@ def main(argv=None):
     builder = Builder(args.out, args.pack, args.version, backend.synthesise, Encoder(args.bitrate), lexicon,
                       backend.voice_for, args.cache, player_word=args.player_word, phonemes=backend.phonemes,
                       game_text=game_text_hasher(client), bitrate=args.bitrate,
-                      engine=(lambda: engine_info(backend)) if two_pass else engine_info(backend),
-                      two_pass=two_pass)
+                      engine=(lambda: engine_info(backend)) if hasattr(backend, "engine_record") else engine_info(backend),
+                      two_pass=two_pass, generator=sh.family(backend_cls.name))
     if args.dry_run:
         plan = builder.plan(lines[:args.limit] if args.limit else lines)
         summarise(plan, skipped)
@@ -564,18 +580,20 @@ def main(argv=None):
     if args.limit or args.scene:
         print("a --limit or --scene build is a test: no archive, manifest copy, or index entry")
         return 0
-    archive = Path(args.out) / f"{args.pack}-{args.version}.zip"
+    name = release_name(args.pack, builder.generator, args.version)
+    archive = Path(args.out) / f"{name}.zip"
     sha, size = write_archive(builder.final, archive)
     print(f"wrote {archive}: {size / 1e6:.1f} MB, sha256 {sha[:12]}")
     voices = write_voices_archive(manifest["engine"], Path(args.voices) / "moss" / "refs",
-                                  Path(args.out) / f"{args.pack}-{args.version}-voices.zip")
+                                  Path(args.out) / f"{name}-voices.zip")
     if voices:
-        print(f"wrote {Path(args.out) / f'{args.pack}-{args.version}-voices.zip'}: the reference clips, "
+        print(f"wrote {Path(args.out) / f'{name}-voices.zip'}: the reference clips, "
               f"{voices[1] / 1e6:.1f} MB; make release uploads it too")
-    keep = Path(args.packs) / args.pack / args.version / "manifest.json"
+    keep = Path(args.packs) / args.pack / builder.generator / args.version / "manifest.json"
     keep.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(builder.final / "manifest.json", keep)
-    update_index(Path(args.packs) / "index.json", manifest, sha, size, download_url(args.repo, args.pack, args.version))
+    update_index(Path(args.packs) / "index.json", manifest, sha, size,
+                 download_url(args.repo, args.pack, builder.generator, args.version))
     print(f"wrote {keep} and {Path(args.packs) / 'index.json'}: commit them; `make release` uploads the archive")
     if manifest["source"].get("dirty"):
         print("note: the tree had uncommitted changes; the manifest's commit does not describe them", file=sys.stderr)

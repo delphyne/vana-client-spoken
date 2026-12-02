@@ -4,7 +4,8 @@ local packs = require("lib.packs")
 
 local misses = {}
 
--- reason: "unknown" (no pack has the line), "play_failed" (detail says why).
+-- reason: "unknown" (no pack has the line), "play_failed" (detail says why), "helper" (helper mode: the helper
+-- made no audio for it; detail says why).
 -- line: { speaker, text, id, zone, event, kind, waiting }; where: { player, pos, target }, any of it nil.
 function misses.row(index, reason, detail, line, where, now)
   local diagnosis = packs.diagnose(index, line.speaker, line.text)

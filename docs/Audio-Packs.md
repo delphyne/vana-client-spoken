@@ -183,9 +183,12 @@ for the storyline (`MISSIONS=rov`), deduplicated on (speaker, cleaned
 text), each line rendered with its cast voice through the helper's
 backend into the helper's WAV cache (so a rebuild only renders what the
 lexicon, casting, or game text changed), encoded with opusenc or ffmpeg,
-and written to `audio/<pack>/<version>.part/` then renamed into place.
-It then writes the zip beside the version directory, copies the manifest
-to `packs/<pack>/<version>/`, and updates `packs/index.json`; those two
+and written to `audio/<pack>/<generator>.part/` then renamed into place
+(`<generator>` is the engine's family: `kokoro`, `moss`, `elevenlabs`; the
+version is in the manifest).
+It then writes the zip (`<pack>-<generator>-<version>.zip`) in `audio/`, copies the manifest
+to `packs/<pack>/<generator>/<version>/`, and updates `packs/index.json` (one
+entry per pack and generator, `<pack>/<generator>`); those two
 are committed. `DRY=1` lists the lines and voices without rendering;
 `LIMIT=N` renders a test slice and writes no archive, copy, or index
 entry; `FORCE=1` replaces an existing version. The manifest row is as

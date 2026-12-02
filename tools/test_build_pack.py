@@ -211,10 +211,10 @@ class Build(unittest.TestCase):
     def test_build_writes_files_and_manifest(self):
         lines, skipped = self.lines()
         m = self.builder().build(lines, skipped)
-        final = self.dir / "rhapsodies"
+        final = self.dir / "rhapsodies" / "kokoro"
         self.assertTrue((final / "manifest.json").exists())
-        self.assertFalse((self.dir / "rhapsodies.part").exists())
-        self.assertEqual(m["pack"], "rhapsodies")
+        self.assertFalse((self.dir / "rhapsodies" / "kokoro.part").exists())
+        self.assertEqual((m["pack"], m["generator"]), ("rhapsodies", "kokoro"))
         self.assertEqual(len(m["lines"]), 2)
         first = m["lines"][0]
         self.assertEqual((first["speaker"], first["text"]), ("Iroha", "Go to Norg, <player>."), "the lookup key keeps the token")
@@ -323,33 +323,39 @@ class Build(unittest.TestCase):
     def test_archive_index_and_notes(self):
         lines, skipped = self.lines()
         m = self.builder().build(lines, skipped)
-        final = self.dir / "rhapsodies"
-        sha, size = bp.write_archive(final, self.dir / "rhapsodies-0.1.zip")
+        final = self.dir / "rhapsodies" / "kokoro"
+        self.assertEqual(bp.release_name("rhapsodies", "kokoro", "0.1"), "rhapsodies-kokoro-0.1")
+        sha, size = bp.write_archive(final, self.dir / "rhapsodies-kokoro-0.1.zip")
         import zipfile
-        with zipfile.ZipFile(self.dir / "rhapsodies-0.1.zip") as z:
+        with zipfile.ZipFile(self.dir / "rhapsodies-kokoro-0.1.zip") as z:
             names = sorted(z.namelist())
-            self.assertEqual(names[-1], "rhapsodies/manifest.json")
-            self.assertTrue(all(n.startswith("rhapsodies/") for n in names))
+            self.assertEqual(names[-1], "rhapsodies/kokoro/manifest.json")
+            self.assertTrue(all(n.startswith("rhapsodies/kokoro/") for n in names))
             self.assertEqual(len(names), 3)
             self.assertEqual(z.getinfo(names[0]).compress_type, zipfile.ZIP_STORED)
-        self.assertEqual(sha, hashlib.sha256((self.dir / "rhapsodies-0.1.zip").read_bytes()).hexdigest())
-        url = bp.download_url("delphyne/ffxi-spoken", "rhapsodies", "0.1")
-        self.assertEqual(url, "https://github.com/delphyne/ffxi-spoken/releases/download/rhapsodies-0.1/rhapsodies-0.1.zip")
-        self.assertIsNone(bp.download_url(None, "rhapsodies", "0.1"))
+        self.assertEqual(sha, hashlib.sha256((self.dir / "rhapsodies-kokoro-0.1.zip").read_bytes()).hexdigest())
+        url = bp.download_url("delphyne/vana-client-spoken", "rhapsodies", "kokoro", "0.1")
+        self.assertEqual(url, "https://github.com/delphyne/vana-client-spoken/releases/download/"
+                              "rhapsodies-kokoro-0.1/rhapsodies-kokoro-0.1.zip")
+        self.assertIsNone(bp.download_url(None, "rhapsodies", "kokoro", "0.1"))
         index_path = self.dir / "packs" / "index.json"
         bp.update_index(index_path, dict(m, pack="core"), "x", 1, None)
         index = bp.update_index(index_path, m, sha, size, url)
-        self.assertEqual(list(index["packs"]), ["core", "rhapsodies"], "sorted, earlier packs kept")
-        entry = index["packs"]["rhapsodies"]
+        bp.update_index(index_path, dict(m, generator="moss"), "y", 2, None)
+        index = bp.update_index(index_path, m, sha, size, url)
+        self.assertEqual(list(index["packs"]), ["core/kokoro", "rhapsodies/kokoro", "rhapsodies/moss"],
+                         "sorted, earlier packs kept, one entry per generator")
+        entry = index["packs"]["rhapsodies/kokoro"]
         self.assertEqual((entry["version"], entry["url"], entry["sha256"], entry["bytes"], entry["files"]),
                          ("0.1", url, sha, size, 2))
-        self.assertEqual(entry["manifest"], "packs/rhapsodies/0.1/manifest.json")
-        self.assertEqual(json.loads(index_path.read_text())["packs"]["rhapsodies"]["version"], "0.1")
+        self.assertEqual(entry["manifest"], "packs/rhapsodies/kokoro/0.1/manifest.json")
+        self.assertEqual((entry["pack"], entry["generator"]), ("rhapsodies", "kokoro"))
+        self.assertEqual(json.loads(index_path.read_text())["packs"]["rhapsodies/kokoro"]["version"], "0.1")
         notes = bp.release_notes(m, sha)
-        self.assertIn("rhapsodies 0.1: 2 lines from 2 speakers", notes)
+        self.assertIn("rhapsodies 0.1 (kokoro voices): 2 lines from 2 speakers", notes)
         self.assertIn("from commit abc123.", notes)
         self.assertIn(f"sha256: {sha}", notes)
-        self.assertIn("audio/rhapsodies/manifest.json", notes)
+        self.assertIn("audio/rhapsodies/kokoro/manifest.json", notes)
 
     def test_provenance_reads_git(self):
         prov = bp.provenance()
@@ -370,7 +376,7 @@ class Build(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.builder("0.2").build(lines, skipped, limit=1)
         self.builder("0.2").build(lines, skipped, limit=1, force=True)
-        manifest = json.loads((self.dir / "rhapsodies/manifest.json").read_text())
+        manifest = json.loads((self.dir / "rhapsodies/kokoro/manifest.json").read_text())
         self.assertEqual((manifest["version"], len(manifest["lines"])), ("0.2", 1))
 
 

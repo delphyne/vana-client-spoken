@@ -26,6 +26,12 @@ and liked are not redrawn. The index records them as adopted.
 
 Runs under .venv-qwen (torch, qwen-tts). The Qwen3 model loads in float16
 with SDPA; Turing cards have neither bfloat16 nor FlashAttention 2.
+
+On Apple silicon it runs under .venv-mlx instead (make venv-mlx): the same
+model through mlx-audio (QwenMlx). The same design and seed do not give the
+same clip there as under torch, so the index records which engine made a clip
+("designed (mlx)"), and a voice approved on one machine is copied to the
+other, not designed again.
 """
 
 import argparse
@@ -47,6 +53,9 @@ import spoken_helper as sh  # noqa: E402
 
 DESIGN_REPO = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
 BASE_REPO = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+# the same two models as mlx-audio loads them
+MLX_DESIGN_REPO = "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-bf16"
+MLX_BASE_REPO = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16"
 REFS = REPO / "helper" / "voices" / "moss" / "refs"
 
 
@@ -141,6 +150,75 @@ class Qwen:
         self.load(BASE_REPO)
         wavs, sr = self.model.generate_voice_clone(text=text, language="English", voice_clone_prompt=prompt)
         return wavs[0], sr
+
+
+class QwenMlx:
+    """Qwen3-TTS through mlx-audio, on Apple silicon: Qwen's methods, so whatever designs with one designs with
+    the other. One model at a time; `load` swaps. Imports mlx lazily."""
+
+    how = "designed (mlx)"   # what the index says of a clip made here
+
+    def __init__(self, seed=1234):
+        self.device = "mlx"
+        self.seed = seed
+        self.model = None
+        self.repo = None
+
+    def load(self, repo):
+        if self.repo == repo:
+            return
+        self.free()
+        try:
+            from mlx_audio.tts.utils import load
+        except ImportError as e:
+            raise RuntimeError("mlx-audio is not installed; run make venv-mlx") from e
+        log(f"qwen    loading {repo} on mlx")
+        t0 = time.perf_counter()
+        self.model = load(repo)
+        self.repo = repo
+        log(f"qwen    loaded in {time.perf_counter() - t0:.0f}s")
+
+    def free(self):
+        self.model = None
+        self.repo = None
+
+    def manual_seed(self, seed):
+        import mlx.core as mx
+        mx.random.seed(int(seed))
+
+    def reseed(self, speaker):
+        self.manual_seed(self.seed + sum(map(ord, speaker)))
+
+    def peak_vram_mb(self):
+        return None
+
+    def _samples(self, results):
+        import numpy as np
+        parts = [np.array(r.audio, dtype="float32").reshape(-1) for r in results]
+        if not parts or not sum(len(p) for p in parts):
+            raise RuntimeError("Qwen produced no audio")
+        return np.concatenate(parts), int(self.model.sample_rate)
+
+    def design(self, text, instruct):
+        self.load(MLX_DESIGN_REPO)
+        return self._samples(self.model.generate_voice_design(text=text, language="English", instruct=instruct))
+
+    def clone_prompt(self, ref_audio, ref_text):
+        return (str(ref_audio), ref_text)
+
+    def clone(self, text, prompt):
+        self.load(MLX_BASE_REPO)
+        ref_audio, ref_text = prompt
+        return self._samples(self.model.generate(text=text, lang_code="english", ref_audio=ref_audio,
+                                                 ref_text=ref_text))
+
+
+def make_engine(cpu=False, codec_gpu=False):
+    """Qwen for this machine: through MLX on Apple silicon when mlx-audio is there, else through torch."""
+    import importlib.util
+    if sh.apple_silicon() and importlib.util.find_spec("mlx_audio") is not None:
+        return QwenMlx()
+    return Qwen("cpu" if cpu else "cuda:0", codec_cpu=not codec_gpu)
 
 
 # ---------------------------------------------------------------------------
@@ -303,7 +381,7 @@ def design_all(d, todo, refs, engine, index, adopt=None):
         t0 = time.perf_counter()
         samples, rate = engine.design(d.calibration, d.compose(voice))
         sh.write_wav(clip, samples, rate)
-        index[voice] = record(d, voice, clip, "designed")
+        index[voice] = record(d, voice, clip, getattr(engine, "how", "designed"))
         log(f"design  {voice:16} {reason:8} {time.perf_counter() - t0:5.1f}s")
         write_index(refs, index, d.calibration)  # after every clip, so a crash loses one
     write_index(refs, index, d.calibration)
@@ -405,7 +483,7 @@ def main(argv=None):
                 log(f"  {voice:16} {reason}")
             return 0
         if todo:
-            engine = Qwen("cpu" if args.cpu else "cuda:0", codec_cpu=not args.codec_gpu)
+            engine = make_engine(cpu=args.cpu, codec_gpu=args.codec_gpu)
             design_all(d, todo, args.refs, engine, index, adopt=args.adopt)
             engine.free()
         orphans = sorted(p.stem for p in Path(args.refs).glob("*.wav") if p.stem not in d.voices)

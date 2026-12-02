@@ -11,7 +11,8 @@ function Voice.new(audio)
   return setmetatable({
     audio = audio,
     lines = {},        -- message serial -> { handle, path, speaker }
-    queue = {},        -- lines waiting for their speaker's turn, oldest first: { serial, path, volume, speaker }
+    queue = {},        -- lines waiting for their speaker's turn, oldest first: { serial, path, volume, speaker };
+                       -- path is nil while the line's audio is still being made (Voice:expect)
     waiting = nil,     -- the serial of the message on screen that waits for the player, if any
     spoke = false,     -- that message had audio
     advanced = nil,    -- the serial already advanced for
@@ -48,31 +49,67 @@ function Voice:talking(speaker)
   return false
 end
 
--- Starts each waiting line whose speaker has fallen silent, in the order the lines came.
+-- Starts each waiting line whose speaker has fallen silent, in the order the lines came. A line whose audio is
+-- not made yet holds its speaker's later lines behind it, so a speaker's lines keep their order.
 function Voice:pump()
   local held, i = {}, 1
   while i <= #self.queue do
     local q = self.queue[i]
-    local busy = held[q.speaker]
-    if not busy then
+    local who = q.speaker
+    local busy = who ~= nil and held[who] or false
+    if not busy and who ~= nil then
       for _, line in pairs(self.lines) do
-        if line.speaker == q.speaker then busy = true break end
+        if line.speaker == who then busy = true break end
       end
     end
-    if busy then
-      held[q.speaker] = true
+    if busy or not q.path then
+      if who ~= nil then held[who] = true end
       i = i + 1
     else
       table.remove(self.queue, i)
-      local ok, why = self:start(q.serial, q.path, q.volume, q.speaker)
+      local ok, why = self:start(q.serial, q.path, q.volume, who)
       if ok then
-        held[q.speaker] = true
+        if who ~= nil then held[who] = true end
       else
         if self.waiting == q.serial then self.spoke = false end
         if self.on_error then self.on_error(q.path, why) end
       end
     end
   end
+end
+
+-- A message opened whose audio is being made (helper mode): it takes its place in its speaker's turn now, and
+-- sounds when Voice:ready gives its file.
+function Voice:expect(serial, volume, waiting, speaker)
+  self.queue[#self.queue + 1] = { serial = serial, volume = volume, speaker = speaker }
+  self:say("expect", serial, speaker)
+  if waiting then self.waiting, self.spoke = serial, true end
+end
+
+-- The audio of an expected line is made. False when the line is no longer wanted (dismissed, or the event ended).
+function Voice:ready(serial, path)
+  for _, q in ipairs(self.queue) do
+    if q.serial == serial and not q.path then
+      q.path = path
+      self:pump()
+      return true
+    end
+  end
+  return false
+end
+
+-- An expected line will have no audio: it gives up its turn, and nothing is advanced for it.
+function Voice:failed(serial)
+  for i, q in ipairs(self.queue) do
+    if q.serial == serial and not q.path then
+      table.remove(self.queue, i)
+      if self.waiting == serial then self.spoke = false end
+      self:say("failed", serial, q.speaker)
+      self:pump()
+      return true
+    end
+  end
+  return false
 end
 
 -- A message opened. path is its audio, or nil when no pack has it; waiting says the game waits for the player;

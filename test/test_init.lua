@@ -10,8 +10,16 @@ local MANIFEST = { pack = "test", version = "0.1", lines = {
   { speaker = "", text = "The wind howls.", file = "_/wind.opus" },
 } }
 
-local function client(overrides)
+-- The same pack from another generator, which lacks the narration line.
+local MOSS = { pack = "test", generator = "moss", version = "0.1", lines = {
+  { speaker = "Iroha", text = "Master... I met him...the ambassador.", file = "Iroha/master.opus" },
+  { speaker = "Balamor", text = "Hm? Her?", file = "Balamor/hm-her.opus" },
+} }
+
+-- overrides: settings; moss: the test pack is installed from MOSS as well as Kokoro
+local function client(overrides, moss)
   local c = {
+    generators = moss and { "kokoro/", "moss/" } or { "kokoro/" }, moss = moss,
     lines = {}, advances = 0, appended = {}, files = {}, live = {}, stopped = {}, played = {}, levels = {},
     settings = { enabled = true, narration = true, auto_advance = false, volume = 100, log = false, mode = "audio" },
     menu = false, me = { name = "Lion", pos = { x = 1, y = 2, z = 3 } }, handle = 0,
@@ -50,9 +58,14 @@ local function client(overrides)
       volume = function(h, v) c.levels[h] = v end,
     },
     fs = {
-      list = function(path) return path == "audio" and { "test/" } or {} end,
+      list = function(path)
+        if path == "audio" then return { "test/" } end
+        if path == "audio/test" then return c.generators end
+        return {}
+      end,
       read = function(path)
-        if path == "audio/test/manifest.json" then return "manifest" end
+        if path == "audio/test/kokoro/manifest.json" then return "manifest" end
+        if path == "audio/test/moss/manifest.json" and c.moss then return "moss" end
         return c.files[path]
       end,
       append = function(path, data)
@@ -64,6 +77,7 @@ local function client(overrides)
     json = {
       decode = function(content)
         if content == "manifest" then return MANIFEST end
+        if content == "moss" then return MOSS end
         return c.decoded and c.decoded[content] or error("bad json")
       end,
       encode = function(value)
@@ -90,6 +104,13 @@ local function client(overrides)
     return info
   end
   function c.frame() c.fire("frame", 0.016) end
+  -- the helper's status file says this, and enough frames pass for the mod to look at it
+  function c.helper(status)
+    c.files["status.json"] = "status"
+    c.decoded = c.decoded or {}
+    c.decoded.status = status
+  end
+  function c.wait() for _ = 1, 8 do c.frame() end end
   function c.finish(h)
     c.live[h] = nil
     c.fire("sound_end", h, "finished")
@@ -107,14 +128,14 @@ return {
   ["a line a pack has is played at the voice volume"] = function()
     local c = client({ volume = 50 })
     c.message(1, "Balamor", "Hm? Her?", true)
-    T.equal(c.played, { "audio/test/Balamor/hm-her.opus" })
+    T.equal(c.played, { "audio/test/kokoro/Balamor/hm-her.opus" })
     T.equal(c.levels, { 0.5 })
   end,
   ["the text is joined to one line and the player's name is the token"] = function()
     local c = client()
     c.message(1, "Iroha", "Master...\nI met him...the ambassador.", true)
     c.message(2, "Balamor", "Oho! Look who we have here, Lion!", true)
-    T.equal(c.played, { "audio/test/Iroha/master.opus", "audio/test/Balamor/oho.opus" })
+    T.equal(c.played, { "audio/test/kokoro/Iroha/master.opus", "audio/test/kokoro/Balamor/oho.opus" })
   end,
   ["a second line does not cut the first; a confirm cuts only its own"] = function()
     local c = client()
@@ -137,7 +158,7 @@ return {
   ["narration is spoken unless switched off"] = function()
     local c = client()
     c.message(1, nil, "The wind howls.", false)
-    T.equal(c.played, { "audio/test/_/wind.opus" })
+    T.equal(c.played, { "audio/test/kokoro/_/wind.opus" })
     local quiet = client({ narration = false })
     quiet.message(1, nil, "The wind howls.", false)
     T.equal(quiet.played, {})
@@ -194,36 +215,102 @@ return {
     c.fire("settings_changed", "volume", 20)
     T.equal(c.levels, { 0.2 })
   end,
-  ["helper mode queues the line and a stop, and plays nothing"] = function()
+  ["helper mode asks the helper for the line and plays what it makes"] = function()
     local c = client({ mode = "helper" })
-    local info = c.message(1, "Balamor", "Oho! Look who we have here, Lion!", true)
-    c.fire("message_end", info, "confirm")
+    c.message(1, "Balamor", "Oho! Look who we have here, Lion!", true)
     T.equal(c.played, {})
-    local rows = c.written("queue.jsonl")
-    T.equal({ rows[1].seq, rows[1].speaker, rows[1].text, rows[1].prompted, rows[1].zone },
-      { 1, "Balamor", "Oho! Look who we have here, <player>!", true, 261 })
-    T.equal({ rows[2].seq, rows[2].stop, rows[2].reason }, { 2, true, "advance" })
+    local row = c.written("queue.jsonl")[1]
+    local id = row.id
+    T.equal({ type(id), row.speaker, row.text, row.prompted, row.zone },
+      { "string", "Balamor", "Oho! Look who we have here, <player>!", true, 261 })
+    c.helper({ ready = {} })
+    c.wait()
+    T.equal(c.played, {})
+    c.helper({ ready = { [id] = "helper/cache/abc.wav" } })
+    c.wait()
+    T.equal(c.played, { "helper/cache/abc.wav" })
+    c.wait()
+    T.equal(c.played, { "helper/cache/abc.wav" })   -- once
   end,
-  ["helper mode advances when the helper says the line is done"] = function()
+  ["helper mode keeps a speaker's lines in order, whichever is made first"] = function()
+    local c = client({ mode = "helper" })
+    c.message(1, "Balamor", "One.", false)
+    c.message(2, "Balamor", "Two.", false)
+    c.message(3, "Iroha", "Three.", false)
+    local rows = c.written("queue.jsonl")
+    c.helper({ ready = { [rows[2].id] = "two.wav", [rows[3].id] = "three.wav" } })
+    c.wait()
+    T.equal(c.played, { "three.wav" })   -- Iroha talks over Balamor's silence; his second waits for his first
+    c.helper({ ready = { [rows[1].id] = "one.wav", [rows[2].id] = "two.wav" } })
+    c.wait()
+    T.equal(c.played, { "three.wav", "one.wav" })
+    c.finish(2)
+    T.equal(c.played, { "three.wav", "one.wav", "two.wav" })
+  end,
+  ["helper mode: a line confirmed before it is made is cancelled and never heard"] = function()
+    local c = client({ mode = "helper" })
+    local info = c.message(1, "Balamor", "Hm? Her?", true)
+    local id = c.written("queue.jsonl")[1].id
+    c.fire("message_end", info, "confirm")
+    T.equal(c.written("queue.jsonl")[2].cancel, id)
+    c.helper({ ready = { [id] = "late.wav" } })
+    c.wait()
+    T.equal(c.played, {})
+  end,
+  ["helper mode: the event's end tells the helper to stop, and a failed line is a miss"] = function()
+    local c = client({ mode = "helper", log = true })
+    c.message(1, "Balamor", "Hm? Her?", true)
+    c.fire("event_end", 34, 261, false)
+    local rows = c.written("queue.jsonl")
+    T.equal({ rows[2].stop, rows[2].reason }, { true, "release" })
+    c.message(2, "Balamor", "<Sigh>", true)
+    rows = c.written("queue.jsonl")
+    c.helper({ ready = {}, failed = { [rows[3].id] = "stage direction only" } })
+    c.wait()
+    local miss = c.written("misses.jsonl")[1]
+    T.equal({ miss.reason, miss.detail }, { "helper", "stage direction only" })
+  end,
+  ["helper mode advances when the line the helper made has been heard"] = function()
     local c = client({ mode = "helper", auto_advance = true })
     c.message(1, "Balamor", "Hm? Her?", true)
-    c.frame()
-    T.equal(c.advances, 0)
-    c.files["status.json"] = "status"
-    c.decoded = { status = { seq = 1, state = "done" } }
+    c.wait()
+    T.equal(c.advances, 0)   -- still being made
+    c.helper({ ready = { [c.written("queue.jsonl")[1].id] = "hm.wav" } })
+    c.wait()
+    T.equal(c.advances, 0)   -- sounding
+    c.finish(1)
     c.frame()
     c.frame()
     T.equal(c.advances, 1)
   end,
+  ["with a pack from two generators, the best installed speaks and the other fills in"] = function()
+    local c = client(nil, true)
+    c.message(1, "Balamor", "Hm? Her?", true)
+    c.message(2, nil, "The wind howls.", false)
+    T.equal(c.played, { "audio/test/moss/Balamor/hm-her.opus", "audio/test/kokoro/_/wind.opus" })
+  end,
+  ["the Voices setting picks the generator, at once"] = function()
+    local c = client({ generator = "kokoro" }, true)
+    c.message(1, "Balamor", "Hm? Her?", false)
+    c.settings.generator = "moss"
+    c.fire("settings_changed", "generator", "moss")
+    c.message(2, "Iroha", "Master... I met him...the ambassador.", false)
+    c.settings.generator = "elevenlabs"   -- not installed: the best installed again
+    c.fire("settings_changed", "generator", "elevenlabs")
+    c.finish(1)   -- Balamor's first line is over, so his next need not wait its turn
+    c.message(3, "Balamor", "Hm? Her?", false)
+    T.equal(c.played, { "audio/test/kokoro/Balamor/hm-her.opus", "audio/test/moss/Iroha/master.opus",
+      "audio/test/moss/Balamor/hm-her.opus" })
+  end,
   ["the commands: test, stop, packs"] = function()
     local c = client()
     c.command("test", "Balamor", ":", "Hm?", "Her?")
-    T.equal(c.played, { "audio/test/Balamor/hm-her.opus" })
-    T.equal(c.lines[#c.lines], "Spoken: playing audio/test/Balamor/hm-her.opus")
+    T.equal(c.played, { "audio/test/kokoro/Balamor/hm-her.opus" })
+    T.equal(c.lines[#c.lines], "Spoken: playing audio/test/kokoro/Balamor/hm-her.opus")
     c.command("stop")
     T.equal(c.stopped, { 1 })
     c.command("packs")
-    T.equal(c.lines[#c.lines], "Spoken: test 0.1 (4 lines)")
+    T.equal(c.lines[#c.lines], "Spoken:   voices: kokoro only")
     c.command("test", "Nobody", ":", "Nothing.")
     T.equal(c.lines[#c.lines], "Spoken: missed (unknown) Nobody: Nothing.")
     c.command("status")

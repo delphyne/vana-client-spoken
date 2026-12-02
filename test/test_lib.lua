@@ -93,42 +93,74 @@ return {
     T.equal({ text.split("The wind howls.") }, { "", "The wind howls." })
   end,
 
-  ["load indexes each pack's manifest"] = function()
-    local index = packs.load("audio", tree({ ["audio/rhapsodies/manifest.json"] = RHAPSODIES }))
-    T.equal(packs.describe(index), { "rhapsodies 0.2 (4 lines)" })
-    T.equal(packs.lookup(index, "Balamor", "Hm? Her?").path, "audio/rhapsodies/Balamor/hm-her.3c4d.opus")
-    T.equal(packs.lookup(index, "", "The wind howls.").path, "audio/rhapsodies/_/the-wind.5e6f.opus")
+  ["load indexes each pack's manifest, under its generator"] = function()
+    local index = packs.load("audio", tree({ ["audio/rhapsodies/kokoro/manifest.json"] = RHAPSODIES }))
+    T.equal(packs.describe(index), { "rhapsodies/kokoro 0.2 (4 lines)" })
+    T.equal(packs.describe_order(index), "kokoro only")
+    T.equal(packs.lookup(index, "Balamor", "Hm? Her?").path, "audio/rhapsodies/kokoro/Balamor/hm-her.3c4d.opus")
+    T.equal(packs.lookup(index, "", "The wind howls.").path, "audio/rhapsodies/kokoro/_/the-wind.5e6f.opus")
     T.equal(packs.lookup(index, "Iroha", "Hm? Her?"), nil)
     T.equal(index.warnings, {})
   end,
   ["load with no audio folder is an empty index"] = function()
     local index = packs.load("audio", tree({}))
     T.equal(packs.describe(index), { "no audio packs installed under audio" })
+    T.equal(packs.describe_order(index), nil)
     local broken = packs.load("audio", { list = function() error("no such folder") end })
     T.equal(broken.lines, 0)
   end,
-  ["load skips a download in progress, a folder with no manifest and a bad manifest"] = function()
+  ["load skips a build in progress, a folder with no manifest, a bad manifest and the old layout"] = function()
     local index = packs.load("audio", tree({
-      ["audio/rhapsodies/manifest.json"] = RHAPSODIES,
-      ["audio/rhapsodies.part/manifest.json"] = RHAPSODIES,
-      ["audio/empty/Iroha/x.opus"] = "",
-      ["audio/broken/manifest.json"] = "{",
-      ["audio/odd/manifest.json"] = { pack = "odd" },
+      ["audio/rhapsodies/kokoro/manifest.json"] = RHAPSODIES,
+      ["audio/rhapsodies/moss.part/manifest.json"] = RHAPSODIES,
+      ["audio/empty/kokoro/Iroha/x.opus"] = "",
+      ["audio/broken/kokoro/manifest.json"] = "{",
+      ["audio/odd/kokoro/manifest.json"] = { pack = "odd" },
+      ["audio/old/manifest.json"] = RHAPSODIES,
       ["audio/readme.txt"] = "not a pack",
     }))
-    T.equal(packs.describe(index), { "rhapsodies 0.2 (4 lines)" })
-    T.equal(#index.warnings, 4)
+    T.equal(packs.describe(index), { "rhapsodies/kokoro 0.2 (4 lines)" })
+    T.equal(#index.warnings, 5)
+    T.equal(index.warnings[4], "old: its manifest is not in a generator's folder (old/<generator>/manifest.json), ignored")
   end,
-  ["the first pack by name wins a line two packs have"] = function()
+  ["the first pack by name wins a line two packs of one generator have"] = function()
     local other = manifest("1.0", { { speaker = "Balamor", text = "Hm? Her?", file = "b.opus" } })
     local index = packs.load("audio", tree({
-      ["audio/rhapsodies/manifest.json"] = RHAPSODIES, ["audio/adoulin/manifest.json"] = other,
+      ["audio/rhapsodies/kokoro/manifest.json"] = RHAPSODIES, ["audio/adoulin/kokoro/manifest.json"] = other,
     }))
-    T.equal(packs.lookup(index, "Balamor", "Hm? Her?").path, "audio/adoulin/b.opus")
+    T.equal(packs.lookup(index, "Balamor", "Hm? Her?").path, "audio/adoulin/kokoro/b.opus")
     T.equal(index.conflicts, 1)
+    T.equal(index.lines, 4)
+  end,
+  ["a pack from two generators: the best installed speaks, the other fills in what it lacks"] = function()
+    local moss = manifest("0.3", { { speaker = "Balamor", text = "Hm? Her?", file = "Balamor/hm-her.9z.opus" } })
+    local index = packs.load("audio", tree({
+      ["audio/rhapsodies/kokoro/manifest.json"] = RHAPSODIES, ["audio/rhapsodies/moss/manifest.json"] = moss,
+    }))
+    T.equal(packs.describe(index), { "rhapsodies/kokoro 0.2 (4 lines)", "rhapsodies/moss 0.3 (1 lines)" })
+    T.equal(packs.describe_order(index), "moss first, then kokoro")
+    T.equal(packs.lookup(index, "Balamor", "Hm? Her?").path, "audio/rhapsodies/moss/Balamor/hm-her.9z.opus")
+    T.equal(packs.lookup(index, "", "The wind howls.").generator, "kokoro")
+    T.equal({ index.conflicts, index.lines }, { 0, 4 })
+  end,
+  ["the player's generator comes first; one not installed changes nothing"] = function()
+    local moss = manifest("0.3", { { speaker = "Balamor", text = "Hm? Her?", file = "m.opus" } })
+    local files = tree({
+      ["audio/rhapsodies/kokoro/manifest.json"] = RHAPSODIES, ["audio/rhapsodies/moss/manifest.json"] = moss,
+      ["audio/rhapsodies/zeta/manifest.json"] = moss,
+    })
+    local index = packs.load("audio", files, "kokoro")
+    T.equal(index.order, { "kokoro", "moss", "zeta" })
+    T.equal(packs.lookup(index, "Balamor", "Hm? Her?").generator, "kokoro")
+    packs.prefer(index, "zeta")
+    T.equal(packs.lookup(index, "Balamor", "Hm? Her?").generator, "zeta")
+    packs.prefer(index, "elevenlabs")
+    T.equal(index.order, { "moss", "kokoro", "zeta" })
+    packs.prefer(index, "auto")
+    T.equal(packs.lookup(index, "Balamor", "Hm? Her?").generator, "moss")
   end,
   ["diagnose finds the same text under another name and a line that differs by punctuation"] = function()
-    local index = packs.load("audio", tree({ ["audio/rhapsodies/manifest.json"] = RHAPSODIES }))
+    local index = packs.load("audio", tree({ ["audio/rhapsodies/kokoro/manifest.json"] = RHAPSODIES }))
     T.equal(packs.diagnose(index, "", "Hm? Her?").speakers_with_text, { "Balamor" })
     T.equal(packs.diagnose(index, "Balamor", "Hm?  Her").near, { { speaker = "Balamor", text = "Hm? Her?" } })
     T.equal(packs.diagnose(index, "Balamor", "Hm? Her?").near, {})
@@ -339,13 +371,13 @@ return {
   end,
 
   ["a miss row says what was looked up and what is near it"] = function()
-    local index = packs.load("audio", tree({ ["audio/rhapsodies/manifest.json"] = RHAPSODIES }))
+    local index = packs.load("audio", tree({ ["audio/rhapsodies/kokoro/manifest.json"] = RHAPSODIES }))
     local row = misses.row(index, "unknown", nil,
       { speaker = "", text = "Hm? Her?", id = 0x26, zone = 261, event = 34, kind = "event", waiting = true },
       { player = "Lion", pos = { x = 1, y = 2, z = 3 } }, 1000)
     T.equal(row.speakers_with_text, { "Balamor" })
     T.equal({ row.reason, row.zone, row.event, row.id, row.waiting, row.player, row.t },
       { "unknown", 261, 34, 0x26, true, "Lion", 1000 })
-    T.equal(row.packs, { "rhapsodies 0.2 (4 lines)" })
+    T.equal(row.packs, { "rhapsodies/kokoro 0.2 (4 lines)" })
   end,
 }
