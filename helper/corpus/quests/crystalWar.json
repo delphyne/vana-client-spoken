@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 5828,
-   "chars": 466186
+   "chars": 466199
   },
   "narration": {
    "lines": 40,
@@ -37,12 +37,12 @@
   },
   "silent": {
    "lines": 96,
-   "chars": 5041
+   "chars": 5045
   }
  },
  "voiced": {
   "lines": 5868,
-  "chars": 468393
+  "chars": 468406
  },
  "reasons": {
   "system": {
@@ -90,7 +90,7 @@
   },
   "Volker": {
    "lines": 212,
-   "chars": 14041
+   "chars": 14040
   },
   "Altennia": {
    "lines": 169,
@@ -126,7 +126,7 @@
   },
   "Lilisette": {
    "lines": 90,
-   "chars": 6067
+   "chars": 6068
   },
   "Jayramus": {
    "lines": 89,
@@ -234,7 +234,7 @@
   },
   "Blatherix": {
    "lines": 36,
-   "chars": 3438
+   "chars": 3440
   },
   "Koru-Moru": {
    "lines": 36,
@@ -242,7 +242,7 @@
   },
   "Leadavox": {
    "lines": 34,
-   "chars": 2314
+   "chars": 2324
   },
   "Dieter": {
    "lines": 33,
@@ -254,7 +254,7 @@
   },
   "Thierride": {
    "lines": 32,
-   "chars": 3316
+   "chars": 3315
   },
   "Robel-Akbel": {
    "lines": 31,
@@ -882,7 +882,7 @@
   },
   "Two of Cups": {
    "lines": 1,
-   "chars": 31
+   "chars": 33
   },
   "Wolfram": {
    "lines": 1,

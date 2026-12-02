@@ -35,38 +35,67 @@ AUTO_PROMPT = re.compile(rb"\x7f[\x34-\x36].", re.S)
 # the "Name : " prefix of a chat-log line; Lua's `^.- : ` with the match ending before column 32
 SPEAKER = re.compile(rb"^(.*?) : ", re.S)
 
-ELEMENTS = {0x1F: "Fire", 0x20: "Ice", 0x21: "Wind", 0x22: "Earth",
-            0x23: "Lightning", 0x24: "Water", 0x25: "Light", 0x26: "Dark"}
-
-# Balloon's SubCharactersPreShift; Windower's chat/chars has no names for
-# the note, sharp, flat and stars, so these are text.lua's fallbacks too.
-SJIS_SUBS = [
-    (b"\x81\x40", b" "),    # ideographic space / tab
-    (b"\x81\xf4", b""),     # standard music note
-    (b"\x81\xed", b""),     # the game's music note
-    (b"\x81\xeb", b""),     # sharp
-    (b"\x81\xec", b""),     # flat
-    (b"\x81\x99", b""),     # black star
-    (b"\x81\x9a", b""),     # white star
-    (b"\x81\x60", b"~"),    # wave dash
-    (b"\x87\xb2", b'"'),    # centred left double quote
-    (b"\x87\xb3", b'"'),    # centred right double quote
-    (b"\x88\x69", b"\xf0\x40"),  # the game's é: unassigned in cp932, so park it in the user area
-]
-# ... and turn the parked code into é once decoded (0xF040 is U+E000 in
-# cp932). text.lua inserts UTF-8 "é" into the Shift-JIS string instead,
-# which Windower's converter may or may not pass through: check in game.
-UNICODE_SUBS = [("\ue000", "é")]
+# The text is cleaned the way vana-client cleans what it hands a mod (its
+# dat/font.rs: decode_sjis, then plain), because a pack line is looked up by
+# the text of the client's message event:
+# - the game's own glyphs that Shift-JIS has no character for become their
+#   Unicode: its apostrophe and its curly double quotes (and German's marks);
+# - every other pair Shift-JIS lacks is dropped, the game's e-acute (0x8869)
+#   and its own music note (0x81ED) among them;
+# - the element symbols (0xEF 0x1F..0x26, gaiji) are dropped, not spelled out;
+# - what Shift-JIS does have is kept: the music note, the stars, sharp, flat;
+# - full-width forms become ASCII (the wave dash a tilde) and the ideographic
+#   space a space.
+# The Windower addon's text.lua spelled the elements out, dropped the notes
+# and stars and made every quote a straight one; packs built before
+# 2026-12-01 are keyed that way.
+GAME_GLYPHS = {
+    b"\x85\x52": "\u2019",    # the game's apostrophe
+    b"\x87\xb2": "\u201c",    # centred left double quote
+    b"\x87\xb3": "\u201d",    # centred right double quote
+    b"\x85\x44": "\u201e",    # German's opening mark
+    b"\x85\x53": "\u201c",    # German's closing mark
+}
 
 # 0x7F followed by a byte >= 0x80: sizes from the 0x24 menu handler's skip table.
 SEVEN_F_3 = {0x80, 0x84, 0x86, 0x8C, 0x92}
 SEVEN_F_4 = {0x38}
 
 
+def _lead(b):
+    return 0x81 <= b <= 0x9F or 0xE0 <= b <= 0xFC
+
+
 def _decode(b):
-    # Windower's from_shift_jis for the characters dialogue actually uses;
-    # cp932 is the codec the client's tables were written against.
-    return b.decode("cp932", "replace")
+    """Shift-JIS bytes as vana-client shows them to a mod (see above)."""
+    out, i = [], 0
+    while i < len(b):
+        c = b[i]
+        if c in (0x1E, 0x1F) and i + 1 < len(b):
+            i += 2                              # a colour code and its operand, read in order as the client does
+        elif _lead(c) and i + 1 < len(b):
+            pair = bytes(b[i:i + 2])
+            i += 2
+            if pair in GAME_GLYPHS:
+                out.append(GAME_GLYPHS[pair])
+            elif pair[0] != 0xEF:               # 0xEF pairs are gaiji: dropped
+                try:
+                    ch = pair.decode("cp932")   # the client's codec (encoding_rs) is the Windows one
+                except UnicodeDecodeError:
+                    continue                    # a pair Shift-JIS lacks: dropped
+                out.append(ch)
+        else:
+            i += 1
+            if c < 0x80:
+                out.append(chr(c))
+            else:
+                try:
+                    out.append(bytes([c]).decode("cp932"))
+                except UnicodeDecodeError:
+                    pass
+    text = "".join(out)
+    return "".join(" " if ch == "\u3000" else chr(ord(ch) - 0xFEE0) if "\uff01" <= ch <= "\uff5e" else ch
+                   for ch in text)
 
 
 def player_token(speaker, line, name):
@@ -99,19 +128,7 @@ def clean(raw, with_speaker=True):
             speaker = _decode(m.group(1).lstrip(b" \t\n\v\f\r"))
             line = line[m.end():]
 
-    def element(m):
-        name = ELEMENTS.get(m.group(1)[0])
-        return f" {name} ".encode() if name else b""
-    line = re.sub(rb"\xef(.)", element, line, flags=re.S)
-
-    for old, new in SJIS_SUBS:
-        line = line.replace(old, new)
-
     text = _decode(line)
-    for old, new in UNICODE_SUBS:
-        text = text.replace(old, new)
-
-    text = re.sub("[\x1e\x1f].", "", text, flags=re.S)
     text = text.replace("\x07", " ")
     text = re.sub("[\x00-\x1f\x7f]", "", text)
     text = re.sub("[ \t\n\v\f\r]+", " ", text).strip(" \t\n\v\f\r")

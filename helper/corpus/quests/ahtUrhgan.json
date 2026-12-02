@@ -8,8 +8,8 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 7091,
-   "chars": 442232
+   "lines": 7092,
+   "chars": 442318
   },
   "narration": {
    "lines": 31,
@@ -20,8 +20,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 42,
-   "chars": 2352
+   "lines": 43,
+   "chars": 2444
   },
   "boilerplate": {
    "lines": 0,
@@ -33,7 +33,7 @@
   },
   "unvoiceable": {
    "lines": 445,
-   "chars": 468
+   "chars": 469
   },
   "silent": {
    "lines": 54,
@@ -41,16 +41,15 @@
   }
  },
  "voiced": {
-  "lines": 7122,
-  "chars": 443621
+  "lines": 7123,
+  "chars": 443707
  },
  "reasons": {
   "system": {
    "a labelled readout": 1,
    "an instruction or prompt": 1,
    "battle message": 1,
-   "text the cleaner left damaged": 1,
-   "told to the player about the player": 38
+   "told to the player about the player": 40
   },
   "menu": {
    "menu": 124
@@ -61,8 +60,7 @@
    "live-only: item": 217,
    "live-only: item, number": 14,
    "live-only: number": 25,
-   "punctuation only": 134,
-   "stage direction only": 1
+   "punctuation only": 135
   },
   "silent": {
    "silent speaker: ???": 54
@@ -71,7 +69,7 @@
  "speakers": {
   "Naja Salaheem": {
    "lines": 255,
-   "chars": 16316
+   "chars": 16320
   },
   "Clavauert": {
    "lines": 245,
@@ -83,7 +81,7 @@
   },
   "Rongelouts": {
    "lines": 231,
-   "chars": 14210
+   "chars": 14213
   },
   "Fari-Wari": {
    "lines": 225,
@@ -127,7 +125,7 @@
   },
   "Falzum": {
    "lines": 108,
-   "chars": 3546
+   "chars": 3551
   },
   "Mishhar": {
    "lines": 100,
@@ -142,8 +140,8 @@
    "chars": 7227
   },
   "Faihal": {
-   "lines": 83,
-   "chars": 4325
+   "lines": 84,
+   "chars": 4356
   },
   "Saliyahf": {
    "lines": 83,
@@ -171,7 +169,7 @@
   },
   "Cacaroon": {
    "lines": 75,
-   "chars": 4330
+   "chars": 4331
   },
   "Yadhiwa": {
    "lines": 75,
@@ -187,7 +185,7 @@
   },
   "Tehf Kimasnahya": {
    "lines": 68,
-   "chars": 4897
+   "chars": 4901
   },
   "Gadalar": {
    "lines": 61,
@@ -195,7 +193,7 @@
   },
   "Ququroon": {
    "lines": 61,
-   "chars": 2755
+   "chars": 2764
   },
   "Qutiba": {
    "lines": 59,
@@ -395,7 +393,7 @@
   },
   "Ekhu Pesshyadha": {
    "lines": 24,
-   "chars": 1676
+   "chars": 1678
   },
   "Iron Eater": {
    "lines": 24,
@@ -491,7 +489,7 @@
   },
   "Leleroon": {
    "lines": 17,
-   "chars": 1226
+   "chars": 1229
   },
   "Mhasbaf": {
    "lines": 17,
@@ -511,11 +509,11 @@
   },
   "Silver Kettle": {
    "lines": 16,
-   "chars": 755
+   "chars": 763
   },
   "Ahkk Jharcham": {
    "lines": 15,
-   "chars": 771
+   "chars": 776
   },
   "Ashzal": {
    "lines": 14,
@@ -671,7 +669,7 @@
   },
   "King of Hearts": {
    "lines": 7,
-   "chars": 169
+   "chars": 180
   },
   "Lucius": {
    "lines": 7,

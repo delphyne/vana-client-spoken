@@ -9,19 +9,19 @@
  "classes": {
   "dialogue": {
    "lines": 846,
-   "chars": 68875
+   "chars": 68882
   },
   "narration": {
-   "lines": 15,
-   "chars": 1915
+   "lines": 16,
+   "chars": 1975
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 4,
-   "chars": 276
+   "lines": 3,
+   "chars": 215
   },
   "boilerplate": {
    "lines": 600,
@@ -33,7 +33,7 @@
   },
   "unvoiceable": {
    "lines": 242,
-   "chars": 55
+   "chars": 56
   },
   "silent": {
    "lines": 0,
@@ -41,12 +41,11 @@
   }
  },
  "voiced": {
-  "lines": 861,
-  "chars": 70790
+  "lines": 862,
+  "chars": 70857
  },
  "reasons": {
   "system": {
-   "text the cleaner left damaged": 1,
    "told to the player about the player": 3
   },
   "boilerplate": {
@@ -99,7 +98,7 @@
   },
   "Zhuk Vojahom": {
    "lines": 31,
-   "chars": 1728
+   "chars": 1731
   },
   "Cherukiki": {
    "lines": 29,
@@ -143,7 +142,7 @@
   },
   "Leleroon": {
    "lines": 14,
-   "chars": 935
+   "chars": 939
   },
   "Taillegeas": {
    "lines": 14,

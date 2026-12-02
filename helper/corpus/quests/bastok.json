@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 2218,
-   "chars": 190722
+   "chars": 190752
   },
   "narration": {
    "lines": 17,
@@ -20,8 +20,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 45,
-   "chars": 2123
+   "lines": 46,
+   "chars": 2183
   },
   "boilerplate": {
    "lines": 0,
@@ -42,12 +42,12 @@
  },
  "voiced": {
   "lines": 2235,
-  "chars": 191686
+  "chars": 191716
  },
  "reasons": {
   "system": {
    "emote or a sentence missing its subject": 17,
-   "told to the player about the player": 28
+   "told to the player about the player": 29
   },
   "menu": {
    "menu": 68
@@ -71,7 +71,7 @@
   },
   "Valah Molkot": {
    "lines": 133,
-   "chars": 7106
+   "chars": 7125
   },
   "Carmelo": {
    "lines": 86,
@@ -335,7 +335,7 @@
   },
   "King of Hearts": {
    "lines": 7,
-   "chars": 169
+   "chars": 180
   },
   "Louverance": {
    "lines": 7,

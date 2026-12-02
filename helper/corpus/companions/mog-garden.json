@@ -8,27 +8,27 @@
  "classes": {
   "dialogue": {
    "lines": 1006,
-   "chars": 84191
+   "chars": 84193
   },
   "narration": {
-   "lines": 86,
-   "chars": 9294
+   "lines": 96,
+   "chars": 9598
   },
   "unattributed": {
    "lines": 1,
    "chars": 67
   },
   "system": {
-   "lines": 181,
-   "chars": 7843
+   "lines": 164,
+   "chars": 7150
   },
   "boilerplate": {
    "lines": 0,
    "chars": 0
   },
   "menu": {
-   "lines": 193,
-   "chars": 12003
+   "lines": 200,
+   "chars": 12405
   },
   "unvoiceable": {
    "lines": 439,
@@ -40,24 +40,24 @@
   }
  },
  "voiced": {
-  "lines": 1092,
-  "chars": 93485
+  "lines": 1102,
+  "chars": 93791
  },
  "reasons": {
   "unattributed": {
    "no speaker": 1
   },
   "system": {
-   "a labelled readout": 92,
+   "a labelled readout": 95,
    "an instruction or prompt": 4,
    "battle message": 1,
-   "emote or a sentence missing its subject": 19,
+   "emote or a sentence missing its subject": 7,
    "item, key item, or gil changing hands": 4,
-   "text the cleaner left damaged": 20,
-   "told to the player about the player": 41
+   "text the cleaner left damaged": 10,
+   "told to the player about the player": 43
   },
   "menu": {
-   "menu": 193
+   "menu": 200
   },
   "unvoiceable": {
    "empty text": 16,
@@ -96,7 +96,7 @@
   },
   "The Great Kupellion": {
    "lines": 54,
-   "chars": 5201
+   "chars": 5203
   },
   "Atelloune": {
    "lines": 35,

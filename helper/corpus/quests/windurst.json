@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 864,
-   "chars": 69268
+   "chars": 69331
   },
   "narration": {
    "lines": 30,
@@ -20,8 +20,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 29,
-   "chars": 1134
+   "lines": 32,
+   "chars": 1318
   },
   "boilerplate": {
    "lines": 0,
@@ -42,12 +42,12 @@
  },
  "voiced": {
   "lines": 894,
-  "chars": 70384
+  "chars": 70447
  },
  "reasons": {
   "system": {
    "emote or a sentence missing its subject": 17,
-   "told to the player about the player": 12
+   "told to the player about the player": 15
   },
   "menu": {
    "menu": 86
@@ -64,11 +64,11 @@
  "speakers": {
   "Ojha Rhawash": {
    "lines": 133,
-   "chars": 7106
+   "chars": 7125
   },
   "Kohlo-Lakolo": {
    "lines": 85,
-   "chars": 6018
+   "chars": 6020
   },
   "Shantotto": {
    "lines": 48,
@@ -152,7 +152,7 @@
   },
   "Joker": {
    "lines": 8,
-   "chars": 525
+   "chars": 527
   },
   "Linzaza": {
    "lines": 8,
@@ -208,7 +208,7 @@
   },
   "Five of Spades": {
    "lines": 5,
-   "chars": 291
+   "chars": 315
   },
   "Ildy-Goldy": {
    "lines": 5,
@@ -272,7 +272,7 @@
   },
   "Spare One": {
    "lines": 4,
-   "chars": 136
+   "chars": 150
   },
   "Yatniel": {
    "lines": 4,
@@ -280,7 +280,7 @@
   },
   "An Polaali": {
    "lines": 3,
-   "chars": 254
+   "chars": 255
   },
   "Bopa Greso": {
    "lines": 3,
@@ -356,7 +356,7 @@
   },
   "Hariga-Origa": {
    "lines": 2,
-   "chars": 241
+   "chars": 242
   },
   "Pyo Nzon": {
    "lines": 2,

@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 4359,
-   "chars": 335552
+   "chars": 335556
   },
   "narration": {
    "lines": 69,
@@ -20,8 +20,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 57,
-   "chars": 3429
+   "lines": 63,
+   "chars": 3775
   },
   "boilerplate": {
    "lines": 0,
@@ -42,12 +42,12 @@
  },
  "voiced": {
   "lines": 4428,
-  "chars": 339598
+  "chars": 339602
  },
  "reasons": {
   "system": {
    "an instruction or prompt": 9,
-   "told to the player about the player": 48
+   "told to the player about the player": 54
   },
   "menu": {
    "menu": 44
@@ -287,7 +287,7 @@
   },
   "Yujuju": {
    "lines": 5,
-   "chars": 632
+   "chars": 636
   },
   "Kareh'ayollio": {
    "lines": 4,

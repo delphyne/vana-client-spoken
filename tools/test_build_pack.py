@@ -211,9 +211,9 @@ class Build(unittest.TestCase):
     def test_build_writes_files_and_manifest(self):
         lines, skipped = self.lines()
         m = self.builder().build(lines, skipped)
-        final = self.dir / "rhapsodies" / "0.1"
+        final = self.dir / "rhapsodies"
         self.assertTrue((final / "manifest.json").exists())
-        self.assertFalse((self.dir / "rhapsodies" / "0.1.part").exists())
+        self.assertFalse((self.dir / "rhapsodies.part").exists())
         self.assertEqual(m["pack"], "rhapsodies")
         self.assertEqual(len(m["lines"]), 2)
         first = m["lines"][0]
@@ -323,13 +323,13 @@ class Build(unittest.TestCase):
     def test_archive_index_and_notes(self):
         lines, skipped = self.lines()
         m = self.builder().build(lines, skipped)
-        final = self.dir / "rhapsodies" / "0.1"
+        final = self.dir / "rhapsodies"
         sha, size = bp.write_archive(final, self.dir / "rhapsodies-0.1.zip")
         import zipfile
         with zipfile.ZipFile(self.dir / "rhapsodies-0.1.zip") as z:
             names = sorted(z.namelist())
-            self.assertEqual(names[-1], "rhapsodies/0.1/manifest.json")
-            self.assertTrue(all(n.startswith("rhapsodies/0.1/") for n in names))
+            self.assertEqual(names[-1], "rhapsodies/manifest.json")
+            self.assertTrue(all(n.startswith("rhapsodies/") for n in names))
             self.assertEqual(len(names), 3)
             self.assertEqual(z.getinfo(names[0]).compress_type, zipfile.ZIP_STORED)
         self.assertEqual(sha, hashlib.sha256((self.dir / "rhapsodies-0.1.zip").read_bytes()).hexdigest())
@@ -349,7 +349,7 @@ class Build(unittest.TestCase):
         self.assertIn("rhapsodies 0.1: 2 lines from 2 speakers", notes)
         self.assertIn("from commit abc123.", notes)
         self.assertIn(f"sha256: {sha}", notes)
-        self.assertIn("audio/rhapsodies/0.1/manifest.json", notes)
+        self.assertIn("audio/rhapsodies/manifest.json", notes)
 
     def test_provenance_reads_git(self):
         prov = bp.provenance()
@@ -366,8 +366,12 @@ class Build(unittest.TestCase):
             b.build(lines, skipped)
         b.build(lines, skipped, force=True)
         self.assertEqual(len(self.synthesised), 2, "cached WAVs are not synthesised again")
-        self.builder("0.2").build(lines, skipped, limit=1)
-        self.assertEqual(len(json.loads((self.dir / "rhapsodies/0.2/manifest.json").read_text())["lines"]), 1)
+        # a new version goes in the same folder, so it needs force too, and replaces the old one whole
+        with self.assertRaises(FileExistsError):
+            self.builder("0.2").build(lines, skipped, limit=1)
+        self.builder("0.2").build(lines, skipped, limit=1, force=True)
+        manifest = json.loads((self.dir / "rhapsodies/manifest.json").read_text())
+        self.assertEqual((manifest["version"], len(manifest["lines"])), ("0.2", 1))
 
 
 if __name__ == "__main__":

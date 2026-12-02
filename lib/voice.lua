@@ -31,11 +31,12 @@ function Voice:open(serial, path, volume, waiting)
   return true
 end
 
--- A message closed. how is "confirm" (the player or an advance dismissed it), "timed" (it closed by itself: its
--- sound runs on) or "event_end".
+-- A message closed. how is the client's: "confirm" or "cancel" (the player, or an advance, dismissed it) and
+-- "event_end" cut its sound; "timed" (it closed by itself) and "replaced" (another message took its window) let
+-- it run on, which is how two people talking over one another are both heard.
 function Voice:close(serial, how)
   if self.waiting == serial then self.waiting, self.spoke = nil, false end
-  if how == "timed" then return end
+  if how == "timed" or how == "replaced" then return end
   local line = self.lines[serial]
   if line then
     self.audio.stop(line.handle)

@@ -9,19 +9,19 @@
  "classes": {
   "dialogue": {
    "lines": 4495,
-   "chars": 350588
+   "chars": 350606
   },
   "narration": {
-   "lines": 155,
-   "chars": 20129
+   "lines": 167,
+   "chars": 20608
   },
   "unattributed": {
    "lines": 282,
-   "chars": 19763
+   "chars": 19768
   },
   "system": {
-   "lines": 45,
-   "chars": 2427
+   "lines": 32,
+   "chars": 1896
   },
   "boilerplate": {
    "lines": 0,
@@ -37,12 +37,12 @@
   },
   "silent": {
    "lines": 105,
-   "chars": 7065
+   "chars": 7069
   }
  },
  "voiced": {
-  "lines": 4650,
-  "chars": 370717
+  "lines": 4662,
+  "chars": 371214
  },
  "reasons": {
   "unattributed": {
@@ -53,7 +53,6 @@
    "an instruction or prompt": 7,
    "battle message": 2,
    "item, key item, or gil changing hands": 1,
-   "text the cleaner left damaged": 13,
    "told to the player about the player": 21
   },
   "menu": {
@@ -76,7 +75,7 @@
  "speakers": {
   "Arciela": {
    "lines": 1158,
-   "chars": 73078
+   "chars": 73086
   },
   "Teodor": {
    "lines": 328,
@@ -88,7 +87,7 @@
   },
   "Levil": {
    "lines": 279,
-   "chars": 28922
+   "chars": 28923
   },
   "Sajj'aka": {
    "lines": 222,
@@ -100,11 +99,11 @@
   },
   "Fremilla": {
    "lines": 181,
-   "chars": 13696
+   "chars": 13699
   },
   "Hildebert": {
    "lines": 142,
-   "chars": 13057
+   "chars": 13056
   },
   "Hades": {
    "lines": 123,
@@ -116,7 +115,7 @@
   },
   "Chero-Machero": {
    "lines": 92,
-   "chars": 8020
+   "chars": 8019
   },
   "Melvien": {
    "lines": 83,
@@ -128,7 +127,7 @@
   },
   "Balamor": {
    "lines": 65,
-   "chars": 4838
+   "chars": 4846
   },
   "Lhe Lhangavo": {
    "lines": 64,

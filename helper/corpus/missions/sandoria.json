@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 1578,
-   "chars": 135310
+   "chars": 135307
   },
   "narration": {
    "lines": 20,
@@ -20,8 +20,8 @@
    "chars": 6945
   },
   "system": {
-   "lines": 113,
-   "chars": 6974
+   "lines": 124,
+   "chars": 7663
   },
   "boilerplate": {
    "lines": 0,
@@ -42,14 +42,14 @@
  },
  "voiced": {
   "lines": 1598,
-  "chars": 136768
+  "chars": 136765
  },
  "reasons": {
   "unattributed": {
    "no speaker": 92
   },
   "system": {
-   "told to the player about the player": 113
+   "told to the player about the player": 124
   },
   "menu": {
    "menu": 15
@@ -159,11 +159,11 @@
   },
   "Jima": {
    "lines": 17,
-   "chars": 1559
+   "chars": 1558
   },
   "Kam'lanaut": {
    "lines": 17,
-   "chars": 1165
+   "chars": 1164
   },
   "Muckvix": {
    "lines": 17,
@@ -199,7 +199,7 @@
   },
   "Aldo": {
    "lines": 12,
-   "chars": 1124
+   "chars": 1123
   },
   "Chalvatot": {
    "lines": 12,

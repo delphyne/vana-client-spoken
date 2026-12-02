@@ -33,13 +33,13 @@
    "asa": 4,
    "bastok": 6,
    "cop": 65,
-   "mog-garden": 73,
+   "mog-garden": 76,
    "q-abyssea": 2,
    "q-bastok": 17,
-   "q-hidden": 15,
+   "q-hidden": 16,
    "q-jeuno": 33,
    "q-other": 23,
-   "q-outlands": 29,
+   "q-outlands": 32,
    "q-sandoria": 3,
    "q-soa": 5,
    "q-toau": 31,
@@ -48,7 +48,7 @@
    "rotz": 50,
    "rov": 1,
    "sandoria": 19,
-   "soa": 155,
+   "soa": 167,
    "toau": 16,
    "windurst": 13,
    "wotg": 12
@@ -617,7 +617,7 @@
   },
   "Cait Sith": {
    "rov": 35,
-   "wotg": 497
+   "wotg": 499
   },
   "Cait Sith Aon": {
    "wotg": 7
@@ -1211,7 +1211,7 @@
    "q-sandoria": 8
   },
   "Faihal": {
-   "q-toau": 83
+   "q-toau": 84
   },
   "Fairaure": {
    "q-jeuno": 14
@@ -2548,7 +2548,7 @@
    "q-toau": 15
   },
   "Mhebi Juhbily": {
-   "q-outlands": 7
+   "q-outlands": 12
   },
   "Miageau": {
    "q-sandoria": 4
@@ -2860,7 +2860,7 @@
    "q-sandoria": 1
   },
   "Novalmauge": {
-   "q-sandoria": 54
+   "q-sandoria": 55
   },
   "Novice Moogle": {
    "q-outlands": 19

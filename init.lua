@@ -4,13 +4,14 @@
 --
 -- This is the glue to the client's API; what can be tested without it is in lib/.
 --
--- NEEDS CLIENT API THAT IS NOT IN vana-client YET (the plan: vana-client-workspace
--- handoffs/2026-12-01-spoken-port.md, client branches A and B). Until both are in the client this mod loads and
--- its commands work, but it hears no line and plays nothing:
---   events "message" (info) and "message_end" (info, how): info = { serial, id, zone, event, speaker, speaker_id,
---     text, waiting, kind }; kind is "event", "npc" or "system"; how is "confirm", "timed" or "event_end".
---   audio.play(path, volume) -> handle; audio.stop(handle); audio.playing(handle); audio.volume(handle, level);
---     Ogg Opus files; several handles at once.
+-- NEEDS TWO ADDITIONS TO vana-client'S MOD API that are on branches of our fork, not in a release (the plan:
+-- vana-client-workspace handoffs/2026-12-01-spoken-port.md). On a client without them this mod loads and its
+-- commands work, but it hears no line and plays nothing:
+--   branch mod-message-event: events "message" (info) and "message_end" (info, how): info = { serial, id, zone,
+--     event, speaker, speaker_id, text, waiting, kind }; kind is "event", "npc" or "system"; how is "confirm",
+--     "cancel", "timed", "replaced" or "event_end".
+--   branch mod-audio-handles: audio.play(path, volume) -> handle; audio.stop(handle); audio.playing(handle);
+--     audio.volume(handle, level); Ogg Opus files; several handles at once.
 local text = require("lib.text")
 local packs = require("lib.packs")
 local Voice = require("lib.voice")
@@ -153,7 +154,7 @@ end)
 
 events.on("message_end", function(info, how)
   voice:close(info.serial, how)
-  if settings.get("mode") == "helper" and helper.current and how ~= "timed" then
+  if settings.get("mode") == "helper" and helper.current and how ~= "timed" and how ~= "replaced" then
     queue({ stop = true, reason = how == "confirm" and "advance" or "release" })
     helper.current, helper.waiting = nil, false
   end

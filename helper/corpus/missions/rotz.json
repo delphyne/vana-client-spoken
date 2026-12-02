@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 471,
-   "chars": 37433
+   "chars": 37432
   },
   "narration": {
    "lines": 50,
@@ -20,8 +20,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 43,
-   "chars": 2761
+   "lines": 55,
+   "chars": 3515
   },
   "boilerplate": {
    "lines": 0,
@@ -42,12 +42,12 @@
  },
  "voiced": {
   "lines": 521,
-  "chars": 42398
+  "chars": 42397
  },
  "reasons": {
   "system": {
    "an instruction or prompt": 8,
-   "told to the player about the player": 35
+   "told to the player about the player": 47
   },
   "menu": {
    "menu": 18
@@ -123,7 +123,7 @@
   },
   "Koetsu": {
    "lines": 3,
-   "chars": 95
+   "chars": 94
   },
   "Jakoh Wahcondalo": {
    "lines": 2,

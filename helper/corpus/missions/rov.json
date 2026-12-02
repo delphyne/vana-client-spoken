@@ -21,7 +21,7 @@
   },
   "system": {
    "lines": 5,
-   "chars": 643
+   "chars": 648
   },
   "boilerplate": {
    "lines": 0,
@@ -46,7 +46,7 @@
  },
  "reasons": {
   "system": {
-   "emote or a sentence missing its subject": 5
+   "told to the player about the player": 5
   },
   "menu": {
    "menu": 34

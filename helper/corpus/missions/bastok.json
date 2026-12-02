@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 1572,
-   "chars": 129732
+   "chars": 129729
   },
   "narration": {
    "lines": 6,
@@ -20,8 +20,8 @@
    "chars": 4152
   },
   "system": {
-   "lines": 106,
-   "chars": 6562
+   "lines": 117,
+   "chars": 7251
   },
   "boilerplate": {
    "lines": 0,
@@ -42,14 +42,14 @@
  },
  "voiced": {
   "lines": 1578,
-  "chars": 130255
+  "chars": 130252
  },
  "reasons": {
   "unattributed": {
    "no speaker": 54
   },
   "system": {
-   "told to the player about the player": 106
+   "told to the player about the player": 117
   },
   "menu": {
    "menu": 12
@@ -156,11 +156,11 @@
   },
   "Altair": {
    "lines": 17,
-   "chars": 1546
+   "chars": 1545
   },
   "Kam'lanaut": {
    "lines": 17,
-   "chars": 1165
+   "chars": 1164
   },
   "Muckvix": {
    "lines": 17,
@@ -196,7 +196,7 @@
   },
   "Aldo": {
    "lines": 12,
-   "chars": 1124
+   "chars": 1123
   },
   "Ulrich": {
    "lines": 12,

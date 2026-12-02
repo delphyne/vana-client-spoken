@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 2750,
-   "chars": 220493
+   "chars": 220511
   },
   "narration": {
    "lines": 39,
@@ -20,8 +20,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 102,
-   "chars": 5384
+   "lines": 105,
+   "chars": 5560
   },
   "boilerplate": {
    "lines": 0,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 2789,
-  "chars": 223053
+  "chars": 223071
  },
  "reasons": {
   "system": {
@@ -50,7 +50,7 @@
    "battle message": 11,
    "emote or a sentence missing its subject": 18,
    "item, key item, or gil changing hands": 1,
-   "told to the player about the player": 51
+   "told to the player about the player": 54
   },
   "menu": {
    "menu": 142
@@ -88,7 +88,7 @@
   },
   "Zona Shodhun": {
    "lines": 133,
-   "chars": 7106
+   "chars": 7125
   },
   "Luto Mewrilah": {
    "lines": 83,
@@ -152,7 +152,7 @@
   },
   "Baudin": {
    "lines": 38,
-   "chars": 1981
+   "chars": 1980
   },
   "Bluffnix": {
    "lines": 38,
@@ -160,7 +160,7 @@
   },
   "Omer": {
    "lines": 38,
-   "chars": 2462
+   "chars": 2461
   },
   "Prishe": {
    "lines": 37,
@@ -292,7 +292,7 @@
   },
   "Chocobo": {
    "lines": 10,
-   "chars": 250
+   "chars": 251
   },
   "Audia": {
    "lines": 9,

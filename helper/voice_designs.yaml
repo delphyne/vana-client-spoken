@@ -1380,6 +1380,16 @@ cast:
     persona: A soldier
     description: >-
       A strict rule follower. Holds grudges way too long.
+  Balamor:
+    gender: male
+    age: forties
+    race: hume
+    accent: English
+    persona: a theatrical trickster
+    emotion: gleeful and mocking
+    description: >-
+      A masked fiend who treats every scene as his stage. Flamboyant and
+      sing-song, delighted by his own jokes, with menace under the showmanship.
 
 pools:
   hume_m_child:

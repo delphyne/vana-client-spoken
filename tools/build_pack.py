@@ -7,13 +7,13 @@
 Takes every line its sources can show and a pack may voice (tools/corpus.py:
 a mission folder, a quest region, or a companion, decoded by
 tools/xievent.py, minus what helper/exclude.yaml drops), cleaned the way
-the addon will (tools/ffxitext.py), and renders one file per unique speaker and text:
+vana-client cleans a mod's text (tools/ffxitext.py), and renders one file per unique speaker and text:
 lexicon applied, the speaker's cast voice (voices.json, else the census
 race pool), synthesised through the helper's backend into the helper's WAV
 cache, then encoded to Opus. Writes
 
-    <out>/<pack>/<version>.part/      while building
-    <out>/<pack>/<version>/           when done: manifest.json and
+    <out>/<pack>.part/                while building
+    <out>/<pack>/                     when done: manifest.json (the version is in it) and
         Iroha/i-bid-you-finish-your-tasks.7f3a.opus ...
     <out>/<pack>-<version>.zip        the same, for a GitHub Release
     packs/<pack>/<version>/manifest.json   a copy to commit
@@ -184,14 +184,16 @@ class Builder:
     def __init__(self, out_root, pack, version, synth, encode, lexicon, voice_for, cache_dir,
                  player_word=PLAYER_WORD, phonemes=True, game_text=None, log=print, bitrate=BITRATE, engine=None,
                  source=None, two_pass=None):
-        self.root = Path(out_root) / pack
+        self.root = Path(out_root)
         self.pack, self.version = pack, version
         self.synth, self.encode, self.lexicon, self.voice_for = synth, encode, lexicon, voice_for
         self.cache = Path(cache_dir)
         self.player_word, self.phonemes, self.game_text, self.log = player_word, phonemes, game_text, log
         self.bitrate, self.engine, self.source = bitrate, engine or {"name": "?"}, source or provenance()
-        self.part = self.root / f"{version}.part"
-        self.final = self.root / version
+        # the mod's layout: the version is in the manifest, not the path, and an
+        # upgrade replaces the folder
+        self.part = self.root / f"{pack}.part"
+        self.final = self.root / pack
         # a backend whose model and codec take turns on the GPU (the moss
         # backend): every missing line goes through generate_codes first,
         # then decode_codes, before the usual loop finds the WAVs cached
@@ -269,7 +271,7 @@ class Builder:
 
     def build(self, lines, skipped, limit=0, force=False):
         if self.final.exists() and not force:
-            raise FileExistsError(f"{self.final} exists; bump the version or pass --force")
+            raise FileExistsError(f"{self.final} exists; pass --force to replace it")
         if self.part.exists():
             shutil.rmtree(self.part)
         self.part.mkdir(parents=True)
@@ -334,13 +336,13 @@ def engine_info(backend):
 
 
 def write_archive(final, zip_path):
-    """The version directory as <pack>/<version>/... in a zip. Opus does
-    not compress, so entries are stored; returns (sha256, bytes)."""
+    """The pack's directory as <pack>/... in a zip. Opus does not compress,
+    so entries are stored; returns (sha256, bytes)."""
     final, zip_path = Path(final), Path(zip_path)
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:
         for f in sorted(final.rglob("*")):
             if f.is_file():
-                z.write(f, f"{final.parent.name}/{final.name}/{f.relative_to(final).as_posix()}")
+                z.write(f, f"{final.name}/{f.relative_to(final).as_posix()}")
     return sha256_file(zip_path), zip_path.stat().st_size
 
 
@@ -404,7 +406,7 @@ def release_notes(manifest, archive_sha256=None):
              f"Skipped: " + ", ".join(f"{v} {k}" for k, v in sorted(manifest["skipped"].items())) + ".",
              "",
              "Unzip into Spoken's audio folder so the pack sits at "
-             f"audio/{manifest['pack']}/{manifest['version']}/manifest.json."]
+             f"audio/{manifest['pack']}/manifest.json."]
     if archive_sha256:
         lines += ["", f"sha256: {archive_sha256}"]
     return "\n".join(lines) + "\n"
@@ -479,9 +481,12 @@ def main(argv=None):
     ap.add_argument("--source", action="append", default=[],
                     help="a source the pack covers instead: missions/<folder>, quests/<region>, companions/<name> "
                          "(tools/corpus.py list); repeat for several")
+    ap.add_argument("--scene", action="append", default=[], metavar="ZONE:EVENT",
+                    help="one scene in place of a source, e.g. 261:34; repeat for several. A test build: "
+                         "no archive, manifest copy, or index entry")
     ap.add_argument("--exclude", default=str(here / "helper/exclude.yaml"), help="what is never voiced")
     ap.add_argument("--companions", default=str(here / "helper/companions.yaml"))
-    ap.add_argument("--out", default=str(here / "audio"), help="where <pack>/<version>/ goes")
+    ap.add_argument("--out", default=str(here / "audio"), help="where <pack>/ goes")
     ap.add_argument("--client", default=str(xidat.CLIENT_DEFAULT))
     ap.add_argument("--lsb", default=str(xievent.LSB_DEFAULT))
     ap.add_argument("--backend", default="auto", choices=["auto", *sh.BACKENDS])
@@ -497,7 +502,7 @@ def main(argv=None):
     ap.add_argument("--no-narration", action="store_true", help="leave out lines with no speaker")
     ap.add_argument("--limit", type=int, default=0, help="render only the first N lines (a test build)")
     ap.add_argument("--dry-run", action="store_true", help="list the lines and voices; render nothing")
-    ap.add_argument("--force", action="store_true", help="replace an existing <pack>/<version>/")
+    ap.add_argument("--force", action="store_true", help="replace an existing <pack>/")
     ap.add_argument("--repo", default=None, help="GitHub owner/name the archive will be released under")
     ap.add_argument("--packs", default=str(here / "packs"), help="where the committed manifests and index live")
     ap.add_argument("--notes", action="store_true", help="print release notes for an already built version and exit")
@@ -512,8 +517,12 @@ def main(argv=None):
 
     client = xidat.Client(args.client)
     rows = []
-    for source in args.source or [f"missions/{args.missions}"]:
-        rows += extraction.rows_of(client, args.lsb, source, args.companions)[0]
+    if args.scene:
+        scenes = [tuple(int(n) for n in scene.split(":")) for scene in args.scene]
+        rows = list(xievent.event_lines(client, scenes))
+    else:
+        for source in args.source or [f"missions/{args.missions}"]:
+            rows += extraction.rows_of(client, args.lsb, source, args.companions)[0]
     cast_as = cast_as_table(args.cast_as)
     lines, skipped, blocked = corpus(rows, narration=not args.no_narration, cast_as=cast_as,
                                      exclude=extraction.Exclude.load(args.exclude, moves=extraction.MOVES))
@@ -552,8 +561,8 @@ def main(argv=None):
     summarise(manifest["lines"], skipped)
     print(f"wrote {builder.final}: {len(manifest['lines'])} files, {manifest['duration'] / 60:.1f} min, "
           f"{manifest['bytes'] / 1e6:.1f} MB")
-    if args.limit:
-        print("a --limit build is a test: no archive, manifest copy, or index entry")
+    if args.limit or args.scene:
+        print("a --limit or --scene build is a test: no archive, manifest copy, or index entry")
         return 0
     archive = Path(args.out) / f"{args.pack}-{args.version}.zip"
     sha, size = write_archive(builder.final, archive)

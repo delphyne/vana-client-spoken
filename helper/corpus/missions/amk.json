@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 434,
-   "chars": 42794
+   "chars": 42802
   },
   "narration": {
    "lines": 19,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 453,
-  "chars": 44173
+  "chars": 44181
  },
  "reasons": {
   "system": {
@@ -71,7 +71,7 @@
   },
   "Stooge Moogle": {
    "lines": 81,
-   "chars": 10262
+   "chars": 10265
   },
   "Riko Kupenreich": {
    "lines": 40,
@@ -83,7 +83,7 @@
   },
   "Shantotto": {
    "lines": 25,
-   "chars": 1643
+   "chars": 1645
   },
   "Goblin Grenadier": {
    "lines": 24,
@@ -95,7 +95,7 @@
   },
   "Goblin Geologist": {
    "lines": 9,
-   "chars": 1286
+   "chars": 1289
   },
   "Henchman Moogle": {
    "lines": 4,

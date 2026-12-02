@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 3265,
-   "chars": 172717
+   "chars": 172927
   },
   "narration": {
    "lines": 16,
@@ -20,8 +20,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 20,
-   "chars": 1177
+   "lines": 22,
+   "chars": 1302
   },
   "boilerplate": {
    "lines": 0,
@@ -42,11 +42,11 @@
  },
  "voiced": {
   "lines": 3281,
-  "chars": 173421
+  "chars": 173631
  },
  "reasons": {
   "system": {
-   "told to the player about the player": 20
+   "told to the player about the player": 22
   },
   "menu": {
    "menu": 38
@@ -74,7 +74,7 @@
   },
   "Naja Salaheem": {
    "lines": 245,
-   "chars": 12302
+   "chars": 12303
   },
   "Luzaf": {
    "lines": 235,
@@ -114,11 +114,11 @@
   },
   "Abquhbah": {
    "lines": 86,
-   "chars": 3615
+   "chars": 3617
   },
   "King of Hearts": {
    "lines": 85,
-   "chars": 3054
+   "chars": 3261
   },
   "Mnejing": {
    "lines": 74,

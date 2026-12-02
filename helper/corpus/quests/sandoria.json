@@ -8,8 +8,8 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 1566,
-   "chars": 138990
+   "lines": 1567,
+   "chars": 139058
   },
   "narration": {
    "lines": 3,
@@ -20,8 +20,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 22,
-   "chars": 722
+   "lines": 21,
+   "chars": 671
   },
   "boilerplate": {
    "lines": 0,
@@ -41,14 +41,13 @@
   }
  },
  "voiced": {
-  "lines": 1569,
-  "chars": 139109
+  "lines": 1570,
+  "chars": 139177
  },
  "reasons": {
   "system": {
    "a labelled readout": 2,
    "emote or a sentence missing its subject": 18,
-   "text the cleaner left damaged": 1,
    "told to the player about the player": 1
   },
   "menu": {
@@ -68,7 +67,7 @@
  "speakers": {
   "Kuu Mohzolhi": {
    "lines": 133,
-   "chars": 7106
+   "chars": 7125
   },
   "Vijartal": {
    "lines": 101,
@@ -87,8 +86,8 @@
    "chars": 7069
   },
   "Novalmauge": {
-   "lines": 54,
-   "chars": 5870
+   "lines": 55,
+   "chars": 5919
   },
   "Sobane": {
    "lines": 54,

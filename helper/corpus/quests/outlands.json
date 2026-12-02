@@ -8,20 +8,20 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 561,
-   "chars": 54964
+   "lines": 566,
+   "chars": 55398
   },
   "narration": {
-   "lines": 29,
-   "chars": 1321
+   "lines": 32,
+   "chars": 1432
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 47,
-   "chars": 2879
+   "lines": 48,
+   "chars": 2861
   },
   "boilerplate": {
    "lines": 0,
@@ -41,13 +41,12 @@
   }
  },
  "voiced": {
-  "lines": 590,
-  "chars": 56285
+  "lines": 598,
+  "chars": 56830
  },
  "reasons": {
   "system": {
-   "text the cleaner left damaged": 8,
-   "told to the player about the player": 39
+   "told to the player about the player": 48
   },
   "menu": {
    "menu": 46
@@ -124,6 +123,10 @@
    "lines": 12,
    "chars": 1077
   },
+  "Mhebi Juhbily": {
+   "lines": 12,
+   "chars": 923
+  },
   "Rudolfo": {
    "lines": 12,
    "chars": 1039
@@ -179,10 +182,6 @@
   "Etteh Sulaej": {
    "lines": 7,
    "chars": 868
-  },
-  "Mhebi Juhbily": {
-   "lines": 7,
-   "chars": 489
   },
   "Vishwas": {
    "lines": 7,

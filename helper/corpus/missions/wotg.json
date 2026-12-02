@@ -8,8 +8,8 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 3454,
-   "chars": 261173
+   "lines": 3455,
+   "chars": 261226
   },
   "narration": {
    "lines": 12,
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 3466,
-  "chars": 261714
+  "lines": 3467,
+  "chars": 261767
  },
  "reasons": {
   "system": {
@@ -72,8 +72,8 @@
    "chars": 41099
   },
   "Cait Sith": {
-   "lines": 502,
-   "chars": 38085
+   "lines": 503,
+   "chars": 38134
   },
   "Ragelise": {
    "lines": 355,
@@ -81,7 +81,7 @@
   },
   "Mayakov": {
    "lines": 195,
-   "chars": 19155
+   "chars": 19154
   },
   "Lady Lilith": {
    "lines": 153,
@@ -221,7 +221,7 @@
   },
   "Hegouard": {
    "lines": 12,
-   "chars": 1665
+   "chars": 1670
   },
   "One-eyed Gwajboj": {
    "lines": 12,
