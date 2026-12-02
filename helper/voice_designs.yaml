@@ -68,7 +68,7 @@ calibration: >-
 cast:
   Iroha:
     gender: female
-    age: "14 years old"
+    age: young adult
     race: hume
     accent: Japanese
     persona: a priestess
@@ -77,7 +77,7 @@ cast:
       The daughter of a samurai and ninja, forced to experience her own death
       and resurrection constantly while conveying information to her master to
       save her timeline from collapse.
-    seed: 1733
+    seed: 582800234
     also: [Iroha Red, Volto Oscuro]
   Tenzen:
     gender: male
@@ -91,7 +91,7 @@ cast:
       darkness. He is honor-bound but reluctant.
     line: >-
       sha1:f442ffcdc720
-    seed: 1862
+    seed: 841790558
   Gilgamesh:
     gender: male
     age: fifties
@@ -116,7 +116,7 @@ cast:
       Quick-speaking, expressive, easily excited
     line: >-
       sha1:b7e05a4835cc
-    seed: 1838567497
+    seed: 787565472
   Cait Sith:
     gender: female
     age: young adult
@@ -150,7 +150,7 @@ cast:
     description: >-
       A very deep, grim, resonant voice; slow and heavy, few words, weary
       gravity.
-    seed: 1630
+    seed: 587638200
   Alexander:
     gender: male
     race: deity
@@ -172,6 +172,7 @@ cast:
     description: >-
       A warm, bold, slightly husky voice with a relaxed American accent;
       confident, playful, quick to laugh, steel underneath.
+    seed: 1078971461
   Siren:
     gender: female
     race: deity

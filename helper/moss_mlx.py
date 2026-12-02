@@ -46,6 +46,14 @@ class Engine:
         self.rate = int(self.model.sample_rate)
         moss.log(f"moss    model on mlx in {time.perf_counter() - t0:.0f}s")
 
+    def load_model(self):
+        """moss.Engine's name for it, so what drives that engine drives this one (helper/moss_say.py)."""
+        self.load()
+
+    def decode(self, generated):
+        """generate() already gives samples: there is nothing left to decode."""
+        return generated
+
     def encode(self, clip):
         """A reference clip's codes, to pass to generate() as often as the voice speaks."""
         self.load()

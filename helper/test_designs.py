@@ -139,8 +139,9 @@ class DesignsTest(unittest.TestCase):
         d = designs.Designs.load(designs.DEFAULT_PATH, groups=set(casting.POOLS))
         self.assertEqual(set(d.pools), set(casting.POOLS))
         self.assertTrue(d.calibration.endswith("look behind you."))
-        # the listening spike's voices keep the seeds their clips were drawn with
-        self.assertEqual(d.voices["tenzen"]["seed"], 1862)
+        # a voice's seed is whatever its accepted take was drawn with: the review's Regenerate changes it
+        self.assertIsInstance(d.voices["tenzen"]["seed"], int)
+        self.assertGreater(d.voices["tenzen"]["seed"], 0)
         # the wording is edited in the review window all the time; only the form is fixed
         first, second = d.compose("tenzen").splitlines()[:2]
         self.assertRegex(first, r"^Native \S.*\. Male, \S.*\. High quality\.$")

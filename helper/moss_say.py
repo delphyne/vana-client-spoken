@@ -18,6 +18,9 @@ codec on the CPU (MOSS_CODEC=cpu32, the one-off path), so the first line
 pays the load and the rest do not. The clip's codes are kept per file.
 The window starts this under .venv-moss once Qwen has let go of the card,
 and ends it before the next Qwen take: the two do not fit together.
+
+On Apple silicon it runs under .venv-mlx with the MLX engine instead
+(helper/moss_mlx.py), which makes the samples in one step.
 """
 
 import json
@@ -76,6 +79,15 @@ def serve(inp, out, sayer):
         out.flush()
 
 
+def make_engine(settings):
+    """MOSS for this machine: through MLX on Apple silicon when mlx-audio is there, else through torch."""
+    import importlib.util
+    if sh.apple_silicon() and importlib.util.find_spec("mlx_audio") is not None:
+        import moss_mlx
+        return moss_mlx.Engine(settings)
+    return moss.Engine(settings, "cuda")
+
+
 def main(argv=None):
     settings = moss.Settings.from_env()
     if settings.codec != "cpu32":
@@ -83,7 +95,7 @@ def main(argv=None):
     # replies alone go up the pipe; the engine's and the libraries' chatter goes to stderr
     replies = os.fdopen(os.dup(sys.stdout.fileno()), "w", encoding="utf-8")
     sys.stdout = sys.stderr
-    sayer = Sayer(moss.Engine(settings, "cuda"))
+    sayer = Sayer(make_engine(settings))
     sayer.engine.load_model()
     replies.write(json.dumps({"ready": True, "device": sayer.engine.device}) + "\n")
     replies.flush()

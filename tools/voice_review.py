@@ -75,7 +75,9 @@ import spoken_helper as sh  # noqa: E402
 
 NARRATION = "(narration)"
 PLAYER_WORD = "adventurer"   # what a pack says for <player> (tools/build_pack.py)
-MOSS_PYTHON = REPO / ".venv-moss" / "bin" / "python"
+# MOSS for hearing a line: torch under .venv-moss (NVIDIA) when it is there, else MLX under .venv-mlx (Apple silicon)
+MOSS_PYTHON = next((p for p in (REPO / ".venv-moss" / "bin" / "python", REPO / ".venv-mlx" / "bin" / "python")
+                    if p.exists()), REPO / ".venv-moss" / "bin" / "python")
 MOSS_HF = REPO / "helper" / "voices" / "moss" / "hf"
 # a row's kind: a race, a pool voice, a speaker with a voice of their own, a speaker on a pool voice
 KINDS = ("all", "race", "pool voice", "own voice", "on a pool voice")
@@ -120,7 +122,8 @@ class MossWorker:
 
     def __init__(self, python=MOSS_PYTHON, hf_home=MOSS_HF, script=REPO / "helper" / "moss_say.py"):
         if not Path(python).exists():
-            raise RuntimeError(f"{python} is missing: run make venv-moss to hear lines through MOSS")
+            raise RuntimeError(f"{python} is missing: run make venv-moss (NVIDIA) or make venv-mlx (Apple silicon) "
+                               "to hear lines through MOSS")
         env = {k: v for k, v in os.environ.items() if k != "MOSS_CODEC"}   # one-off lines decode on the CPU
         env.update(HF_HOME=str(hf_home), PYTORCH_ALLOC_CONF="expandable_segments:True")
         self.proc = subprocess.Popen([str(python), "-I", str(script)], stdin=subprocess.PIPE,
@@ -496,7 +499,8 @@ class Session:
                 self._engine = self.engine_factory()
             except ImportError as e:
                 raise RuntimeError(f"auditions need Qwen3, which this Python does not have ({e}): run the window "
-                                   "under .venv-qwen (make venv-qwen). Editing and Show prompt work without it") from e
+                                   "under .venv-qwen (make venv-qwen) or, on Apple silicon, .venv-mlx (make "
+                                   "venv-mlx). Editing and Show prompt work without it") from e
         return self._engine
 
     def free_engine(self):
@@ -735,7 +739,7 @@ def main(argv=None):
     if not voice_review_gui.available():
         sys.exit("the voice review needs a display and Tk (run it under .venv-qwen)")
     session = Session(args.designs, args.refs, quality=args.quality,
-                      engine_factory=lambda: dv.Qwen("cpu" if args.cpu else "cuda:0"))
+                      engine_factory=lambda: dv.make_engine(cpu=args.cpu))
     voice_review_gui.run(session)
     return 0
 
