@@ -14,3 +14,4 @@ audio/
 build/
 .luarc.json
 stubs/
+masters/

@@ -1,0 +1,161 @@
+"""elevenlabs_render.py without a network: that a line's request is the one already paid for, which context a
+line shared by scenes takes, the voice lock, what stops a run, and the pack builder's side."""
+
+import struct
+import sys
+import tempfile
+import unittest
+import wave
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "helper"))
+import elevenlabs as el  # noqa: E402
+import elevenlabs_compare as ec  # noqa: E402
+import elevenlabs_masters as em  # noqa: E402
+import elevenlabs_render as er  # noqa: E402
+
+LINES = [
+    {"speaker": "Balamor", "text": "Oho! Look who we have here!"},
+    {"speaker": "Balamor", "text": "Hm? Her?"},
+    {"speaker": "Iroha", "text": "M-master... <Gurgle>..."},
+    {"speaker": "", "text": "The wind howls."},
+]
+VOICES = {"Balamor": "vb", "Iroha": "vi", "narrator-0": "vn"}
+
+
+def item(n, role="line"):
+    return {"role": role, "line": n if role == "line" else None, "of": n, "speaker": LINES[n]["speaker"],
+            "text": LINES[n]["text"]}
+
+
+ANSWER = {"role": "response", "line": None, "of": None, "speaker": "", "text": "What happened?"}
+SCENE = [[item(0), item(1)], [item(1, "rewind"), ANSWER, item(2)], [item(3)]]
+PCM = struct.pack("<h", 7) * 4800
+
+
+class FakeClient:
+    def __init__(self, fail_at=None):
+        self.calls, self.fail_at = [], fail_at
+
+    def speech(self, **body):
+        if self.fail_at == len(self.calls):
+            raise el.ApiError(401, "quota_exceeded")
+        self.calls.append(body)
+        return {"request-id": f"r{len(self.calls)}", "character-cost": "4"}, PCM
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.masters = em.Masters(self.dir / "masters", now=lambda: 9)
+
+
+class RequestTest(Base):
+    def test_a_lines_request_is_the_comparisons_context_request(self):
+        compared = ec.plan(LINES, VOICES, scripts=SCENE)["context"]
+        ours = er.requests_for(LINES, SCENE, VOICES)
+        self.assertEqual([em.digest("speech", r["body"]) for r in ours],
+                         [em.digest("speech", r["body"]) for r in compared], "so what that paid for is found")
+        self.assertEqual(ours[2]["body"], {
+            "voice_id": "vi", "text": "M-master... [gurgles]...", "model": "eleven_v4", "output_format": "pcm_48000",
+            "seed": er.seed_of("Iroha", "M-master... <Gurgle>..."),
+            "previous_text": "Hm? Her? What happened?", "next_text": ""})
+        self.assertEqual(ours[3]["body"]["voice_id"], "vn", "a line nobody says is the narrator's")
+
+    def test_what_makes_a_request_new(self):
+        base = em.digest("speech", er.requests_for(LINES, SCENE, VOICES)[1]["body"])
+        for change in ({"model": "eleven_v4_turbo"}, {"context_chars": 10}, {"player_word": "friend"}):
+            other = er.requests_for(LINES, SCENE, VOICES, **change)
+            same = em.digest("speech", other[1]["body"]) == base
+            self.assertEqual(same, change == {"player_word": "friend"}, change)   # no line here names the player
+        self.assertNotEqual(em.digest("speech", er.requests_for(LINES, SCENE, dict(VOICES, Balamor="new"))[1]["body"]), base)
+
+    def test_a_line_in_two_scenes_takes_the_context_already_paid_for(self):
+        first, second = [[item(1), item(3)]], [[item(0), item(1)]]
+        self.assertEqual(er.requests_for(LINES, first + second, VOICES)[1]["body"]["next_text"], "The wind howls.",
+                         "nothing kept: its first scene's")
+        paid = er.requests_for(LINES, second, VOICES)[1]
+        self.masters.store("speech", paid["body"], PCM)
+        chosen = er.requests_for(LINES, first + second, VOICES, self.masters)[1]
+        self.assertEqual(chosen["body"], paid["body"], "the scene it was rendered in, though another now comes first")
+
+    def test_a_line_no_script_holds_is_said_alone(self):
+        requests = er.requests_for(LINES, [[item(0)]], VOICES)
+        self.assertEqual((requests[2]["lines"], requests[2]["body"]["previous_text"]), ([2], ""))
+
+
+class LockTest(Base):
+    def test_a_new_voice_is_added_and_a_changed_one_is_not_taken_unasked(self):
+        locked = {"Balamor": "vb", "Iroha": "vi", "Tenzen": "vt"}
+        account = {"Balamor": "vb2", "Iroha": "vi", "Arciela": "va"}
+        voices, added, changed, gone = er.relock(locked, account)
+        self.assertEqual((added, changed, gone), (["Arciela"], ["Balamor"], ["Tenzen"]))
+        self.assertEqual(voices, {"Balamor": "vb", "Iroha": "vi", "Tenzen": "vt", "Arciela": "va"})
+        self.assertEqual(er.relock(locked, account, True)[0]["Balamor"], "vb2")
+
+    def test_the_lock_is_a_file(self):
+        path = self.dir / "lock.json"
+        self.assertEqual(er.load_lock(path), {})
+        er.write_lock({"Iroha": "vi", "Balamor": "vb"}, path)
+        self.assertEqual(er.load_lock(path), {"Balamor": "vb", "Iroha": "vi"})
+        self.assertIn('"collection": "ffxi"', path.read_text())
+
+
+class SliceTest(Base):
+    def test_coverage_counts_what_is_kept_and_what_is_left(self):
+        requests = er.requests_for(LINES, SCENE, VOICES)
+        self.masters.store("speech", requests[0]["body"], PCM)
+        table, todo = er.coverage(requests, self.masters)
+        self.assertEqual(table["Balamor"], {"lines": 2, "kept": 1, "characters": 8, "voice_id": "vb"})
+        self.assertEqual([r["lines"] for r in todo], [[1], [2], [3]])
+        self.assertEqual(er.coverage(requests, self.masters, ["Iroha"])[1], [requests[2]])
+        out = []
+        self.assertEqual(er.report(table, out.append), 8 + 24 + 15)
+        self.assertEqual(out[-1], "4 lines: 1 kept, 3 to send, 47 characters")
+
+    def test_what_stops_a_run_before_it_spends(self):
+        table, _ = er.coverage(er.requests_for(LINES, SCENE, {"Balamor": "vb"}), self.masters)
+        self.assertEqual(er.stops(table, 100, budget=50, allowance=20), [
+            "no voice in the ffxi collection named Iroha", "no voice in the ffxi collection named narrator-0",
+            "100 characters is over the budget of 50", "100 characters is over the 20 the account has left this month"])
+        ready, _ = er.coverage(er.requests_for(LINES, SCENE, VOICES), self.masters)
+        self.assertEqual(er.stops(ready, 100, budget=100, allowance=100), [])
+
+    def test_each_reply_is_kept_as_it_arrives(self):
+        requests = er.requests_for(LINES, SCENE, VOICES)
+        sent, error = er.send(FakeClient(fail_at=2), requests, self.masters, log=lambda _: None)
+        self.assertEqual((sent, str(error)), (2, "ElevenLabs answered 401: quota_exceeded"))
+        table, todo = er.coverage(requests, self.masters)
+        self.assertEqual((sum(r["kept"] for r in table.values()), len(todo)), (2, 2), "the two paid for are not lost")
+        client = FakeClient()
+        self.assertEqual(er.send(client, todo, self.masters, log=lambda _: None), (2, None))
+        self.assertEqual(er.coverage(requests, self.masters)[1], [])
+
+
+class KeptTest(Base):
+    def test_the_pack_builder_is_given_audio_from_what_is_kept(self):
+        kept = er.Kept(LINES, SCENE, self.masters, self.dir / "cache", VOICES)
+        self.assertEqual(len(kept.missing()), 4)
+        er.send(FakeClient(), kept.requests, self.masters, log=lambda _: None)
+        self.assertEqual(kept.missing(), [])
+        self.assertEqual(kept.spoken_for(LINES[2]), "M-master... [gurgles]...")
+        row = {"speaker": "Iroha", "text": LINES[2]["text"]}
+        wav = kept.wav_for(row)
+        self.assertEqual(wav.parent, self.dir / "cache" / "elevenlabs")
+        wav.parent.mkdir(parents=True)
+        kept.synthesise("unused", "Iroha", wav)
+        with wave.open(str(wav)) as w:
+            self.assertEqual((w.getframerate(), w.getnframes(), w.readframes(1)), (48000, 4800, struct.pack("<h", 7)))
+        self.assertEqual(kept.engine_record()["voices"], {"Balamor": "vb", "Iroha": "vi", "narrator-0": "vn"})
+        self.assertEqual(kept.voice_for(""), "narrator-0")
+
+    def test_a_voice_not_locked_is_missing_whatever_is_kept(self):
+        self.assertEqual(len(er.Kept(LINES, SCENE, self.masters, self.dir, {"Balamor": "vb"}).missing()), 4)
+
+
+if __name__ == "__main__":
+    unittest.main()

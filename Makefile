@@ -59,6 +59,20 @@
 #                    set the stored description of each voice in the ffxi collection to the prompt
 #                    voice_designs.yaml composes; without WRITE it only lists what differs. Changes what
 #                    is written about a voice, never how it sounds; needs a key with voices_write
+#   make render [RENDER_SCENE=261:34 | MISSIONS=rov | SOURCE=quests/jeuno] [SPEAKER=Name] [BUDGET=N] [GO=1] [RELOCK=1]
+#                    ElevenLabs for a pack's lines, each asked for with the script around it: reports per
+#                    voice what is already kept in masters/elevenlabs/ and what the rest would cost, and
+#                    with GO=1 sends for the rest (billed). Stops before sending on a speaker with no voice
+#                    in the ffxi collection, or over BUDGET or the month's allowance (characters). Voice ids
+#                    are locked in helper/elevenlabs_voices.json; RELOCK=1 takes a re-made voice's new id.
+#                    Then make pack BACKEND=elevenlabs assembles from what is kept and never sends
+#   make elevenlabs-compare [SCENE=261:34] [GO=1] [MODEL=eleven_v4] [DIALOGUE_MODEL=] [CONTEXT=any|same] [WAY=] [LIMIT=N]
+#                    one scene through ElevenLabs three ways, to hear whether the script around a line
+#                    improves its reading: each line alone, each line with the lines around it as context,
+#                    and the scene as a dialogue cut back into lines (tools/elevenlabs_compare.py). Without
+#                    GO it prints the plan and its characters and sends nothing; GO=1 is billed, and writes
+#                    audio/compare/<zone>-<event>/index.html to listen from. Replies are kept, so a second
+#                    run sends only what changed. Needs Iroha's and Balamor's voices in the ffxi collection
 #   make voice-prompts [ONLY=Name] [QUALITY=high]
 #                    print each own voice's prompt from helper/voice_designs.yaml in the form ElevenLabs
 #                    asks for, to paste into its voice design. QUALITY is the level the prompt asks for
@@ -153,7 +167,7 @@ LSB ?= $(HOME)/scm/github/LandSandBoat/server
 SYS_PY := $(shell python3 -c 'import yaml' 2>/dev/null && echo python3 || echo "$(PY)")
 
 .DEFAULT_GOAL := help
-.PHONY: help install uninstall enable check check-python test test-python stubs helper say venv venv-mlx venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
+.PHONY: help install uninstall enable check check-python test test-python stubs helper say venv venv-mlx venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe elevenlabs-compare render voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
 
 help:
 	@echo "make install     check and test the mod, then link it into $(MODS_DIR) as '$(MOD_NAME)'"
@@ -266,7 +280,7 @@ PACK ?= rhapsodies
 MISSIONS ?= rov
 GH_REPO ?= delphyne/vana-client-spoken
 # the generator a release is of: the engine's family, as the builder names the pack's folder
-GENERATOR ?= $(if $(filter moss moss-mlx,$(BACKEND)),moss,kokoro)
+GENERATOR ?= $(if $(filter moss moss-mlx,$(BACKEND)),moss,$(if $(filter elevenlabs,$(BACKEND)),elevenlabs,kokoro))
 RELEASE = $(PACK)-$(GENERATOR)-$(VERSION)
 pack:
 	@if [ -z "$(VERSION)" ]; then echo 'usage: make pack VERSION=0.1 [PACK=rhapsodies] [MISSIONS=rov] [LIMIT=N] [DRY=1] [FORCE=1]' >&2; exit 1; fi; \
@@ -328,6 +342,18 @@ elevenlabs-check:
 
 elevenlabs-describe:
 	@$(PY) -I helper/elevenlabs.py describe --quality "$(QUALITY)" $(if $(ONLY),--only "$(ONLY)") $(if $(WRITE),--write)
+
+# ElevenLabs for packs (tools/elevenlabs_render.py). Without GO it reports and sends nothing.
+render:
+	@$(PY) -I tools/elevenlabs_render.py $(if $(RENDER_SCENE),--scene $(RENDER_SCENE),$(if $(SOURCE),$(foreach s,$(SOURCE),--source $(s)),--missions $(MISSIONS))) \
+		--lsb "$(LSB)" $(if $(SPEAKER),--speaker "$(SPEAKER)") $(if $(BUDGET),--budget $(BUDGET)) $(if $(GO),--go) $(if $(RELOCK),--relock) \
+		$(if $(MODEL),--model $(MODEL))
+
+SCENE ?= 261:34
+elevenlabs-compare:
+	@$(PY) -I tools/elevenlabs_compare.py $(SCENE) $(if $(GO),--go) $(if $(MODEL),--model $(MODEL)) \
+		$(if $(DIALOGUE_MODEL),--dialogue-model $(DIALOGUE_MODEL)) $(if $(CONTEXT),--context $(CONTEXT)) \
+		$(if $(WAY),--way $(WAY)) $(if $(LIMIT),--limit $(LIMIT))
 
 # The prompts ElevenLabs' voice design is given by hand (docs/ElevenLabs-Handoff.md).
 voice-prompts:

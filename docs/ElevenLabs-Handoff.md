@@ -251,9 +251,55 @@ listening pass of about thirty lines.
 are independent and cached singly. `seed` is best effort; output is not
 guaranteed to repeat.
 
-**Masters.** The returned audio is the master and is kept in its own
-gitignored folder, apart from the disposable `helper/cache/`, because
-losing it costs money. It needs backing up. The existing encoder makes the
+**Context (decided 2026-12-02).** This replaces "No request stitching"
+above and the cache key below. A line is sent with `previous_text` and
+`next_text`, the script around it, which the model reads and does not
+speak. Heard beside each line alone and beside the dialogue endpoint
+(`make elevenlabs-compare`, Ceizak 261:34, all on `eleven_v4`): context
+was chosen; the dialogue endpoint was not different enough to be worth its
+cost and its cutting. Measured in that run: context text is not billed
+(2,093 credits with and without it); v4 charged about half a credit a
+character; the dialogue way cost 18% more because the lines said again and
+the player's answers are spoken; and the same request sent twice returned
+different audio of the same length, so `seed` does not make a take
+repeatable.
+
+The script is not the scene read straight through, since nobody hears every
+branch. `tools/scene_script.py` splits a scene where its bytecode forks: the
+script stops at the fork; each way on starts with the line before the fork
+and, after a menu, the player's answer, then runs to where the ways rejoin;
+a new script starts there. A line with several wordings is a fork of one
+line each. Context is the plain text of a line's neighbours in its script,
+500 characters each side.
+
+**Built (2026-12-02):** `tools/elevenlabs_render.py` (`make render`, the
+slice report and send, with the `BUDGET`, allowance and missing-voice stops
+and per-voice coverage), `tools/elevenlabs_masters.py` (the masters), the
+voice lock `helper/elevenlabs_voices.json`, and `make pack
+BACKEND=elevenlabs`, which assembles from the masters and sends nothing.
+`audio/test-scene/elevenlabs` was assembled that way from the comparison's
+replies. Not built: a worker pool (requests go one at a time), re-takes,
+the full tag table, pool voices (a speaker is its own voice by name or the
+run stops).
+
+**What decides a request, and so whether a line is paid for again:** the
+locked voice id, the model, the output format, the seed (from speaker and
+text), the text sent (player word, tag table, lexicon), and the context
+(the neighbours' plain text and `CONTEXT_CHARS`). Editing a line's lexicon
+entry or tag re-renders that line only, since context is plain text. Changes
+that re-render more: the model or `CONTEXT_CHARS` (everything), a voice
+made again and relocked (that voice's lines), a decoder change that alters
+a scene's lines or forks (the lines whose neighbours changed). A line heard
+in several scenes takes the context of the first whose reply is kept, else
+its first scene's, so adding scenes to a pack re-renders nothing.
+
+**Masters.** The returned audio is the master and is kept in
+`masters/elevenlabs/` (git-ignored): `requests/<digest>.pcm` by a digest of
+the request, `index.jsonl` saying what each answers, `ledger.jsonl` for what
+each cost, and `other-takes/` for a second reply to a request already
+answered. Apart from the disposable `helper/cache/`, because losing it
+costs money. **It exists only on the machine that rendered it and needs
+backing up** (2026-12-02: the Mac, 129 replies, 6,846 credits). The existing encoder makes the
 pack's Opus from it.
 
 **Cache key.** Voice id, model, settings, seed, the tag table's effect, and

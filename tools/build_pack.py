@@ -185,7 +185,7 @@ class Builder:
 
     def __init__(self, out_root, pack, version, synth, encode, lexicon, voice_for, cache_dir,
                  player_word=PLAYER_WORD, phonemes=True, game_text=None, log=print, bitrate=BITRATE, engine=None,
-                 source=None, two_pass=None, generator="kokoro"):
+                 source=None, two_pass=None, generator="kokoro", spoken_for=None, wav_for=None):
         self.root = Path(out_root)
         self.pack, self.version, self.generator = pack, version, generator
         self.synth, self.encode, self.lexicon, self.voice_for = synth, encode, lexicon, voice_for
@@ -200,6 +200,9 @@ class Builder:
         # backend): every missing line goes through generate_codes first,
         # then decode_codes, before the usual loop finds the WAVs cached
         self.two_pass = two_pass
+        # an engine whose audio for a line depends on more than its text and voice (ElevenLabs: the script
+        # around it) says itself what it was given and where its WAV is
+        self.spoken_for, self.wav_for = spoken_for, wav_for
 
     def spoken(self, text):
         """What the engine is given: the player's slot filled, the stage
@@ -213,7 +216,8 @@ class Builder:
         for line in lines:
             speaker, text = line["speaker"], line["text"]
             row = {"speaker": speaker, "text": text, "file": file_name(speaker, text, taken),
-                   "voice": self.voice_for(line.get("as") or speaker), "spoken": self.spoken(text),
+                   "voice": self.voice_for(line.get("as") or speaker),
+                   "spoken": self.spoken_for(line) if self.spoken_for else self.spoken(text),
                    "sources": [dict(s, game_text=self.game_text(s)) if self.game_text else dict(s)
                                for s in line["sources"]]}
             if line.get("as"):
@@ -222,6 +226,8 @@ class Builder:
         return rows
 
     def wav_path(self, row):
+        if self.wav_for:
+            return self.wav_for(row)
         return self.cache / f"{sh.cache_key(row['speaker'], row['spoken'], row['voice'])}.wav"
 
     def passes(self, rows):
@@ -502,7 +508,9 @@ def main(argv=None):
     ap.add_argument("--out", default=str(here / "audio"), help="where <pack>/ goes")
     ap.add_argument("--client", default=str(xidat.CLIENT_DEFAULT))
     ap.add_argument("--lsb", default=str(xievent.LSB_DEFAULT))
-    ap.add_argument("--backend", default="auto", choices=["auto", *sh.BACKENDS])
+    ap.add_argument("--backend", default="auto", choices=["auto", *sh.BACKENDS, "elevenlabs"],
+                    help="elevenlabs assembles from the replies already kept (make render) and sends nothing")
+    ap.add_argument("--masters", default=None, help="elevenlabs: where the kept replies are")
     ap.add_argument("--voices", default=str(here / "helper/voices"))
     ap.add_argument("--voice-map", default=str(here / "helper/voices.json"))
     ap.add_argument("--lexicon", default=str(here / "helper/lexicon.yaml"))
@@ -546,17 +554,38 @@ def main(argv=None):
     for warning in cast_as_warnings(cast_as, args.voice_map, args.census):
         print(f"warning: {warning}", file=sys.stderr)
 
-    backend_cls = sh.pick_backend(args.backend, args.voices)
-    backend = backend_cls(args.voices, sh.load_voice_map(args.voice_map, backend_cls.name),
-                          fallback=sh.census_fallback(args.census, backend_cls.name))
-    lexicon = sh.Lexicon.load(args.lexicon, backend=backend_cls.name)
-    lexicon.path = args.lexicon
+    kept = None
+    if args.backend == "elevenlabs":
+        import elevenlabs_masters
+        import elevenlabs_render
+        lexicon = sh.Lexicon.load(args.lexicon, backend="elevenlabs")
+        lexicon.path = args.lexicon
+        if blocked and not args.dry_run:
+            sys.exit("\n".join(blocked_report(blocked)))
+        kept = backend = elevenlabs_render.Kept(
+            lines, elevenlabs_render.pack_scripts(client, rows, lines),
+            elevenlabs_masters.Masters(args.masters or elevenlabs_masters.ROOT), args.cache,
+            elevenlabs_render.load_lock(), lexicon=lexicon, player_word=args.player_word)
+        backend_cls = type(backend)
+        lacking = kept.missing()[:args.limit or None] if args.limit else kept.missing()
+        if lacking and not args.dry_run:
+            sys.exit(f"{len(lacking)} of this pack's lines have no audio kept (the first: "
+                     f"{lacking[0]['items'][0]['voice']}, {lacking[0]['items'][0]['text'][:60]!r}); "
+                     "make render sends for them. Nothing was built: a pack is whole or not at all.")
+    else:
+        backend_cls = sh.pick_backend(args.backend, args.voices)
+        backend = backend_cls(args.voices, sh.load_voice_map(args.voice_map, backend_cls.name),
+                              fallback=sh.census_fallback(args.census, backend_cls.name))
+        lexicon = sh.Lexicon.load(args.lexicon, backend=backend_cls.name)
+        lexicon.path = args.lexicon
     two_pass = backend if getattr(backend, "two_pass", False) else None
     builder = Builder(args.out, args.pack, args.version, backend.synthesise, Encoder(args.bitrate), lexicon,
-                      backend.voice_for, args.cache, player_word=args.player_word, phonemes=backend.phonemes,
+                      backend.voice_for, args.cache, player_word=args.player_word,
+                      phonemes=getattr(backend, "phonemes", True),
                       game_text=game_text_hasher(client), bitrate=args.bitrate,
                       engine=(lambda: engine_info(backend)) if hasattr(backend, "engine_record") else engine_info(backend),
-                      two_pass=two_pass, generator=sh.family(backend_cls.name))
+                      two_pass=two_pass, generator=sh.family(backend_cls.name),
+                      spoken_for=kept.spoken_for if kept else None, wav_for=kept.wav_for if kept else None)
     if args.dry_run:
         plan = builder.plan(lines[:args.limit] if args.limit else lines)
         summarise(plan, skipped)
