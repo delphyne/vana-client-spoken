@@ -616,7 +616,9 @@ def rov_rows(lsb, missions="rov"):
         raise FileNotFoundError(f"{folder} is not a LandSandBoat mission folder")
     for lua in sorted(folder.glob("*.lua")):
         rows.extend(rov_events.events_in(lua, ids))
-    return sorted({(r["zone_id"], r["event"]) for r in rows if r["zone_id"] is not None})
+    import extra_scenes   # what LandSandBoat has not scripted, kept by hand
+    return sorted({(r["zone_id"], r["event"]) for r in rows if r["zone_id"] is not None}
+                  | set(extra_scenes.scenes(f"missions/{missions}")))
 
 
 def renamed_lines(blocks, cs, names, strs, zone=None, undecoded=None):

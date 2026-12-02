@@ -49,6 +49,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "helper"))
+import extra_scenes  # noqa: E402
 import rov_events  # noqa: E402
 import xidat  # noqa: E402
 import xievent  # noqa: E402
@@ -136,6 +137,7 @@ def targets(client, lsb, source, companions_path=COMPANIONS):
     found = set()
     for lua in scripts:
         found.update((r["zone_id"], r["event"]) for r in rov_events.events_in(lua, ids) if r["zone_id"] is not None)
+    found.update(extra_scenes.scenes(source))   # what LandSandBoat has not scripted, kept by hand
     return sorted(found), len(scripts)
 
 
