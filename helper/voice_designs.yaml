@@ -1384,13 +1384,14 @@ cast:
   Balamor:
     gender: male
     age: forties
-    race: hume
+    race: demon
     accent: English
     persona: a theatrical trickster
     emotion: gleeful and mocking
     description: >-
-      A masked fiend who treats every scene as his stage. Flamboyant and
-      sing-song, delighted by his own jokes, with menace under the showmanship.
+      A masked skeletal fiend who treats every scene as his stage. Flamboyant
+      and sing-song, delighted by his own jokes, with menace under the
+      showmanship.
 
 pools:
   hume_m_child:
