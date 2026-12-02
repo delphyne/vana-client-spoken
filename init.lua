@@ -11,7 +11,8 @@
 --     event, speaker, speaker_id, text, waiting, kind }; kind is "event", "npc" or "system"; how is "confirm",
 --     "cancel", "timed", "replaced" or "event_end".
 --   branch mod-audio-handles: audio.play(path, volume) -> handle; audio.stop(handle); audio.playing(handle);
---     audio.volume(handle, level); Ogg Opus files; several handles at once.
+--     audio.volume(handle, level); Ogg Opus files; several handles at once; event "sound_end" (handle, how):
+--     how is "finished", "stopped", "taken" or "failed".
 local text = require("lib.text")
 local packs = require("lib.packs")
 local Voice = require("lib.voice")
@@ -117,7 +118,7 @@ local function speak(info)
     return true
   end
   local entry = packs.lookup(index, line.speaker, line.text)
-  local ok, err = voice:open(info.serial, entry and entry.path, level(), line.waiting)
+  local ok, err = voice:open(info.serial, entry and entry.path, level(), line.waiting, line.speaker)
   if not entry then
     last.miss = "unknown"
     log_miss("unknown", nil, line)
@@ -130,6 +131,11 @@ local function speak(info)
   last.path = entry.path
   note("playing " .. entry.path)
   return true
+end
+
+-- A line that waited for its speaker's turn and then could not start.
+voice.on_error = function(path, why)
+  note(("could not play %s: %s"):format(path, why))
 end
 
 local function wanted(info)
@@ -192,11 +198,17 @@ local function advance_due()
   return voice:due() ~= nil
 end
 
+-- A sound is over: a line of ours that ran out (or that the game took the voice of) makes way for its speaker's
+-- next line. Every mod's sounds come here; Voice knows its own.
+events.on("sound_end", function(handle, how)
+  local ours = voice:ended(handle, how)
+  if ours and how == "taken" then note("the game took a line's voice for another sound") end
+end)
+
+-- Only auto-advance looks every frame, and it asks the client nothing: a menu may be up when the last line ends,
+-- and helper mode waits on the helper's status file.
 events.on("frame", function()
-  if not settings.get("auto_advance") then
-    voice:busy()   -- still forget the lines that have finished
-    return
-  end
+  if not settings.get("auto_advance") then return end
   local e = game.event()
   if e and e.menu then return end
   if advance_due() then
@@ -209,8 +221,7 @@ end)
 -- commands
 
 -- A mod cannot change its own settings (the client has no call for it, and `/lua set` is the player's alone), so
--- the switches are on the mod's settings page, or typed: /lua set spoken <key> <value>.
-local SETTINGS = { "enabled", "narration", "auto_advance", "volume", "log", "mode" }
+-- there are no commands for them: the switches are on the mod's settings page.
 
 local function usage()
   say("Spoken (work in progress)")
@@ -223,10 +234,6 @@ local function command(sub, ...)
 
   if sub == "help" then
     usage()
-
-  elseif sub == "settings" then
-    for _, key in ipairs(SETTINGS) do say(("%s = %s"):format(key, tostring(settings.get(key)))) end
-    say("change one on the mod's settings page, or: /lua set spoken <key> <value>")
 
   elseif sub == "stop" then
     stop_all("command")
@@ -251,7 +258,7 @@ local function command(sub, ...)
           status.message and (" (" .. tostring(status.message) .. ")") or ""))
       end
     else
-      say(("%d line(s) sounding"):format(voice:count()))
+      say(("%d line(s) sounding, %d waiting their turn"):format(voice:count(), voice:queued()))
     end
     if last then
       say(("last: %s: %s"):format(last.speaker, last.text))

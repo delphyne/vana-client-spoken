@@ -17,13 +17,14 @@ under `audio/`, and plays the file. A line no pack has is silent. Nothing is gen
 the voices are produced ahead of time from the game's own text and shipped as packs, one per storyline.
 
 - A line is cut only when you move past it or the scene ends. A line that arrives by itself does not cut the one
-  before it: where two people talk over one another, you hear both.
+  before it: where two people talk over one another, you hear both. Nobody talks over themself, though: a
+  speaker's next line waits until their own line has ended.
 - Narration (lines with no speaker) is spoken too; there is a setting to switch it off.
 - Auto-advance (off by default) confirms a waiting line once everything sounding has finished.
 - `Log Missed Lines` writes each line no pack has to `misses.jsonl` in the mod's data folder, with the zone, the
   event, the message id, and the nearest lines the packs do have.
 - Settings are on the mod's page in the client (or `/lua set spoken <key> <value>`): `enabled`, `narration`,
-  `auto_advance`, `volume`, `log`, `mode`. Commands: `//spoken stop | status | settings | packs | reload |
+  `auto_advance`, `volume`, `log`, `mode`. Commands: `//spoken stop | status | packs | reload |
   test <name> : <text> | debug`.
 
 Two parts:

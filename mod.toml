@@ -52,7 +52,6 @@ args = ""
 forms = [
   { args = "stop", help = "Stop every line now sounding." },
   { args = "status", help = "Mode, packs, and the lines now sounding." },
-  { args = "settings", help = "The settings and how to change them." },
   { args = "packs", help = "The installed audio packs." },
   { args = "reload", help = "Read the packs again after installing one." },
   { args = "test <name> : <text>", help = "Speak a line without an NPC." },

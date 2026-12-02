@@ -65,7 +65,11 @@ local function audio()
   function a.stop(h) a.live[h] = nil; a.stopped[#a.stopped + 1] = h end
   function a.playing(h) return a.live[h] == true end
   function a.volume(h, v) a.levels[h] = v end
-  function a.finish(h) a.live[h] = nil end
+  -- The sound runs out, and the client's sound_end reaches the Voice made over this stand-in.
+  function a.finish(h)
+    a.live[h] = nil
+    if a.voice then a.voice:ended(h, "finished") end
+  end
   return a
 end
 
@@ -133,6 +137,7 @@ return {
   ["a new line does not cut the one sounding"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     T.equal({ v:open(1, "one.opus", 0.5, false) }, { true })
     T.equal({ v:open(2, "two.opus", 0.5, true) }, { true })
     T.equal(a.stopped, {})
@@ -142,6 +147,7 @@ return {
   ["a confirm cuts that line only"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     v:open(1, "one.opus", 1, false)
     v:open(2, "two.opus", 1, true)
     v:close(2, "confirm")
@@ -151,6 +157,7 @@ return {
   ["a line that closes by itself, or gives way to the next, runs on"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     v:open(1, "one.opus", 1, false)
     v:close(1, "timed")
     v:open(2, "two.opus", 1, true)
@@ -162,6 +169,7 @@ return {
   ["a cancel cuts the line as a confirm does"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     v:open(1, "one.opus", 1, true)
     v:close(1, "cancel")
     T.equal(a.stopped, { 1 })
@@ -169,6 +177,7 @@ return {
   ["the event's end stops every line"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     v:open(1, "one.opus", 1, false)
     v:open(2, "two.opus", 1, true)
     v:close(2, "event_end")
@@ -180,6 +189,7 @@ return {
   ["a line with no audio makes no sound and is not advanced"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     T.equal({ v:open(1, nil, 1, true) }, { true })
     T.equal(a.played, {})
     T.equal(v:due(), nil)
@@ -188,12 +198,14 @@ return {
     local a = audio()
     a.fail = "not an Opus file"
     local v = Voice.new(a)
+    a.voice = v
     T.equal({ v:open(1, "bad.opus", 1, true) }, { false, "not an Opus file" })
     T.equal(v:due(), nil)
   end,
   ["an advance is due once, when every line has finished"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     v:open(1, "overlap.opus", 1, false)
     v:open(2, "waiting.opus", 1, true)
     T.equal(v:due(), nil)
@@ -206,6 +218,7 @@ return {
   ["no advance for a line that does not wait, or after it closed"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     v:open(1, "one.opus", 1, false)
     a.finish(1)
     T.equal(v:due(), nil)
@@ -213,9 +226,112 @@ return {
     v:close(2, "confirm")
     T.equal(v:due(), nil)
   end,
+  ["a speaker's next line waits for their own line to end"] = function()
+    local a = audio()
+    local v = Voice.new(a)
+    a.voice = v
+    v:open(1, "one.opus", 1, false, "Iroha")
+    T.equal({ v:open(2, "two.opus", 1, false, "Iroha") }, { true })
+    v:open(3, "three.opus", 1, false, "Iroha")
+    T.equal(a.played, { "one.opus" })
+    T.equal(v:queued(), 2)
+    T.equal(v:busy(), true)
+    T.equal(a.played, { "one.opus" })
+    a.finish(1)
+    T.equal(v:busy(), true)
+    T.equal(a.played, { "one.opus", "two.opus" })   -- one at a time, in order
+    a.finish(2)
+    v:busy()
+    T.equal(a.played, { "one.opus", "two.opus", "three.opus" })
+  end,
+  ["another speaker's line is layered over it"] = function()
+    local a = audio()
+    local v = Voice.new(a)
+    a.voice = v
+    v:open(1, "one.opus", 1, false, "Iroha")
+    v:open(2, "two.opus", 1, false, "Balamor")
+    v:open(3, "three.opus", 1, false, "Iroha")
+    T.equal(a.played, { "one.opus", "two.opus" })
+    a.finish(2)
+    v:busy()
+    T.equal(a.played, { "one.opus", "two.opus" })   -- Iroha still talks
+  end,
+  ["narration is one speaker"] = function()
+    local a = audio()
+    local v = Voice.new(a)
+    a.voice = v
+    v:open(1, "one.opus", 1, false, "")
+    v:open(2, "two.opus", 1, false, "")
+    T.equal(a.played, { "one.opus" })
+  end,
+  ["cutting a speaker's line starts their next at once"] = function()
+    local a = audio()
+    local v = Voice.new(a)
+    a.voice = v
+    v:open(1, "one.opus", 1, true, "Iroha")
+    v:close(1, "replaced")
+    v:open(2, "two.opus", 1, true, "Iroha")
+    T.equal(a.played, { "one.opus" })
+    v:close(1, "confirm")
+    T.equal(a.stopped, { 1 })
+    T.equal(a.played, { "one.opus", "two.opus" })
+  end,
+  ["a line dismissed before its turn is never heard; one that closed by itself keeps its turn"] = function()
+    local a = audio()
+    local v = Voice.new(a)
+    a.voice = v
+    v:open(1, "one.opus", 1, false, "Iroha")
+    v:open(2, "two.opus", 1, true, "Iroha")
+    v:open(3, "three.opus", 1, false, "Iroha")
+    v:close(3, "timed")
+    v:close(2, "confirm")
+    a.finish(1)
+    v:busy()
+    T.equal(a.played, { "one.opus", "three.opus" })
+    T.equal(a.stopped, {})
+  end,
+  ["no advance while the waiting line waits its turn"] = function()
+    local a = audio()
+    local v = Voice.new(a)
+    a.voice = v
+    v:open(1, "one.opus", 1, false, "Iroha")
+    v:open(2, "two.opus", 1, true, "Iroha")
+    T.equal(v:due(), nil)
+    a.finish(1)
+    T.equal(v:due(), nil)   -- its own line has only now started
+    a.finish(2)
+    T.equal(v:due(), 2)
+  end,
+  ["the event's end drops the lines that wait their turn"] = function()
+    local a = audio()
+    local v = Voice.new(a)
+    a.voice = v
+    v:open(1, "one.opus", 1, false, "Iroha")
+    v:open(2, "two.opus", 1, false, "Iroha")
+    v:stop_all()
+    a.finish(1)
+    T.equal(v:busy(), false)
+    T.equal(a.played, { "one.opus" })
+  end,
+  ["a line that cannot start at its turn is reported and does not hold the advance"] = function()
+    local a = audio()
+    local v = Voice.new(a)
+    a.voice = v
+    local said = {}
+    v.on_error = function(path, why) said[#said + 1] = path .. ": " .. why end
+    v:open(1, "one.opus", 1, false, "Iroha")
+    v:open(2, "bad.opus", 1, true, "Iroha")
+    a.fail = "not an Opus file"
+    a.finish(1)
+    T.equal(v:busy(), false)
+    T.equal(v:ended(99, "finished"), false)   -- another mod's sound
+    T.equal(said, { "bad.opus: not an Opus file" })
+    T.equal(v:due(), nil)
+  end,
   ["set_volume reaches every line sounding"] = function()
     local a = audio()
     local v = Voice.new(a)
+    a.voice = v
     v:open(1, "one.opus", 1, false)
     v:open(2, "two.opus", 1, false)
     v:set_volume(0.25)

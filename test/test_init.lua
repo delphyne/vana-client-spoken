@@ -90,7 +90,10 @@ local function client(overrides)
     return info
   end
   function c.frame() c.fire("frame", 0.016) end
-  function c.finish(h) c.live[h] = nil end
+  function c.finish(h)
+    c.live[h] = nil
+    c.fire("sound_end", h, "finished")
+  end
   -- the rows appended to a file, as the tables they were encoded from
   function c.written(path)
     local out = {}
@@ -212,7 +215,7 @@ return {
     c.frame()
     T.equal(c.advances, 1)
   end,
-  ["the commands: test, stop, packs, settings"] = function()
+  ["the commands: test, stop, packs"] = function()
     local c = client()
     c.command("test", "Balamor", ":", "Hm?", "Her?")
     T.equal(c.played, { "audio/test/Balamor/hm-her.opus" })
@@ -223,7 +226,6 @@ return {
     T.equal(c.lines[#c.lines], "Spoken: test 0.1 (4 lines)")
     c.command("test", "Nobody", ":", "Nothing.")
     T.equal(c.lines[#c.lines], "Spoken: missed (unknown) Nobody: Nothing.")
-    c.command("settings")
     c.command("status")
     c.command("reload")
     c.command("debug")
