@@ -56,6 +56,7 @@ being brought over; where one disagrees with this page, this page is newer.
 
 ```
 make install        # check, then link this folder into vana-client's mods folder as "spoken"
+make enable         # switch Spoken on in the client's config and grant it automation (PROFILE=cutscenes for the cutscene player)
 make check          # Lua syntax and globals, mod.toml's rules, the Lua and Python tests
 make venv           # Python 3.12 venv with kokoro-onnx and piper-tts (needs uv)
 make voices         # download the Kokoro model and three Piper voices (~500 MB)

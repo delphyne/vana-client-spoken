@@ -9,6 +9,11 @@
 #   make test        the mod's tests alone: test/run.lua under plain Lua (lib/, and init.lua against stand-ins)
 #   make test-python the pipeline's tests alone (helper/ and tools/, unittest)
 #   make stubs       LuaLS stubs of the client's API into stubs/ (and a .luarc.json), for an editor (needs vana-client)
+#   make enable [PROFILE=cutscenes] [OTHER=1] [GRANTS=1]
+#                    switch Spoken on in a client profile and grant it its permissions (tools/enable.py): the
+#                    player's own profile, or the cutscene player's. With a client running it stops, since the
+#                    client writes its config when it closes: OTHER=1 says that client uses another profile,
+#                    GRANTS=1 writes only the grants
 #
 # tools/check.py uses the standard library only (3.11 or newer, for tomllib).
 #
@@ -139,7 +144,7 @@ LSB ?= $(HOME)/scm/github/LandSandBoat/server
 SYS_PY := $(shell python3 -c 'import yaml' 2>/dev/null && echo python3 || echo "$(PY)")
 
 .DEFAULT_GOAL := help
-.PHONY: help install uninstall check check-python test test-python stubs helper say venv venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
+.PHONY: help install uninstall enable check check-python test test-python stubs helper say venv venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
 
 help:
 	@echo "make install     check and test the mod, then link it into $(MODS_DIR) as '$(MOD_NAME)'"
@@ -148,6 +153,7 @@ help:
 	@echo "make test        the mod's tests alone ($(LUA) test/run.lua)"
 	@echo "make test-python the pipeline's tests alone (helper/ and tools/)"
 	@echo "make stubs       LuaLS stubs of the client's API (vana-client: $(VANA_CLIENT))"
+	@echo "make enable      switch Spoken on in a client profile and grant its permissions (PROFILE=cutscenes for the cutscene player's)"
 	@echo "The pipeline's targets (venv, corpus, pack, helper, the reviews) are listed at the top of the Makefile."
 
 check-python:
@@ -196,6 +202,9 @@ uninstall:
 	else \
 	  echo "$(LINK) is not installed"; \
 	fi
+
+enable: check-python
+	@$(PYTHON) -I tools/enable.py $(if $(PROFILE),--profile $(PROFILE)) $(if $(OTHER),--other-profile) $(if $(GRANTS),--grants-only)
 
 stubs:
 	@[ -x "$(VANA_CLIENT)" ] || { echo "$(VANA_CLIENT) not found: build vana-client, or make stubs VANA_CLIENT_REPO=/path/to/vana-client" >&2; exit 1; }
