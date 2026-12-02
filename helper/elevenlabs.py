@@ -131,15 +131,16 @@ class Client:
         self.key, self.transport, self.base = key, transport, base.rstrip("/")
         self.sleep, self.rng, self.timeout = sleep, rng or random.Random(), timeout
 
-    def request(self, method, path, params=None, body=None, form=None):
+    def request(self, method, path, params=None, body=None, form=None, accept="application/json"):
         """One call; returns (headers, bytes). `body` goes as JSON, `form`
-        (name -> text) as multipart form fields. Rate limits and server
+        (name -> text) as multipart form fields; `accept` is what is asked
+        for back (audio comes as bytes, not JSON). Rate limits and server
         errors are retried RETRIES times, waiting 1, 2, 4... seconds (or
         what Retry-After says) plus up to a second of jitter."""
         url = self.base + path
         if params:
             url += "?" + urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
-        headers = {"xi-api-key": self.key, "Accept": "application/json", "User-Agent": USER_AGENT}
+        headers = {"xi-api-key": self.key, "Accept": accept, "User-Agent": USER_AGENT}
         data = None
         if body is not None:
             data = json.dumps(body).encode("utf-8")
@@ -200,6 +201,35 @@ class Client:
         what is written about the voice, never how it sounds."""
         return self.json("POST", f"/v1/voices/{urllib.parse.quote(voice_id, safe='')}/edit",
                          form={"name": name, "description": description})
+
+    # -- speech: these are billed, by the character of `text` ----------------
+
+    def speech(self, voice_id, text, model, output_format, seed=None, previous_text=None, next_text=None,
+               settings=None):
+        """One line in one voice; returns (headers, audio bytes in
+        `output_format`). `previous_text` and `next_text` are the script
+        around the line: read by the model for how to say it, never spoken
+        (ElevenLabs' docs say eleven_v3 does not take them)."""
+        body = {"text": text, "model_id": model}
+        for name, value in (("seed", seed), ("previous_text", previous_text), ("next_text", next_text),
+                            ("voice_settings", settings)):
+            if value not in (None, ""):
+                body[name] = value
+        return self.request("POST", f"/v1/text-to-speech/{urllib.parse.quote(voice_id, safe='')}",
+                            {"output_format": output_format}, body, accept="*/*")
+
+    def dialogue(self, inputs, model, output_format, seed=None, settings=None):
+        """Several turns, [{"text", "voice_id"}], as one piece of audio;
+        returns (headers, reply) where the reply has `audio_base64` and
+        `voice_segments`, which say where each turn starts and ends
+        (`dialogue_input_index`, `start_time_seconds`, `end_time_seconds`)."""
+        body = {"inputs": [{"text": i["text"], "voice_id": i["voice_id"]} for i in inputs], "model_id": model}
+        for name, value in (("seed", seed), ("settings", settings)):
+            if value is not None:
+                body[name] = value
+        headers, payload = self.request("POST", "/v1/text-to-dialogue/with-timestamps",
+                                        {"output_format": output_format}, body)
+        return headers, json.loads(payload.decode("utf-8"))
 
 
 def our_voices(voices, collections, title=COLLECTION):

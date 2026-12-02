@@ -50,6 +50,29 @@ def keyring(stdout="", returncode=0):
     return run, calls
 
 
+class SpeechTest(unittest.TestCase):
+    def test_a_line_is_asked_for_as_audio_with_its_context(self):
+        c, transport, _ = client({"/v1/text-to-speech/v1": [(200, b"\x01\x02", {"request-id": "r1"})]})
+        headers, audio = c.speech("v1", "Hm? Her?", "eleven_v4", "pcm_48000", seed=7, previous_text="Before.",
+                                  next_text="")
+        self.assertEqual((audio, headers), (b"\x01\x02", {"request-id": "r1"}))
+        method, url, sent, body = transport.calls[0]
+        self.assertEqual((method, url), ("POST", el.BASE + "/v1/text-to-speech/v1?output_format=pcm_48000"))
+        self.assertEqual(sent["Accept"], "*/*")
+        self.assertEqual(json.loads(body), {"text": "Hm? Her?", "model_id": "eleven_v4", "seed": 7,
+                                            "previous_text": "Before."}, "an empty context is not sent")
+
+    def test_a_dialogue_is_asked_for_with_its_timings(self):
+        reply = {"audio_base64": "AAAA", "voice_segments": [{"dialogue_input_index": 0}]}
+        c, transport, _ = client({"/v1/text-to-dialogue/with-timestamps": [(200, reply)]})
+        _, got = c.dialogue([{"text": "a", "voice_id": "v1", "line": 3}, {"text": "b", "voice_id": "v2"}],
+                            "eleven_v3", "pcm_48000", seed=0)
+        self.assertEqual(got, reply)
+        self.assertEqual(json.loads(transport.calls[0][3]), {
+            "inputs": [{"text": "a", "voice_id": "v1"}, {"text": "b", "voice_id": "v2"}],
+            "model_id": "eleven_v3", "seed": 0})
+
+
 class KeyTest(unittest.TestCase):
     def test_the_environment_wins_and_the_keyring_is_not_asked(self):
         run, calls = keyring("from-keyring\n")
