@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 3090,
-   "chars": 247742
+   "chars": 247744
   },
   "narration": {
    "lines": 47,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 3137,
-  "chars": 250553
+  "chars": 250555
  },
  "reasons": {
   "unattributed": {
@@ -155,7 +155,7 @@
   },
   "Baudin": {
    "lines": 43,
-   "chars": 2497
+   "chars": 2498
   },
   "Esha'ntarl": {
    "lines": 42,
@@ -167,7 +167,7 @@
   },
   "Omer": {
    "lines": 38,
-   "chars": 2461
+   "chars": 2462
   },
   "Osker": {
    "lines": 38,

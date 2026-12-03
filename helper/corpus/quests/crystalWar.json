@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 5955,
-   "chars": 479286
+   "chars": 479288
   },
   "narration": {
    "lines": 43,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 5998,
-  "chars": 481615
+  "chars": 481617
  },
  "reasons": {
   "system": {
@@ -90,7 +90,7 @@
   },
   "Volker": {
    "lines": 212,
-   "chars": 14040
+   "chars": 14041
   },
   "Altennia": {
    "lines": 169,
@@ -254,7 +254,7 @@
   },
   "Thierride": {
    "lines": 33,
-   "chars": 3371
+   "chars": 3372
   },
   "Yoran-Oran": {
    "lines": 32,

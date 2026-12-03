@@ -8,7 +8,7 @@
  "classes": {
   "dialogue": {
    "lines": 1006,
-   "chars": 84193
+   "chars": 84194
   },
   "narration": {
    "lines": 96,
@@ -41,7 +41,7 @@
  },
  "voiced": {
   "lines": 1102,
-  "chars": 93791
+  "chars": 93792
  },
  "reasons": {
   "unattributed": {
@@ -84,7 +84,7 @@
  "speakers": {
   "Green Thumb Moogle": {
    "lines": 507,
-   "chars": 49333
+   "chars": 49334
   },
   "Chacharoon": {
    "lines": 208,

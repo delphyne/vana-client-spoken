@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 2046,
-   "chars": 186945
+   "chars": 186948
   },
   "narration": {
    "lines": 14,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 2060,
-  "chars": 187976
+  "chars": 187979
  },
  "reasons": {
   "unattributed": {
@@ -233,15 +233,15 @@
   },
   "Heimji-Keimji": {
    "lines": 17,
-   "chars": 1567
+   "chars": 1568
   },
   "Kam'lanaut": {
    "lines": 17,
-   "chars": 1164
+   "chars": 1165
   },
   "Aldo": {
    "lines": 16,
-   "chars": 1580
+   "chars": 1581
   },
   "Dazbog": {
    "lines": 16,

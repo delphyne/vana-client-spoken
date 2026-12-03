@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 509,
-   "chars": 42393
+   "chars": 42394
   },
   "narration": {
    "lines": 50,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 559,
-  "chars": 47358
+  "chars": 47359
  },
  "reasons": {
   "system": {
@@ -127,7 +127,7 @@
   },
   "Koetsu": {
    "lines": 3,
-   "chars": 94
+   "chars": 95
   },
   "Paya-Sabya": {
    "lines": 2,

@@ -3,170 +3,182 @@
  "scripts": 48,
  "scenes": {
   "named": 127,
-  "with_lines": 61,
+  "with_lines": 121,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 3281,
-   "chars": 173767
+   "lines": 5171,
+   "chars": 291260
   },
   "narration": {
-   "lines": 16,
-   "chars": 704
+   "lines": 18,
+   "chars": 818
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 22,
-   "chars": 1302
+   "lines": 25,
+   "chars": 1466
   },
   "boilerplate": {
    "lines": 0,
    "chars": 0
   },
   "menu": {
-   "lines": 38,
-   "chars": 1920
+   "lines": 86,
+   "chars": 4240
   },
   "unvoiceable": {
-   "lines": 166,
-   "chars": 325
+   "lines": 309,
+   "chars": 456
   },
   "silent": {
-   "lines": 47,
-   "chars": 2303
+   "lines": 89,
+   "chars": 3755
   }
  },
  "voiced": {
-  "lines": 3297,
-  "chars": 174471
+  "lines": 5189,
+  "chars": 292078
  },
  "reasons": {
   "system": {
-   "told to the player about the player": 22
+   "told to the player about the player": 25
   },
   "menu": {
-   "menu": 38
+   "menu": 86
   },
   "unvoiceable": {
-   "empty text": 29,
-   "live-only: 7f80, item": 3,
-   "live-only: item": 45,
-   "live-only: item, number": 3,
-   "live-only: number": 12,
-   "punctuation only": 74
+   "empty text": 60,
+   "live-only: 7f80, item": 10,
+   "live-only: item": 101,
+   "live-only: item, number": 19,
+   "live-only: number": 13,
+   "punctuation only": 106
   },
   "silent": {
-   "silent speaker: ???": 47
+   "silent speaker: ???": 89
   }
  },
  "speakers": {
-  "Aphmau": {
-   "lines": 268,
-   "chars": 9657
+  "Naja Salaheem": {
+   "lines": 1073,
+   "chars": 67375
   },
   "Gessho": {
-   "lines": 252,
-   "chars": 16773
+   "lines": 314,
+   "chars": 20720
   },
-  "Naja Salaheem": {
-   "lines": 245,
-   "chars": 12303
-  },
-  "Luzaf": {
-   "lines": 235,
-   "chars": 11027
+  "Aphmau": {
+   "lines": 301,
+   "chars": 10583
   },
   "Razfahd": {
-   "lines": 228,
-   "chars": 12482
+   "lines": 292,
+   "chars": 15612
+  },
+  "Nashmeira": {
+   "lines": 238,
+   "chars": 11673
+  },
+  "Luzaf": {
+   "lines": 237,
+   "chars": 11066
+  },
+  "Abquhbah": {
+   "lines": 229,
+   "chars": 12817
   },
   "Karababa": {
-   "lines": 155,
-   "chars": 8809
+   "lines": 219,
+   "chars": 13479
+  },
+  "Ovjang": {
+   "lines": 176,
+   "chars": 5810
   },
   "Ghatsad": {
-   "lines": 115,
-   "chars": 8875
+   "lines": 160,
+   "chars": 12480
+  },
+  "King of Hearts": {
+   "lines": 138,
+   "chars": 5805
+  },
+  "Flit": {
+   "lines": 117,
+   "chars": 6374
   },
   "Pieuje": {
    "lines": 113,
    "chars": 8503
   },
-  "Flit": {
-   "lines": 112,
-   "chars": 6098
-  },
-  "Nashmeira": {
-   "lines": 107,
-   "chars": 3945
-  },
   "Rishfee": {
-   "lines": 93,
-   "chars": 3772
-  },
-  "Ovjang": {
-   "lines": 92,
-   "chars": 2906
-  },
-  "Abquhbah": {
-   "lines": 86,
-   "chars": 3617
-  },
-  "King of Hearts": {
-   "lines": 85,
-   "chars": 3261
+   "lines": 110,
+   "chars": 4886
   },
   "Mnejing": {
-   "lines": 74,
-   "chars": 2417
+   "lines": 103,
+   "chars": 3657
+  },
+  "Raillefal": {
+   "lines": 103,
+   "chars": 6685
   },
   "Amnaf": {
-   "lines": 59,
-   "chars": 3042
+   "lines": 92,
+   "chars": 5150
   },
-  "Halver": {
-   "lines": 58,
-   "chars": 3821
+  "Rodin-Comidin": {
+   "lines": 72,
+   "chars": 4542
+  },
+  "Nadeey": {
+   "lines": 71,
+   "chars": 4561
   },
   "Travialce": {
-   "lines": 58,
-   "chars": 4369
+   "lines": 64,
+   "chars": 4770
+  },
+  "Halver": {
+   "lines": 62,
+   "chars": 4182
+  },
+  "Naji": {
+   "lines": 61,
+   "chars": 4042
+  },
+  "Volker": {
+   "lines": 57,
+   "chars": 4522
   },
   "Shantotto": {
    "lines": 55,
    "chars": 4468
   },
   "Raubahn": {
-   "lines": 53,
-   "chars": 2919
-  },
-  "Volker": {
-   "lines": 47,
-   "chars": 3513
-  },
-  "Nadeey": {
-   "lines": 44,
-   "chars": 2597
-  },
-  "Naji": {
-   "lines": 43,
-   "chars": 2973
+   "lines": 54,
+   "chars": 2932
   },
   "Abda-Lurabda": {
    "lines": 40,
    "chars": 1775
+  },
+  "Cacaroon": {
+   "lines": 39,
+   "chars": 2272
   },
   "Megomak": {
    "lines": 39,
    "chars": 2018
   },
   "Wolfgang": {
-   "lines": 28,
-   "chars": 1792
+   "lines": 35,
+   "chars": 2283
   },
   "Wawaroon": {
    "lines": 27,
@@ -184,13 +196,25 @@
    "lines": 21,
    "chars": 767
   },
+  "Arzizah": {
+   "lines": 18,
+   "chars": 1067
+  },
   "Jazaraat": {
    "lines": 18,
    "chars": 820
   },
+  "Falzum": {
+   "lines": 17,
+   "chars": 553
+  },
   "Rahal": {
    "lines": 17,
    "chars": 1048
+  },
+  "Bharifhal": {
+   "lines": 16,
+   "chars": 824
   },
   "Nahshib": {
    "lines": 16,
@@ -228,10 +252,6 @@
    "lines": 14,
    "chars": 1119
   },
-  "Falzum": {
-   "lines": 13,
-   "chars": 512
-  },
   "Tateeya": {
    "lines": 13,
    "chars": 496
@@ -248,10 +268,6 @@
    "lines": 12,
    "chars": 406
   },
-  "Rodin-Comidin": {
-   "lines": 12,
-   "chars": 794
-  },
   "Curilla": {
    "lines": 11,
    "chars": 647
@@ -259,10 +275,6 @@
   "Trion": {
    "lines": 11,
    "chars": 925
-  },
-  "Cacaroon": {
-   "lines": 9,
-   "chars": 514
   },
   "Gurfurlur": {
    "lines": 9,
@@ -283,10 +295,6 @@
   "Uran-Mafran": {
    "lines": 8,
    "chars": 520
-  },
-  "Arzizah": {
-   "lines": 7,
-   "chars": 441
   },
   "Salabwahn": {
    "lines": 7,

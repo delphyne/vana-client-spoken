@@ -3,13 +3,13 @@
  "scripts": 22,
  "scenes": {
   "named": 165,
-  "with_lines": 156,
+  "with_lines": 160,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 874,
-   "chars": 71310
+   "lines": 963,
+   "chars": 77680
   },
   "narration": {
    "lines": 16,
@@ -28,11 +28,11 @@
    "chars": 85280
   },
   "menu": {
-   "lines": 64,
-   "chars": 3214
+   "lines": 70,
+   "chars": 3403
   },
   "unvoiceable": {
-   "lines": 292,
+   "lines": 298,
    "chars": 56
   },
   "silent": {
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 890,
-  "chars": 73285
+  "lines": 979,
+  "chars": 79655
  },
  "reasons": {
   "system": {
@@ -52,13 +52,13 @@
    "the tutorial, word for word in each nation": 672
   },
   "menu": {
-   "menu": 64
+   "menu": 70
   },
   "unvoiceable": {
    "live-only: 7f80, item": 12,
    "live-only: item": 239,
-   "live-only: item, number": 26,
-   "live-only: number": 5,
+   "live-only: item, number": 28,
+   "live-only: number": 9,
    "punctuation only": 8,
    "stage direction only": 2
   }
@@ -87,6 +87,10 @@
   "Kushdeel": {
    "lines": 46,
    "chars": 4220
+  },
+  "Nashmeira": {
+   "lines": 45,
+   "chars": 3668
   },
   "Ingrid": {
    "lines": 37,
@@ -124,6 +128,10 @@
    "lines": 23,
    "chars": 1937
   },
+  "Naja Salaheem": {
+   "lines": 23,
+   "chars": 1195
+  },
   "Avandale": {
    "lines": 22,
    "chars": 2392
@@ -147,6 +155,10 @@
   "Taillegeas": {
    "lines": 14,
    "chars": 839
+  },
+  "Abquhbah": {
+   "lines": 12,
+   "chars": 835
   },
   "Sedal-Godjal": {
    "lines": 10,
@@ -175,6 +187,10 @@
   "Kupipi": {
    "lines": 7,
    "chars": 584
+  },
+  "Ovjang": {
+   "lines": 7,
+   "chars": 439
   },
   "Rahal": {
    "lines": 7,
@@ -247,6 +263,10 @@
   "Tiger Tooth": {
    "lines": 3,
    "chars": 223
+  },
+  "Mnejing": {
+   "lines": 2,
+   "chars": 233
   },
   "Pulonono": {
    "lines": 2,

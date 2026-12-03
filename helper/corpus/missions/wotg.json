@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 3565,
-   "chars": 268626
+   "chars": 268627
   },
   "narration": {
    "lines": 15,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 3580,
-  "chars": 269283
+  "chars": 269284
  },
  "reasons": {
   "system": {
@@ -81,7 +81,7 @@
   },
   "Mayakov": {
    "lines": 195,
-   "chars": 19154
+   "chars": 19155
   },
   "Lady Lilith": {
    "lines": 153,

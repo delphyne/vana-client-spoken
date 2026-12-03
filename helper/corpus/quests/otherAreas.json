@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 1756,
-   "chars": 158286
+   "chars": 158287
   },
   "narration": {
    "lines": 23,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 1779,
-  "chars": 159853
+  "chars": 159854
  },
  "reasons": {
   "system": {
@@ -108,7 +108,7 @@
   },
   "Fardimant": {
    "lines": 45,
-   "chars": 3867
+   "chars": 3868
   },
   "Frescheque": {
    "lines": 44,

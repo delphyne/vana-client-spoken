@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 4536,
-   "chars": 355825
+   "chars": 355827
   },
   "narration": {
    "lines": 167,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 4703,
-  "chars": 376433
+  "chars": 376435
  },
  "reasons": {
   "unattributed": {
@@ -103,7 +103,7 @@
   },
   "Hildebert": {
    "lines": 142,
-   "chars": 13056
+   "chars": 13057
   },
   "Hades": {
    "lines": 123,
@@ -115,7 +115,7 @@
   },
   "Chero-Machero": {
    "lines": 92,
-   "chars": 8019
+   "chars": 8020
   },
   "Melvien": {
    "lines": 83,

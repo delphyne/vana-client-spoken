@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 1736,
-   "chars": 156730
+   "chars": 156731
   },
   "narration": {
    "lines": 4,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 1740,
-  "chars": 156881
+  "chars": 156882
  },
  "reasons": {
   "system": {
@@ -91,7 +91,7 @@
   },
   "Novalmauge": {
    "lines": 58,
-   "chars": 6240
+   "chars": 6241
   },
   "Deraquien": {
    "lines": 50,

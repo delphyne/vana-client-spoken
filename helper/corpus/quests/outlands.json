@@ -9,11 +9,11 @@
  "classes": {
   "dialogue": {
    "lines": 637,
-   "chars": 63284
+   "chars": 63292
   },
   "narration": {
    "lines": 34,
-   "chars": 1642
+   "chars": 1645
   },
   "unattributed": {
    "lines": 0,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 671,
-  "chars": 64926
+  "chars": 64937
  },
  "reasons": {
   "system": {
@@ -110,7 +110,7 @@
   },
   "Mhebi Juhbily": {
    "lines": 17,
-   "chars": 1357
+   "chars": 1365
   },
   "Patient Wheel": {
    "lines": 17,

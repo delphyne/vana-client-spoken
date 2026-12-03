@@ -3,13 +3,13 @@
  "scripts": 41,
  "scenes": {
   "named": 111,
-  "with_lines": 103,
+  "with_lines": 108,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 1316,
-   "chars": 89408
+   "lines": 1528,
+   "chars": 103030
   },
   "narration": {
    "lines": 4,
@@ -28,21 +28,21 @@
    "chars": 0
   },
   "menu": {
-   "lines": 38,
-   "chars": 2664
+   "lines": 43,
+   "chars": 2985
   },
   "unvoiceable": {
-   "lines": 64,
+   "lines": 69,
    "chars": 31
   },
   "silent": {
-   "lines": 12,
-   "chars": 966
+   "lines": 15,
+   "chars": 1075
   }
  },
  "voiced": {
-  "lines": 1320,
-  "chars": 89613
+  "lines": 1532,
+  "chars": 103235
  },
  "reasons": {
   "system": {
@@ -50,31 +50,35 @@
    "told to the player about the player": 8
   },
   "menu": {
-   "menu": 38
+   "menu": 43
   },
   "unvoiceable": {
-   "empty text": 29,
+   "empty text": 34,
    "live-only: item": 26,
    "live-only: item, number": 6,
    "punctuation only": 1,
    "stage direction only": 2
   },
   "silent": {
-   "silent speaker: ???": 12
+   "silent speaker: ???": 15
   }
  },
  "speakers": {
   "Iroha": {
-   "lines": 385,
-   "chars": 25810
+   "lines": 397,
+   "chars": 26449
   },
   "Tenzen": {
-   "lines": 175,
-   "chars": 11478
+   "lines": 252,
+   "chars": 17225
   },
   "Gilgamesh": {
    "lines": 109,
    "chars": 7595
+  },
+  "Nashmeira": {
+   "lines": 95,
+   "chars": 5346
   },
   "Prishe": {
    "lines": 91,
@@ -112,6 +116,10 @@
    "lines": 24,
    "chars": 2038
   },
+  "Arzizah": {
+   "lines": 19,
+   "chars": 1195
+  },
   "Numi Adaligo": {
    "lines": 19,
    "chars": 1938
@@ -119,6 +127,10 @@
   "Aldo": {
    "lines": 18,
    "chars": 1265
+  },
+  "Kagero": {
+   "lines": 18,
+   "chars": 1034
   },
   "Abelard": {
    "lines": 16,
@@ -132,17 +144,13 @@
    "lines": 15,
    "chars": 1249
   },
-  "Nashmeira": {
-   "lines": 14,
-   "chars": 682
-  },
-  "Kagero": {
-   "lines": 11,
-   "chars": 608
-  },
   "Volto Oscuro": {
-   "lines": 8,
-   "chars": 266
+   "lines": 14,
+   "chars": 434
+  },
+  "Mnejing": {
+   "lines": 6,
+   "chars": 505
   },
   "Wyatt": {
    "lines": 6,
@@ -187,6 +195,14 @@
   "Gottna": {
    "lines": 2,
    "chars": 123
+  },
+  "Nadeey": {
+   "lines": 2,
+   "chars": 138
+  },
+  "Ovjang": {
+   "lines": 2,
+   "chars": 140
   },
   "Ulmia": {
    "lines": 2,

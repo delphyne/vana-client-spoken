@@ -9,7 +9,7 @@
  "classes": {
   "dialogue": {
    "lines": 1918,
-   "chars": 173111
+   "chars": 173117
   },
   "narration": {
    "lines": 20,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 1938,
-  "chars": 174569
+  "chars": 174575
  },
  "reasons": {
   "unattributed": {
@@ -67,15 +67,15 @@
  "speakers": {
   "Endracion": {
    "lines": 134,
-   "chars": 14446
+   "chars": 14447
   },
   "Ambrotien": {
    "lines": 133,
-   "chars": 14225
+   "chars": 14226
   },
   "Grilau": {
    "lines": 133,
-   "chars": 14191
+   "chars": 14192
   },
   "Trion": {
    "lines": 125,
@@ -167,15 +167,15 @@
   },
   "Jima": {
    "lines": 17,
-   "chars": 1558
+   "chars": 1559
   },
   "Kam'lanaut": {
    "lines": 17,
-   "chars": 1164
+   "chars": 1165
   },
   "Aldo": {
    "lines": 16,
-   "chars": 1580
+   "chars": 1581
   },
   "Dazbog": {
    "lines": 16,

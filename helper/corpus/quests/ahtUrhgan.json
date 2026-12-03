@@ -3,89 +3,97 @@
  "scripts": 52,
  "scenes": {
   "named": 420,
-  "with_lines": 367,
+  "with_lines": 407,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 7195,
-   "chars": 451836
+   "lines": 8862,
+   "chars": 565303
   },
   "narration": {
-   "lines": 31,
-   "chars": 1389
+   "lines": 66,
+   "chars": 3352
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 45,
-   "chars": 2513
+   "lines": 52,
+   "chars": 2949
   },
   "boilerplate": {
    "lines": 0,
    "chars": 0
   },
   "menu": {
-   "lines": 124,
-   "chars": 7343
+   "lines": 203,
+   "chars": 10281
   },
   "unvoiceable": {
-   "lines": 465,
-   "chars": 478
+   "lines": 730,
+   "chars": 556
   },
   "silent": {
-   "lines": 54,
-   "chars": 3266
+   "lines": 73,
+   "chars": 4305
   }
  },
  "voiced": {
-  "lines": 7226,
-  "chars": 453225
+  "lines": 8928,
+  "chars": 568655
  },
  "reasons": {
   "system": {
    "a labelled readout": 1,
    "an instruction or prompt": 2,
    "battle message": 1,
-   "told to the player about the player": 41
+   "told to the player about the player": 48
   },
   "menu": {
-   "menu": 124
+   "menu": 203
   },
   "unvoiceable": {
-   "empty text": 43,
-   "live-only: 7f80, item": 11,
-   "live-only: item": 233,
-   "live-only: item, number": 16,
-   "live-only: number": 26,
-   "punctuation only": 136
+   "empty text": 49,
+   "live-only: 7f80, item": 38,
+   "live-only: item": 259,
+   "live-only: item, number": 20,
+   "live-only: number": 213,
+   "punctuation only": 151
   },
   "silent": {
-   "silent speaker: ???": 54
+   "silent speaker: ???": 73
   }
  },
  "speakers": {
   "Naja Salaheem": {
-   "lines": 255,
-   "chars": 16320
+   "lines": 542,
+   "chars": 36172
+  },
+  "Rongelouts": {
+   "lines": 439,
+   "chars": 27579
+  },
+  "Fari-Wari": {
+   "lines": 388,
+   "chars": 31970
+  },
+  "Abquhbah": {
+   "lines": 353,
+   "chars": 20212
+  },
+  "Falzum": {
+   "lines": 273,
+   "chars": 11258
   },
   "Clavauert": {
    "lines": 245,
    "chars": 21432
   },
-  "Abquhbah": {
-   "lines": 243,
-   "chars": 14027
-  },
-  "Fari-Wari": {
-   "lines": 241,
-   "chars": 19176
-  },
-  "Rongelouts": {
-   "lines": 231,
-   "chars": 14213
+  "Rughadjeen": {
+   "lines": 163,
+   "chars": 9183
   },
   "Zazarg": {
    "lines": 157,
@@ -100,12 +108,8 @@
    "chars": 10249
   },
   "Raubahn": {
-   "lines": 135,
-   "chars": 10548
-  },
-  "Rughadjeen": {
-   "lines": 131,
-   "chars": 7285
+   "lines": 146,
+   "chars": 11573
   },
   "Qultada": {
    "lines": 123,
@@ -123,17 +127,29 @@
    "lines": 117,
    "chars": 6122
   },
-  "Falzum": {
+  "Ghatsad": {
+   "lines": 112,
+   "chars": 10246
+  },
+  "Yasmeel": {
+   "lines": 109,
+   "chars": 6525
+  },
+  "Mihli Aliapoh": {
    "lines": 108,
-   "chars": 3551
+   "chars": 7313
   },
   "Mishhar": {
    "lines": 107,
    "chars": 7735
   },
-  "Mihli Aliapoh": {
-   "lines": 93,
-   "chars": 6455
+  "Kubhe Ijyuhla": {
+   "lines": 102,
+   "chars": 6812
+  },
+  "Biyaada": {
+   "lines": 97,
+   "chars": 6206
   },
   "Shamarhaan": {
    "lines": 89,
@@ -141,7 +157,11 @@
   },
   "Faihal": {
    "lines": 84,
-   "chars": 4356
+   "chars": 4357
+  },
+  "Gadalar": {
+   "lines": 83,
+   "chars": 5507
   },
   "Saliyahf": {
    "lines": 83,
@@ -171,10 +191,6 @@
    "lines": 78,
    "chars": 4524
   },
-  "Kubhe Ijyuhla": {
-   "lines": 77,
-   "chars": 5616
-  },
   "Yadhiwa": {
    "lines": 75,
    "chars": 3755
@@ -187,9 +203,13 @@
    "lines": 71,
    "chars": 5156
   },
-  "Gadalar": {
-   "lines": 61,
-   "chars": 3906
+  "Neosaliat": {
+   "lines": 66,
+   "chars": 4271
+  },
+  "Koja Salaheem": {
+   "lines": 65,
+   "chars": 3826
   },
   "Ququroon": {
    "lines": 61,
@@ -198,6 +218,10 @@
   "Qutiba": {
    "lines": 60,
    "chars": 4284
+  },
+  "Ratihb": {
+   "lines": 60,
+   "chars": 4562
   },
   "Wasuhd": {
    "lines": 59,
@@ -211,25 +235,41 @@
    "lines": 56,
    "chars": 3719
   },
-  "Ghatsad": {
+  "Nashmeira": {
    "lines": 56,
-   "chars": 3709
+   "chars": 4210
+  },
+  "Nafiwaa": {
+   "lines": 55,
+   "chars": 4388
   },
   "Alcander": {
    "lines": 54,
    "chars": 2825
   },
-  "Biyaada": {
+  "Arcuhbah": {
    "lines": 54,
-   "chars": 3363
+   "chars": 2402
   },
   "Hagakoff": {
    "lines": 54,
    "chars": 2991
   },
+  "Razfahd": {
+   "lines": 54,
+   "chars": 4015
+  },
+  "Shayadar": {
+   "lines": 54,
+   "chars": 5229
+  },
   "Topok-Hippok": {
    "lines": 53,
    "chars": 3004
+  },
+  "Tohka Telposkha": {
+   "lines": 52,
+   "chars": 2514
   },
   "Fochacha": {
    "lines": 51,
@@ -259,10 +299,6 @@
    "lines": 45,
    "chars": 1561
   },
-  "Ratihb": {
-   "lines": 45,
-   "chars": 3018
-  },
   "Ulamaal": {
    "lines": 45,
    "chars": 3528
@@ -271,9 +307,9 @@
    "lines": 45,
    "chars": 2305
   },
-  "Yasmeel": {
+  "Silver Kettle": {
    "lines": 43,
-   "chars": 2442
+   "chars": 1800
   },
   "Bashraf": {
    "lines": 42,
@@ -294,10 +330,6 @@
   "Rutta-Watta": {
    "lines": 41,
    "chars": 2464
-  },
-  "Shayadar": {
-   "lines": 41,
-   "chars": 4055
   },
   "Wahboud": {
    "lines": 41,
@@ -359,9 +391,9 @@
    "lines": 32,
    "chars": 2979
   },
-  "Razfahd": {
-   "lines": 32,
-   "chars": 2152
+  "Eunheem": {
+   "lines": 30,
+   "chars": 2982
   },
   "Dkhaaya": {
    "lines": 29,
@@ -383,6 +415,14 @@
    "lines": 27,
    "chars": 1696
   },
+  "Dabhuh": {
+   "lines": 26,
+   "chars": 2060
+  },
+  "Nadeey": {
+   "lines": 26,
+   "chars": 2100
+  },
   "Aznahf": {
    "lines": 25,
    "chars": 1340
@@ -390,14 +430,6 @@
   "Malzaab": {
    "lines": 25,
    "chars": 2807
-  },
-  "Tohka Telposkha": {
-   "lines": 25,
-   "chars": 1339
-  },
-  "Arcuhbah": {
-   "lines": 24,
-   "chars": 1127
   },
   "Iron Eater": {
    "lines": 24,
@@ -447,6 +479,14 @@
    "lines": 21,
    "chars": 539
   },
+  "Sahnadjean": {
+   "lines": 21,
+   "chars": 2700
+  },
+  "Dalfhum": {
+   "lines": 20,
+   "chars": 1304
+  },
   "Kuh Polevhia": {
    "lines": 20,
    "chars": 575
@@ -455,17 +495,21 @@
    "lines": 20,
    "chars": 1477
   },
+  "Ugrihd": {
+   "lines": 20,
+   "chars": 969
+  },
   "Balajaha": {
    "lines": 19,
    "chars": 684
   },
+  "Fubruhn": {
+   "lines": 19,
+   "chars": 642
+  },
   "Hadahda": {
    "lines": 19,
    "chars": 1102
-  },
-  "Neosaliat": {
-   "lines": 19,
-   "chars": 1131
   },
   "Odilon": {
    "lines": 19,
@@ -487,10 +531,6 @@
    "lines": 18,
    "chars": 740
   },
-  "Koja Salaheem": {
-   "lines": 18,
-   "chars": 1040
-  },
   "Mhasbaf": {
    "lines": 18,
    "chars": 1060
@@ -499,10 +539,6 @@
    "lines": 17,
    "chars": 1015
   },
-  "Nashmeira": {
-   "lines": 17,
-   "chars": 1143
-  },
   "Zurtermor": {
    "lines": 17,
    "chars": 1075
@@ -510,10 +546,6 @@
   "Kushdeel": {
    "lines": 16,
    "chars": 1339
-  },
-  "Silver Kettle": {
-   "lines": 16,
-   "chars": 763
   },
   "Ashzal": {
    "lines": 14,
@@ -575,6 +607,10 @@
    "lines": 11,
    "chars": 676
   },
+  "Ovjang": {
+   "lines": 11,
+   "chars": 328
+  },
   "Wiyaom": {
    "lines": 11,
    "chars": 690
@@ -606,10 +642,6 @@
   "Missahd": {
    "lines": 9,
    "chars": 872
-  },
-  "Ovjang": {
-   "lines": 9,
-   "chars": 199
   },
   "Sahgo Dhakkario": {
    "lines": 9,
@@ -659,10 +691,6 @@
    "lines": 8,
    "chars": 632
   },
-  "Dabhuh": {
-   "lines": 7,
-   "chars": 643
-  },
   "Imeeya": {
    "lines": 7,
    "chars": 288
@@ -674,6 +702,14 @@
   "Lucius": {
    "lines": 7,
    "chars": 397
+  },
+  "Mnejing": {
+   "lines": 7,
+   "chars": 304
+  },
+  "Shaeema": {
+   "lines": 7,
+   "chars": 236
   },
   "Suldiran": {
    "lines": 7,
@@ -714,10 +750,6 @@
   "Luzaf": {
    "lines": 6,
    "chars": 329
-  },
-  "Shaeema": {
-   "lines": 6,
-   "chars": 162
   },
   "Star Sibyl": {
    "lines": 6,
@@ -774,14 +806,6 @@
   "Meyaada": {
    "lines": 4,
    "chars": 283
-  },
-  "Mnejing": {
-   "lines": 4,
-   "chars": 179
-  },
-  "Nafiwaa": {
-   "lines": 4,
-   "chars": 427
   },
   "Nizahluf": {
    "lines": 4,
@@ -875,6 +899,10 @@
    "lines": 2,
    "chars": 76
   },
+  "Kalidaaf": {
+   "lines": 2,
+   "chars": 131
+  },
   "Luqrabah": {
    "lines": 2,
    "chars": 57
@@ -883,13 +911,13 @@
    "lines": 2,
    "chars": 243
   },
-  "Nadeey": {
-   "lines": 2,
-   "chars": 67
-  },
   "Tiyaash": {
    "lines": 2,
    "chars": 20
+  },
+  "Wajran": {
+   "lines": 2,
+   "chars": 95
   },
   "Wathdeeh": {
    "lines": 2,
@@ -910,10 +938,6 @@
   "Dalbab": {
    "lines": 1,
    "chars": 21
-  },
-  "Eunheem": {
-   "lines": 1,
-   "chars": 102
   },
   "Loloroon": {
    "lines": 1,
