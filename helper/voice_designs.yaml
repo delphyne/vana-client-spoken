@@ -78,7 +78,12 @@ cast:
       and resurrection constantly while conveying information to her master to
       save her timeline from collapse.
     seed: 582800234
-    also: [Iroha Red, Volto Oscuro]
+    also: [Iroha Red]
+  Volto Oscuro:
+    race: dark
+    persona: a masked figure
+    description: >-
+      A low, cold, hollow voice from behind a mask; slow, weary, implacable.
   Tenzen:
     gender: male
     age: late-thirties

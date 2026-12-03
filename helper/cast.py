@@ -11,7 +11,7 @@ Prince Trion, the twelve Cait Siths) are pinned to the first name's voice.
 Elvaan and Zilart get British voices for San d'Oria's courtly register;
 Tarutaru, Moogles, and Qiqirn the lightest; Galka and the great avatars the
 deepest. Narration (empty speaker) gets a storyteller, as do the ??? voices
-in cutscenes. Volto Oscuro is Iroha's shadow and shares her voice.
+in cutscenes. Volto Oscuro is not Iroha (the user, 2026-12-03) and has a voice of their own.
 
 The MOSS engine's section comes from voice_designs.yaml: a character with
 a design gets that voice (every speaker with twenty lines or more has one),
@@ -57,7 +57,7 @@ CAST = {
     "hume_f_child": [],
     "hume_f_teen": ["Aphmau", "Amnaf"],
     "hume_f_young": ["Arciela", "Ayame", "Cornelia", "Elivira", "Emeline", "Flit", "Fremilla",
-        ["Iroha", "Iroha Red", "Volto Oscuro"], "Kagero", "Lilisette", "Lion", "Nashmeira", "Nyline", "Portia",
+        ["Iroha", "Iroha Red"], "Kagero", "Lilisette", "Lion", "Nashmeira", "Nyline", "Portia",
         "Sajj'aka", "Svenja", "Tiana", "Verena", "Darcia", "Nareema", "Raina", "Tateeya", "Judith", "Sueleen"],
     "hume_f_adult": ["Annika", "Brygid", "Cynthia", "Hilda", "Ingrid", "Klara", "Laila", "Margret", "Marin",
         "Mathilde", "Zweeha", "Palometa", "Amaura", "Tanja", "Adelheid", "Franziska"],
@@ -120,7 +120,7 @@ CAST = {
         "Mawl'gofaur", "Geebeh", "Molaal Ja", "Gaheel Ja", "Goblin Geologist", "One-eyed Gwajboj", "Trikotrak",
         "Warlord Rojgnoj"],
     "dark": [["Shadow Lord", "The Shadow Lord"], "Dark Messenger", "The Keeper", "Atomos", "Cavernous Maw",
-        "Duke Alloces", "Count Bifrons", "Shadow of Darkness"],
+        "Duke Alloces", "Count Bifrons", "Shadow of Darkness", "Volto Oscuro"],
     "dark_f": [["Lady Lilith", "Lilith Ascendant", "Lilith Ascended"], "Cloud of Darkness", "Portentous Woman"],
     "cait": [["Cait Sith", "Cait Sith Prime", "Cait Sith Aon", "Cait Sith Dha", "Cait Sith Tri", "Cait Sith Ceithir", "Cait Sith Coig", "Cait Sith Sia", "Cait Sith Seachd", "Cait Sith Ochd", "Cait Sith Naoi", "Cait Sith Deich", "Regal Feline"]],
     "narrator": ["???"],
