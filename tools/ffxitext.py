@@ -39,23 +39,48 @@ SPEAKER = re.compile(rb"^(.*?) : ", re.S)
 # dat/font.rs: decode_sjis, then plain), because a pack line is looked up by
 # the text of the client's message event:
 # - the game's own glyphs that Shift-JIS has no character for become their
-#   Unicode: its apostrophe and its curly double quotes (and German's marks);
-# - every other pair Shift-JIS lacks is dropped, the game's e-acute (0x8869)
-#   and its own music note (0x81ED) among them;
+#   Unicode: its curly double quotes, and the Latin letters and marks its
+#   font holds in two rows Shift-JIS leaves empty (`_latin`): the apostrophe,
+#   German's and French's marks, the accented letters (the English files
+#   write e-acute as 0x8869, the German and French ones as 0x85C8);
+# - every other pair Shift-JIS lacks is dropped, the game's own music note
+#   (0x81ED) among them;
 # - the element symbols (0xEF 0x1F..0x26, gaiji) are dropped, not spelled out;
 # - what Shift-JIS does have is kept: the music note, the stars, sharp, flat;
 # - full-width forms become ASCII (the wave dash a tilde) and the ideographic
 #   space a space.
 # The Windower addon's text.lua spelled the elements out, dropped the notes
 # and stars and made every quote a straight one; packs built before
-# 2026-12-01 are keyed that way.
+# 2026-12-01 are keyed that way. Until 2026-12-03 the client dropped the
+# accented letters too ("caf" for "café"); packs built in between are keyed
+# without them.
 GAME_GLYPHS = {
-    b"\x85\x52": "\u2019",    # the game's apostrophe
     b"\x87\xb2": "\u201c",    # centred left double quote
     b"\x87\xb3": "\u201d",    # centred right double quote
-    b"\x85\x44": "\u201e",    # German's opening mark
-    b"\x85\x53": "\u201c",    # German's closing mark
 }
+
+
+def _latin(pair):
+    """vana-client's `latin_pair` (dat/font.rs): the font lays Windows-1252's
+    upper half out twice. 85 40..7E are 0x80..0xBE, 85 80 is 0xBF, 85 9F..DE
+    are 0xC0..0xFF; 88 40..7E are 0xC0..0xFE and 88 80 is 0xFF. None for the
+    five cells Windows-1252 leaves empty and for the rest of both rows."""
+    lead, trail = pair
+    if lead == 0x85 and 0x40 <= trail <= 0x7E:
+        byte = trail + 0x40
+    elif lead == 0x85 and trail == 0x80:
+        byte = 0xBF
+    elif lead == 0x85 and 0x9F <= trail <= 0xDE:
+        byte = trail + 0x21
+    elif lead == 0x88 and 0x40 <= trail <= 0x7E:
+        byte = trail + 0x80
+    elif lead == 0x88 and trail == 0x80:
+        byte = 0xFF
+    else:
+        return None
+    if byte in (0x81, 0x8D, 0x8F, 0x90, 0x9D):
+        return None
+    return bytes([byte]).decode("cp1252")
 
 # 0x7F followed by a byte >= 0x80: sizes from the 0x24 menu handler's skip table.
 SEVEN_F_3 = {0x80, 0x84, 0x86, 0x8C, 0x92}
@@ -78,6 +103,8 @@ def _decode(b):
             i += 2
             if pair in GAME_GLYPHS:
                 out.append(GAME_GLYPHS[pair])
+            elif _latin(pair):                  # the font's Latin rows
+                out.append(_latin(pair))
             elif pair[0] != 0xEF:               # 0xEF pairs are gaiji: dropped
                 try:
                     ch = pair.decode("cp932")   # the client's codec (encoding_rs) is the Windows one

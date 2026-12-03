@@ -77,9 +77,27 @@ class CleanDetails(unittest.TestCase):
         self.assertEqual(clean(b"Time : 5", with_speaker=False), ("", "Time : 5", False))
 
     def test_quotes_and_accent(self):
-        # the game's curly quotes are kept curly; its e-acute is a pair Shift-JIS lacks, which the client drops
+        # the game's curly quotes are kept curly; its e-acute is a pair Shift-JIS lacks, a letter of the font's
         self.assertEqual(clean(b"\x87\xb2Emptiness\x87\xb3 caf\x88\x69", with_speaker=False)[1],
-                         "\u201cEmptiness\u201d caf")
+                         "\u201cEmptiness\u201d caf\u00e9")
+
+    def test_latin_rows(self):
+        # the same cases as vana-client's dat::font::tests::latin_pairs_plain
+        c = lambda raw: clean(raw, with_speaker=False)[1]
+        self.assertEqual(c(b"Voil\x88\x60 fa\x88\x67ade M\x88\x64rchen bless\x88\x68d jalape\x88\x71os"),
+                         "Voil\u00e0 fa\u00e7ade M\u00e4rchen bless\u00e8d jalape\u00f1os")
+        self.assertEqual((c(b"x\x88\x40"), c(b"x\x88\x7e"), c(b"x\x88\x80")), ("x\u00c0", "x\u00fe", "x\u00ff"))
+        self.assertEqual(c(b"Besch\x85\xdbtzen F\x85\xc3uste G\x85\xd5ttlich Gro\x85\xbeschwert \x85\xbbber"),
+                         "Besch\u00fctzen F\u00e4uste G\u00f6ttlich Gro\u00dfschwert \u00dcber")
+        self.assertEqual(c(b"voil\x85\xbf t\x85\xc9te fr\x85\xc7re re\x85\xc6u o\x85\xd8 \x85\xa6a \x85\xa8t\x85\xc8"),
+                         "voil\u00e0 t\u00eate fr\u00e8re re\u00e7u o\u00f9 \u00c7a \u00c9t\u00e9")
+        self.assertEqual((c(b"x\x85\x9f"), c(b"x\x85\xde")), ("x\u00c0", "x\u00ff"))
+        self.assertEqual(c(b"\x85\x6b\x85\x60oui\x85\x60\x85\x7b"), "\u00ab\u00a0oui\u00a0\u00bb")
+        self.assertEqual(c(b"\x85\x5cil \x85\x4cil n\x85\x70 1 \x85\x56 2 \x85\x57 3\x85\x45 \x85\x80"),
+                         "\u0153il \u0152il n\u00b0 1 \u2013 2 \u2014 3\u2026 \u00bf")
+        for raw in (b"\x85\x41", b"\x85\x4d", b"\x85\x4f", b"\x85\x50", b"\x85\x5d", b"\x85\x81", b"\x85\x9e",
+                    b"\x85\xdf", b"\x88\x81"):
+            self.assertEqual(c(b"a" + raw + b"b"), "ab", raw)
 
     def test_game_apostrophe_and_german_marks(self):
         self.assertEqual(clean(b"Vana\x85\x52diel \x85\x44so\x85\x53", with_speaker=False)[1],
