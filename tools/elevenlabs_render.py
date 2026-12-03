@@ -155,12 +155,13 @@ def pack_scripts(client, rows, lines):
     scenes is a "line" in each, so each gives it a context to choose from."""
     import scene_script
     scenes, blocks, out = {}, {}, []
+    import xievent
     for row in rows:
-        scenes.setdefault((row["zone"], row["event"]), []).append(row)
-    for (zone, event), scene_rows in scenes.items():
-        if zone not in blocks:
-            blocks[zone] = list(client.event_blocks(zone))
-        out += scene_script.scripts(scene_rows, lines, blocks[zone], event, zone)
+        scenes.setdefault((xievent.file_of(row), row["zone"], row["event"]), []).append(row)
+    for (file, zone, event), scene_rows in scenes.items():   # a scene started from a shared file is read there
+        if file not in blocks:
+            blocks[file] = list(client.event_blocks(file))
+        out += scene_script.scripts(scene_rows, lines, blocks[file], event, zone)
     return out
 
 

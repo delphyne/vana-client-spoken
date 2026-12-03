@@ -24,6 +24,11 @@ class StorylinesTest(unittest.TestCase):
         (self.lsb / "data/enums/zone.yaml").write_text(
             "meta:\n  lua:\n    table: xi.zone\n\nvalues:\n  southern_san_doria: 230\n  bastok_markets: 235\n  norg: 252\n")
         (self.lsb / "scripts/zones").mkdir(parents=True)
+        (self.lsb / "scripts/missions/toau").mkdir(parents=True)
+        (self.lsb / "scripts/missions/toau/01_Shared.lua").write_text(
+            "mission.sections = { { [xi.zone.NORG] = { ['Npc'] = mission:progressEvent(9, { text_table = 0 }),\n"
+            "  ['Other'] = mission:progressEvent(10) } } }\n")
+        (self.lsb / "scripts/missions/toau/02_Both.lua").write_text(SCRIPT % ("NORG", 9))
         for path, zone, event in (("missions/rov/1_02_Resonance.lua", "NORG", 7),
                                   ("missions/rov/1_07_The_Path.lua", "NORG", 263),
                                   ("quests/jeuno/A_Quest.lua", "SOUTHERN_SAN_DORIA", 8), ("quests/Loose.lua", "NORG", 4)):
@@ -41,7 +46,16 @@ class StorylinesTest(unittest.TestCase):
         return storylines.build(self.lsb, overrides=self.overrides)
 
     def test_sources_are_the_scripts_storylines_and_our_own(self):
-        self.assertEqual(list(self.build()), ["missions/rov", "quests/jeuno", "quests/misc", "quests/voidwatch"])
+        self.assertEqual(list(self.build()),
+                         ["missions/toau", "missions/rov", "quests/jeuno", "quests/misc", "quests/voidwatch"])
+
+    def test_a_scene_started_from_another_file_says_which(self):
+        # LandSandBoat's text_table: the client reads such an event from a shared file, not the zone's own
+        first, second = storylines.entries(self.lsb, "missions/toau", overrides=self.overrides)
+        self.assertEqual(first["tables"], {(252, 9): {0}}, "only the scenes some start of which names a table")
+        self.assertEqual(second["tables"], {})
+        self.assertEqual(storylines.tables(self.lsb, "missions/toau", overrides=self.overrides), {(252, 9): {0}})
+        self.assertEqual(storylines.tables(self.lsb, "missions/rov", overrides=self.overrides), {})
 
     def test_a_storylines_entries_in_story_order_with_every_place_a_scene_is_heard(self):
         rov = storylines.entries(self.lsb, "missions/rov", overrides=self.overrides)

@@ -158,13 +158,6 @@ cast:
       An immense, ancient, resonant voice like a cathedral organ; slow, archaic,
       solemn and faintly amused.
     seed: 2150
-  Ekokoko:
-    gender: female
-    age: young
-    race: tarutaru
-    description: >-
-      A small, high, chirpy voice; quick and cheerful, a little flustered.
-    seed: 1957
   Lion:
     gender: female
     age: young adult
@@ -193,13 +186,6 @@ cast:
     description: >-
       A smooth, low, wry voice with a streetwise American accent; laconic, dry
       humour, quietly protective.
-  Abelard:
-    gender: male
-    age: elderly
-    race: hume
-    description: >-
-      A gruff, weathered, kindly voice with a rural English accent; slow, warm,
-      a little hoarse.
   Nashmeira:
     gender: female
     age: young adult

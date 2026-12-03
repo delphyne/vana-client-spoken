@@ -50,9 +50,11 @@ def source_of(line):
 
 
 def build(lsb, peer=PEER, overrides=None):
-    """{source: [{"name", "file", "scenes": [(zone, event)], "places": {(zone, event): the mission's scene}}]} in
-    story order. A scene's places are each zone it plays in and each copy of it; an `either` gives every way's.
-    Built once for a clone and an overrides file in a process."""
+    """{source: [{"name", "file", "scenes": [(zone, event)], "tables": {(zone, event): {table}}}]} in story
+    order. A scene's places are each zone it plays in and each copy of it; an `either` gives every way's.
+    `tables` holds only the scenes some start of which names another file than the zone's own (the scripts'
+    `text_table`): the tables of every start, None among them when one names none. Built once for a clone and
+    an overrides file in a process."""
     lsb = Path(lsb)
     overrides = Path(overrides or os.environ.get(OVERRIDES_ENV) or Path(peer) / "scene-overrides.json")
     key = (str(lsb), str(peer), str(overrides))
@@ -67,11 +69,15 @@ def build(lsb, peer=PEER, overrides=None):
     for line in catalogue["storylines"]:
         entries = []
         for e in line["entries"]:
-            scenes = []
+            scenes, tables = [], {}
             for top in e["scenes"]:
                 for s in cat.plain_scenes(top):
                     scenes += [p for p in cat.places(s) if p not in scenes]
-            entries.append({"name": e["name"], "file": e["file"], "scenes": scenes})
+                    started = {v.get("text_table") for v in s.get("variants") or []}
+                    if started - {None}:
+                        for p in cat.places(s):
+                            tables.setdefault(p, set()).update(started)
+            entries.append({"name": e["name"], "file": e["file"], "scenes": scenes, "tables": tables})
         out[source_of(line)] = entries
     _built[key] = out
     return out
@@ -96,6 +102,16 @@ def scenes(lsb, source, **kw):
     return out
 
 
+def tables(lsb, source, **kw):
+    """{(zone, event): {table}} for the scenes of a source started from another file than their zone's own;
+    what xievent.scene_rows takes. A scene two entries start differently has both ways."""
+    out = {}
+    for e in entries(lsb, source, **kw):
+        for place, started in e["tables"].items():
+            out.setdefault(place, set()).update(started)
+    return out
+
+
 def main(argv=None):
     import xievent
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -108,7 +124,9 @@ def main(argv=None):
                 print(f"{source:28} {len(rows):4} entries, {sum(len(e['scenes']) for e in rows):5} scenes")
             return 0
         for e in entries(args.lsb, args.source):
-            print(f"{e['name']}: " + " ".join(f"{z}:{ev}" for z, ev in e["scenes"]))
+            print(f"{e['name']}: " + " ".join(
+                f"{z}:{ev}" + "".join(f" (table {t})" for t in sorted(e["tables"].get((z, ev), set()) - {None}))
+                for z, ev in e["scenes"]))
     except FileNotFoundError as e:
         print(e, file=sys.stderr)
         return 1

@@ -251,6 +251,8 @@ def extract(rows, exclude=None, cast_as=None):
         for text in (row.get("variants") or [None]):
             cls, reason = classify(row, text, exclude, who)
             source = {"zone": row["zone"], "event": row["event"], "text_id": row.get("text_id")}
+            if "file" in row:
+                source["file"] = row["file"]   # the text id is this shared file's, not the zone's
             key = (cls, row["speaker"], text if text is not None
                    else (row["zone"], row["event"], row.get("offset"), row.get("text_id")))
             if cls in VOICED or cls == "unattributed":
@@ -293,17 +295,16 @@ def extract(rows, exclude=None, cast_as=None):
     return out, counts
 
 
-def decoded(client, found, undecoded):
+def decoded(client, found, undecoded, tables=None):
     """The decoder's rows for each (zone, event), every block included, the
     speakers named as the game shows them (a scene's own renames applied). An
     event the decoder cannot walk is skipped and appended to `undecoded`:
-    a whole zone always holds a few, and one must not cost the rest."""
+    a whole zone always holds a few, and one must not cost the rest.
+    `tables` (storylines.tables) names the scenes started from a shared
+    file, which are read from it (xievent.scene_rows)."""
     cache = {}
     for zone, cs in found:
-        if zone not in cache:
-            cache[zone] = (client.npcs(zone), client.dialog_bytes(zone), list(client.event_blocks(zone)))
-        names, strs, blocks = cache[zone]
-        yield from xievent.renamed_lines(blocks, cs, names, strs, zone, undecoded)
+        yield from xievent.scene_rows(client, zone, cs, tables, cache, undecoded)
 
 
 def rows_of(client, lsb, source, companions_path=COMPANIONS):
@@ -316,7 +317,8 @@ def rows_of(client, lsb, source, companions_path=COMPANIONS):
     present = set()
     rows = []
     undecoded = []
-    for row in decoded(client, found, undecoded):
+    tables = storylines.tables(lsb, source) if scripts is not None else None
+    for row in decoded(client, found, undecoded, tables):
         if only is not None and not (row["kind"] == "say" and row["speaker"] in only):
             continue   # a companion kept by name: the zone's other events are someone else's
         present.add((row["zone"], row["event"]))

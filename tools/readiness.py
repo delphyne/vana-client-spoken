@@ -119,7 +119,8 @@ def gather(source, lsb, game, masters_root, lock, lexicon_path, cast_as, exclude
     client = xidat.Client(game or xidat.CLIENT_DEFAULT)
     entries = storylines.entries(lsb, source)
     undecoded = []
-    rows = list(extraction.decoded(client, storylines.scenes(lsb, source), undecoded))
+    rows = list(extraction.decoded(client, storylines.scenes(lsb, source), undecoded,
+                                   storylines.tables(lsb, source)))
     lines, _, blocked = bp.corpus(rows, cast_as=bp.cast_as_table(cast_as),
                                   exclude=extraction.Exclude.load(exclude, moves=extraction.MOVES))
     masters = elevenlabs_masters.Masters(masters_root or elevenlabs_masters.ROOT)

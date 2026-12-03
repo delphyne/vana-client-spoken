@@ -25,6 +25,17 @@ Formats (verified against LandSandBoat's text ids and the XiEvents docs):
   event: BlockCount, BlockSizes[], then per block ActorNumber, TagCount,
     TagOffset[TagCount] (uint16), EventExecNum[TagCount] (uint16),
     ImmediateCount, Immediates[] (uint32), EventDataSize, bytecode.
+
+Shared files. A server can start an event from another file than the zone's
+own: the start packet's second number, LandSandBoat's `text_table`. The
+client then reads the event and its dialogue from "zone" 1000 + that number
+(vana-client's `file_zone` in client/event.rs, which has the rule from retail),
+whose files are 57881 + n (events) and 57945 + n (English dialogue), as
+vana-client's dat/event.rs and dat/dialog.rs have them. Aht Urhgan
+Whitegate's mission and quest scenes are in file 1000 (`text_table = 0`),
+and its own file has other events under some of the same numbers. Those
+files are not in zone_dats.json: they are found by file id through the
+install's VTABLE / FTABLE. The actors are still the zone's.
 """
 
 import argparse
@@ -44,6 +55,10 @@ CLIENT_DEFAULT = next((p for p in CLIENT_CANDIDATES if p.is_dir()), CLIENT_CANDI
 HERE = Path(__file__).resolve().parent
 ZONE_MAP = HERE / "zone_dats.json"
 
+SHARED = 1000              # "zone" numbers from here up are the shared event files
+SHARED_EVENTS = 57881      # file id of shared file 1000's events
+SHARED_STRINGS_NA = 57945  # and of its English dialogue
+
 XOR80 = bytes(b ^ 0x80 for b in range(256))
 PLAYER = {0x7FFFFFC0, 0x7FFFFFF0, 0x7FFFFFF9}
 EVENT_ENTITY = 0x7FFFFFF8
@@ -54,8 +69,38 @@ class Client:
         self.root = Path(root)
         self.zones = json.loads(ZONE_MAP.read_text())["zones"]
 
+    def file_path(self, file_id):
+        """Where the install keeps a file id, relative to its root: the first of VTABLE.DAT, ROM2/VTABLE2.DAT ...
+        ROM9/VTABLE9.DAT with a ROM number for it, and that FTABLE's folder (high 9 bits) and file (low 7).
+        None when no table has it."""
+        for n in range(1, 10):
+            folder, tag = (self.root, "") if n == 1 else (self.root / f"ROM{n}", str(n))
+            vtable, ftable = folder / f"VTABLE{tag}.DAT", folder / f"FTABLE{tag}.DAT"
+            if not (vtable.exists() and ftable.exists()):
+                continue
+            with vtable.open("rb") as f:
+                f.seek(file_id)
+                rom = f.read(1)
+            if not rom or not rom[0]:
+                continue
+            with ftable.open("rb") as f:
+                f.seek(2 * file_id)
+                at = struct.unpack("<H", f.read(2))[0]
+            return f"{'ROM' if rom[0] == 1 else f'ROM{rom[0]}'}/{at >> 7}/{at & 0x7F}.DAT"
+        return None
+
     def zone_file(self, zone, kind):
-        """kind: entities, events, strings_na, strings_jp."""
+        """kind: entities, events, strings_na, strings_jp. A zone from SHARED up is a shared event file: it has
+        events and strings_na only."""
+        if zone >= SHARED:
+            base = {"events": SHARED_EVENTS, "strings_na": SHARED_STRINGS_NA}.get(kind)
+            rel = self.file_path(base + zone - SHARED) if base is not None else None
+            if not rel:
+                raise FileNotFoundError(f"shared event file {zone} has no {kind} DAT in the client")
+            p = self.root / rel
+            if not p.exists():
+                raise FileNotFoundError(f"{p} is missing from the client")
+            return p
         rel = self.zones.get(str(zone), {}).get(kind)
         if not rel:
             raise FileNotFoundError(f"zone {zone} has no {kind} DAT in {ZONE_MAP.name}")
@@ -113,6 +158,12 @@ class Client:
             size = struct.unpack_from("<I", e, q2)[0]
             yield {"actor": actor, "events": dict(zip(exec_num, tag_off)), "imm": imm, "code": e[q2 + 4:q2 + 4 + size]}
             off += s
+
+
+def file_zone(zone, table=None):
+    """The "zone" whose event and dialogue files a scene is read from: the zone itself, or the shared file a
+    start with another table names (None, or the zone's own number, is the zone)."""
+    return zone if table is None or table == zone else SHARED + table
 
 
 def event_segment(block, cs):

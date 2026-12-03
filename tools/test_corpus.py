@@ -107,6 +107,13 @@ class Extract(unittest.TestCase):
         for text in ("Master", "And so"):
             self.assertNotIn(text, dumped, "the committed counts never carry the game's text")
 
+    def test_a_line_from_a_shared_file_says_so_in_its_source(self):
+        shared, own = row("Tenzen", ["I urgently request your aid!"]), row("Tenzen", ["O-of course!"])
+        shared["file"] = 1000
+        lines, _ = corpus.extract([shared, own])
+        self.assertEqual([s.get("file") for r in lines for s in r["sources"]], [1000, None],
+                         "the text id is that file's, which is where a rebuild has to look it up")
+
     def test_the_first_matching_rule_wins_and_unused_rules_are_stale(self):
         ex = rules({"class": "system", "reason": "first", "text": "gil"},
                    {"class": "boilerplate", "reason": "second", "text": "gil"},

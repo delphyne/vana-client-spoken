@@ -544,7 +544,9 @@ def iter_events(client, zones):
 
 def cmd_check(client, args):
     if args.rov:
-        wanted = set(rov_rows(args.lsb))
+        import storylines
+        tables = storylines.tables(args.lsb, "missions/rov")
+        wanted = {(xidat.file_zone(z, t), cs) for z, cs in rov_rows(args.lsb) for t in tables.get((z, cs)) or [None]}
         zones = sorted({z for z, _ in wanted})
     else:
         zones = [args.zone] if args.zone is not None else sorted(int(z) for z in client.zones)
@@ -577,8 +579,9 @@ def cmd_check(client, args):
 
 def cmd_disasm(client, args):
     names = client.npcs(args.zone)
-    strs = client.dialog(args.zone)
-    for block in client.event_blocks(args.zone):
+    fz = xidat.file_zone(args.zone, args.table)
+    strs = client.dialog(fz)
+    for block in client.event_blocks(fz):
         if args.cs not in block["events"]:
             continue
         start, end = event_bounds(block, args.cs)
@@ -646,21 +649,44 @@ def renamed_lines(blocks, cs, names, strs, zone=None, undecoded=None):
             yield row
 
 
-def event_lines(client, targets):
-    """`lines` rows for each (zone, event) in targets, every block included."""
+def scene_rows(client, zone, cs, tables=None, cache=None, undecoded=None):
+    """`renamed_lines` rows for one scene, read from the file it is started from. `tables` is
+    {(zone, event): the tables the scripts start it with}, None in a set being the zone's own file and a number
+    the shared file xidat.file_zone names; a scene not in it is read from the zone's own. The names are the
+    zone's either way. A row from a shared file carries `file`, that file's number: its `text_id` and `offset`
+    are that file's, not the zone's. `cache` holds what was read, per zone and per file."""
+    cache = {} if cache is None else cache
+    if ("names", zone) not in cache:
+        cache["names", zone] = client.npcs(zone)
+    for table in sorted((tables or {}).get((zone, cs)) or [None], key=lambda t: (t is not None, t)):
+        fz = xidat.file_zone(zone, table)
+        if fz not in cache:
+            cache[fz] = (client.dialog_bytes(fz), list(client.event_blocks(fz)))
+        strs, blocks = cache[fz]
+        for row in renamed_lines(blocks, cs, cache["names", zone], strs, zone, undecoded):
+            if fz != zone:
+                row["file"] = fz
+            yield row
+
+
+def file_of(row):
+    """The "zone" whose files hold a row's (or a line source's) text id and event: `file`, else its zone."""
+    return row.get("file", row["zone"])
+
+
+def event_lines(client, targets, tables=None):
+    """`lines` rows for each (zone, event) in targets, every block included; `tables` as scene_rows takes it."""
     cache = {}
     for zone, cs in targets:
-        if zone not in cache:
-            cache[zone] = (client.npcs(zone), client.dialog_bytes(zone), list(client.event_blocks(zone)))
-        names, strs, blocks = cache[zone]
-        yield from renamed_lines(blocks, cs, names, strs, zone)
+        yield from scene_rows(client, zone, cs, tables, cache)
 
 
 def rov_lines(client, lsb, missions="rov"):
     """Every line a storyline can show: the decoder's rows for each scene
     LandSandBoat's mission scripts run, Rhapsodies of Vana'diel by default.
     census.py, proper_nouns.py, and build_pack.py read the corpus here."""
-    return event_lines(client, rov_rows(lsb, missions))
+    import storylines
+    return event_lines(client, rov_rows(lsb, missions), storylines.tables(lsb, f"missions/{missions}"))
 
 
 def speakers_of(rows):
@@ -674,9 +700,13 @@ def speakers_of(rows):
 
 
 def cmd_lines(client, args):
-    targets = rov_rows(args.lsb) if args.rov else [(args.zone, args.cs)]
+    if args.rov:
+        import storylines
+        targets, tables = rov_rows(args.lsb), storylines.tables(args.lsb, "missions/rov")
+    else:
+        targets, tables = [(args.zone, args.cs)], {(args.zone, args.cs): {args.table}}
     out, speakers, unresolved = [], {}, []
-    for row in event_lines(client, targets):
+    for row in event_lines(client, targets, tables):
         out.append(row)
         if row["kind"] == "say":
             speakers.setdefault(row["speaker"], set()).add((row["zone"], row["event"]))
@@ -738,6 +768,9 @@ def main(argv=None):
     ln = sub.add_parser("lines"); ln.add_argument("zone", type=int, nargs="?"); ln.add_argument("cs", type=int, nargs="?")
     ln.add_argument("--rov", action="store_true"); ln.add_argument("--json", action="store_true")
     ln.add_argument("--lsb", default=str(LSB_DEFAULT))
+    for p in (d, ln):
+        p.add_argument("--table", type=int, help="read the event from the shared file a start with this "
+                       "text_table names (0 for Aht Urhgan Whitegate's mission scenes), not the zone's own")
     c = sub.add_parser("check")
     g = c.add_mutually_exclusive_group(required=True)
     g.add_argument("--rov", action="store_true"); g.add_argument("--zone", type=int); g.add_argument("--all", action="store_true")

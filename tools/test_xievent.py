@@ -197,6 +197,96 @@ def RENAME(var=0):
     return b"\xb5\x00" + u16(var)
 
 
+class SharedFiles(unittest.TestCase):
+    """A scene the server starts with another table is read from the shared
+    file that table names (Aht Urhgan Whitegate's mission scenes, file 1000),
+    with the zone's own names."""
+
+    class Client:
+        def __init__(self):
+            self.read = []
+
+        def npcs(self, zone):
+            return {0x1032001: "Tenzen"}
+
+        def dialog_bytes(self, zone):
+            self.read.append(zone)
+            return ["own zero", "own one"] if zone == 50 else ["shared zero", "shared one"]
+
+        def event_blocks(self, zone):
+            said = u16(0x8001) if zone == 50 else u16(0x8000)
+            events = {7: 0, 8: 0} if zone == 50 else {7: 0, 9: 0}
+            return [{"actor": 0x1032001, "events": events, "imm": (0, 1), "code": SAY + said + END}]
+
+    def rows(self, targets, tables=None):
+        self.client = self.Client()
+        return list(xievent.event_lines(self.client, targets, tables))
+
+    def test_a_scene_no_table_is_named_for_is_the_zones_own(self):
+        rows = self.rows([(50, 7)])
+        self.assertEqual([(r["speaker"], r["text"]) for r in rows], [("Tenzen", "own one")])
+        self.assertNotIn("file", rows[0])
+        self.assertEqual(xievent.file_of(rows[0]), 50)
+
+    def test_a_scene_started_with_a_table_is_read_from_its_shared_file(self):
+        rows = self.rows([(50, 7), (50, 9), (50, 8)], {(50, 7): {0}, (50, 9): {0}})
+        self.assertEqual([(r["event"], r["zone"], r["speaker"], r["text"], xievent.file_of(r)) for r in rows], [
+            (7, 50, "Tenzen", "shared zero", 1000), (9, 50, "Tenzen", "shared zero", 1000),
+            (8, 50, "Tenzen", "own one", 50)], "the number both files hold is the shared file's; the zone and names stay")
+        self.assertEqual(self.client.read, [1000, 50], "each file is read once")
+
+    def test_a_scene_started_both_ways_is_read_from_both(self):
+        rows = self.rows([(50, 7)], {(50, 7): {0, None}})
+        self.assertEqual([(r["text"], r.get("file")) for r in rows], [("own one", None), ("shared zero", 1000)])
+
+    def test_a_table_that_is_the_zone_is_the_zone(self):
+        self.assertEqual(xievent.xidat.file_zone(50, None), 50)
+        self.assertEqual(xievent.xidat.file_zone(50, 50), 50)
+        self.assertEqual(xievent.xidat.file_zone(50, 0), 1000)
+        self.assertEqual(xievent.xidat.file_zone(230, 12), 1012)
+
+
+class FileTables(unittest.TestCase):
+    """A shared file has no row in zone_dats.json: it is found by file id
+    through the install's VTABLE / FTABLE."""
+
+    def setUp(self):
+        import struct
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        top = xievent.xidat.SHARED_STRINGS_NA + 2
+        vtable, ftable = bytearray(top), bytearray(2 * top)
+        vtable2, ftable2 = bytearray(top), bytearray(2 * top)
+        vtable[xievent.xidat.SHARED_EVENTS] = 1                                    # ROM/186/95.DAT
+        struct.pack_into("<H", ftable, 2 * xievent.xidat.SHARED_EVENTS, (186 << 7) | 95)
+        vtable2[xievent.xidat.SHARED_STRINGS_NA] = 2                               # ROM2/3/4.DAT, from the second table
+        struct.pack_into("<H", ftable2, 2 * xievent.xidat.SHARED_STRINGS_NA, (3 << 7) | 4)
+        (root / "ROM2").mkdir()
+        for name, data in (("VTABLE.DAT", vtable), ("FTABLE.DAT", ftable),
+                           ("ROM2/VTABLE2.DAT", vtable2), ("ROM2/FTABLE2.DAT", ftable2)):
+            (root / name).write_bytes(bytes(data))
+        (root / "ROM/186").mkdir(parents=True)
+        (root / "ROM/186/95.DAT").write_bytes(b"")
+        self.client = xievent.xidat.Client(root)
+
+    def test_a_file_id_is_its_roms_folder_and_file(self):
+        self.assertEqual(self.client.file_path(xievent.xidat.SHARED_EVENTS), "ROM/186/95.DAT")
+        self.assertEqual(self.client.file_path(xievent.xidat.SHARED_STRINGS_NA), "ROM2/3/4.DAT")
+        self.assertIsNone(self.client.file_path(5), "no table has it")
+        self.assertIsNone(self.client.file_path(10 ** 6), "past the tables' end")
+
+    def test_a_shared_files_events_and_dialogue(self):
+        self.assertEqual(self.client.zone_file(1000, "events").name, "95.DAT")
+        with self.assertRaisesRegex(FileNotFoundError, "missing from the client"):
+            self.client.zone_file(1000, "strings_na")
+        with self.assertRaisesRegex(FileNotFoundError, "shared event file 1001 has no events"):
+            self.client.zone_file(1001, "events")
+        with self.assertRaisesRegex(FileNotFoundError, "has no entities"):
+            self.client.zone_file(1000, "entities")
+
+
 class Renames(unittest.TestCase):
     """0xB4 puts a literal in a string variable, 0xB5 names the block's
     entity with it: how Seekers of Adoulin's blank actors get their names."""

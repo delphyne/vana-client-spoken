@@ -467,7 +467,7 @@ def game_text_hasher(client):
     tables = {}
 
     def hash_of(source):
-        zone = source["zone"]
+        zone = xievent.file_of(source)
         if zone not in tables:
             tables[zone] = client.dialog_bytes(zone)
         raw = tables[zone][source["text_id"]]
