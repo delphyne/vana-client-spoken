@@ -2,18 +2,18 @@
  "source": "quests/outlands",
  "scripts": 27,
  "scenes": {
-  "named": 124,
-  "with_lines": 121,
+  "named": 193,
+  "with_lines": 190,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 566,
-   "chars": 55398
+   "lines": 637,
+   "chars": 63284
   },
   "narration": {
-   "lines": 32,
-   "chars": 1432
+   "lines": 34,
+   "chars": 1642
   },
   "unattributed": {
    "lines": 0,
@@ -32,7 +32,7 @@
    "chars": 1187
   },
   "unvoiceable": {
-   "lines": 142,
+   "lines": 176,
    "chars": 16
   },
   "silent": {
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 598,
-  "chars": 56830
+  "lines": 671,
+  "chars": 64926
  },
  "reasons": {
   "system": {
@@ -52,10 +52,11 @@
    "menu": 46
   },
   "unvoiceable": {
-   "empty text": 4,
+   "empty text": 5,
    "live-only: 7f80, item": 14,
-   "live-only: item": 107,
-   "live-only: number": 13,
+   "live-only: item": 138,
+   "live-only: item, number": 1,
+   "live-only: number": 14,
    "punctuation only": 4
   },
   "silent": {
@@ -64,24 +65,24 @@
  },
  "speakers": {
   "Jaucribaix": {
-   "lines": 50,
-   "chars": 5422
+   "lines": 59,
+   "chars": 6836
+  },
+  "Jakoh Wahcondalo": {
+   "lines": 46,
+   "chars": 4608
   },
   "Gilgamesh": {
    "lines": 33,
    "chars": 4383
   },
-  "Jakoh Wahcondalo": {
-   "lines": 33,
-   "chars": 3357
+  "Washu": {
+   "lines": 28,
+   "chars": 2851
   },
   "Ronta-Onta": {
-   "lines": 26,
-   "chars": 2380
-  },
-  "Washu": {
-   "lines": 25,
-   "chars": 2477
+   "lines": 27,
+   "chars": 2469
   },
   "Novice Moogle": {
    "lines": 22,
@@ -91,6 +92,10 @@
    "lines": 20,
    "chars": 2482
   },
+  "Ryoma": {
+   "lines": 20,
+   "chars": 2717
+  },
   "Kagetora": {
    "lines": 19,
    "chars": 1703
@@ -99,33 +104,37 @@
    "lines": 19,
    "chars": 1700
   },
-  "Ryoma": {
-   "lines": 18,
-   "chars": 2423
-  },
   "Leodarion": {
+   "lines": 18,
+   "chars": 1540
+  },
+  "Mhebi Juhbily": {
    "lines": 17,
-   "chars": 1449
+   "chars": 1357
   },
   "Patient Wheel": {
-   "lines": 16,
-   "chars": 1407
+   "lines": 17,
+   "chars": 1456
   },
   "Yve'noile": {
    "lines": 16,
    "chars": 1306
   },
+  "Etteh Sulaej": {
+   "lines": 15,
+   "chars": 1439
+  },
   "Sohyon": {
+   "lines": 14,
+   "chars": 1130
+  },
+  "Keal": {
    "lines": 13,
-   "chars": 1097
+   "chars": 1495
   },
   "Ensetsu": {
    "lines": 12,
    "chars": 1077
-  },
-  "Mhebi Juhbily": {
-   "lines": 12,
-   "chars": 923
   },
   "Rudolfo": {
    "lines": 12,
@@ -135,21 +144,25 @@
    "lines": 11,
    "chars": 691
   },
-  "Keal": {
+  "Laisrean": {
    "lines": 11,
-   "chars": 1188
+   "chars": 1341
+  },
+  "Lokpix": {
+   "lines": 11,
+   "chars": 1527
   },
   "Sanctia": {
    "lines": 11,
    "chars": 652
   },
-  "Lokpix": {
-   "lines": 10,
-   "chars": 1356
-  },
   "Abelard": {
    "lines": 9,
    "chars": 951
+  },
+  "Alfesar": {
+   "lines": 9,
+   "chars": 1071
   },
   "Atori-Tutori": {
    "lines": 9,
@@ -163,25 +176,21 @@
    "lines": 9,
    "chars": 1121
   },
-  "Alfesar": {
-   "lines": 8,
-   "chars": 983
-  },
-  "Laisrean": {
-   "lines": 8,
-   "chars": 797
+  "Shivivi": {
+   "lines": 9,
+   "chars": 1040
   },
   "Lion": {
    "lines": 8,
    "chars": 444
   },
-  "Shivivi": {
+  "Phoochuchu": {
    "lines": 8,
-   "chars": 889
+   "chars": 1242
   },
-  "Etteh Sulaej": {
+  "Sanosuke": {
    "lines": 7,
-   "chars": 868
+   "chars": 771
   },
   "Vishwas": {
    "lines": 7,
@@ -223,17 +232,21 @@
    "lines": 4,
    "chars": 312
   },
-  "Phoochuchu": {
+  "Ranemaud": {
    "lines": 4,
-   "chars": 708
+   "chars": 566
   },
-  "Sanosuke": {
+  "Vah Keshura": {
    "lines": 4,
-   "chars": 486
+   "chars": 359
   },
   "Aeka": {
    "lines": 3,
    "chars": 362
+  },
+  "Angelica": {
+   "lines": 3,
+   "chars": 371
   },
   "Carbuncle": {
    "lines": 3,
@@ -251,13 +264,13 @@
    "lines": 3,
    "chars": 410
   },
-  "Ranemaud": {
-   "lines": 3,
-   "chars": 440
-  },
   "Chef Nonberry": {
    "lines": 2,
    "chars": 74
+  },
+  "Dodmos": {
+   "lines": 2,
+   "chars": 218
   },
   "Ganan": {
    "lines": 2,
@@ -266,6 +279,14 @@
   "Usharani": {
    "lines": 2,
    "chars": 178
+  },
+  "Pula Rhatti": {
+   "lines": 1,
+   "chars": 81
+  },
+  "Romaa Mihgo": {
+   "lines": 1,
+   "chars": 51
   }
  },
  "unattributed": []

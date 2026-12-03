@@ -2,14 +2,14 @@
  "source": "missions/bastok",
  "scripts": 24,
  "scenes": {
-  "named": 139,
-  "with_lines": 130,
+  "named": 196,
+  "with_lines": 187,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 1572,
-   "chars": 129729
+   "lines": 1940,
+   "chars": 167696
   },
   "narration": {
    "lines": 6,
@@ -28,11 +28,11 @@
    "chars": 0
   },
   "menu": {
-   "lines": 12,
-   "chars": 813
+   "lines": 14,
+   "chars": 1338
   },
   "unvoiceable": {
-   "lines": 104,
+   "lines": 130,
    "chars": 24
   },
   "silent": {
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 1578,
-  "chars": 130252
+  "lines": 1946,
+  "chars": 168219
  },
  "reasons": {
   "unattributed": {
@@ -52,12 +52,12 @@
    "told to the player about the player": 117
   },
   "menu": {
-   "menu": 12
+   "menu": 14
   },
   "unvoiceable": {
    "empty text": 2,
-   "live-only: 7f80, item": 1,
-   "live-only: item": 72,
+   "live-only: 7f80, item": 2,
+   "live-only: item": 97,
    "live-only: number": 21,
    "punctuation only": 8
   },
@@ -67,12 +67,16 @@
  },
  "speakers": {
   "Iron Eater": {
-   "lines": 96,
-   "chars": 8047
+   "lines": 108,
+   "chars": 9089
   },
   "Gumbah": {
-   "lines": 95,
-   "chars": 7408
+   "lines": 98,
+   "chars": 7729
+  },
+  "Cid": {
+   "lines": 89,
+   "chars": 8759
   },
   "Karst": {
    "lines": 85,
@@ -82,33 +86,45 @@
    "lines": 80,
    "chars": 6250
   },
-  "Cid": {
+  "Argus": {
    "lines": 76,
-   "chars": 7313
+   "chars": 7856
+  },
+  "Volker": {
+   "lines": 76,
+   "chars": 6720
+  },
+  "Rashid": {
+   "lines": 73,
+   "chars": 7592
   },
   "Zeid": {
    "lines": 71,
    "chars": 7104
   },
-  "Volker": {
-   "lines": 70,
-   "chars": 6113
+  "Cleades": {
+   "lines": 69,
+   "chars": 7082
   },
   "Palometa": {
    "lines": 69,
    "chars": 1628
   },
   "Naji": {
-   "lines": 62,
-   "chars": 4517
+   "lines": 66,
+   "chars": 4874
+  },
+  "Malduc": {
+   "lines": 65,
+   "chars": 6800
   },
   "Lucius": {
-   "lines": 51,
-   "chars": 5309
+   "lines": 59,
+   "chars": 6310
   },
   "Ayame": {
-   "lines": 50,
-   "chars": 5338
+   "lines": 55,
+   "chars": 5890
   },
   "Lion": {
    "lines": 39,
@@ -134,6 +150,10 @@
    "lines": 26,
    "chars": 1012
   },
+  "Goggehn": {
+   "lines": 23,
+   "chars": 1942
+  },
   "Shadow Lord": {
    "lines": 23,
    "chars": 1917
@@ -146,13 +166,17 @@
    "lines": 21,
    "chars": 2250
   },
+  "Alois": {
+   "lines": 20,
+   "chars": 1942
+  },
   "Raogrimm": {
    "lines": 20,
    "chars": 1010
   },
-  "Alois": {
+  "Muckvix": {
    "lines": 19,
-   "chars": 1858
+   "chars": 1552
   },
   "Altair": {
    "lines": 17,
@@ -162,9 +186,9 @@
    "lines": 17,
    "chars": 1164
   },
-  "Muckvix": {
-   "lines": 17,
-   "chars": 1295
+  "Aldo": {
+   "lines": 16,
+   "chars": 1580
   },
   "Dazbog": {
    "lines": 16,
@@ -186,21 +210,17 @@
    "lines": 14,
    "chars": 1156
   },
-  "Goggehn": {
-   "lines": 14,
-   "chars": 1171
-  },
   "Eald'narche": {
    "lines": 13,
    "chars": 908
   },
-  "Aldo": {
-   "lines": 12,
-   "chars": 1123
-  },
   "Ulrich": {
    "lines": 12,
    "chars": 524
+  },
+  "Drake Fang": {
+   "lines": 11,
+   "chars": 1018
   },
   "Magh Bihu": {
    "lines": 11,
@@ -214,21 +234,17 @@
    "lines": 11,
    "chars": 652
   },
-  "Drake Fang": {
+  "Detzo": {
    "lines": 10,
-   "chars": 939
+   "chars": 868
   },
   "Atori-Tutori": {
    "lines": 9,
    "chars": 823
   },
-  "Argus": {
+  "Ada": {
    "lines": 8,
-   "chars": 733
-  },
-  "Cleades": {
-   "lines": 8,
-   "chars": 733
+   "chars": 941
   },
   "Eideialc": {
    "lines": 8,
@@ -238,21 +254,29 @@
    "lines": 8,
    "chars": 794
   },
-  "Malduc": {
-   "lines": 8,
-   "chars": 733
-  },
-  "Rashid": {
-   "lines": 8,
-   "chars": 733
-  },
   "Uu Zhoumo": {
    "lines": 8,
    "chars": 688
   },
+  "Dalzakk": {
+   "lines": 7,
+   "chars": 588
+  },
   "Dancing Wolf": {
    "lines": 7,
    "chars": 422
+  },
+  "Gold Skull": {
+   "lines": 7,
+   "chars": 639
+  },
+  "Josef": {
+   "lines": 7,
+   "chars": 770
+  },
+  "Kupipi": {
+   "lines": 7,
+   "chars": 754
   },
   "Laila": {
    "lines": 7,
@@ -269,6 +293,14 @@
   "Monberaux": {
    "lines": 6,
    "chars": 392
+  },
+  "Pavvke": {
+   "lines": 6,
+   "chars": 649
+  },
+  "Paya-Sabya": {
+   "lines": 6,
+   "chars": 438
   },
   "Searcher": {
    "lines": 6,
@@ -294,6 +326,10 @@
    "lines": 5,
    "chars": 431
   },
+  "Melek": {
+   "lines": 5,
+   "chars": 394
+  },
   "Salimah": {
    "lines": 5,
    "chars": 480
@@ -302,9 +338,9 @@
    "lines": 4,
    "chars": 140
   },
-  "Gold Skull": {
+  "High Wind": {
    "lines": 4,
-   "chars": 328
+   "chars": 151
   },
   "Hilda": {
    "lines": 4,
@@ -314,9 +350,9 @@
    "lines": 4,
    "chars": 226
   },
-  "Paya-Sabya": {
+  "Michea": {
    "lines": 4,
-   "chars": 239
+   "chars": 334
   },
   "Rabntah": {
    "lines": 4,
@@ -338,17 +374,9 @@
    "lines": 4,
    "chars": 334
   },
-  "Detzo": {
-   "lines": 3,
-   "chars": 163
-  },
   "Echo Hawk": {
    "lines": 3,
    "chars": 196
-  },
-  "High Wind": {
-   "lines": 3,
-   "chars": 102
   },
   "Karaha-Baruha": {
    "lines": 3,
@@ -357,18 +385,6 @@
   "Makarim": {
    "lines": 3,
    "chars": 309
-  },
-  "Melek": {
-   "lines": 3,
-   "chars": 217
-  },
-  "Michea": {
-   "lines": 3,
-   "chars": 278
-  },
-  "Pavvke": {
-   "lines": 3,
-   "chars": 254
   },
   "Ren": {
    "lines": 3,
@@ -381,10 +397,6 @@
   "Warlord Rojgnoj": {
    "lines": 3,
    "chars": 190
-  },
-  "Ada": {
-   "lines": 2,
-   "chars": 258
   },
   "Babenn": {
    "lines": 2,
@@ -402,9 +414,9 @@
    "lines": 2,
    "chars": 257
   },
-  "Josef": {
+  "Gwill": {
    "lines": 2,
-   "chars": 302
+   "chars": 75
   },
   "Kareh'ayollio": {
    "lines": 2,
@@ -426,6 +438,14 @@
    "lines": 2,
    "chars": 46
   },
+  "Shakir": {
+   "lines": 2,
+   "chars": 174
+  },
+  "Tiger Tooth": {
+   "lines": 2,
+   "chars": 182
+  },
   "Yagudo Inquisitor": {
    "lines": 2,
    "chars": 28
@@ -437,10 +457,6 @@
   "Boytz": {
    "lines": 1,
    "chars": 44
-  },
-  "Dalzakk": {
-   "lines": 1,
-   "chars": 129
   },
   "Deadly Spider": {
    "lines": 1,
@@ -482,6 +498,10 @@
    "lines": 1,
    "chars": 41
   },
+  "Rainhard": {
+   "lines": 1,
+   "chars": 11
+  },
   "Rasmus": {
    "lines": 1,
    "chars": 124
@@ -489,10 +509,6 @@
   "Seed Quadav": {
    "lines": 1,
    "chars": 38
-  },
-  "Shakir": {
-   "lines": 1,
-   "chars": 103
   }
  },
  "unattributed": [

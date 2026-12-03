@@ -1,15 +1,15 @@
 {
  "source": "missions/amk",
- "scripts": 15,
+ "scripts": 12,
  "scenes": {
-  "named": 38,
-  "with_lines": 37,
+  "named": 39,
+  "with_lines": 39,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 434,
-   "chars": 42802
+   "lines": 435,
+   "chars": 42894
   },
   "narration": {
    "lines": 19,
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 453,
-  "chars": 44181
+  "lines": 454,
+  "chars": 44273
  },
  "reasons": {
   "system": {
@@ -81,13 +81,13 @@
    "lines": 28,
    "chars": 2618
   },
+  "Goblin Grenadier": {
+   "lines": 25,
+   "chars": 2676
+  },
   "Shantotto": {
    "lines": 25,
    "chars": 1645
-  },
-  "Goblin Grenadier": {
-   "lines": 24,
-   "chars": 2584
   },
   "Goblin Repossessor": {
    "lines": 24,

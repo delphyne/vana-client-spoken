@@ -1,15 +1,15 @@
 {
  "source": "quests/abyssea",
- "scripts": 71,
+ "scripts": 29,
  "scenes": {
-  "named": 54,
-  "with_lines": 53,
+  "named": 61,
+  "with_lines": 60,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 612,
-   "chars": 69382
+   "lines": 615,
+   "chars": 69699
   },
   "narration": {
    "lines": 2,
@@ -32,8 +32,8 @@
    "chars": 1576
   },
   "unvoiceable": {
-   "lines": 56,
-   "chars": 22
+   "lines": 59,
+   "chars": 28
   },
   "silent": {
    "lines": 1,
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 614,
-  "chars": 69483
+  "lines": 617,
+  "chars": 69800
  },
  "reasons": {
   "unattributed": {
@@ -59,9 +59,9 @@
    "empty text": 7,
    "live-only: 7f80, item": 5,
    "live-only: item": 31,
-   "live-only: item, number": 4,
+   "live-only: item, number": 6,
    "live-only: number": 3,
-   "punctuation only": 6
+   "punctuation only": 7
   },
   "silent": {
    "silent speaker: ???": 1
@@ -73,8 +73,8 @@
    "chars": 22527
   },
   "Prishe": {
-   "lines": 71,
-   "chars": 6765
+   "lines": 73,
+   "chars": 6995
   },
   "Kuchi Eyjhann": {
    "lines": 41,
@@ -117,8 +117,8 @@
    "chars": 1356
   },
   "Halver": {
-   "lines": 10,
-   "chars": 1731
+   "lines": 11,
+   "chars": 1818
   },
   "Knotty Oak": {
    "lines": 10,

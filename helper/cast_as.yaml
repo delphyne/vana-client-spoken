@@ -13,6 +13,8 @@
 #
 #   zone     the zone number (tools/zone_dats.json)
 #   entity   the actor's id in that zone, as tools/xievent.py prints it
+#            Left out: a line no entity says (shown as narration, with no
+#            name) that is a character's all the same; `lines` must name it
 #   lines    text id -> the line's first words. Narrows the entry to those
 #            lines, because a "???" slot is reused; the words are checked
 #            against the decoded text so a stale id is caught. `events`
@@ -49,6 +51,14 @@
   entity: 0x10882da
   as: Cait Sith
   note: assembled cait ("All in one, and one in all...")
+
+# Jugner Forest [S], Wings of the Goddess event 3: the caits' yowl as Aquila
+# chases them, shown as narration. The same words are nameless Cait Sith's
+# in Beaucedine (zone 136 event 12), and a pack holds one file for them.
+- zone: 82
+  lines: {8498: "Nyaaaaaah!?"}
+  as: Cait Sith
+  note: the assembled caits cry out; no entity says it
 
 - zone: 136
   entity: 0x10882cc

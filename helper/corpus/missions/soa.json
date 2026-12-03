@@ -1,15 +1,15 @@
 {
  "source": "missions/soa",
- "scripts": 106,
+ "scripts": 105,
  "scenes": {
-  "named": 172,
-  "with_lines": 166,
+  "named": 211,
+  "with_lines": 205,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 4495,
-   "chars": 350606
+   "lines": 4536,
+   "chars": 355825
   },
   "narration": {
    "lines": 167,
@@ -32,7 +32,7 @@
    "chars": 12440
   },
   "unvoiceable": {
-   "lines": 282,
+   "lines": 284,
    "chars": 213
   },
   "silent": {
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 4662,
-  "chars": 371214
+  "lines": 4703,
+  "chars": 376433
  },
  "reasons": {
   "unattributed": {
@@ -61,7 +61,7 @@
   "unvoiceable": {
    "empty text": 133,
    "live-only: 7f80, item": 1,
-   "live-only: item": 89,
+   "live-only: item": 91,
    "live-only: item, number": 2,
    "live-only: number": 19,
    "live-only: too many variants": 3,
@@ -86,8 +86,8 @@
    "chars": 20227
   },
   "Levil": {
-   "lines": 279,
-   "chars": 28923
+   "lines": 294,
+   "chars": 30788
   },
   "Sajj'aka": {
    "lines": 222,
@@ -133,13 +133,13 @@
    "lines": 64,
    "chars": 5173
   },
+  "Ploh Trishbahk": {
+   "lines": 58,
+   "chars": 4968
+  },
   "Darrcuiln": {
    "lines": 56,
    "chars": 2062
-  },
-  "Ploh Trishbahk": {
-   "lines": 54,
-   "chars": 4554
   },
   "August": {
    "lines": 52,
@@ -153,13 +153,13 @@
    "lines": 49,
    "chars": 4447
   },
+  "Chalvava": {
+   "lines": 46,
+   "chars": 4488
+  },
   "Gratzigg": {
    "lines": 46,
    "chars": 3217
-  },
-  "Chalvava": {
-   "lines": 45,
-   "chars": 4321
   },
   "Ikhi Askamot": {
    "lines": 44,
@@ -189,13 +189,13 @@
    "lines": 35,
    "chars": 3464
   },
+  "Kipligg": {
+   "lines": 32,
+   "chars": 3584
+  },
   "Ygnas": {
    "lines": 32,
    "chars": 1274
-  },
-  "Kipligg": {
-   "lines": 31,
-   "chars": 3451
   },
   "Winged Scourge": {
    "lines": 30,
@@ -229,6 +229,10 @@
    "lines": 18,
    "chars": 1783
   },
+  "Elmric": {
+   "lines": 17,
+   "chars": 1652
+  },
   "Soni-Muni": {
    "lines": 17,
    "chars": 1279
@@ -236,10 +240,6 @@
   "Rosulatia": {
    "lines": 16,
    "chars": 1185
-  },
-  "Elmric": {
-   "lines": 15,
-   "chars": 1434
   },
   "Foss": {
    "lines": 15,
@@ -262,12 +262,12 @@
    "chars": 627
   },
   "Rigobertine": {
-   "lines": 8,
-   "chars": 748
+   "lines": 9,
+   "chars": 852
   },
   "Erminold": {
-   "lines": 7,
-   "chars": 816
+   "lines": 8,
+   "chars": 891
   },
   "Gottah Maporushanoh": {
    "lines": 7,
@@ -280,6 +280,10 @@
   "Bastingart": {
    "lines": 6,
    "chars": 813
+  },
+  "Behsa Alehgo": {
+   "lines": 6,
+   "chars": 761
   },
   "Goldpelt": {
    "lines": 6,
@@ -297,10 +301,6 @@
    "lines": 5,
    "chars": 306
   },
-  "Behsa Alehgo": {
-   "lines": 5,
-   "chars": 607
-  },
   "Brenna": {
    "lines": 5,
    "chars": 620
@@ -316,6 +316,10 @@
   "Muruk-Mojiruk": {
    "lines": 5,
    "chars": 477
+  },
+  "Stout Weir": {
+   "lines": 4,
+   "chars": 459
   },
   "Yeggha Dolashi": {
    "lines": 4,
@@ -333,21 +337,33 @@
    "lines": 3,
    "chars": 215
   },
-  "Stout Weir": {
+  "Sainene": {
    "lines": 3,
-   "chars": 362
+   "chars": 445
   },
   "Yanestra": {
    "lines": 3,
    "chars": 117
   },
+  "Nylene": {
+   "lines": 2,
+   "chars": 234
+  },
   "Reginald": {
    "lines": 2,
    "chars": 132
   },
-  "Sainene": {
+  "Rising Solstice": {
    "lines": 2,
-   "chars": 343
+   "chars": 164
+  },
+  "Ruth": {
+   "lines": 2,
+   "chars": 297
+  },
+  "Shipilolo": {
+   "lines": 2,
+   "chars": 315
   },
   "Volgoi": {
    "lines": 2,
@@ -356,6 +372,26 @@
   "Yefafa": {
    "lines": 2,
    "chars": 243
+  },
+  "Berstrogus": {
+   "lines": 1,
+   "chars": 251
+  },
+  "Chanteillie": {
+   "lines": 1,
+   "chars": 166
+  },
+  "Clemmar": {
+   "lines": 1,
+   "chars": 121
+  },
+  "Nikkhail": {
+   "lines": 1,
+   "chars": 228
+  },
+  "Quam Jitahr": {
+   "lines": 1,
+   "chars": 114
   }
  },
  "unattributed": [

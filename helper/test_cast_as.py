@@ -16,6 +16,14 @@ def row(zone, entity, event, text_id, text, speaker="???"):
 
 
 class Matching(unittest.TestCase):
+    def test_an_entry_with_no_entity_casts_a_narration_line_and_must_name_it(self):
+        table = cast_as.CastAs([{"zone": 82, "lines": {8498: "Nyaaaaaah!?"}, "as": "Cait Sith"}])
+        self.assertEqual(table.who(row(82, None, 3, 8498, "Nyaaaaaah!?", speaker="")), "Cait Sith")
+        self.assertIsNone(table.who(row(82, None, 3, 8499, "Another.", speaker="")))
+        self.assertIsNone(table.who(row(82, 0x10523a4, 3, 8498, "Nyaaaaaah!?")), "not an entity's line")
+        with self.assertRaises(ValueError):
+            cast_as.CastAs([{"zone": 82, "as": "Cait Sith"}])
+
     def test_an_entity_entry_covers_every_line_it_says(self):
         table = cast_as.CastAs([{"zone": 136, "entity": 0x1088356, "as": "Cait Sith"}])
         self.assertEqual(table.who(row(136, 0x1088356, 13, 1, "Meow!", speaker="")), "Cait Sith")
@@ -108,7 +116,7 @@ class TheFile(unittest.TestCase):
         self.assertIn("Larzos", table.names())
         self.assertIn("Cait Sith", table.names())
         # ids are hex in the file and integers here
-        self.assertTrue(all(e.entity > 0x1000000 for e in table.entries))
+        self.assertTrue(all(e.entity is None or e.entity > 0x1000000 for e in table.entries))
 
     def test_an_empty_file_is_an_empty_table(self):
         import tempfile

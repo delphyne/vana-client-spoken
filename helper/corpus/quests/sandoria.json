@@ -2,26 +2,26 @@
  "source": "quests/sandoria",
  "scripts": 59,
  "scenes": {
-  "named": 231,
-  "with_lines": 225,
+  "named": 374,
+  "with_lines": 368,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 1567,
-   "chars": 139058
+   "lines": 1736,
+   "chars": 156730
   },
   "narration": {
-   "lines": 3,
-   "chars": 119
+   "lines": 4,
+   "chars": 151
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 21,
-   "chars": 671
+   "lines": 22,
+   "chars": 705
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +32,7 @@
    "chars": 3267
   },
   "unvoiceable": {
-   "lines": 151,
+   "lines": 194,
    "chars": 48
   },
   "silent": {
@@ -41,23 +41,23 @@
   }
  },
  "voiced": {
-  "lines": 1570,
-  "chars": 139177
+  "lines": 1740,
+  "chars": 156881
  },
  "reasons": {
   "system": {
    "a labelled readout": 2,
    "emote or a sentence missing its subject": 18,
-   "told to the player about the player": 1
+   "told to the player about the player": 2
   },
   "menu": {
    "menu": 67
   },
   "unvoiceable": {
-   "live-only: 7f80, item": 6,
-   "live-only: item": 124,
+   "live-only: 7f80, item": 7,
+   "live-only: item": 165,
    "live-only: item, number": 3,
-   "live-only: number": 4,
+   "live-only: number": 5,
    "punctuation only": 14
   },
   "silent": {
@@ -74,92 +74,112 @@
    "chars": 9031
   },
   "Curilla": {
-   "lines": 83,
-   "chars": 10466
+   "lines": 86,
+   "chars": 10719
   },
   "Roido": {
    "lines": 63,
    "chars": 4869
   },
   "Balasiel": {
-   "lines": 59,
-   "chars": 7069
-  },
-  "Novalmauge": {
-   "lines": 55,
-   "chars": 5919
+   "lines": 61,
+   "chars": 7326
   },
   "Sobane": {
-   "lines": 54,
-   "chars": 4717
+   "lines": 61,
+   "chars": 5222
+  },
+  "Novalmauge": {
+   "lines": 58,
+   "chars": 6240
+  },
+  "Deraquien": {
+   "lines": 50,
+   "chars": 5081
   },
   "Phillone": {
+   "lines": 49,
+   "chars": 3887
+  },
+  "Halver": {
    "lines": 45,
-   "chars": 3364
+   "chars": 6160
   },
   "Brugaire": {
    "lines": 44,
    "chars": 4158
   },
-  "Deraquien": {
-   "lines": 42,
-   "chars": 3998
-  },
   "Elmemague": {
    "lines": 41,
    "chars": 3779
-  },
-  "Halver": {
-   "lines": 41,
-   "chars": 5575
   },
   "Atelloune": {
    "lines": 33,
    "chars": 3280
   },
   "Sharzalion": {
-   "lines": 30,
-   "chars": 2291
+   "lines": 33,
+   "chars": 2655
   },
   "Vilatroire": {
-   "lines": 29,
-   "chars": 2700
+   "lines": 31,
+   "chars": 2970
   },
   "Ondieumais": {
    "lines": 28,
    "chars": 2676
   },
+  "Abelard": {
+   "lines": 27,
+   "chars": 2339
+  },
   "Abeaule": {
    "lines": 26,
    "chars": 1705
-  },
-  "Abelard": {
-   "lines": 26,
-   "chars": 2227
   },
   "Narcheral": {
    "lines": 26,
    "chars": 2298
   },
+  "Dauperiat": {
+   "lines": 25,
+   "chars": 2272
+  },
   "Hanaa Punaa": {
+   "lines": 25,
+   "chars": 2002
+  },
+  "Fontoumant": {
    "lines": 24,
-   "chars": 1866
+   "chars": 2056
+  },
+  "Portaure": {
+   "lines": 24,
+   "chars": 2389
   },
   "Rosel": {
    "lines": 24,
    "chars": 1797
   },
-  "Dauperiat": {
-   "lines": 22,
-   "chars": 2143
+  "Ceraulian": {
+   "lines": 21,
+   "chars": 1671
   },
-  "Portaure": {
-   "lines": 22,
-   "chars": 2148
+  "Rouva": {
+   "lines": 21,
+   "chars": 2651
+  },
+  "Chalvatot": {
+   "lines": 20,
+   "chars": 1855
   },
   "Ailbeche": {
    "lines": 19,
    "chars": 1152
+  },
+  "Esca": {
+   "lines": 19,
+   "chars": 2059
   },
   "Millechairale": {
    "lines": 19,
@@ -173,61 +193,61 @@
    "lines": 19,
    "chars": 1398
   },
+  "Andecia": {
+   "lines": 18,
+   "chars": 1695
+  },
   "Anguenet": {
    "lines": 18,
    "chars": 2202
-  },
-  "Rouva": {
-   "lines": 18,
-   "chars": 2316
-  },
-  "Andecia": {
-   "lines": 17,
-   "chars": 1576
-  },
-  "Ceraulian": {
-   "lines": 17,
-   "chars": 1092
-  },
-  "Chalvatot": {
-   "lines": 17,
-   "chars": 1564
   },
   "Arnau": {
    "lines": 15,
    "chars": 1205
   },
-  "Esca": {
-   "lines": 13,
-   "chars": 1410
+  "Femitte": {
+   "lines": 14,
+   "chars": 1031
   },
-  "Fontoumant": {
+  "Antreneau": {
    "lines": 13,
-   "chars": 1146
+   "chars": 923
+  },
+  "Glenne": {
+   "lines": 13,
+   "chars": 892
   },
   "Gulemont": {
    "lines": 12,
    "chars": 1149
   },
-  "Antreneau": {
+  "Helbort": {
    "lines": 11,
-   "chars": 825
-  },
-  "Femitte": {
-   "lines": 11,
-   "chars": 779
+   "chars": 1019
   },
   "Guilerme": {
    "lines": 10,
    "chars": 831
   },
+  "Narvecaint": {
+   "lines": 10,
+   "chars": 844
+  },
+  "Norejaie": {
+   "lines": 10,
+   "chars": 1040
+  },
   "Rojaireaut": {
    "lines": 10,
    "chars": 991
   },
-  "Glenne": {
+  "Amutiyaal": {
    "lines": 9,
-   "chars": 716
+   "chars": 1159
+  },
+  "Miene": {
+   "lines": 9,
+   "chars": 668
   },
   "Raimbroy": {
    "lines": 9,
@@ -237,9 +257,9 @@
    "lines": 9,
    "chars": 899
   },
-  "Amutiyaal": {
+  "Aaveleon": {
    "lines": 8,
-   "chars": 1016
+   "chars": 610
   },
   "Arminibit": {
    "lines": 8,
@@ -249,13 +269,17 @@
    "lines": 8,
    "chars": 546
   },
-  "Miene": {
+  "Maloquedil": {
    "lines": 8,
-   "chars": 550
+   "chars": 803
   },
-  "Norejaie": {
+  "Miaux": {
    "lines": 8,
-   "chars": 829
+   "chars": 798
+  },
+  "Rahal": {
+   "lines": 8,
+   "chars": 1149
   },
   "Abioleget": {
    "lines": 7,
@@ -265,13 +289,13 @@
    "lines": 7,
    "chars": 626
   },
+  "Belgidiveau": {
+   "lines": 7,
+   "chars": 752
+  },
   "Gallijaux": {
    "lines": 7,
    "chars": 948
-  },
-  "Helbort": {
-   "lines": 7,
-   "chars": 693
   },
   "Jeronne": {
    "lines": 7,
@@ -281,17 +305,13 @@
    "lines": 7,
    "chars": 867
   },
-  "Miaux": {
+  "Maugie": {
    "lines": 7,
-   "chars": 647
+   "chars": 795
   },
   "Michea": {
    "lines": 7,
    "chars": 781
-  },
-  "Narvecaint": {
-   "lines": 7,
-   "chars": 368
   },
   "Nogelle": {
    "lines": 7,
@@ -305,13 +325,9 @@
    "lines": 7,
    "chars": 403
   },
-  "Aaveleon": {
-   "lines": 6,
-   "chars": 472
-  },
-  "Belgidiveau": {
-   "lines": 6,
-   "chars": 626
+  "Thierride": {
+   "lines": 7,
+   "chars": 362
   },
   "Felippe": {
    "lines": 6,
@@ -325,73 +341,101 @@
    "lines": 6,
    "chars": 581
   },
-  "Maloquedil": {
+  "Altiret": {
    "lines": 5,
-   "chars": 496
-  },
-  "Maugie": {
-   "lines": 5,
-   "chars": 608
-  },
-  "Thierride": {
-   "lines": 5,
-   "chars": 311
+   "chars": 301
   },
   "Aurege": {
+   "lines": 5,
+   "chars": 494
+  },
+  "Miageau": {
+   "lines": 5,
+   "chars": 413
+  },
+  "Regine": {
+   "lines": 5,
+   "chars": 601
+  },
+  "Ardea": {
    "lines": 4,
-   "chars": 380
+   "chars": 474
   },
   "Chanpau": {
    "lines": 4,
    "chars": 467
   },
+  "Daggao": {
+   "lines": 4,
+   "chars": 351
+  },
   "Haubijoux": {
    "lines": 4,
    "chars": 324
   },
-  "Miageau": {
+  "Paouala": {
    "lines": 4,
-   "chars": 275
+   "chars": 354
   },
   "Phairet": {
    "lines": 4,
    "chars": 252
   },
-  "Rahal": {
-   "lines": 4,
-   "chars": 662
-  },
   "Riche": {
    "lines": 4,
    "chars": 43
   },
-  "Altiret": {
+  "Anilla": {
    "lines": 3,
-   "chars": 164
+   "chars": 385
   },
-  "Ardea": {
+  "Bertenont": {
    "lines": 3,
-   "chars": 373
+   "chars": 436
   },
-  "Paouala": {
+  "Cherlodeau": {
    "lines": 3,
-   "chars": 302
+   "chars": 360
   },
-  "Regine": {
+  "Matildie": {
    "lines": 3,
-   "chars": 263
+   "chars": 496
+  },
+  "Perdiouvilet": {
+   "lines": 3,
+   "chars": 241
+  },
+  "Phairupegiont": {
+   "lines": 3,
+   "chars": 291
+  },
+  "Pomilla": {
+   "lines": 3,
+   "chars": 393
   },
   "Secodiand": {
    "lines": 3,
    "chars": 280
   },
+  "Varchet": {
+   "lines": 3,
+   "chars": 200
+  },
   "Apstaule": {
    "lines": 2,
    "chars": 180
   },
+  "Authere": {
+   "lines": 2,
+   "chars": 223
+  },
   "Bacherume": {
    "lines": 2,
    "chars": 58
+  },
+  "Giaunne": {
+   "lines": 2,
+   "chars": 177
   },
   "Guilberdrier": {
    "lines": 2,
@@ -405,29 +449,93 @@
    "lines": 2,
    "chars": 85
   },
+  "Morjean": {
+   "lines": 2,
+   "chars": 146
+  },
+  "Nouveil": {
+   "lines": 2,
+   "chars": 173
+  },
+  "Parcarin": {
+   "lines": 2,
+   "chars": 376
+  },
   "Parvipon": {
    "lines": 2,
    "chars": 112
+  },
+  "Perfaumand": {
+   "lines": 2,
+   "chars": 194
   },
   "Phaviane": {
    "lines": 2,
    "chars": 113
   },
+  "Rugiette": {
+   "lines": 2,
+   "chars": 270
+  },
+  "Ufanne": {
+   "lines": 2,
+   "chars": 276
+  },
+  "Vamorcote": {
+   "lines": 2,
+   "chars": 197
+  },
   "Yin Pocanakhu": {
    "lines": 2,
    "chars": 176
+  },
+  "Artinien": {
+   "lines": 1,
+   "chars": 44
+  },
+  "Brifalien": {
+   "lines": 1,
+   "chars": 29
+  },
+  "Gatita": {
+   "lines": 1,
+   "chars": 82
+  },
+  "Illauvolahaut": {
+   "lines": 1,
+   "chars": 83
   },
   "Katharina": {
    "lines": 1,
    "chars": 12
   },
-  "Nouveil": {
+  "Moulloie": {
    "lines": 1,
-   "chars": 35
+   "chars": 82
+  },
+  "Omiro-Zamiro": {
+   "lines": 1,
+   "chars": 83
+  },
+  "Purequane": {
+   "lines": 1,
+   "chars": 83
+  },
+  "Rachocho": {
+   "lines": 1,
+   "chars": 82
   },
   "Roupatour": {
    "lines": 1,
    "chars": 67
+  },
+  "Tautorie": {
+   "lines": 1,
+   "chars": 82
+  },
+  "Zedduva": {
+   "lines": 1,
+   "chars": 83
   }
  },
  "unattributed": []

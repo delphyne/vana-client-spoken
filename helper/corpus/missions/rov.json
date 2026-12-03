@@ -1,39 +1,39 @@
 {
  "source": "missions/rov",
- "scripts": 42,
+ "scripts": 41,
  "scenes": {
-  "named": 56,
-  "with_lines": 48,
+  "named": 111,
+  "with_lines": 103,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 1173,
-   "chars": 78352
+   "lines": 1316,
+   "chars": 89408
   },
   "narration": {
-   "lines": 1,
-   "chars": 44
+   "lines": 4,
+   "chars": 205
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 5,
-   "chars": 648
+   "lines": 9,
+   "chars": 903
   },
   "boilerplate": {
    "lines": 0,
    "chars": 0
   },
   "menu": {
-   "lines": 34,
-   "chars": 2393
+   "lines": 38,
+   "chars": 2664
   },
   "unvoiceable": {
-   "lines": 43,
-   "chars": 20
+   "lines": 64,
+   "chars": 31
   },
   "silent": {
    "lines": 12,
@@ -41,20 +41,22 @@
   }
  },
  "voiced": {
-  "lines": 1174,
-  "chars": 78396
+  "lines": 1320,
+  "chars": 89613
  },
  "reasons": {
   "system": {
-   "told to the player about the player": 5
+   "an instruction or prompt": 1,
+   "told to the player about the player": 8
   },
   "menu": {
-   "menu": 34
+   "menu": 38
   },
   "unvoiceable": {
-   "empty text": 15,
-   "live-only: item": 20,
+   "empty text": 29,
+   "live-only: item": 26,
    "live-only: item, number": 6,
+   "punctuation only": 1,
    "stage direction only": 2
   },
   "silent": {
@@ -63,8 +65,8 @@
  },
  "speakers": {
   "Iroha": {
-   "lines": 335,
-   "chars": 22588
+   "lines": 385,
+   "chars": 25810
   },
   "Tenzen": {
    "lines": 175,
@@ -78,9 +80,13 @@
    "lines": 91,
    "chars": 6118
   },
+  "Cait Sith": {
+   "lines": 79,
+   "chars": 5327
+  },
   "Lilisette": {
-   "lines": 76,
-   "chars": 4633
+   "lines": 79,
+   "chars": 4867
   },
   "Lion": {
    "lines": 70,
@@ -90,9 +96,9 @@
    "lines": 58,
    "chars": 3218
   },
-  "Cait Sith": {
-   "lines": 37,
-   "chars": 2180
+  "Balamor": {
+   "lines": 35,
+   "chars": 3014
   },
   "Alexander": {
    "lines": 26,
@@ -138,6 +144,14 @@
    "lines": 8,
    "chars": 266
   },
+  "Wyatt": {
+   "lines": 6,
+   "chars": 908
+  },
+  "Comitiolus": {
+   "lines": 4,
+   "chars": 474
+  },
   "Esteban": {
    "lines": 4,
    "chars": 371
@@ -162,6 +176,10 @@
    "lines": 3,
    "chars": 151
   },
+  "Portia": {
+   "lines": 3,
+   "chars": 151
+  },
   "Tonasav": {
    "lines": 3,
    "chars": 151
@@ -174,9 +192,9 @@
    "lines": 2,
    "chars": 112
   },
-  "Comitiolus": {
+  "Cavernous Maw": {
    "lines": 1,
-   "chars": 108
+   "chars": 14
   },
   "Heillal": {
    "lines": 1,

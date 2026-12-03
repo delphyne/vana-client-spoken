@@ -2,38 +2,38 @@
  "source": "missions/windurst",
  "scripts": 24,
  "scenes": {
-  "named": 174,
-  "with_lines": 155,
+  "named": 569,
+  "with_lines": 526,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 1377,
-   "chars": 115049
+   "lines": 2046,
+   "chars": 186945
   },
   "narration": {
-   "lines": 13,
-   "chars": 985
+   "lines": 14,
+   "chars": 1031
   },
   "unattributed": {
    "lines": 54,
    "chars": 4152
   },
   "system": {
-   "lines": 122,
-   "chars": 7586
+   "lines": 123,
+   "chars": 7656
   },
   "boilerplate": {
    "lines": 0,
    "chars": 0
   },
   "menu": {
-   "lines": 23,
-   "chars": 1439
+   "lines": 25,
+   "chars": 2054
   },
   "unvoiceable": {
-   "lines": 125,
-   "chars": 67
+   "lines": 148,
+   "chars": 91
   },
   "silent": {
    "lines": 4,
@@ -41,24 +41,25 @@
   }
  },
  "voiced": {
-  "lines": 1390,
-  "chars": 116034
+  "lines": 2060,
+  "chars": 187976
  },
  "reasons": {
   "unattributed": {
    "no speaker": 54
   },
   "system": {
+   "a labelled readout": 1,
    "told to the player about the player": 122
   },
   "menu": {
-   "menu": 23
+   "menu": 25
   },
   "unvoiceable": {
    "empty text": 3,
-   "live-only: item": 81,
-   "live-only: number": 25,
-   "punctuation only": 16
+   "live-only: item": 91,
+   "live-only: number": 36,
+   "punctuation only": 18
   },
   "silent": {
    "silent speaker: ???": 3,
@@ -74,6 +75,10 @@
    "lines": 77,
    "chars": 6972
   },
+  "Apururu": {
+   "lines": 73,
+   "chars": 6501
+  },
   "Semih Lafihna": {
    "lines": 71,
    "chars": 5551
@@ -82,13 +87,9 @@
    "lines": 69,
    "chars": 1628
   },
-  "Apururu": {
-   "lines": 67,
-   "chars": 5886
-  },
   "Tosuka-Porika": {
-   "lines": 57,
-   "chars": 5850
+   "lines": 64,
+   "chars": 6727
   },
   "Zonpa-Zippa": {
    "lines": 56,
@@ -102,9 +103,21 @@
    "lines": 44,
    "chars": 3842
   },
+  "Sola Jaab": {
+   "lines": 40,
+   "chars": 3657
+  },
+  "Rakoh Buuma": {
+   "lines": 37,
+   "chars": 4440
+  },
   "Schultz": {
    "lines": 37,
    "chars": 4737
+  },
+  "Moreno-Toeno": {
+   "lines": 34,
+   "chars": 4140
   },
   "Verena": {
    "lines": 33,
@@ -118,17 +131,61 @@
    "lines": 30,
    "chars": 2758
   },
+  "Tih Pikeh": {
+   "lines": 30,
+   "chars": 3532
+  },
+  "Janshura-Rashura": {
+   "lines": 28,
+   "chars": 3328
+  },
+  "Mokyokyo": {
+   "lines": 28,
+   "chars": 3227
+  },
+  "Panna-Donna": {
+   "lines": 28,
+   "chars": 3101
+  },
+  "Zokima-Rokima": {
+   "lines": 28,
+   "chars": 3839
+  },
   "Fickblix": {
    "lines": 26,
    "chars": 1012
+  },
+  "Puo Rhen": {
+   "lines": 26,
+   "chars": 3079
+  },
+  "Dagoza-Beruza": {
+   "lines": 25,
+   "chars": 2733
   },
   "Talking Doll": {
    "lines": 25,
    "chars": 1907
   },
+  "Ten of Hearts": {
+   "lines": 25,
+   "chars": 1772
+  },
   "Kasaroro": {
+   "lines": 24,
+   "chars": 2414
+  },
+  "Miiri-Wohri": {
+   "lines": 24,
+   "chars": 2865
+  },
+  "Ten of Clubs": {
+   "lines": 24,
+   "chars": 1563
+  },
+  "Kupipi": {
    "lines": 23,
-   "chars": 2331
+   "chars": 2040
   },
   "Shadow Lord": {
    "lines": 23,
@@ -138,13 +195,37 @@
    "lines": 22,
    "chars": 1815
   },
+  "Pakh Jatalfih": {
+   "lines": 22,
+   "chars": 1919
+  },
+  "Pakke-Pokke": {
+   "lines": 22,
+   "chars": 3166
+  },
+  "Nine of Clubs": {
+   "lines": 21,
+   "chars": 1278
+  },
+  "Keo-Koruo": {
+   "lines": 20,
+   "chars": 2257
+  },
   "Raogrimm": {
    "lines": 20,
    "chars": 1010
   },
-  "Moreno-Toeno": {
+  "Muckvix": {
+   "lines": 19,
+   "chars": 1552
+  },
+  "Zubaba": {
+   "lines": 19,
+   "chars": 2178
+  },
+  "Chawo Shipeynyo": {
    "lines": 18,
-   "chars": 2181
+   "chars": 1817
   },
   "Rukususu": {
    "lines": 18,
@@ -158,21 +239,17 @@
    "lines": 17,
    "chars": 1164
   },
-  "Muckvix": {
-   "lines": 17,
-   "chars": 1295
+  "Aldo": {
+   "lines": 16,
+   "chars": 1580
   },
   "Dazbog": {
    "lines": 16,
    "chars": 585
   },
-  "Pakh Jatalfih": {
-   "lines": 16,
-   "chars": 1325
-  },
   "Grohm": {
-   "lines": 15,
-   "chars": 1430
+   "lines": 16,
+   "chars": 1562
   },
   "Francmage": {
    "lines": 14,
@@ -186,9 +263,9 @@
    "lines": 13,
    "chars": 908
   },
-  "Aldo": {
-   "lines": 12,
-   "chars": 1123
+  "Topuru-Kuperu": {
+   "lines": 13,
+   "chars": 1052
   },
   "Joker": {
    "lines": 12,
@@ -198,9 +275,21 @@
    "lines": 12,
    "chars": 524
   },
+  "Hakkuru-Rinkuru": {
+   "lines": 11,
+   "chars": 1408
+  },
+  "Leepe-Hoppe": {
+   "lines": 11,
+   "chars": 1265
+  },
   "Magh Bihu": {
    "lines": 11,
    "chars": 462
+  },
+  "Rhy Epocan": {
+   "lines": 11,
+   "chars": 978
   },
   "Wolfgang": {
    "lines": 11,
@@ -209,6 +298,14 @@
   "Carbuncle": {
    "lines": 10,
    "chars": 522
+  },
+  "Kuroido-Moido": {
+   "lines": 10,
+   "chars": 931
+  },
+  "Ufu Koromoa": {
+   "lines": 10,
+   "chars": 948
   },
   "Atori-Tutori": {
    "lines": 9,
@@ -222,9 +319,13 @@
    "lines": 9,
    "chars": 1070
   },
-  "Topuru-Kuperu": {
+  "Shaz Norem": {
    "lines": 9,
-   "chars": 671
+   "chars": 978
+  },
+  "Vahn Paineesha": {
+   "lines": 9,
+   "chars": 1007
   },
   "Volker": {
    "lines": 9,
@@ -234,13 +335,25 @@
    "lines": 8,
    "chars": 616
   },
-  "Kupipi": {
+  "Kerutoto": {
+   "lines": 8,
+   "chars": 741
+  },
+  "Nanaa Mihgo": {
+   "lines": 8,
+   "chars": 608
+  },
+  "Foo Beibo": {
    "lines": 7,
-   "chars": 480
+   "chars": 771
   },
   "Laila": {
    "lines": 7,
    "chars": 613
+  },
+  "Sedal-Godjal": {
+   "lines": 7,
+   "chars": 707
   },
   "Trion": {
    "lines": 7,
@@ -250,17 +363,21 @@
    "lines": 7,
    "chars": 887
   },
-  "Zokima-Rokima": {
-   "lines": 7,
-   "chars": 1013
-  },
   "Ayame": {
    "lines": 6,
    "chars": 570
   },
+  "Cha Lebagta": {
+   "lines": 6,
+   "chars": 675
+  },
   "Hani": {
    "lines": 6,
    "chars": 603
+  },
+  "Kiwawa": {
+   "lines": 6,
+   "chars": 536
   },
   "Mawl'gofaur": {
    "lines": 6,
@@ -270,9 +387,13 @@
    "lines": 6,
    "chars": 392
   },
-  "Rakoh Buuma": {
+  "Ohbiru-Dohbiru": {
    "lines": 6,
-   "chars": 675
+   "chars": 718
+  },
+  "Paya-Sabya": {
+   "lines": 6,
+   "chars": 438
   },
   "Searcher": {
    "lines": 6,
@@ -286,6 +407,14 @@
    "lines": 6,
    "chars": 472
   },
+  "Vanono": {
+   "lines": 6,
+   "chars": 571
+  },
+  "Bopa Greso": {
+   "lines": 5,
+   "chars": 557
+  },
   "Geebeh": {
    "lines": 5,
    "chars": 190
@@ -294,37 +423,41 @@
    "lines": 5,
    "chars": 523
   },
-  "Kerutoto": {
+  "Nebibi": {
    "lines": 5,
-   "chars": 393
-  },
-  "Leepe-Hoppe": {
-   "lines": 5,
-   "chars": 607
-  },
-  "Zubaba": {
-   "lines": 5,
-   "chars": 556
+   "chars": 538
   },
   "Courisaille": {
    "lines": 4,
    "chars": 140
   },
+  "Fuepepe": {
+   "lines": 4,
+   "chars": 527
+  },
+  "Furakku-Norakku": {
+   "lines": 4,
+   "chars": 301
+  },
   "Iru-Kuiru": {
    "lines": 4,
    "chars": 226
   },
-  "Janshura-Rashura": {
+  "Kenapa-Keppa": {
    "lines": 4,
-   "chars": 522
+   "chars": 123
   },
-  "Nanaa Mihgo": {
+  "Mih Ketto": {
    "lines": 4,
-   "chars": 300
+   "chars": 177
   },
-  "Paya-Sabya": {
+  "Moyoyo": {
    "lines": 4,
-   "chars": 239
+   "chars": 321
+  },
+  "Pechiru-Mashiru": {
+   "lines": 4,
+   "chars": 441
   },
   "Rabntah": {
    "lines": 4,
@@ -334,49 +467,65 @@
    "lines": 4,
    "chars": 321
   },
-  "Sedal-Godjal": {
+  "Romaa Mihgo": {
    "lines": 4,
-   "chars": 349
+   "chars": 297
   },
   "Shadow of Darkness": {
    "lines": 4,
    "chars": 293
   },
+  "Tauwawa": {
+   "lines": 4,
+   "chars": 513
+  },
   "Ace of Wands": {
    "lines": 3,
    "chars": 97
   },
-  "Hakkuru-Rinkuru": {
+  "Aora-Uora": {
    "lines": 3,
-   "chars": 275
+   "chars": 323
+  },
+  "Dattata": {
+   "lines": 3,
+   "chars": 356
+  },
+  "Heruru": {
+   "lines": 3,
+   "chars": 235
   },
   "High Wind": {
    "lines": 3,
    "chars": 102
   },
+  "Iron Eater": {
+   "lines": 3,
+   "chars": 310
+  },
   "Karaha-Baruha": {
    "lines": 3,
    "chars": 154
+  },
+  "Kinono": {
+   "lines": 3,
+   "chars": 343
+  },
+  "Mimomo": {
+   "lines": 3,
+   "chars": 375
   },
   "Naji": {
    "lines": 3,
    "chars": 182
   },
+  "Pore-Ohre": {
+   "lines": 3,
+   "chars": 696
+  },
   "Ren": {
    "lines": 3,
    "chars": 212
-  },
-  "Romaa Mihgo": {
-   "lines": 3,
-   "chars": 205
-  },
-  "Tih Pikeh": {
-   "lines": 3,
-   "chars": 280
-  },
-  "Vanono": {
-   "lines": 3,
-   "chars": 302
   },
   "Warlord Rojgnoj": {
    "lines": 3,
@@ -390,33 +539,69 @@
    "lines": 2,
    "chars": 208
   },
+  "Aeshushu": {
+   "lines": 2,
+   "chars": 273
+  },
   "Blamor": {
    "lines": 2,
    "chars": 134
+  },
+  "Boycoco": {
+   "lines": 2,
+   "chars": 252
+  },
+  "Churara": {
+   "lines": 2,
+   "chars": 276
   },
   "Cornelia": {
    "lines": 2,
    "chars": 88
   },
-  "Iron Eater": {
+  "Foi-Mui": {
    "lines": 2,
-   "chars": 187
+   "chars": 117
+  },
+  "Ghoo Pakya": {
+   "lines": 2,
+   "chars": 251
+  },
+  "Ikucheechee": {
+   "lines": 2,
+   "chars": 217
+  },
+  "Jakoh Wahcondalo": {
+   "lines": 2,
+   "chars": 219
+  },
+  "Kaa Toru the Just": {
+   "lines": 2,
+   "chars": 214
   },
   "Kareh'ayollio": {
    "lines": 2,
    "chars": 220
   },
-  "Mokyokyo": {
+  "Laa Mozi": {
    "lines": 2,
-   "chars": 248
+   "chars": 164
+  },
+  "Mashuu-Ajuu": {
+   "lines": 2,
+   "chars": 159
+  },
+  "Nayutata": {
+   "lines": 2,
+   "chars": 298
+  },
+  "Paku-Nakku": {
+   "lines": 2,
+   "chars": 201
   },
   "Pieuje": {
    "lines": 2,
    "chars": 200
-  },
-  "Rhy Epocan": {
-   "lines": 2,
-   "chars": 149
   },
   "Seed Goblin": {
    "lines": 2,
@@ -430,29 +615,49 @@
    "lines": 2,
    "chars": 46
   },
+  "Tsuryarya": {
+   "lines": 2,
+   "chars": 248
+  },
+  "Utsuitsui": {
+   "lines": 2,
+   "chars": 254
+  },
   "Yagudo Inquisitor": {
    "lines": 2,
    "chars": 28
+  },
+  "Akkeke": {
+   "lines": 1,
+   "chars": 140
   },
   "Babenn": {
    "lines": 1,
    "chars": 103
   },
+  "Chomoro-Kyotoro": {
+   "lines": 1,
+   "chars": 117
+  },
   "Heruze-Moruze": {
    "lines": 1,
    "chars": 89
   },
+  "Kirarara": {
+   "lines": 1,
+   "chars": 89
+  },
+  "Koko Lihzeh": {
+   "lines": 1,
+   "chars": 66
+  },
+  "Kotan-Moritan": {
+   "lines": 1,
+   "chars": 108
+  },
   "Maunadolace": {
    "lines": 1,
    "chars": 105
-  },
-  "Mih Ketto": {
-   "lines": 1,
-   "chars": 39
-  },
-  "Moyoyo": {
-   "lines": 1,
-   "chars": 51
   },
   "Nonterene": {
    "lines": 1,
@@ -462,17 +667,17 @@
    "lines": 1,
    "chars": 123
   },
+  "Rukuku": {
+   "lines": 1,
+   "chars": 134
+  },
+  "Sama Gohjima": {
+   "lines": 1,
+   "chars": 128
+  },
   "Seed Quadav": {
    "lines": 1,
    "chars": 38
-  },
-  "Shaz Norem": {
-   "lines": 1,
-   "chars": 35
-  },
-  "Vahn Paineesha": {
-   "lines": 1,
-   "chars": 64
   }
  },
  "unattributed": [

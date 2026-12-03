@@ -1,39 +1,39 @@
 {
  "source": "missions/wotg",
- "scripts": 55,
+ "scripts": 53,
  "scenes": {
-  "named": 155,
-  "with_lines": 149,
+  "named": 187,
+  "with_lines": 175,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 3455,
-   "chars": 261226
+   "lines": 3565,
+   "chars": 268626
   },
   "narration": {
-   "lines": 12,
-   "chars": 541
+   "lines": 15,
+   "chars": 657
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 17,
-   "chars": 1031
+   "lines": 18,
+   "chars": 1091
   },
   "boilerplate": {
    "lines": 0,
    "chars": 0
   },
   "menu": {
-   "lines": 69,
-   "chars": 4790
+   "lines": 77,
+   "chars": 5133
   },
   "unvoiceable": {
-   "lines": 223,
-   "chars": 457
+   "lines": 256,
+   "chars": 460
   },
   "silent": {
    "lines": 21,
@@ -41,23 +41,23 @@
   }
  },
  "voiced": {
-  "lines": 3467,
-  "chars": 261767
+  "lines": 3580,
+  "chars": 269283
  },
  "reasons": {
   "system": {
-   "told to the player about the player": 17
+   "told to the player about the player": 18
   },
   "menu": {
-   "menu": 69
+   "menu": 77
   },
   "unvoiceable": {
-   "empty text": 78,
+   "empty text": 91,
    "live-only: 7f80": 1,
-   "live-only: 7f80, item": 7,
-   "live-only: item": 41,
+   "live-only: 7f80, item": 8,
+   "live-only: item": 59,
    "live-only: number": 14,
-   "punctuation only": 82
+   "punctuation only": 83
   },
   "silent": {
    "silent speaker: 1": 2,
@@ -68,12 +68,12 @@
  },
  "speakers": {
   "Lilisette": {
-   "lines": 671,
-   "chars": 41099
+   "lines": 700,
+   "chars": 43133
   },
   "Cait Sith": {
-   "lines": 503,
-   "chars": 38134
+   "lines": 527,
+   "chars": 39536
   },
   "Ragelise": {
    "lines": 355,
@@ -88,8 +88,8 @@
    "chars": 11453
   },
   "Portia": {
-   "lines": 146,
-   "chars": 8343
+   "lines": 152,
+   "chars": 8673
   },
   "Larzos": {
    "lines": 98,
@@ -111,6 +111,10 @@
    "lines": 55,
    "chars": 3735
   },
+  "Regal Feline": {
+   "lines": 48,
+   "chars": 3092
+  },
   "Cousseraux": {
    "lines": 47,
    "chars": 3880
@@ -119,6 +123,10 @@
    "lines": 44,
    "chars": 3156
   },
+  "Cait Sith Ceithir": {
+   "lines": 43,
+   "chars": 2972
+  },
   "Rongelouts N Distaud": {
    "lines": 42,
    "chars": 3915
@@ -126,10 +134,6 @@
   "Nag'molada": {
    "lines": 41,
    "chars": 3207
-  },
-  "Cait Sith Ceithir": {
-   "lines": 40,
-   "chars": 2864
   },
   "Portentous Woman": {
    "lines": 40,
@@ -175,6 +179,10 @@
    "lines": 17,
    "chars": 880
   },
+  "Cait Sith Seachd": {
+   "lines": 17,
+   "chars": 1019
+  },
   "Corseihaut": {
    "lines": 17,
    "chars": 1939
@@ -194,10 +202,6 @@
   "Remiotte": {
    "lines": 15,
    "chars": 1788
-  },
-  "Cait Sith Seachd": {
-   "lines": 14,
-   "chars": 889
   },
   "Raina": {
    "lines": 14,
@@ -223,6 +227,10 @@
    "lines": 12,
    "chars": 1670
   },
+  "Irwyn": {
+   "lines": 12,
+   "chars": 970
+  },
   "One-eyed Gwajboj": {
    "lines": 12,
    "chars": 576
@@ -243,6 +251,10 @@
    "lines": 10,
    "chars": 581
   },
+  "Coucheutand": {
+   "lines": 10,
+   "chars": 1300
+  },
   "Farouel": {
    "lines": 10,
    "chars": 952
@@ -255,10 +267,6 @@
    "lines": 10,
    "chars": 1138
   },
-  "Irwyn": {
-   "lines": 10,
-   "chars": 741
-  },
   "Kam'lanaut": {
    "lines": 10,
    "chars": 654
@@ -270,10 +278,6 @@
   "Bartholomaus": {
    "lines": 9,
    "chars": 460
-  },
-  "Coucheutand": {
-   "lines": 9,
-   "chars": 1186
   },
   "Henrinaud": {
    "lines": 9,
@@ -290,10 +294,6 @@
   "Lehko Habhoka": {
    "lines": 8,
    "chars": 703
-  },
-  "Regal Feline": {
-   "lines": 8,
-   "chars": 357
   },
   "Shadow Lord": {
    "lines": 8,
@@ -470,6 +470,10 @@
   "Putori-Tutori": {
    "lines": 2,
    "chars": 288
+  },
+  "Rholont": {
+   "lines": 2,
+   "chars": 318
   },
   "Vhino Delkahngo": {
    "lines": 2,

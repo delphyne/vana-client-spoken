@@ -15,7 +15,9 @@ them) and `as`, the character whose voice to use: a name voices.json or
 the census knows. Because a "???" slot is reused within a zone, `lines`
 (text id -> the line's first words) or `events` narrows an entry to some
 of the entity's lines; the first words are checked against the decoded
-text so a stale id is caught. An entry whose `as` is blank is a line still
+text so a stale id is caught. An entry with no `entity` is for a line no
+entity says (the event shows it as narration, with no name) that is a
+character's all the same; it must name its `lines`. An entry whose `as` is blank is a line still
 to be cast; it matches, so it is not reported as unused, and changes
 nothing. `note` is for the reader.
 
@@ -39,9 +41,11 @@ class Entry:
         if extra:
             raise ValueError(f"{where}: unknown key(s) {', '.join(sorted(extra))}")
         for key in ("zone", "entity"):
+            if key == "entity" and data.get(key) is None and data.get("lines"):
+                continue                # a named line no entity says: narration (see the module's text)
             if not isinstance(data.get(key), int) or isinstance(data.get(key), bool):
                 raise ValueError(f"{where}: {key} must be an integer")
-        self.zone, self.entity = data["zone"], data["entity"]
+        self.zone, self.entity = data["zone"], data.get("entity")
         who = data.get("as")
         if who is not None and not isinstance(who, str):
             raise ValueError(f"{where}: as must be a name or left blank")
@@ -84,7 +88,7 @@ class Entry:
     def __str__(self):
         narrow = (f" lines {sorted(self.lines)}" if self.lines else "") + \
                  (f" events {sorted(self.events)}" if self.events else "")
-        return f"zone {self.zone} entity {self.entity:#x}{narrow} as {self.who or '(blank)'}"
+        return f"zone {self.zone} {'no entity' if self.entity is None else f'entity {self.entity:#x}'}{narrow} as {self.who or '(blank)'}"
 
 
 class CastAs:

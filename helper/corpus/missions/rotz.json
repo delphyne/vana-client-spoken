@@ -2,14 +2,14 @@
  "source": "missions/rotz",
  "scripts": 17,
  "scenes": {
-  "named": 47,
-  "with_lines": 46,
+  "named": 68,
+  "with_lines": 66,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 471,
-   "chars": 37432
+   "lines": 509,
+   "chars": 42393
   },
   "narration": {
    "lines": 50,
@@ -28,11 +28,11 @@
    "chars": 0
   },
   "menu": {
-   "lines": 18,
+   "lines": 28,
    "chars": 414
   },
   "unvoiceable": {
-   "lines": 69,
+   "lines": 79,
    "chars": 15
   },
   "silent": {
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 521,
-  "chars": 42397
+  "lines": 559,
+  "chars": 47358
  },
  "reasons": {
   "system": {
@@ -50,17 +50,21 @@
    "told to the player about the player": 47
   },
   "menu": {
-   "menu": 18
+   "menu": 28
   },
   "unvoiceable": {
    "empty text": 21,
-   "live-only: 7f80, item": 11,
-   "live-only: item": 12,
+   "live-only: 7f80, item": 19,
+   "live-only: item": 14,
    "live-only: number": 20,
    "punctuation only": 5
   }
  },
  "speakers": {
+  "Gilgamesh": {
+   "lines": 86,
+   "chars": 9146
+  },
   "Aldo": {
    "lines": 79,
    "chars": 5232
@@ -68,10 +72,6 @@
   "Lion": {
    "lines": 63,
    "chars": 3987
-  },
-  "Gilgamesh": {
-   "lines": 51,
-   "chars": 4637
   },
   "Eald'narche": {
    "lines": 48,
@@ -93,13 +93,13 @@
    "lines": 24,
    "chars": 2567
   },
+  "Maryoh Comyujah": {
+   "lines": 20,
+   "chars": 2635
+  },
   "Verena": {
    "lines": 20,
    "chars": 1058
-  },
-  "Maryoh Comyujah": {
-   "lines": 19,
-   "chars": 2526
   },
   "Raogrimm": {
    "lines": 14,
@@ -121,13 +121,13 @@
    "lines": 3,
    "chars": 97
   },
+  "Jakoh Wahcondalo": {
+   "lines": 3,
+   "chars": 307
+  },
   "Koetsu": {
    "lines": 3,
    "chars": 94
-  },
-  "Jakoh Wahcondalo": {
-   "lines": 2,
-   "chars": 143
   },
   "Paya-Sabya": {
    "lines": 2,
@@ -140,6 +140,10 @@
   "Yin Pocanakhu": {
    "lines": 2,
    "chars": 124
+  },
+  "Comitiolus": {
+   "lines": 1,
+   "chars": 179
   },
   "Gadalar": {
    "lines": 1,

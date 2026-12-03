@@ -2,14 +2,14 @@
  "source": "missions/sandoria",
  "scripts": 24,
  "scenes": {
-  "named": 237,
-  "with_lines": 223,
+  "named": 289,
+  "with_lines": 272,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 1578,
-   "chars": 135307
+   "lines": 1918,
+   "chars": 173111
   },
   "narration": {
    "lines": 20,
@@ -28,11 +28,11 @@
    "chars": 0
   },
   "menu": {
-   "lines": 15,
-   "chars": 982
+   "lines": 20,
+   "chars": 1718
   },
   "unvoiceable": {
-   "lines": 106,
+   "lines": 137,
    "chars": 18
   },
   "silent": {
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 1598,
-  "chars": 136765
+  "lines": 1938,
+  "chars": 174569
  },
  "reasons": {
   "unattributed": {
@@ -52,11 +52,11 @@
    "told to the player about the player": 124
   },
   "menu": {
-   "menu": 15
+   "menu": 20
   },
   "unvoiceable": {
    "empty text": 2,
-   "live-only: item": 73,
+   "live-only: item": 104,
    "live-only: number": 25,
    "punctuation only": 6
   },
@@ -65,29 +65,41 @@
   }
  },
  "speakers": {
+  "Endracion": {
+   "lines": 134,
+   "chars": 14446
+  },
+  "Ambrotien": {
+   "lines": 133,
+   "chars": 14225
+  },
+  "Grilau": {
+   "lines": 133,
+   "chars": 14191
+  },
   "Trion": {
-   "lines": 118,
-   "chars": 10431
+   "lines": 125,
+   "chars": 11299
   },
   "Destin": {
    "lines": 107,
    "chars": 11332
   },
+  "Rochefogne": {
+   "lines": 84,
+   "chars": 7904
+  },
   "Halver": {
    "lines": 81,
    "chars": 10081
-  },
-  "Rochefogne": {
-   "lines": 81,
-   "chars": 7755
   },
   "Palometa": {
    "lines": 69,
    "chars": 1628
   },
   "Pieuje": {
-   "lines": 66,
-   "chars": 5059
+   "lines": 69,
+   "chars": 5422
   },
   "Shamonde": {
    "lines": 53,
@@ -105,33 +117,21 @@
    "lines": 44,
    "chars": 3842
   },
+  "Curilla": {
+   "lines": 38,
+   "chars": 3473
+  },
   "Schultz": {
    "lines": 37,
    "chars": 4737
-  },
-  "Curilla": {
-   "lines": 36,
-   "chars": 3293
-  },
-  "Ambrotien": {
-   "lines": 35,
-   "chars": 3368
-  },
-  "Endracion": {
-   "lines": 35,
-   "chars": 3368
-  },
-  "Grilau": {
-   "lines": 35,
-   "chars": 3368
   },
   "Verena": {
    "lines": 33,
    "chars": 1771
   },
   "Rahal": {
-   "lines": 28,
-   "chars": 2464
+   "lines": 31,
+   "chars": 2865
   },
   "Fickblix": {
    "lines": 26,
@@ -149,13 +149,21 @@
    "lines": 22,
    "chars": 1815
   },
+  "Nelcabrit": {
+   "lines": 22,
+   "chars": 2063
+  },
   "Raogrimm": {
    "lines": 20,
    "chars": 1010
   },
-  "Nelcabrit": {
+  "Muckvix": {
+   "lines": 19,
+   "chars": 1552
+  },
+  "Savae E Paleade": {
    "lines": 18,
-   "chars": 1701
+   "chars": 1922
   },
   "Jima": {
    "lines": 17,
@@ -165,25 +173,21 @@
    "lines": 17,
    "chars": 1164
   },
-  "Muckvix": {
-   "lines": 17,
-   "chars": 1295
-  },
-  "Savae E Paleade": {
-   "lines": 17,
-   "chars": 1808
+  "Aldo": {
+   "lines": 16,
+   "chars": 1580
   },
   "Dazbog": {
    "lines": 16,
    "chars": 585
   },
+  "Grohm": {
+   "lines": 16,
+   "chars": 1562
+  },
   "Coteaulepoint": {
    "lines": 15,
    "chars": 1527
-  },
-  "Grohm": {
-   "lines": 15,
-   "chars": 1430
   },
   "Francmage": {
    "lines": 14,
@@ -197,10 +201,6 @@
    "lines": 13,
    "chars": 908
   },
-  "Aldo": {
-   "lines": 12,
-   "chars": 1123
-  },
   "Chalvatot": {
    "lines": 12,
    "chars": 903
@@ -213,13 +213,13 @@
    "lines": 11,
    "chars": 462
   },
+  "Riault": {
+   "lines": 11,
+   "chars": 1263
+  },
   "Wolfgang": {
    "lines": 11,
    "chars": 652
-  },
-  "Riault": {
-   "lines": 10,
-   "chars": 1199
   },
   "Ruillont": {
    "lines": 10,
@@ -245,9 +245,17 @@
    "lines": 8,
    "chars": 1043
   },
+  "Chantain": {
+   "lines": 7,
+   "chars": 791
+  },
   "Cyranuce": {
    "lines": 7,
    "chars": 487
+  },
+  "Kupipi": {
+   "lines": 7,
+   "chars": 760
   },
   "Laila": {
    "lines": 7,
@@ -256,10 +264,6 @@
   "Ayame": {
    "lines": 6,
    "chars": 570
-  },
-  "Chantain": {
-   "lines": 6,
-   "chars": 674
   },
   "Hani": {
    "lines": 6,
@@ -273,9 +277,17 @@
    "lines": 6,
    "chars": 467
   },
+  "Milchupain": {
+   "lines": 6,
+   "chars": 779
+  },
   "Monberaux": {
    "lines": 6,
    "chars": 392
+  },
+  "Paya-Sabya": {
+   "lines": 6,
+   "chars": 438
   },
   "Searcher": {
    "lines": 6,
@@ -293,6 +305,10 @@
    "lines": 6,
    "chars": 744
   },
+  "Aramaviont": {
+   "lines": 5,
+   "chars": 775
+  },
   "Galaihaurat": {
    "lines": 5,
    "chars": 365
@@ -300,10 +316,6 @@
   "Geebeh": {
    "lines": 5,
    "chars": 190
-  },
-  "Milchupain": {
-   "lines": 5,
-   "chars": 631
   },
   "Morjean": {
    "lines": 5,
@@ -320,10 +332,6 @@
   "Warlord Rojgnoj": {
    "lines": 5,
    "chars": 324
-  },
-  "Aramaviont": {
-   "lines": 4,
-   "chars": 652
   },
   "Courisaille": {
    "lines": 4,
@@ -344,10 +352,6 @@
   "Iru-Kuiru": {
    "lines": 4,
    "chars": 226
-  },
-  "Paya-Sabya": {
-   "lines": 4,
-   "chars": 239
   },
   "Rabntah": {
    "lines": 4,
@@ -392,6 +396,10 @@
   "Semih Lafihna": {
    "lines": 3,
    "chars": 485
+  },
+  "Arnau": {
+   "lines": 2,
+   "chars": 352
   },
   "Blamor": {
    "lines": 2,

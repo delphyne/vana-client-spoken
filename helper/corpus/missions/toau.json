@@ -2,14 +2,14 @@
  "source": "missions/toau",
  "scripts": 48,
  "scenes": {
-  "named": 92,
-  "with_lines": 54,
+  "named": 127,
+  "with_lines": 61,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 3265,
-   "chars": 172927
+   "lines": 3281,
+   "chars": 173767
   },
   "narration": {
    "lines": 16,
@@ -32,17 +32,17 @@
    "chars": 1920
   },
   "unvoiceable": {
-   "lines": 163,
+   "lines": 166,
    "chars": 325
   },
   "silent": {
-   "lines": 45,
-   "chars": 2247
+   "lines": 47,
+   "chars": 2303
   }
  },
  "voiced": {
-  "lines": 3281,
-  "chars": 173631
+  "lines": 3297,
+  "chars": 174471
  },
  "reasons": {
   "system": {
@@ -54,13 +54,13 @@
   "unvoiceable": {
    "empty text": 29,
    "live-only: 7f80, item": 3,
-   "live-only: item": 42,
+   "live-only: item": 45,
    "live-only: item, number": 3,
    "live-only: number": 12,
    "punctuation only": 74
   },
   "silent": {
-   "silent speaker: ???": 45
+   "silent speaker: ???": 47
   }
  },
  "speakers": {
@@ -148,13 +148,13 @@
    "lines": 47,
    "chars": 3513
   },
+  "Nadeey": {
+   "lines": 44,
+   "chars": 2597
+  },
   "Naji": {
    "lines": 43,
    "chars": 2973
-  },
-  "Nadeey": {
-   "lines": 42,
-   "chars": 2443
   },
   "Abda-Lurabda": {
    "lines": 40,
@@ -176,6 +176,10 @@
    "lines": 26,
    "chars": 963
   },
+  "Pyopyoroon": {
+   "lines": 22,
+   "chars": 863
+  },
   "Fhu Madihmin": {
    "lines": 21,
    "chars": 767
@@ -183,10 +187,6 @@
   "Jazaraat": {
    "lines": 18,
    "chars": 820
-  },
-  "Pyopyoroon": {
-   "lines": 17,
-   "chars": 691
   },
   "Rahal": {
    "lines": 17,
@@ -259,6 +259,10 @@
   "Trion": {
    "lines": 11,
    "chars": 925
+  },
+  "Cacaroon": {
+   "lines": 9,
+   "chars": 514
   },
   "Gurfurlur": {
    "lines": 9,

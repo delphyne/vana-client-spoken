@@ -1,67 +1,68 @@
 {
  "source": "missions/cop",
- "scripts": 34,
+ "scripts": 33,
  "scenes": {
-  "named": 195,
-  "with_lines": 189,
+  "named": 312,
+  "with_lines": 308,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 4359,
-   "chars": 335556
+   "lines": 4651,
+   "chars": 363882
   },
   "narration": {
-   "lines": 69,
-   "chars": 4046
+   "lines": 72,
+   "chars": 4280
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 63,
-   "chars": 3775
+   "lines": 73,
+   "chars": 4408
   },
   "boilerplate": {
    "lines": 0,
    "chars": 0
   },
   "menu": {
-   "lines": 44,
-   "chars": 2201
+   "lines": 83,
+   "chars": 3098
   },
   "unvoiceable": {
-   "lines": 146,
+   "lines": 199,
    "chars": 213
   },
   "silent": {
-   "lines": 69,
-   "chars": 4038
+   "lines": 70,
+   "chars": 4070
   }
  },
  "voiced": {
-  "lines": 4428,
-  "chars": 339602
+  "lines": 4723,
+  "chars": 368162
  },
  "reasons": {
   "system": {
    "an instruction or prompt": 9,
-   "told to the player about the player": 54
+   "told to the player about the player": 64
   },
   "menu": {
-   "menu": 44
+   "menu": 83
   },
   "unvoiceable": {
    "empty text": 21,
-   "live-only: item": 22,
-   "live-only: number": 43,
+   "live-only: 7f80, item": 8,
+   "live-only: item": 37,
+   "live-only: number": 73,
    "live-only: too many variants": 9,
    "punctuation only": 50,
    "stage direction only": 1
   },
   "silent": {
-   "silent speaker: ???": 69
+   "silent speaker: ???": 70
   }
  },
  "speakers": {
@@ -70,24 +71,24 @@
    "chars": 36266
   },
   "Tenzen": {
-   "lines": 469,
-   "chars": 35758
+   "lines": 475,
+   "chars": 36050
   },
   "Ulmia": {
-   "lines": 388,
-   "chars": 26374
+   "lines": 394,
+   "chars": 26736
   },
   "Nag'molada": {
-   "lines": 311,
-   "chars": 27123
+   "lines": 323,
+   "chars": 27900
   },
   "Louverance": {
-   "lines": 296,
-   "chars": 25736
+   "lines": 302,
+   "chars": 26299
   },
   "Cid": {
-   "lines": 283,
-   "chars": 27759
+   "lines": 301,
+   "chars": 29809
   },
   "Esha'ntarl": {
    "lines": 175,
@@ -98,40 +99,52 @@
    "chars": 9673
   },
   "Makki-Chebukki": {
-   "lines": 119,
-   "chars": 4241
+   "lines": 132,
+   "chars": 5108
+  },
+  "Kukki-Chebukki": {
+   "lines": 105,
+   "chars": 3673
+  },
+  "Despachiaire": {
+   "lines": 104,
+   "chars": 10497
+  },
+  "Wolfgang": {
+   "lines": 100,
+   "chars": 9072
   },
   "Shikaree Z": {
    "lines": 99,
    "chars": 8441
   },
-  "Wolfgang": {
-   "lines": 96,
-   "chars": 8636
-  },
-  "Kukki-Chebukki": {
-   "lines": 94,
-   "chars": 2794
-  },
   "Cherukiki": {
-   "lines": 91,
-   "chars": 2498
+   "lines": 97,
+   "chars": 2860
   },
-  "Despachiaire": {
-   "lines": 87,
-   "chars": 9005
+  "Monberaux": {
+   "lines": 79,
+   "chars": 7846
   },
   "Diabolos": {
    "lines": 73,
    "chars": 6085
   },
-  "Chasalvige": {
-   "lines": 69,
-   "chars": 7094
+  "Justinius": {
+   "lines": 73,
+   "chars": 7137
   },
-  "Monberaux": {
-   "lines": 68,
-   "chars": 6482
+  "Chasalvige": {
+   "lines": 71,
+   "chars": 7273
+  },
+  "Yoran-Oran": {
+   "lines": 70,
+   "chars": 6357
+  },
+  "Hinaree": {
+   "lines": 62,
+   "chars": 6322
   },
   "Mildaurion": {
    "lines": 62,
@@ -141,18 +154,6 @@
    "lines": 62,
    "chars": 4575
   },
-  "Yoran-Oran": {
-   "lines": 59,
-   "chars": 5107
-  },
-  "Hinaree": {
-   "lines": 56,
-   "chars": 5728
-  },
-  "Justinius": {
-   "lines": 47,
-   "chars": 4235
-  },
   "Vukki-Chebukki": {
    "lines": 43,
    "chars": 2564
@@ -160,6 +161,10 @@
   "Bahamut": {
    "lines": 35,
    "chars": 2930
+  },
+  "Pherimociel": {
+   "lines": 34,
+   "chars": 3282
   },
   "Fenrir": {
    "lines": 30,
@@ -181,6 +186,14 @@
    "lines": 29,
    "chars": 2107
   },
+  "Perih Vashai": {
+   "lines": 28,
+   "chars": 2645
+  },
+  "Aldo": {
+   "lines": 26,
+   "chars": 2886
+  },
   "Carbuncle": {
    "lines": 26,
    "chars": 2448
@@ -189,33 +202,33 @@
    "lines": 26,
    "chars": 2431
   },
-  "Perih Vashai": {
-   "lines": 26,
-   "chars": 2445
-  },
-  "Aldo": {
-   "lines": 24,
-   "chars": 2686
-  },
-  "Pherimociel": {
-   "lines": 22,
-   "chars": 1981
-  },
   "Tosuka-Porika": {
-   "lines": 22,
-   "chars": 1929
+   "lines": 24,
+   "chars": 2192
   },
   "Chekochuk": {
    "lines": 21,
    "chars": 1049
+  },
+  "Zuber": {
+   "lines": 21,
+   "chars": 1568
   },
   "Movamuq": {
    "lines": 19,
    "chars": 933
   },
   "Ghebi Damomohe": {
-   "lines": 14,
-   "chars": 1597
+   "lines": 15,
+   "chars": 1715
+  },
+  "Gilgamesh": {
+   "lines": 15,
+   "chars": 1678
+  },
+  "Sueleen": {
+   "lines": 15,
+   "chars": 1326
   },
   "Trikotrak": {
    "lines": 14,
@@ -241,21 +254,21 @@
    "lines": 11,
    "chars": 999
   },
-  "Sueleen": {
-   "lines": 10,
-   "chars": 940
-  },
   "Guilloud": {
    "lines": 9,
    "chars": 509
   },
+  "Kerutoto": {
+   "lines": 9,
+   "chars": 919
+  },
+  "Parelbriaux": {
+   "lines": 9,
+   "chars": 831
+  },
   "Cornelia": {
    "lines": 8,
    "chars": 675
-  },
-  "Kerutoto": {
-   "lines": 8,
-   "chars": 782
   },
   "Swipostik": {
    "lines": 8,
@@ -265,9 +278,21 @@
    "lines": 7,
    "chars": 763
   },
+  "Arquil": {
+   "lines": 7,
+   "chars": 757
+  },
+  "Auchefort": {
+   "lines": 7,
+   "chars": 782
+  },
   "Brakobrik": {
    "lines": 7,
    "chars": 379
+  },
+  "Chemioue": {
+   "lines": 6,
+   "chars": 633
   },
   "Chipmy-Popmy": {
    "lines": 6,
@@ -277,6 +302,10 @@
    "lines": 6,
    "chars": 349
   },
+  "Ayame": {
+   "lines": 5,
+   "chars": 239
+  },
   "Grav'iton": {
    "lines": 5,
    "chars": 326
@@ -285,21 +314,45 @@
    "lines": 5,
    "chars": 414
   },
+  "Ohbiru-Dohbiru": {
+   "lines": 5,
+   "chars": 490
+  },
+  "Rosaline": {
+   "lines": 5,
+   "chars": 535
+  },
+  "Tarnotik": {
+   "lines": 5,
+   "chars": 399
+  },
   "Yujuju": {
    "lines": 5,
    "chars": 636
+  },
+  "Chapi Galepilai": {
+   "lines": 4,
+   "chars": 497
   },
   "Kareh'ayollio": {
    "lines": 4,
    "chars": 543
   },
+  "Liphatte": {
+   "lines": 4,
+   "chars": 426
+  },
+  "Mengrenaux": {
+   "lines": 4,
+   "chars": 273
+  },
   "Muchavatte": {
    "lines": 4,
    "chars": 417
   },
-  "Ohbiru-Dohbiru": {
+  "Neraf-Najiruf": {
    "lines": 4,
-   "chars": 380
+   "chars": 399
   },
   "Pawnpix": {
    "lines": 4,
@@ -309,13 +362,29 @@
    "lines": 4,
    "chars": 188
   },
+  "Rainhard": {
+   "lines": 4,
+   "chars": 409
+  },
   "Stufstix": {
    "lines": 4,
    "chars": 95
   },
+  "Adolie": {
+   "lines": 3,
+   "chars": 289
+  },
   "Carey": {
    "lines": 3,
    "chars": 136
+  },
+  "Colti": {
+   "lines": 3,
+   "chars": 352
+  },
+  "Harnek": {
+   "lines": 3,
+   "chars": 442
   },
   "Kapeh Myohrye": {
    "lines": 3,
@@ -329,21 +398,37 @@
    "lines": 3,
    "chars": 111
   },
-  "Parelbriaux": {
-   "lines": 3,
-   "chars": 270
-  },
   "Quasilumin": {
    "lines": 3,
    "chars": 110
+  },
+  "Sattal-Mansal": {
+   "lines": 3,
+   "chars": 274
+  },
+  "Torino-Samarino": {
+   "lines": 3,
+   "chars": 290
   },
   "Tressia": {
    "lines": 3,
    "chars": 210
   },
+  "Baran": {
+   "lines": 2,
+   "chars": 329
+  },
   "Crooked Arrow": {
    "lines": 2,
    "chars": 116
+  },
+  "High Wind": {
+   "lines": 2,
+   "chars": 250
+  },
+  "Ironclad Gorilla": {
+   "lines": 2,
+   "chars": 132
   },
   "Kenapa-Keppa": {
    "lines": 2,
@@ -353,29 +438,17 @@
    "lines": 2,
    "chars": 76
   },
-  "Mengrenaux": {
+  "Leigon-Moigon": {
    "lines": 2,
-   "chars": 88
+   "chars": 308
   },
-  "Neraf-Najiruf": {
+  "Potete": {
    "lines": 2,
-   "chars": 122
+   "chars": 307
   },
   "Rakorok": {
    "lines": 2,
    "chars": 108
-  },
-  "Sattal-Mansal": {
-   "lines": 2,
-   "chars": 128
-  },
-  "Tarnotik": {
-   "lines": 2,
-   "chars": 197
-  },
-  "Adolie": {
-   "lines": 1,
-   "chars": 101
   },
   "Altiret": {
    "lines": 1,
@@ -385,10 +458,6 @@
    "lines": 1,
    "chars": 100
   },
-  "Ayame": {
-   "lines": 1,
-   "chars": 93
-  },
   "Bellue": {
    "lines": 1,
    "chars": 84
@@ -396,10 +465,6 @@
   "Bonarpant": {
    "lines": 1,
    "chars": 52
-  },
-  "Chapi Galepilai": {
-   "lines": 1,
-   "chars": 158
   },
   "Eaugouint": {
    "lines": 1,

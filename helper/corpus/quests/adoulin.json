@@ -2,14 +2,14 @@
  "source": "quests/adoulin",
  "scripts": 15,
  "scenes": {
-  "named": 50,
-  "with_lines": 50,
+  "named": 80,
+  "with_lines": 80,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 374,
-   "chars": 38189
+   "lines": 445,
+   "chars": 45028
   },
   "narration": {
    "lines": 5,
@@ -32,7 +32,7 @@
    "chars": 1048
   },
   "unvoiceable": {
-   "lines": 46,
+   "lines": 52,
    "chars": 38
   },
   "silent": {
@@ -41,8 +41,8 @@
   }
  },
  "voiced": {
-  "lines": 379,
-  "chars": 38653
+  "lines": 450,
+  "chars": 45492
  },
  "reasons": {
   "menu": {
@@ -50,9 +50,9 @@
   },
   "unvoiceable": {
    "empty text": 2,
-   "live-only: 7f80, item": 1,
-   "live-only: item": 35,
-   "live-only: item, number": 3,
+   "live-only: 7f80, item": 2,
+   "live-only: item": 39,
+   "live-only: item, number": 4,
    "live-only: number": 1,
    "punctuation only": 2,
    "stage direction only": 2
@@ -67,69 +67,121 @@
    "lines": 39,
    "chars": 4418
   },
-  "Lerene": {
-   "lines": 34,
-   "chars": 3040
-  },
   "Toppled Tree": {
-   "lines": 33,
-   "chars": 3411
+   "lines": 38,
+   "chars": 3973
+  },
+  "Lerene": {
+   "lines": 35,
+   "chars": 3126
   },
   "Traiffeaux": {
-   "lines": 29,
-   "chars": 2487
-  },
-  "Westerly Breeze": {
-   "lines": 21,
-   "chars": 2057
+   "lines": 31,
+   "chars": 2632
   },
   "Teodor": {
    "lines": 18,
    "chars": 2374
   },
   "Vastran": {
-   "lines": 14,
-   "chars": 1268
+   "lines": 15,
+   "chars": 1357
   },
   "Pudith": {
-   "lines": 13,
-   "chars": 1172
+   "lines": 14,
+   "chars": 1235
+  },
+  "Choubollet": {
+   "lines": 12,
+   "chars": 1498
   },
   "Dewalt": {
    "lines": 12,
    "chars": 1319
   },
-  "Choubollet": {
-   "lines": 10,
-   "chars": 1272
+  "Kongramm": {
+   "lines": 11,
+   "chars": 1176
   },
   "Rising Solstice": {
+   "lines": 11,
+   "chars": 1253
+  },
+  "Felmsy": {
    "lines": 10,
-   "chars": 1161
+   "chars": 1121
   },
   "Vaulois": {
    "lines": 10,
    "chars": 1175
   },
-  "Felmsy": {
-   "lines": 9,
-   "chars": 1042
-  },
   "Saldinor": {
+   "lines": 9,
+   "chars": 743
+  },
+  "Irate Destrier": {
    "lines": 8,
-   "chars": 706
+   "chars": 662
+  },
+  "Westerly Breeze": {
+   "lines": 8,
+   "chars": 727
   },
   "Apolliane": {
-   "lines": 6,
-   "chars": 949
+   "lines": 7,
+   "chars": 1009
+  },
+  "Nhili Uvolep": {
+   "lines": 7,
+   "chars": 526
   },
   "Chalvava": {
    "lines": 6,
    "chars": 770
   },
-  "Kongramm": {
+  "Dangueubert": {
+   "lines": 5,
+   "chars": 639
+  },
+  "Ndah Tolohjin": {
+   "lines": 5,
+   "chars": 479
+  },
+  "Nylene": {
+   "lines": 5,
+   "chars": 632
+  },
+  "Shipilolo": {
+   "lines": 5,
+   "chars": 730
+  },
+  "Clemmar": {
    "lines": 4,
-   "chars": 521
+   "chars": 418
+  },
+  "Cunegonde": {
+   "lines": 4,
+   "chars": 383
+  },
+  "Fostaig": {
+   "lines": 4,
+   "chars": 309
+  },
+  "Ploh Trishbahk": {
+   "lines": 4,
+   "chars": 239
+  },
+  "Zaoso": {
+   "lines": 4,
+   "chars": 445
+  },
+  "Lamaron": {
+   "lines": 3,
+   "chars": 258
+  },
+  "Virsaint": {
+   "lines": 3,
+   "chars": 355
   },
   "Masad": {
    "lines": 2,

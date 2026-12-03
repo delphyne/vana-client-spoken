@@ -1,15 +1,15 @@
 {
  "source": "quests/hiddenQuests",
- "scripts": 26,
+ "scripts": 22,
  "scenes": {
-  "named": 100,
-  "with_lines": 95,
+  "named": 165,
+  "with_lines": 156,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 846,
-   "chars": 68882
+   "lines": 874,
+   "chars": 71310
   },
   "narration": {
    "lines": 16,
@@ -24,15 +24,15 @@
    "chars": 215
   },
   "boilerplate": {
-   "lines": 600,
-   "chars": 73429
+   "lines": 672,
+   "chars": 85280
   },
   "menu": {
-   "lines": 59,
-   "chars": 3102
+   "lines": 64,
+   "chars": 3214
   },
   "unvoiceable": {
-   "lines": 242,
+   "lines": 292,
    "chars": 56
   },
   "silent": {
@@ -41,23 +41,23 @@
   }
  },
  "voiced": {
-  "lines": 862,
-  "chars": 70857
+  "lines": 890,
+  "chars": 73285
  },
  "reasons": {
   "system": {
    "told to the player about the player": 3
   },
   "boilerplate": {
-   "the tutorial, word for word in each nation": 600
+   "the tutorial, word for word in each nation": 672
   },
   "menu": {
-   "menu": 59
+   "menu": 64
   },
   "unvoiceable": {
-   "live-only: 7f80, item": 10,
-   "live-only: item": 202,
-   "live-only: item, number": 15,
+   "live-only: 7f80, item": 12,
+   "live-only: item": 239,
+   "live-only: item, number": 26,
    "live-only: number": 5,
    "punctuation only": 8,
    "stage direction only": 2
@@ -77,28 +77,28 @@
    "chars": 4652
   },
   "Maat": {
-   "lines": 52,
-   "chars": 4547
+   "lines": 53,
+   "chars": 4632
   },
   "Ulmia": {
    "lines": 47,
    "chars": 3109
   },
+  "Kushdeel": {
+   "lines": 46,
+   "chars": 4220
+  },
   "Ingrid": {
    "lines": 37,
    "chars": 2777
   },
-  "Kushdeel": {
-   "lines": 34,
-   "chars": 3090
-  },
   "Raqtibahl": {
-   "lines": 31,
-   "chars": 2173
+   "lines": 34,
+   "chars": 2369
   },
   "Zhuk Vojahom": {
-   "lines": 31,
-   "chars": 1731
+   "lines": 33,
+   "chars": 1848
   },
   "Cherukiki": {
    "lines": 29,
@@ -108,25 +108,25 @@
    "lines": 26,
    "chars": 2436
   },
+  "Dhima Polevhia": {
+   "lines": 25,
+   "chars": 2120
+  },
   "Nicadio": {
    "lines": 25,
    "chars": 2381
+  },
+  "Watzahl": {
+   "lines": 25,
+   "chars": 1698
   },
   "Gumbah": {
    "lines": 23,
    "chars": 1937
   },
-  "Watzahl": {
-   "lines": 23,
-   "chars": 1590
-  },
   "Avandale": {
    "lines": 22,
    "chars": 2392
-  },
-  "Dhima Polevhia": {
-   "lines": 22,
-   "chars": 1789
   },
   "Matthias": {
    "lines": 22,
@@ -148,6 +148,10 @@
    "lines": 14,
    "chars": 839
   },
+  "Sedal-Godjal": {
+   "lines": 10,
+   "chars": 915
+  },
   "Cornelia": {
    "lines": 9,
    "chars": 564
@@ -163,10 +167,6 @@
   "Perih Vashai": {
    "lines": 9,
    "chars": 872
-  },
-  "Sedal-Godjal": {
-   "lines": 8,
-   "chars": 654
   },
   "Hantileon": {
    "lines": 7,
@@ -200,6 +200,14 @@
    "lines": 6,
    "chars": 313
   },
+  "Lathuya": {
+   "lines": 6,
+   "chars": 419
+  },
+  "Olgald": {
+   "lines": 6,
+   "chars": 647
+  },
   "Trion": {
    "lines": 6,
    "chars": 576
@@ -208,10 +216,6 @@
    "lines": 5,
    "chars": 395
   },
-  "Olgald": {
-   "lines": 5,
-   "chars": 561
-  },
   "Suibhne": {
    "lines": 5,
    "chars": 426
@@ -219,10 +223,6 @@
   "Dalzakk": {
    "lines": 4,
    "chars": 362
-  },
-  "Lathuya": {
-   "lines": 4,
-   "chars": 305
   },
   "Pieuje": {
    "lines": 4,

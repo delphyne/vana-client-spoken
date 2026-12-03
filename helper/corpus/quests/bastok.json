@@ -2,37 +2,37 @@
  "source": "quests/bastok",
  "scripts": 81,
  "scenes": {
-  "named": 278,
-  "with_lines": 278,
+  "named": 380,
+  "with_lines": 380,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 2218,
-   "chars": 190752
+   "lines": 2359,
+   "chars": 203667
   },
   "narration": {
-   "lines": 17,
-   "chars": 964
+   "lines": 18,
+   "chars": 995
   },
   "unattributed": {
    "lines": 0,
    "chars": 0
   },
   "system": {
-   "lines": 46,
-   "chars": 2183
+   "lines": 47,
+   "chars": 2217
   },
   "boilerplate": {
    "lines": 0,
    "chars": 0
   },
   "menu": {
-   "lines": 68,
-   "chars": 3192
+   "lines": 71,
+   "chars": 3241
   },
   "unvoiceable": {
-   "lines": 255,
+   "lines": 286,
    "chars": 75
   },
   "silent": {
@@ -41,21 +41,21 @@
   }
  },
  "voiced": {
-  "lines": 2235,
-  "chars": 191716
+  "lines": 2377,
+  "chars": 204662
  },
  "reasons": {
   "system": {
    "emote or a sentence missing its subject": 17,
-   "told to the player about the player": 29
+   "told to the player about the player": 30
   },
   "menu": {
-   "menu": 68
+   "menu": 71
   },
   "unvoiceable": {
    "empty text": 3,
-   "live-only: 7f80, item": 22,
-   "live-only: item": 186,
+   "live-only: 7f80, item": 25,
+   "live-only: item": 214,
    "live-only: number": 18,
    "live-only: too many variants": 1,
    "punctuation only": 25
@@ -66,36 +66,40 @@
  },
  "speakers": {
   "Ayame": {
-   "lines": 142,
-   "chars": 13907
+   "lines": 148,
+   "chars": 14352
   },
   "Valah Molkot": {
    "lines": 133,
    "chars": 7125
   },
   "Carmelo": {
-   "lines": 86,
-   "chars": 6662
+   "lines": 88,
+   "chars": 6801
   },
   "Oggbi": {
-   "lines": 75,
-   "chars": 8161
+   "lines": 76,
+   "chars": 8258
   },
   "Naji": {
    "lines": 73,
    "chars": 6796
   },
   "Iron Eater": {
-   "lines": 70,
-   "chars": 6456
+   "lines": 71,
+   "chars": 6558
   },
   "Ravorara": {
-   "lines": 53,
-   "chars": 4159
+   "lines": 56,
+   "chars": 4385
   },
   "Clarion Star": {
    "lines": 50,
    "chars": 5799
+  },
+  "Cid": {
+   "lines": 49,
+   "chars": 4867
   },
   "Cornelia": {
    "lines": 49,
@@ -109,57 +113,57 @@
    "lines": 48,
    "chars": 5582
   },
-  "Cid": {
-   "lines": 47,
-   "chars": 4682
+  "Gumbah": {
+   "lines": 44,
+   "chars": 3622
+  },
+  "Brygid": {
+   "lines": 43,
+   "chars": 4713
   },
   "Gueravrel": {
    "lines": 43,
    "chars": 3284
   },
-  "Gumbah": {
-   "lines": 43,
-   "chars": 3516
-  },
-  "Brygid": {
-   "lines": 42,
-   "chars": 4594
-  },
   "Juroro": {
+   "lines": 40,
+   "chars": 3580
+  },
+  "Deidogg": {
    "lines": 39,
-   "chars": 3496
+   "chars": 4180
   },
   "Volker": {
    "lines": 39,
    "chars": 3642
   },
-  "Deidogg": {
-   "lines": 36,
-   "chars": 3924
-  },
   "Raibaht": {
+   "lines": 38,
+   "chars": 4266
+  },
+  "Ensetsu": {
    "lines": 36,
-   "chars": 4120
+   "chars": 3585
   },
   "Zacc": {
    "lines": 36,
    "chars": 2150
-  },
-  "Ensetsu": {
-   "lines": 35,
-   "chars": 3485
   },
   "Magriffon": {
    "lines": 35,
    "chars": 2793
   },
   "Virnage": {
-   "lines": 33,
-   "chars": 3304
+   "lines": 35,
+   "chars": 3471
   },
   "Muckvix": {
-   "lines": 32,
-   "chars": 2461
+   "lines": 33,
+   "chars": 2585
+  },
+  "Kagetora": {
+   "lines": 30,
+   "chars": 3116
   },
   "Alois": {
    "lines": 29,
@@ -169,49 +173,61 @@
    "lines": 29,
    "chars": 2829
   },
-  "Kagetora": {
-   "lines": 29,
-   "chars": 2986
+  "Hilda": {
+   "lines": 28,
+   "chars": 2588
   },
   "Dariah": {
    "lines": 27,
    "chars": 1981
   },
+  "Pavvke": {
+   "lines": 27,
+   "chars": 2731
+  },
   "Pawnpix": {
    "lines": 27,
    "chars": 989
-  },
-  "Hilda": {
-   "lines": 25,
-   "chars": 2412
-  },
-  "Pavvke": {
-   "lines": 25,
-   "chars": 2444
   },
   "Michea": {
    "lines": 24,
    "chars": 2479
   },
+  "Ferrol": {
+   "lines": 23,
+   "chars": 2222
+  },
   "Stufstix": {
    "lines": 23,
    "chars": 764
+  },
+  "Tarnotik": {
+   "lines": 23,
+   "chars": 1436
+  },
+  "Kaede": {
+   "lines": 22,
+   "chars": 1423
   },
   "Brakobrik": {
    "lines": 21,
    "chars": 1138
   },
-  "Tarnotik": {
-   "lines": 21,
-   "chars": 1303
-  },
   "Detzo": {
    "lines": 20,
    "chars": 1657
   },
+  "Parraggoh": {
+   "lines": 20,
+   "chars": 1303
+  },
   "Viresefilant": {
    "lines": 20,
    "chars": 1055
+  },
+  "Gwill": {
+   "lines": 19,
+   "chars": 1198
   },
   "Babenn": {
    "lines": 18,
@@ -221,21 +237,17 @@
    "lines": 18,
    "chars": 736
   },
-  "Ferrol": {
-   "lines": 18,
-   "chars": 1948
-  },
-  "Kaede": {
-   "lines": 18,
-   "chars": 1068
-  },
-  "Gwill": {
-   "lines": 17,
-   "chars": 1024
-  },
   "Karababa": {
    "lines": 17,
    "chars": 684
+  },
+  "Powhatan": {
+   "lines": 17,
+   "chars": 1689
+  },
+  "Shamarhaan": {
+   "lines": 17,
+   "chars": 1256
   },
   "Phara": {
    "lines": 16,
@@ -245,25 +257,25 @@
    "lines": 16,
    "chars": 1710
   },
-  "Shamarhaan": {
-   "lines": 16,
-   "chars": 1226
-  },
   "Gerwitz": {
    "lines": 14,
    "chars": 1410
   },
-  "Parraggoh": {
+  "Nbu Latteh": {
    "lines": 14,
-   "chars": 884
+   "chars": 1601
+  },
+  "Echo Hawk": {
+   "lines": 13,
+   "chars": 1204
   },
   "Malene": {
    "lines": 13,
    "chars": 1303
   },
-  "Nbu Latteh": {
+  "Mighty Fist": {
    "lines": 13,
-   "chars": 1527
+   "chars": 1489
   },
   "Chekochuk": {
    "lines": 12,
@@ -281,17 +293,17 @@
    "lines": 11,
    "chars": 1226
   },
-  "Mighty Fist": {
-   "lines": 11,
-   "chars": 1246
-  },
-  "Powhatan": {
-   "lines": 11,
-   "chars": 1141
-  },
   "Werei": {
    "lines": 11,
    "chars": 1233
+  },
+  "Alib-Mufalib": {
+   "lines": 10,
+   "chars": 1124
+  },
+  "Evi": {
+   "lines": 10,
+   "chars": 1374
   },
   "Ghebi Damomohe": {
    "lines": 10,
@@ -301,13 +313,17 @@
    "lines": 10,
    "chars": 534
   },
+  "Raifa": {
+   "lines": 10,
+   "chars": 1138
+  },
   "Romilda": {
    "lines": 10,
    "chars": 1032
   },
-  "Alib-Mufalib": {
-   "lines": 9,
-   "chars": 1025
+  "Talib": {
+   "lines": 10,
+   "chars": 987
   },
   "Romualdo": {
    "lines": 9,
@@ -321,49 +337,41 @@
    "lines": 9,
    "chars": 1055
   },
-  "Raifa": {
+  "Cochal-Monchal": {
    "lines": 8,
-   "chars": 941
+   "chars": 1000
+  },
+  "Horatius": {
+   "lines": 8,
+   "chars": 734
   },
   "Sniggnix": {
    "lines": 8,
    "chars": 449
   },
-  "Evi": {
+  "Hunting Bear": {
    "lines": 7,
-   "chars": 1003
+   "chars": 713
+  },
+  "Izabele": {
+   "lines": 7,
+   "chars": 799
   },
   "King of Hearts": {
    "lines": 7,
    "chars": 180
   },
+  "Kurando": {
+   "lines": 7,
+   "chars": 788
+  },
   "Louverance": {
    "lines": 7,
    "chars": 509
   },
-  "Talib": {
-   "lines": 7,
-   "chars": 562
-  },
-  "Cochal-Monchal": {
+  "Corann": {
    "lines": 6,
-   "chars": 766
-  },
-  "Horatius": {
-   "lines": 6,
-   "chars": 517
-  },
-  "Hunting Bear": {
-   "lines": 6,
-   "chars": 626
-  },
-  "Izabele": {
-   "lines": 6,
-   "chars": 725
-  },
-  "Kurando": {
-   "lines": 6,
-   "chars": 706
+   "chars": 504
   },
   "Makki-Chebukki": {
    "lines": 6,
@@ -373,13 +381,33 @@
    "lines": 6,
    "chars": 448
   },
+  "Ronan": {
+   "lines": 6,
+   "chars": 506
+  },
+  "Tami": {
+   "lines": 6,
+   "chars": 820
+  },
   "Agapito": {
    "lines": 5,
    "chars": 639
   },
+  "Drangord": {
+   "lines": 5,
+   "chars": 408
+  },
   "Foss": {
    "lines": 5,
    "chars": 404
+  },
+  "Goraow": {
+   "lines": 5,
+   "chars": 431
+  },
+  "Paujean": {
+   "lines": 5,
+   "chars": 551
   },
   "Qiji": {
    "lines": 5,
@@ -389,17 +417,17 @@
    "lines": 5,
    "chars": 287
   },
-  "Ronan": {
+  "Yazan": {
    "lines": 5,
-   "chars": 427
-  },
-  "Tami": {
-   "lines": 5,
-   "chars": 637
+   "chars": 497
   },
   "Zelman": {
    "lines": 5,
    "chars": 370
+  },
+  "Arawn": {
+   "lines": 4,
+   "chars": 326
   },
   "Benita": {
    "lines": 4,
@@ -417,6 +445,10 @@
    "lines": 4,
    "chars": 165
   },
+  "Salimah": {
+   "lines": 4,
+   "chars": 387
+  },
   "Swipostik": {
    "lines": 4,
    "chars": 228
@@ -424,10 +456,6 @@
   "Yasin": {
    "lines": 4,
    "chars": 365
-  },
-  "Yazan": {
-   "lines": 4,
-   "chars": 413
   },
   "Zon-Fobun": {
    "lines": 4,
@@ -437,13 +465,13 @@
    "lines": 3,
    "chars": 110
   },
-  "Corann": {
-   "lines": 3,
-   "chars": 302
-  },
   "Degenhard": {
    "lines": 3,
    "chars": 427
+  },
+  "Dehlner": {
+   "lines": 3,
+   "chars": 301
   },
   "Evrain": {
    "lines": 3,
@@ -452,10 +480,6 @@
   "Flit": {
    "lines": 3,
    "chars": 72
-  },
-  "Goraow": {
-   "lines": 3,
-   "chars": 278
   },
   "High Bear": {
    "lines": 3,
@@ -469,17 +493,21 @@
    "lines": 3,
    "chars": 550
   },
+  "Pavel": {
+   "lines": 3,
+   "chars": 314
+  },
+  "Quu Bokye": {
+   "lines": 3,
+   "chars": 250
+  },
   "Ryoma": {
    "lines": 3,
    "chars": 292
   },
-  "Salimah": {
+  "Unlucky Rat": {
    "lines": 3,
-   "chars": 344
-  },
-  "Arawn": {
-   "lines": 2,
-   "chars": 133
+   "chars": 280
   },
   "Black Mud": {
    "lines": 2,
@@ -489,25 +517,49 @@
    "lines": 2,
    "chars": 240
   },
+  "Emrys": {
+   "lines": 2,
+   "chars": 58
+  },
   "Gerbaum": {
    "lines": 2,
    "chars": 202
+  },
+  "Griselda": {
+   "lines": 2,
+   "chars": 183
+  },
+  "Harmodios": {
+   "lines": 2,
+   "chars": 233
+  },
+  "Invincible Shield": {
+   "lines": 2,
+   "chars": 179
+  },
+  "Kaela": {
+   "lines": 2,
+   "chars": 162
+  },
+  "Ken": {
+   "lines": 2,
+   "chars": 133
+  },
+  "Manilam": {
+   "lines": 2,
+   "chars": 121
   },
   "Matabe": {
    "lines": 2,
    "chars": 188
   },
+  "Offa": {
+   "lines": 2,
+   "chars": 288
+  },
   "Pagdako": {
    "lines": 2,
    "chars": 138
-  },
-  "Paujean": {
-   "lines": 2,
-   "chars": 251
-  },
-  "Quu Bokye": {
-   "lines": 2,
-   "chars": 168
   },
   "Rakorok": {
    "lines": 2,
@@ -517,9 +569,13 @@
    "lines": 2,
    "chars": 125
   },
-  "Unlucky Rat": {
+  "Tilian": {
    "lines": 2,
-   "chars": 181
+   "chars": 134
+  },
+  "Vaghron": {
+   "lines": 2,
+   "chars": 252
   },
   "Aquillina": {
    "lines": 1,
@@ -549,17 +605,29 @@
    "lines": 1,
    "chars": 121
   },
-  "Emrys": {
-   "lines": 1,
-   "chars": 18
-  },
   "Latifah": {
    "lines": 1,
    "chars": 106
   },
-  "Pavel": {
+  "Marin": {
    "lines": 1,
-   "chars": 102
+   "chars": 217
+  },
+  "Mine Konte": {
+   "lines": 1,
+   "chars": 131
+  },
+  "Panana": {
+   "lines": 1,
+   "chars": 93
+  },
+  "Parnika": {
+   "lines": 1,
+   "chars": 129
+  },
+  "Patient Wheel": {
+   "lines": 1,
+   "chars": 152
   },
   "Rafaela": {
    "lines": 1,

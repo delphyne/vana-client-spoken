@@ -1,0 +1,68 @@
+{
+ "source": "quests/voidwatch",
+ "scripts": 1,
+ "scenes": {
+  "named": 2,
+  "with_lines": 2,
+  "undecoded": 0
+ },
+ "classes": {
+  "dialogue": {
+   "lines": 8,
+   "chars": 1301
+  },
+  "narration": {
+   "lines": 0,
+   "chars": 0
+  },
+  "unattributed": {
+   "lines": 12,
+   "chars": 1698
+  },
+  "system": {
+   "lines": 0,
+   "chars": 0
+  },
+  "boilerplate": {
+   "lines": 0,
+   "chars": 0
+  },
+  "menu": {
+   "lines": 0,
+   "chars": 0
+  },
+  "unvoiceable": {
+   "lines": 1,
+   "chars": 0
+  },
+  "silent": {
+   "lines": 0,
+   "chars": 0
+  }
+ },
+ "voiced": {
+  "lines": 8,
+  "chars": 1301
+ },
+ "reasons": {
+  "unattributed": {
+   "no speaker": 12
+  },
+  "unvoiceable": {
+   "empty text": 1
+  }
+ },
+ "speakers": {
+  "Gilgamesh": {
+   "lines": 8,
+   "chars": 1301
+  }
+ },
+ "unattributed": [
+  {
+   "zone": 252,
+   "event": 262,
+   "lines": 12
+  }
+ ]
+}

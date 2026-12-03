@@ -1,15 +1,15 @@
 {
  "source": "quests/otherAreas",
- "scripts": 46,
+ "scripts": 42,
  "scenes": {
-  "named": 186,
-  "with_lines": 185,
+  "named": 269,
+  "with_lines": 267,
   "undecoded": 0
  },
  "classes": {
   "dialogue": {
-   "lines": 1651,
-   "chars": 148287
+   "lines": 1756,
+   "chars": 158286
   },
   "narration": {
    "lines": 23,
@@ -28,11 +28,11 @@
    "chars": 0
   },
   "menu": {
-   "lines": 64,
-   "chars": 4132
+   "lines": 67,
+   "chars": 4319
   },
   "unvoiceable": {
-   "lines": 172,
+   "lines": 190,
    "chars": 103
   },
   "silent": {
@@ -41,22 +41,22 @@
   }
  },
  "voiced": {
-  "lines": 1674,
-  "chars": 149854
+  "lines": 1779,
+  "chars": 159853
  },
  "reasons": {
   "system": {
    "told to the player about the player": 50
   },
   "menu": {
-   "menu": 64
+   "menu": 67
   },
   "unvoiceable": {
    "empty text": 12,
-   "live-only: 7f80, item": 9,
-   "live-only: item": 77,
-   "live-only: item, number": 1,
-   "live-only: number": 47,
+   "live-only: 7f80, item": 10,
+   "live-only: item": 92,
+   "live-only: item, number": 2,
+   "live-only: number": 48,
    "live-only: number, too many variants": 1,
    "punctuation only": 24,
    "stage direction only": 1
@@ -67,44 +67,48 @@
  },
  "speakers": {
   "Enaremand": {
-   "lines": 97,
-   "chars": 9712
+   "lines": 99,
+   "chars": 9924
   },
   "Koblakiq": {
-   "lines": 82,
-   "chars": 6759
+   "lines": 84,
+   "chars": 6949
   },
   "Chemioue": {
-   "lines": 81,
-   "chars": 6663
+   "lines": 82,
+   "chars": 6698
   },
   "Maccus": {
    "lines": 70,
    "chars": 8258
   },
+  "Rycharde": {
+   "lines": 54,
+   "chars": 4841
+  },
+  "Tressia": {
+   "lines": 53,
+   "chars": 4372
+  },
   "Parelbriaux": {
    "lines": 52,
    "chars": 3640
+  },
+  "Equette": {
+   "lines": 51,
+   "chars": 4445
   },
   "Shikaree X": {
    "lines": 48,
    "chars": 3552
   },
-  "Tressia": {
-   "lines": 48,
-   "chars": 3829
-  },
   "Elysia": {
-   "lines": 45,
-   "chars": 3649
+   "lines": 47,
+   "chars": 3862
   },
   "Fardimant": {
    "lines": 45,
    "chars": 3867
-  },
-  "Rycharde": {
-   "lines": 45,
-   "chars": 4023
   },
   "Frescheque": {
    "lines": 44,
@@ -113,6 +117,10 @@
   "Despachiaire": {
    "lines": 43,
    "chars": 3878
+  },
+  "Fyi Chalmwoh": {
+   "lines": 43,
+   "chars": 4867
   },
   "Ondieulix": {
    "lines": 43,
@@ -130,25 +138,29 @@
    "lines": 38,
    "chars": 2948
   },
-  "Equette": {
+  "Abelard": {
    "lines": 36,
-   "chars": 3202
-  },
-  "Fyi Chalmwoh": {
-   "lines": 35,
-   "chars": 3972
+   "chars": 4080
   },
   "Oswald": {
-   "lines": 33,
-   "chars": 2963
+   "lines": 34,
+   "chars": 3049
+  },
+  "Valgeir": {
+   "lines": 29,
+   "chars": 2460
   },
   "Mevreauche": {
    "lines": 28,
    "chars": 3226
   },
   "Odeya": {
-   "lines": 26,
-   "chars": 2298
+   "lines": 28,
+   "chars": 2451
+  },
+  "Vera": {
+   "lines": 28,
+   "chars": 3323
   },
   "Uran-Mafran": {
    "lines": 26,
@@ -158,21 +170,17 @@
    "lines": 25,
    "chars": 1692
   },
-  "Vera": {
-   "lines": 24,
-   "chars": 2758
+  "Isacio": {
+   "lines": 22,
+   "chars": 2429
   },
   "Raminey": {
    "lines": 21,
    "chars": 1835
   },
-  "Valgeir": {
-   "lines": 21,
-   "chars": 1940
-  },
-  "Isacio": {
+  "Keshab-Menjab": {
    "lines": 20,
-   "chars": 2261
+   "chars": 2209
   },
   "Zeelozok": {
    "lines": 20,
@@ -186,6 +194,10 @@
    "lines": 19,
    "chars": 1289
   },
+  "Epinolle": {
+   "lines": 19,
+   "chars": 2198
+  },
   "Numi Adaligo": {
    "lines": 19,
    "chars": 1938
@@ -198,10 +210,6 @@
    "lines": 19,
    "chars": 2082
   },
-  "Abelard": {
-   "lines": 18,
-   "chars": 1935
-  },
   "Ildy-Goldy": {
    "lines": 18,
    "chars": 1572
@@ -210,9 +218,17 @@
    "lines": 18,
    "chars": 1745
   },
+  "Nivorajean": {
+   "lines": 17,
+   "chars": 1893
+  },
   "Shikaree Y": {
    "lines": 17,
    "chars": 1219
+  },
+  "Thunder Hawk": {
+   "lines": 17,
+   "chars": 1221
   },
   "Zaldon": {
    "lines": 17,
@@ -222,17 +238,9 @@
    "lines": 16,
    "chars": 3035
   },
-  "Epinolle": {
+  "Take": {
    "lines": 16,
-   "chars": 1896
-  },
-  "Keshab-Menjab": {
-   "lines": 16,
-   "chars": 1535
-  },
-  "Nivorajean": {
-   "lines": 16,
-   "chars": 1790
+   "chars": 1689
   },
   "Wazozo": {
    "lines": 16,
@@ -250,10 +258,6 @@
    "lines": 15,
    "chars": 1393
   },
-  "Thunder Hawk": {
-   "lines": 15,
-   "chars": 1078
-  },
   "Shikaree Z": {
    "lines": 14,
    "chars": 1086
@@ -266,10 +270,6 @@
    "lines": 10,
    "chars": 1055
   },
-  "Take": {
-   "lines": 10,
-   "chars": 1033
-  },
   "Shemmie": {
    "lines": 9,
    "chars": 259
@@ -277,6 +277,10 @@
   "Swikastoq": {
    "lines": 9,
    "chars": 559
+  },
+  "Blandine": {
+   "lines": 8,
+   "chars": 627
   },
   "Buffalostalker Dodzbraz": {
    "lines": 8,
@@ -286,9 +290,9 @@
    "lines": 8,
    "chars": 736
   },
-  "Blandine": {
+  "Mengrenaux": {
    "lines": 7,
-   "chars": 567
+   "chars": 296
   },
   "Ramona": {
    "lines": 7,
@@ -298,13 +302,9 @@
    "lines": 7,
    "chars": 824
   },
-  "Mengrenaux": {
-   "lines": 6,
-   "chars": 275
-  },
   "Daa Bola the Seer": {
-   "lines": 4,
-   "chars": 267
+   "lines": 6,
+   "chars": 374
   },
   "Noam": {
    "lines": 4,
@@ -353,6 +353,18 @@
   "Miledo-Shiraddo": {
    "lines": 2,
    "chars": 61
+  },
+  "Suspicious Elvaan": {
+   "lines": 2,
+   "chars": 49
+  },
+  "Suspicious Galka": {
+   "lines": 2,
+   "chars": 49
+  },
+  "Suspicious Tarutaru": {
+   "lines": 2,
+   "chars": 49
   },
   "Teyrnon": {
    "lines": 2,

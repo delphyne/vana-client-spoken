@@ -43,8 +43,10 @@ except ImportError:  # pragma: no cover
 EVENT_API = re.compile(r"\b(startEvent|progressEvent|startCutscene|startOptionalCutscene|messageSpecial|"
                        r"messageText|showText|messageName|startEventString)\s*\(")
 TRIGGER_KEY = re.compile(r"^\s*\['([^']+)'\]\s*=", re.M)
-CLIENT_DEFAULT = (Path.home() / ".var/app/net.windower.Lumoria/data/prefixes/prefix-1/pfx/drive_c"
-                  "/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import xidat  # noqa: E402
+
+CLIENT_DEFAULT = xidat.CLIENT_DEFAULT    # the game install on this machine, as every other tool finds it
 
 
 def norm(zone_name):
