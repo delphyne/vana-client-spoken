@@ -279,8 +279,16 @@ voice lock `helper/elevenlabs_voices.json`, and `make pack
 BACKEND=elevenlabs`, which assembles from the masters and sends nothing.
 `audio/test-scene/elevenlabs` was assembled that way from the comparison's
 replies. Not built: a worker pool (requests go one at a time), re-takes,
-the full tag table, pool voices (a speaker is its own voice by name or the
-run stops).
+the full tag table.
+
+**Pool voices (2026-12-03):** a speaker with no voice of their own name in
+the lock takes the voice named as their pool voice (`hume_m_adult-0`, from
+`helper/voices.json`'s moss section, else the census), if the collection
+has one; else the run stops, naming both. `make render` shows the pool
+voice beside the id. Moving a speaker to another voice of their pool
+(`make cast-scenes`) gives every line of theirs a new voice id, so lines
+already kept would be sent again: `helper/cast_voices.yaml` keeps a
+speaker on a voice.
 
 **What decides a request, and so whether a line is paid for again:** the
 locked voice id, the model, the output format, the seed (from speaker and

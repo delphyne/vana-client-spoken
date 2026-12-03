@@ -100,9 +100,15 @@
 #                    storyline, or a partial name; and hear a voice say one of its speaker's lines through
 #                    MOSS (needs .venv-moss) (tools/voice_review.py)
 #   make voice-stories   rebuild helper/voice_stories.json: each speaker's lines per storyline, and a few to hear
-#   make cast-scenes [DRY=1]
+#   make cast-scenes [SOURCE=missions | SOURCE="missions/rov quests/jeuno"] [DRY=1]
 #                    keep two speakers of one scene off the same pool voice, and report the scenes
-#                    a pool is too small for (helper/cast_scenes.json; needs make corpus first)
+#                    a pool is too small for, with what would clear them: per group, each pool size with
+#                    the fewest who would then need a voice of their own (searched exhaustively), and the
+#                    line with the fewest voices still to make: a voice in the ElevenLabs lock is made,
+#                    and a speaker with lines already rendered stays on that voice, a voice of their own
+#                    for one being the last choice (helper/cast_scenes.json; needs make corpus first). SOURCE
+#                    keeps to part of the corpus (missions: every mission, no quest); a speaker named
+#                    in helper/cast_voices.yaml (speaker: pool voice) is never moved
 #   make corpus [SOURCE=missions/rov]
 #                    extract what a source says (a mission folder, a quest region, a companion; all of
 #                    them without SOURCE), each line classed: the text into data/corpus/, the counts
@@ -212,7 +218,7 @@ help:
 	@echo "  make design-voices       make the reference clips from helper/voice_designs.yaml with Qwen3 (.venv-qwen or .venv-mlx) [ONLY=Name] [CHANGED=1]"
 	@echo "  make voice-prompts       print each own voice's prompt, to paste into ElevenLabs' voice design [ONLY=Name]"
 	@echo "  make voice-stories       rebuild each speaker's lines per storyline, and a few to hear"
-	@echo "  make cast-scenes         keep two speakers of one scene off the same pool voice [DRY=1]"
+	@echo "  make cast-scenes         keep two speakers of one scene off the same pool voice [SOURCE=missions] [DRY=1]"
 	@echo ""
 	@echo "ElevenLabs:"
 	@echo "  make elevenlabs-key      store the API key in the keyring"
@@ -451,9 +457,10 @@ voice-stories data/word_stories.json:
 
 # Reads the extracted corpus (make corpus) and moves pooled speakers who share
 # a scene onto different voices of their pool: helper/cast_scenes.json, then
-# helper/voices.json. DRY=1 only reports.
+# helper/voices.json. DRY=1 only reports; SOURCE=missions reads only that part
+# of the corpus; helper/cast_voices.yaml names the speakers who stay put.
 cast-scenes:
-	$(SYS_PY) -I tools/cast_scenes.py $(if $(DRY),--dry-run)
+	$(SYS_PY) -I tools/cast_scenes.py $(foreach s,$(SOURCE),--source $(s)) $(if $(DRY),--dry-run)
 
 # The same needs. Without SOURCE every source is extracted and the exclude
 # rules that matched nothing are named.

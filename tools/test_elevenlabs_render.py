@@ -2,6 +2,7 @@
 line shared by scenes takes, the voice lock, what stops a run, and the pack builder's side."""
 
 import struct
+import json
 import sys
 import tempfile
 import unittest
@@ -96,6 +97,31 @@ class LockTest(Base):
         self.assertEqual((added, changed, gone), (["Arciela"], ["Balamor"], ["Tenzen"]))
         self.assertEqual(voices, {"Balamor": "vb", "Iroha": "vi", "Tenzen": "vt", "Arciela": "va"})
         self.assertEqual(er.relock(locked, account, True)[0]["Balamor"], "vb2")
+
+    def test_a_speaker_without_a_voice_of_their_name_takes_their_pool_voice(self):
+        pools = {"Iroha": "iroha", "Wyatt": "hume_m_adult-0", "Amar": "hume_m_adult-1", "Balamor": "hume_m_adult-0"}.get
+        voices = er.Voices({"Balamor": "vb", "hume_m_adult-0": "vh0"}, pools)
+        self.assertEqual([voices.get(n) for n in ("Balamor", "Wyatt", "Amar", "Iroha", "Nobody", "")],
+                         ["vb", "vh0", None, None, None, None], "a voice named as the speaker wins; a pool voice must be locked")
+        self.assertEqual((voices.key("Wyatt"), voices.key("Balamor"), voices.key("Amar")), ("hume_m_adult-0", "Balamor", None))
+        lines = [{"speaker": n, "text": "Hello."} for n in ("Balamor", "Wyatt", "Amar")]
+        requests = er.requests_for(lines, er.whole_script(lines), voices)
+        self.assertEqual([r["body"]["voice_id"] for r in requests], ["vb", "vh0", None])
+        self.assertEqual([r["items"][0].get("pool") for r in requests], [None, "hume_m_adult-0", "hume_m_adult-1"])
+        table, _ = er.coverage(requests, self.masters)
+        self.assertEqual(er.stops(table, 0), ["no voice in the ffxi collection named Amar or hume_m_adult-1 (their pool voice)"])
+        out = []
+        er.report(table, out.append)
+        self.assertTrue(out[2].endswith("vh0  (hume_m_adult-0)"), out[2])
+
+    def test_the_pool_voice_is_the_casts_then_the_census(self):
+        (self.dir / "voices.json").write_text(json.dumps({"moss": {"default": "hume_m_adult-0", "Wyatt": "hume_m_adult-1",
+                                                                    "Zeid": "zeid", "Cait Sith": "cait-sith"}}))
+        (self.dir / "census.json").write_text("{}")
+        pools = er.pool_of(self.dir / "voices.json", self.dir / "census.json")
+        self.assertEqual((pools("Wyatt"), pools("Nobody"), pools("default")), ("hume_m_adult-1", None, None))
+        self.assertEqual((pools("Zeid"), pools("Cait Sith")), (None, None), "a design of their own is no pool voice")
+        er.cast_lock({})   # the committed cast and census load
 
     def test_the_lock_is_a_file(self):
         path = self.dir / "lock.json"

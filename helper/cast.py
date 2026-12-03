@@ -24,7 +24,8 @@ another group here and re-running, or with a line in cast_groups.yaml
 voice review's Move writes; hand edits to voices.json are lost.
 cast_scenes.json (tools/cast_scenes.py, make cast-scenes) then names the
 pool voice of a speaker who would otherwise share one with someone in the
-same scene.
+same scene; cast_voices.yaml (speaker: pool voice, kept by hand) wins over
+that and is a voice the tool may not move anyone off.
 
     python3 helper/cast.py            # rewrite helper/voices.json
     python3 helper/cast.py --check    # exit 1 if voices.json is stale
@@ -176,19 +177,43 @@ PINS = Path(__file__).resolve().parent / "cast_scenes.json"
 VOICES = Path(__file__).resolve().parent / "voices.json"
 
 
-def load_pins(path=PINS):
-    """cast_scenes.json: speaker -> (group, index), the pool voice
-    tools/cast_scenes.py gave a speaker so that nobody in their scenes
-    shares it. Missing is no pins."""
+FIXED_NAME = "cast_voices.yaml"
+FIXED = PINS.with_name(FIXED_NAME)
+
+
+def pool_voice(voice, name, source):
+    """'hume_m_adult-1' -> ('hume_m_adult', 1)."""
+    group, _, index = str(voice).rpartition("-")
+    if group not in POOLS or not index.isdigit():
+        raise ValueError(f"{source}: {name!r} is on {voice!r}, which is not a pool voice (a group, a hyphen and a number: hume_m_adult-0)")
+    return group, int(index)
+
+
+def load_fixed(path=FIXED):
+    """cast_voices.yaml: speaker -> (group, index), the pool voice someone
+    is kept on by hand. tools/cast_scenes.py casts around them and never
+    moves them. Missing or empty is none."""
     path = Path(path)
     if not path.exists():
         return {}
+    import yaml
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    if not isinstance(data, dict):
+        raise ValueError(f"{path.name}: expected speaker: pool voice lines")
+    return {str(name): pool_voice(voice, str(name), path.name) for name, voice in data.items()}
+
+
+def load_pins(path=PINS, fixed=None):
+    """speaker -> (group, index), the pool voice a speaker is put on:
+    cast_scenes.json, which tools/cast_scenes.py writes so that nobody in
+    their scenes shares it, under cast_voices.yaml (`fixed`, beside `path`
+    unless given), which is kept by hand and wins. Missing is no pins."""
+    path = Path(path)
     pins = {}
-    for name, voice in json.loads(path.read_text(encoding="utf-8")).items():
-        group, _, index = voice.rpartition("-")
-        if group not in POOLS or not index.isdigit():
-            raise ValueError(f"{path.name}: {name!r} is on {voice!r}, which is not a pool voice")
-        pins[name] = (group, int(index))
+    if path.exists():
+        for name, voice in json.loads(path.read_text(encoding="utf-8")).items():
+            pins[name] = pool_voice(voice, name, path.name)
+    pins.update(load_fixed(path.with_name(FIXED_NAME) if fixed is None else fixed))
     return pins
 
 
@@ -210,7 +235,7 @@ def build(designs=None, moves=None, pins=None):
     `moves` (cast_groups.yaml unless given) puts a speaker in another
     group: they keep their turn in the listed group, so nobody after them
     shifts, and join the end of the new one. `pins` (cast_scenes.json
-    unless given) then puts a pooled speaker on a named voice of their
+    under cast_voices.yaml unless given) then puts a pooled speaker on a named voice of their
     group's MOSS pool; a pin for another group than the speaker is in now
     is stale and ignored, and a speaker only the census knows is taken on
     its word for the group."""

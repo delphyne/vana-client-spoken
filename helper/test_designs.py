@@ -294,6 +294,25 @@ class MossCastingTest(unittest.TestCase):
                 cast.load_pins(path)
         cast.load_pins()   # the committed pins load
 
+    def test_a_fixed_voice_wins_over_a_scene_pin(self):
+        import cast
+        with tempfile.TemporaryDirectory() as tmp:
+            path, fixed = Path(tmp) / "cast_scenes.json", Path(tmp) / "cast_voices.yaml"
+            cast.write_pins({"Gumbah": ("galka_m_adult", 1), "Zeid": ("galka_m_adult", 1)}, path)
+            self.assertEqual(cast.load_fixed(fixed), {})
+            fixed.write_text('# kept by hand\n\n{}\n', encoding="utf-8")
+            self.assertEqual(cast.load_fixed(fixed), {})
+            fixed.write_text('"Gumbah": galka_m_adult-0\nOggbi: galka_m_elder-0\n', encoding="utf-8")
+            self.assertEqual(cast.load_fixed(fixed), {"Gumbah": ("galka_m_adult", 0), "Oggbi": ("galka_m_elder", 0)})
+            self.assertEqual(cast.load_pins(path), {"Gumbah": ("galka_m_adult", 0), "Zeid": ("galka_m_adult", 1),
+                                                    "Oggbi": ("galka_m_elder", 0)}, "the file beside the pins is read with them")
+            self.assertEqual(cast.build(self.d, moves={}, pins=cast.load_pins(path))["moss"]["Gumbah"],
+                             self.d.pools["galka_m_adult"][0])
+            fixed.write_text("Gumbah: galka_m_adult\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "cast_voices.yaml: 'Gumbah' is on 'galka_m_adult', which is not a pool voice"):
+                cast.load_pins(path)
+        cast.load_fixed()   # the committed file loads
+
     def test_a_silent_speaker_has_no_voice(self):
         import cast
         plain = cast.build(self.d, moves={}, pins={})

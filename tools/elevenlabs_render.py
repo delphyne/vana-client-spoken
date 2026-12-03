@@ -26,6 +26,10 @@ request. Two rules keep that from happening by accident:
 - Voice ids come from helper/elevenlabs_voices.json, the lock, not from the account as it is today. A voice
   new to the `ffxi` collection is added to the lock; one whose id has changed (it was made again) is reported
   and left as locked until RELOCK=1, since its lines would all be new requests.
+- A speaker with no voice of their own name in the lock takes their pool voice's (helper/voices.json's moss
+  section, else the census: hume_m_adult-0), when the collection has a voice of that name. Moving a speaker
+  to another voice of their pool (make cast-scenes) is then a new voice id for every line of theirs;
+  helper/cast_voices.yaml keeps a speaker where they are.
 
 The same request sent twice does not return the same audio (seen 2026-12-02: equal lengths, different
 samples), so a kept reply is the only copy of that take.
@@ -120,6 +124,13 @@ def context_of(script, at, step, chars, same, lines):
     return " ".join(taken[::-1] if step < 0 else taken)
 
 
+def pool_name(voice_ids, name):
+    """The pool voice a speaker is on when no voice is named as they are (locked or not), else None."""
+    if name in voice_ids or not hasattr(voice_ids, "pools"):
+        return None
+    return voice_ids.pools(name) or None
+
+
 def line_request(script, at, lines, voice_ids, lexicon=None, model=MODEL, context_chars=CONTEXT_CHARS, same=False,
                  player_word=PLAYER_WORD, output_format=FORMAT):
     """The request for the line at `at` of a script: what tools/elevenlabs_compare.py's context way sends, so
@@ -127,8 +138,12 @@ def line_request(script, at, lines, voice_ids, lexicon=None, model=MODEL, contex
     n = script[at]["line"]
     line = lines[n]
     text = spoken(line["text"], lexicon, player_word)
+    item = {"role": "line", "line": n, "voice": voice_name(line), "text": line["text"]}
+    pool = pool_name(voice_ids, voice_name(line))
+    if pool:
+        item["pool"] = pool
     return {"lines": [n], "call": "speech", "characters": len(text),
-            "items": [{"role": "line", "line": n, "voice": voice_name(line), "text": line["text"]}],
+            "items": [item],
             "body": {"voice_id": voice_ids.get(voice_name(line)), "text": text, "model": model,
                      "output_format": output_format, "seed": seed_of(line["speaker"], line["text"]),
                      "previous_text": context_of(script, at, -1, context_chars, same, lines),
@@ -188,6 +203,47 @@ def relock(locked, account, relock_all=False):
     return voices, added, changed, gone
 
 
+class Voices(dict):
+    """The lock as a line asks it: `get(speaker)` is the id of the voice named as the speaker, else of the
+    speaker's pool voice (`pools`: speaker -> pool voice name). `key(speaker)` is the name it was found under."""
+
+    def __init__(self, locked, pools=None):
+        super().__init__(locked)
+        self.pools = pools or (lambda name: None)
+
+    def key(self, name):
+        if name in self:
+            return name
+        pool = self.pools(name) if name else None
+        return pool if pool in self else None
+
+    def get(self, name, default=None):
+        key = self.key(name)
+        return self[key] if key else default
+
+
+def pool_of(voices_path=None, census_path=None):
+    """speaker -> the pool voice cast.py gives them: helper/voices.json's moss section, else the census's
+    race. (Someone with a design of their own is named there as that design, which is no pool voice.)"""
+    import cast
+    import casting
+    here = Path(cast.__file__).resolve().parent
+    cast_voices = json.loads(Path(voices_path or cast.VOICES).read_text(encoding="utf-8")).get("moss") or {}
+    census_path = Path(census_path or here / "census.json")
+    census = json.loads(census_path.read_text(encoding="utf-8")) if census_path.exists() else {}
+
+    def pools(name):
+        voice = (cast_voices.get(name) if name != "default" else None) or casting.census_voice(census, name, "moss")
+        group, _, index = (voice or "").rpartition("-")
+        return voice if group in casting.POOLS and index.isdigit() else None
+    return pools
+
+
+def cast_lock(locked, pools=None):
+    """The lock with the pool voices behind it: what requests_for is given."""
+    return Voices(locked, pools or pool_of())
+
+
 def write_lock(voices, path=LOCK):
     Path(path).write_text(json.dumps({"collection": el.COLLECTION, "voices": dict(sorted(voices.items()))},
                                      indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -212,6 +268,8 @@ def coverage(requests, masters, speakers=None):
         if speakers and name not in speakers:
             continue
         row = table.setdefault(name, {"lines": 0, "kept": 0, "characters": 0, "voice_id": request["body"]["voice_id"]})
+        if request["items"][0].get("pool"):
+            row["pool"] = request["items"][0]["pool"]
         row["lines"] += 1
         if row["voice_id"] and masters.has("speech", request["body"]):
             row["kept"] += 1
@@ -224,7 +282,8 @@ def coverage(requests, masters, speakers=None):
 def report(table, log=print):
     for name, row in sorted(table.items(), key=lambda kv: (-kv[1]["lines"], kv[0])):
         log(f"  {name:24} {row['lines']:5} lines, {row['kept']:5} kept, {row['lines'] - row['kept']:5} to send "
-            f"({row['characters']:,} characters)  {row['voice_id'] or 'NO VOICE LOCKED'}")
+            f"({row['characters']:,} characters)  {row['voice_id'] or 'NO VOICE LOCKED'}"
+            + (f"  ({row['pool']})" if row.get("pool") else ""))
     lines, kept = sum(r["lines"] for r in table.values()), sum(r["kept"] for r in table.values())
     characters = sum(r["characters"] for r in table.values())
     log(f"{lines} lines: {kept} kept, {lines - kept} to send, {characters:,} characters")
@@ -234,8 +293,9 @@ def report(table, log=print):
 def stops(table, characters, budget=0, allowance=None):
     """Why nothing may be sent: a voice not locked, or more characters than the budget or the month has left.
     (Characters, not credits: a model that bills less than one a character only leaves room to spare.)"""
-    out = [f"no voice in the {el.COLLECTION} collection named {name}" for name, row in sorted(table.items())
-           if not row["voice_id"]]
+    out = [f"no voice in the {el.COLLECTION} collection named {name}"
+           + (f" or {row['pool']} (their pool voice)" if row.get("pool") else "")
+           for name, row in sorted(table.items()) if not row["voice_id"]]
     if budget and characters > budget:
         out.append(f"{characters:,} characters is over the budget of {budget:,}")
     if allowance is not None and characters > allowance:
@@ -368,7 +428,7 @@ def main(argv=None):
             write_lock(voices, args.lock)
         masters = elevenlabs_masters.Masters(args.masters)
         lexicon = sh.Lexicon.load(args.lexicon, backend="elevenlabs")
-        requests = requests_for(lines, pack_scripts(game, rows, lines), voices, masters, lexicon=lexicon,
+        requests = requests_for(lines, pack_scripts(game, rows, lines), cast_lock(voices), masters, lexicon=lexicon,
                                 model=args.model)
         table, todo = coverage(requests, masters, args.speaker)
         characters = report(table)

@@ -123,7 +123,8 @@ def gather(source, lsb, game, masters_root, lock, lexicon_path, cast_as, exclude
     lines, _, blocked = bp.corpus(rows, cast_as=bp.cast_as_table(cast_as),
                                   exclude=extraction.Exclude.load(exclude, moves=extraction.MOVES))
     masters = elevenlabs_masters.Masters(masters_root or elevenlabs_masters.ROOT)
-    requests = er.requests_for(lines, er.pack_scripts(client, rows, lines), er.load_lock(lock or er.LOCK), masters,
+    requests = er.requests_for(lines, er.pack_scripts(client, rows, lines),
+                               er.cast_lock(er.load_lock(lock or er.LOCK)), masters,
                                lexicon=sh.Lexicon.load(lexicon_path, backend="elevenlabs"))
     made = table(entries, lines, requests, lambda r: masters.has("speech", r["body"]), blocked, set(undecoded))
     return made, scripts_without_scenes(lsb, source, entries)

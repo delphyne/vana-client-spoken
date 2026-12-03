@@ -565,7 +565,7 @@ def main(argv=None):
         kept = backend = elevenlabs_render.Kept(
             lines, elevenlabs_render.pack_scripts(client, rows, lines),
             elevenlabs_masters.Masters(args.masters or elevenlabs_masters.ROOT), args.cache,
-            elevenlabs_render.load_lock(), lexicon=lexicon, player_word=args.player_word)
+            elevenlabs_render.cast_lock(elevenlabs_render.load_lock()), lexicon=lexicon, player_word=args.player_word)
         backend_cls = type(backend)
         lacking = kept.missing()[:args.limit or None] if args.limit else kept.missing()
         if lacking and not args.dry_run:

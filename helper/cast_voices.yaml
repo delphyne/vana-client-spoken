@@ -1,0 +1,17 @@
+# Fixed voices: a speaker and the pool voice they stay on, kept by hand.
+#
+#   "Zeid": galka_m_adult-1
+#
+# The voice is a voice of the speaker's own casting group's pool, numbered
+# from 0 (make review-voices and helper/voices.json's moss section show
+# them). A name here wins over helper/cast_scenes.json, and make
+# cast-scenes never moves it: it casts the rest of each scene around it.
+# Run make cast-scenes after a change (or python3 helper/cast.py to only
+# regenerate helper/voices.json).
+#
+# An entry is ignored, and make cast-scenes says so, when the speaker has
+# a voice of their own, is in another group than the voice's
+# (helper/cast_groups.yaml moves a speaker between groups), or the pool
+# has no voice of that number.
+---
+Marilionne: elvaan_f_adult-0
