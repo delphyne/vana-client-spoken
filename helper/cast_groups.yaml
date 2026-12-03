@@ -85,6 +85,7 @@
 "Drangord": galka_m_adult
 "Driftlix": goblin
 "Eggblix": goblin
+"Ekokoko": taru_f_young
 "Elisabeth": automaton
 "Elysia": hume_f_adult
 "Emrys": hume_m_child
@@ -109,6 +110,7 @@
 "Gerbaum": galka_m_adult
 "Gimb": galka_m_adult
 "Goblin Enforcer": goblin
+"Goblin Grenadier": goblin
 "Goblin Intimidator": goblin
 "Golaal Ja": mamool_ja
 "Gomada-Vulmada": taru_m_child
@@ -155,8 +157,12 @@
 "Kohlo-Lakolo": taru_m_adult
 "Krudsmud": orc
 "Kuh Polevhia": mithra_f_adult
+"Kupatete": moogle
+"Kupert": moogle
+"Kupignol": moogle
 "Kupiruru": moogle
 "Kupivolo": moogle
+"Kupuckl": moogle
 "Kurando": hume_m_adult
 "Kuu Mohzolhi": mithra_f_child
 "Kyokyoroon": qiqirn
@@ -275,6 +281,7 @@
 "Swipostik": goblin
 "Taillegeas": elvaan_m_adult
 "Take": hume_f_adult
+"Talking Doll": automaton
 "Tami": hume_f_adult
 "Tarnotik": goblin
 "Tataroon": qiqirn

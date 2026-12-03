@@ -32,26 +32,26 @@
    "amk": 19,
    "asa": 4,
    "bastok": 6,
-   "cop": 65,
+   "cop": 68,
    "mog-garden": 76,
    "q-abyssea": 2,
-   "q-bastok": 17,
+   "q-bastok": 18,
    "q-hidden": 16,
-   "q-jeuno": 33,
+   "q-jeuno": 41,
    "q-other": 23,
-   "q-outlands": 32,
-   "q-sandoria": 3,
+   "q-outlands": 34,
+   "q-sandoria": 4,
    "q-soa": 5,
-   "q-toau": 31,
-   "q-windurst": 30,
-   "q-wotg": 37,
+   "q-toau": 66,
+   "q-windurst": 38,
+   "q-wotg": 40,
    "rotz": 50,
-   "rov": 1,
+   "rov": 4,
    "sandoria": 19,
    "soa": 167,
-   "toau": 16,
-   "windurst": 13,
-   "wotg": 12
+   "toau": 18,
+   "windurst": 14,
+   "wotg": 14
   },
   "10": {
    "asa": 2
@@ -63,7 +63,7 @@
    "asa": 3
   },
   "Aaveleon": {
-   "q-sandoria": 6
+   "q-sandoria": 8
   },
   "Abda-Lurabda": {
    "q-toau": 8,
@@ -73,18 +73,19 @@
    "q-sandoria": 25
   },
   "Abelard": {
-   "q-other": 18,
+   "q-other": 21,
    "q-outlands": 9,
-   "q-sandoria": 25,
+   "q-sandoria": 26,
    "rov": 16
   },
   "Abioleget": {
    "q-sandoria": 7,
-   "q-wotg": 6
+   "q-wotg": 7
   },
   "Abquhbah": {
-   "q-toau": 232,
-   "toau": 86
+   "q-hidden": 9,
+   "q-toau": 346,
+   "toau": 194
   },
   "Ace of Cups": {
    "windurst": 2
@@ -101,13 +102,13 @@
    "q-toau": 4
   },
   "Ada": {
-   "bastok": 2
+   "bastok": 8
   },
   "Adahva": {
    "q-toau": 11
   },
   "Adelbrecht": {
-   "q-wotg": 34
+   "q-wotg": 36
   },
   "Adelflete": {
    "q-jeuno": 2
@@ -120,8 +121,8 @@
    "wotg": 1
   },
   "Adolie": {
-   "cop": 1,
-   "q-jeuno": 3
+   "cop": 3,
+   "q-jeuno": 5
   },
   "Aeka": {
    "q-outlands": 3
@@ -129,17 +130,20 @@
   "Aengus": {
    "q-other": 2
   },
+  "Aeshushu": {
+   "windurst": 2
+  },
   "Agapito": {
    "q-bastok": 5
   },
   "Ahaadah": {
-   "q-toau": 33
+   "q-toau": 38
   },
   "Ahgdeen": {
    "q-toau": 80
   },
   "Ahkk Jharcham": {
-   "q-toau": 14
+   "q-toau": 16
   },
   "Ahko Mhalijikhari": {
    "q-windurst": 10
@@ -160,7 +164,11 @@
    "windurst": 111
   },
   "Ajithaam": {
-   "q-jeuno": 9
+   "q-jeuno": 10
+  },
+  "Akkeke": {
+   "q-windurst": 6,
+   "windurst": 1
   },
   "Akta": {
    "q-jeuno": 11
@@ -174,6 +182,9 @@
   "Alberic": {
    "q-abyssea": 27
   },
+  "Albiona": {
+   "q-jeuno": 2
+  },
   "Albrecht": {
    "q-jeuno": 26
   },
@@ -185,13 +196,13 @@
   },
   "Aldo": {
    "acp": 8,
-   "bastok": 12,
-   "cop": 23,
-   "q-jeuno": 25,
+   "bastok": 16,
+   "cop": 25,
+   "q-jeuno": 28,
    "rotz": 79,
    "rov": 17,
-   "sandoria": 12,
-   "windurst": 12
+   "sandoria": 16,
+   "windurst": 16
   },
   "Alexance": {
    "q-wotg": 1
@@ -201,11 +212,17 @@
    "rov": 25,
    "toau": 12
   },
+  "Alexius": {
+   "q-windurst": 2
+  },
   "Alfesar": {
-   "q-outlands": 8
+   "q-outlands": 9
+  },
+  "Alfrieda": {
+   "q-jeuno": 1
   },
   "Alib-Mufalib": {
-   "q-bastok": 9
+   "q-bastok": 10
   },
   "Alista": {
    "q-jeuno": 16
@@ -217,7 +234,7 @@
    "q-wotg": 41
   },
   "Alois": {
-   "bastok": 19,
+   "bastok": 20,
    "q-bastok": 29
   },
   "Alphonimile": {
@@ -231,7 +248,10 @@
   },
   "Altiret": {
    "cop": 1,
-   "q-sandoria": 3
+   "q-sandoria": 5
+  },
+  "Amagusa-Chigurusa": {
+   "q-windurst": 2
   },
   "Amar": {
    "bastok": 1
@@ -239,11 +259,11 @@
   "Amaura": {
    "q-abyssea": 6,
    "q-sandoria": 7,
-   "q-wotg": 22,
+   "q-wotg": 23,
    "wotg": 30
   },
   "Ambrotien": {
-   "sandoria": 35
+   "sandoria": 130
   },
   "Amchuchu": {
    "soa": 38
@@ -253,10 +273,10 @@
   },
   "Amnaf": {
    "q-toau": 2,
-   "toau": 59
+   "toau": 92
   },
   "Amutiyaal": {
-   "q-sandoria": 8
+   "q-sandoria": 9
   },
   "An Polaali": {
    "q-windurst": 3
@@ -268,21 +288,23 @@
    "wotg": 3
   },
   "Andecia": {
-   "q-sandoria": 17
+   "q-sandoria": 18
   },
   "Andrause": {
-   "asa": 11
+   "asa": 12
   },
   "Andreine": {
    "soa": 42
   },
   "Angelica": {
-   "q-windurst": 7
+   "q-outlands": 3,
+   "q-windurst": 10
   },
   "Anguenet": {
    "q-sandoria": 18
   },
   "Anilla": {
+   "q-sandoria": 3,
    "soa": 6
   },
   "Annika": {
@@ -302,21 +324,24 @@
   },
   "Antreneau": {
    "q-hidden": 3,
-   "q-sandoria": 11
+   "q-sandoria": 13
+  },
+  "Aora-Uora": {
+   "windurst": 3
   },
   "Aphmau": {
    "q-toau": 45,
-   "toau": 263
+   "toau": 296
   },
   "Apolliane": {
-   "q-soa": 6
+   "q-soa": 7
   },
   "Apstaule": {
    "q-sandoria": 2
   },
   "Apururu": {
    "q-windurst": 14,
-   "windurst": 67
+   "windurst": 73
   },
   "Aquila": {
    "wotg": 57
@@ -326,38 +351,49 @@
   },
   "Aramaviont": {
    "q-hidden": 1,
-   "sandoria": 4
+   "sandoria": 5
+  },
+  "Aramu-Paramu": {
+   "q-windurst": 4
   },
   "Arawn": {
-   "q-bastok": 2,
+   "q-bastok": 4,
    "q-hidden": 6
   },
   "Arciela": {
    "soa": 1148
   },
   "Arcuhbah": {
-   "q-toau": 24
+   "q-toau": 54
   },
   "Ardea": {
-   "q-sandoria": 3,
-   "q-windurst": 2
+   "q-sandoria": 4,
+   "q-windurst": 5
   },
   "Argus": {
-   "bastok": 8
+   "bastok": 76
   },
   "Arminibit": {
    "q-sandoria": 8
   },
   "Arnau": {
    "cop": 13,
-   "q-sandoria": 15
+   "q-sandoria": 15,
+   "sandoria": 2
+  },
+  "Arquil": {
+   "cop": 7
   },
   "Arsha": {
    "sandoria": 1
   },
+  "Artinien": {
+   "q-sandoria": 1
+  },
   "Arzizah": {
    "q-toau": 1,
-   "toau": 7
+   "rov": 19,
+   "toau": 18
   },
   "Ashmea B Greinner": {
    "q-wotg": 1
@@ -386,6 +422,9 @@
   "Aubejart": {
    "sandoria": 1
   },
+  "Auchefort": {
+   "cop": 7
+  },
   "Audia": {
    "q-jeuno": 9
   },
@@ -399,10 +438,13 @@
    "soa": 52
   },
   "Aurege": {
-   "q-sandoria": 4
+   "q-sandoria": 5
   },
   "Aurfet": {
    "wotg": 8
+  },
+  "Authere": {
+   "q-sandoria": 2
   },
   "Automaton": {
    "q-toau": 4
@@ -415,9 +457,9 @@
    "toau": 6
   },
   "Ayame": {
-   "bastok": 50,
-   "cop": 1,
-   "q-bastok": 132,
+   "bastok": 55,
+   "cop": 5,
+   "q-bastok": 138,
    "q-jeuno": 4,
    "q-outlands": 4,
    "sandoria": 6,
@@ -455,10 +497,11 @@
    "q-toau": 1
   },
   "Balamor": {
+   "rov": 34,
    "soa": 65
   },
   "Balasiel": {
-   "q-sandoria": 58
+   "q-sandoria": 60
   },
   "Baldric": {
    "q-bastok": 1
@@ -468,6 +511,12 @@
   },
   "Baraka": {
    "bastok": 2
+  },
+  "Baran": {
+   "cop": 2
+  },
+  "Baren-Moren": {
+   "q-windurst": 1
   },
   "Barnabas": {
    "wotg": 15
@@ -492,13 +541,13 @@
    "toau": 2
   },
   "Baudin": {
-   "q-jeuno": 38
+   "q-jeuno": 43
   },
   "Behsa Alehgo": {
-   "soa": 5
+   "soa": 6
   },
   "Belgidiveau": {
-   "q-sandoria": 6
+   "q-sandoria": 7
   },
   "Bellue": {
    "cop": 1
@@ -515,11 +564,18 @@
   "Bernhard": {
    "q-wotg": 9
   },
+  "Berstrogus": {
+   "soa": 1
+  },
   "Bertenont": {
+   "q-sandoria": 2,
    "q-wotg": 36
   },
+  "Bharifhal": {
+   "toau": 16
+  },
   "Bheem": {
-   "q-jeuno": 9
+   "q-jeuno": 10
   },
   "Bhoratz": {
    "q-wotg": 12
@@ -532,10 +588,10 @@
    "q-wotg": 103
   },
   "Biyaada": {
-   "q-toau": 50
+   "q-toau": 97
   },
   "Bki Tbujhja": {
-   "q-jeuno": 11
+   "q-jeuno": 18
   },
   "Black Mud": {
    "q-bastok": 2
@@ -546,25 +602,32 @@
    "windurst": 2
   },
   "Blandine": {
-   "q-other": 7
+   "q-other": 8
   },
   "Blatherix": {
-   "q-wotg": 34
+   "q-wotg": 36
   },
   "Bluffnix": {
-   "q-jeuno": 37
+   "q-jeuno": 39
+  },
+  "Boizo-Naizo": {
+   "q-windurst": 4
   },
   "Bonarpant": {
    "cop": 1
   },
   "Bopa Greso": {
-   "q-windurst": 3
+   "q-windurst": 7,
+   "windurst": 5
   },
   "Borghertz": {
    "q-jeuno": 2
   },
   "Bostillette": {
    "q-wotg": 56
+  },
+  "Boycoco": {
+   "windurst": 2
   },
   "Boytz": {
    "bastok": 1
@@ -585,14 +648,17 @@
   "Briallen": {
    "q-toau": 4
   },
+  "Brifalien": {
+   "q-sandoria": 1
+  },
   "Brugaire": {
    "q-sandoria": 44
   },
   "Brutus": {
-   "q-jeuno": 153
+   "q-jeuno": 160
   },
   "Brygid": {
-   "q-bastok": 40
+   "q-bastok": 41
   },
   "Buburoon": {
    "q-toau": 2
@@ -610,20 +676,21 @@
    "q-wotg": 8
   },
   "Buntz": {
-   "q-jeuno": 3
+   "q-jeuno": 4
   },
   "Cacaroon": {
-   "q-toau": 70
+   "q-toau": 73,
+   "toau": 35
   },
   "Cait Sith": {
-   "rov": 35,
-   "wotg": 499
+   "rov": 77,
+   "wotg": 522
   },
   "Cait Sith Aon": {
    "wotg": 7
   },
   "Cait Sith Ceithir": {
-   "wotg": 40
+   "wotg": 43
   },
   "Cait Sith Coig": {
    "wotg": 17
@@ -638,7 +705,7 @@
    "wotg": 7
   },
   "Cait Sith Seachd": {
-   "wotg": 14
+   "wotg": 17
   },
   "Cait Sith Sia": {
    "wotg": 4
@@ -661,7 +728,7 @@
    "cop": 3
   },
   "Carmelo": {
-   "q-bastok": 86
+   "q-bastok": 88
   },
   "Cassard": {
    "soa": 24
@@ -670,7 +737,11 @@
    "sandoria": 3
   },
   "Cavernous Maw": {
+   "rov": 1,
    "wotg": 31
+  },
+  "Cayu Pensharhumi": {
+   "q-windurst": 2
   },
   "Celestina": {
    "q-other": 19
@@ -679,41 +750,48 @@
    "q-hidden": 25
   },
   "Ceraulian": {
-   "q-sandoria": 17
+   "q-sandoria": 21
   },
   "Cha Lebagta": {
-   "q-windurst": 4
+   "q-windurst": 6,
+   "windurst": 6
   },
   "Chacharoon": {
    "mog-garden": 183
   },
   "Chalvatot": {
-   "q-jeuno": 31,
-   "q-sandoria": 17,
+   "q-jeuno": 32,
+   "q-sandoria": 20,
    "sandoria": 12
   },
   "Chalvava": {
    "q-soa": 6,
-   "soa": 45
+   "soa": 46
   },
   "Chamama": {
    "q-jeuno": 13,
-   "q-windurst": 4
+   "q-windurst": 8
   },
   "Chanpau": {
    "q-sandoria": 4
   },
   "Chantain": {
-   "sandoria": 6
+   "sandoria": 7
+  },
+  "Chanteillie": {
+   "soa": 1
   },
   "Chapi Galepilai": {
-   "cop": 1
+   "cop": 4
   },
   "Charlaimagnat": {
    "q-outlands": 5
   },
   "Chasalvige": {
-   "cop": 68
+   "cop": 70
+  },
+  "Chawo Shipeynyo": {
+   "windurst": 18
   },
   "Chef Nonberry": {
    "q-outlands": 2
@@ -726,16 +804,20 @@
    "q-outlands": 9
   },
   "Chemioue": {
-   "q-other": 79
+   "cop": 6,
+   "q-other": 80
   },
   "Chepelle": {
    "q-windurst": 1
+  },
+  "Cherlodeau": {
+   "q-sandoria": 3
   },
   "Chero-Machero": {
    "soa": 92
   },
   "Cherukiki": {
-   "cop": 89,
+   "cop": 95,
    "q-bastok": 4,
    "q-hidden": 28,
    "q-jeuno": 1
@@ -744,7 +826,7 @@
    "q-other": 16
   },
   "Childerich": {
-   "q-wotg": 30
+   "q-wotg": 31
   },
   "Chimene": {
    "q-wotg": 29,
@@ -752,30 +834,43 @@
   },
   "Chipmy-Popmy": {
    "cop": 6,
-   "q-windurst": 15
+   "q-windurst": 21
   },
   "Chocobo": {
-   "q-jeuno": 10
+   "q-jeuno": 11
+  },
+  "Chomomo": {
+   "q-windurst": 1
   },
   "Chomoro-Kyotoro": {
-   "q-windurst": 2
+   "q-windurst": 12,
+   "windurst": 1
   },
   "Choubollet": {
-   "q-soa": 10
+   "q-soa": 12
+  },
+  "Choyi Totlihpa": {
+   "q-windurst": 2
   },
   "Christoph": {
    "q-wotg": 1
   },
   "Chululu": {
-   "q-jeuno": 67
+   "q-jeuno": 71
   },
   "Chupaile": {
    "sandoria": 1
   },
+  "Churara": {
+   "windurst": 2
+  },
+  "Chyuk-Kochak": {
+   "q-windurst": 4
+  },
   "Cid": {
-   "bastok": 76,
-   "cop": 275,
-   "q-bastok": 47
+   "bastok": 89,
+   "cop": 290,
+   "q-bastok": 49
   },
   "Claidie": {
    "q-hidden": 5,
@@ -788,7 +883,11 @@
    "q-toau": 243
   },
   "Cleades": {
-   "bastok": 8
+   "bastok": 69
+  },
+  "Clemmar": {
+   "q-soa": 4,
+   "soa": 1
   },
   "Cloud Walker": {
    "wotg": 12
@@ -797,20 +896,25 @@
    "wotg": 6
   },
   "Cochal-Monchal": {
-   "q-bastok": 6
+   "q-bastok": 8
   },
   "Collet": {
-   "q-jeuno": 6
+   "q-jeuno": 9
   },
   "Colti": {
+   "cop": 3,
    "q-hidden": 1
   },
   "Comitiolus": {
    "q-jeuno": 1,
-   "rov": 1
+   "rotz": 1,
+   "rov": 4
+  },
+  "Constance": {
+   "q-jeuno": 2
   },
   "Corann": {
-   "q-bastok": 3
+   "q-bastok": 6
   },
   "Cornelia": {
    "bastok": 80,
@@ -827,7 +931,7 @@
    "sandoria": 15
   },
   "Coucheutand": {
-   "wotg": 7
+   "wotg": 8
   },
   "Count Bifrons": {
    "q-wotg": 4,
@@ -842,13 +946,17 @@
    "wotg": 47
   },
   "Crooked Arrow": {
-   "cop": 2
+   "cop": 2,
+   "q-jeuno": 2
+  },
+  "Cunegonde": {
+   "q-soa": 4
   },
   "Curilla": {
    "q-abyssea": 14,
    "q-hidden": 9,
-   "q-sandoria": 74,
-   "sandoria": 36,
+   "q-sandoria": 77,
+   "sandoria": 38,
    "toau": 11
   },
   "Cynthia": {
@@ -859,16 +967,20 @@
    "sandoria": 7
   },
   "Daa Bola the Seer": {
-   "q-other": 4
+   "q-other": 6
   },
   "Dabem": {
    "q-wotg": 3
   },
   "Dabhuh": {
-   "q-toau": 7
+   "q-toau": 26
   },
   "Daggao": {
-   "q-jeuno": 1
+   "q-jeuno": 1,
+   "q-sandoria": 4
+  },
+  "Dagoza-Beruza": {
+   "windurst": 25
   },
   "Dahjal": {
    "q-jeuno": 1
@@ -880,8 +992,11 @@
   "Dalbab": {
    "q-toau": 1
   },
+  "Dalfhum": {
+   "q-toau": 19
+  },
   "Dalzakk": {
-   "bastok": 1,
+   "bastok": 7,
    "q-bastok": 12,
    "q-hidden": 4
   },
@@ -889,6 +1004,7 @@
    "bastok": 7
   },
   "Dangueubert": {
+   "q-soa": 4,
    "soa": 10
   },
   "Darcia": {
@@ -907,14 +1023,17 @@
    "q-toau": 23
   },
   "Daswil": {
-   "q-toau": 8,
+   "q-toau": 12,
    "toau": 14
   },
   "Datta": {
    "q-outlands": 8
   },
+  "Dattata": {
+   "windurst": 3
+  },
   "Dauperiat": {
-   "q-sandoria": 22
+   "q-sandoria": 25
   },
   "Davyad": {
    "bastok": 5
@@ -941,9 +1060,12 @@
   "Degga": {
    "q-bastok": 10
   },
+  "Dehlner": {
+   "q-bastok": 3
+  },
   "Deidogg": {
    "bastok": 2,
-   "q-bastok": 36,
+   "q-bastok": 39,
    "q-hidden": 6
   },
   "Deminza": {
@@ -956,7 +1078,7 @@
    "wotg": 2
   },
   "Deraquien": {
-   "q-sandoria": 42
+   "q-sandoria": 50
   },
   "Derek Karst": {
    "q-wotg": 24
@@ -965,7 +1087,7 @@
    "q-jeuno": 9
   },
   "Despachiaire": {
-   "cop": 86,
+   "cop": 103,
    "q-other": 42
   },
   "Destin": {
@@ -973,7 +1095,7 @@
    "sandoria": 105
   },
   "Detzo": {
-   "bastok": 3,
+   "bastok": 10,
    "q-bastok": 20
   },
   "Devean": {
@@ -983,10 +1105,10 @@
    "q-soa": 12
   },
   "Dhea Prandoleh": {
-   "q-wotg": 42
+   "q-wotg": 47
   },
   "Dhima Polevhia": {
-   "q-hidden": 22
+   "q-hidden": 25
   },
   "Dhokmak": {
    "soa": 20
@@ -999,13 +1121,13 @@
    "q-wotg": 33
   },
   "Dietmund": {
-   "q-jeuno": 47
+   "q-jeuno": 56
   },
   "Dionaste": {
    "wotg": 1
   },
   "Diordinne": {
-   "q-wotg": 29
+   "q-wotg": 30
   },
   "Dissaud": {
    "q-wotg": 4
@@ -1016,17 +1138,21 @@
   "Dkhaaya": {
    "q-toau": 29
   },
+  "Dodmos": {
+   "q-outlands": 2
+  },
   "Domien": {
    "q-bastok": 2
   },
   "Domingart": {
-   "q-jeuno": 5
+   "q-jeuno": 8
   },
   "Drake Fang": {
-   "bastok": 10
+   "bastok": 11
   },
   "Drangord": {
    "bastok": 1,
+   "q-bastok": 5,
    "q-wotg": 1
   },
   "Driftlix": {
@@ -1054,10 +1180,11 @@
    "cop": 1
   },
   "Echo Hawk": {
-   "bastok": 3
+   "bastok": 3,
+   "q-bastok": 13
   },
   "Eggblix": {
-   "q-windurst": 6
+   "q-windurst": 11
   },
   "Egon": {
    "q-wotg": 4
@@ -1067,11 +1194,12 @@
   },
   "Eideialc": {
    "bastok": 8,
+   "q-jeuno": 8,
    "sandoria": 23,
    "windurst": 8
   },
   "Ekhu Pesshyadha": {
-   "q-toau": 24
+   "q-toau": 28
   },
   "Ekokoko": {
    "q-other": 8,
@@ -1096,32 +1224,33 @@
    "q-sandoria": 41
   },
   "Elmric": {
-   "soa": 15
+   "soa": 17
   },
   "Elnonde": {
+   "q-wotg": 1,
    "wotg": 3
   },
   "Elysia": {
-   "q-other": 45
+   "q-other": 47
   },
   "Emrys": {
-   "q-bastok": 1,
+   "q-bastok": 2,
    "q-hidden": 6
   },
   "Enaremand": {
-   "q-other": 87
+   "q-other": 89
   },
   "Endracion": {
-   "sandoria": 35
+   "sandoria": 131
   },
   "Engelhart": {
-   "q-wotg": 51
+   "q-wotg": 58
   },
   "Enguerrand": {
    "q-wotg": 2
   },
   "Ensetsu": {
-   "q-bastok": 35,
+   "q-bastok": 36,
    "q-outlands": 12
   },
   "Enu": {
@@ -1138,22 +1267,22 @@
    "mog-garden": 29
   },
   "Epinolle": {
-   "q-other": 16
+   "q-other": 19
   },
   "Equesobillot": {
    "sandoria": 4
   },
   "Equette": {
-   "q-other": 36
+   "q-other": 51
   },
   "Erik": {
    "q-wotg": 2
   },
   "Erlene": {
-   "q-wotg": 130
+   "q-wotg": 132
   },
   "Erminold": {
-   "soa": 7
+   "soa": 8
   },
   "Ernestine": {
    "q-wotg": 16
@@ -1162,7 +1291,7 @@
    "sandoria": 3
   },
   "Esca": {
-   "q-sandoria": 13
+   "q-sandoria": 19
   },
   "Esha'ntarl": {
    "cop": 164,
@@ -1180,14 +1309,17 @@
   "Ethelbert": {
    "wotg": 4
   },
+  "Etsa Rhuyuli": {
+   "q-windurst": 3
+  },
   "Etteh Sulaej": {
-   "q-outlands": 7
+   "q-outlands": 15
   },
   "Eumielle": {
    "wotg": 6
   },
   "Eunheem": {
-   "q-toau": 1
+   "q-toau": 30
   },
   "Eunsoo": {
    "rov": 3
@@ -1199,7 +1331,7 @@
    "wotg": 2
   },
   "Evi": {
-   "q-bastok": 7
+   "q-bastok": 10
   },
   "Evrain": {
    "q-bastok": 3
@@ -1217,14 +1349,14 @@
    "q-jeuno": 14
   },
   "Falzum": {
-   "q-toau": 108,
-   "toau": 13
+   "q-toau": 269,
+   "toau": 17
   },
   "Fardimant": {
    "q-other": 44
   },
   "Fari-Wari": {
-   "q-toau": 218
+   "q-toau": 374
   },
   "Farouel": {
    "wotg": 10
@@ -1240,11 +1372,11 @@
    "q-other": 1
   },
   "Felmsy": {
-   "q-soa": 9
+   "q-soa": 10
   },
   "Femitte": {
    "q-other": 2,
-   "q-sandoria": 11
+   "q-sandoria": 14
   },
   "Fenrir": {
    "cop": 30,
@@ -1256,13 +1388,13 @@
    "sandoria": 2
   },
   "Ferrol": {
-   "q-bastok": 12
+   "q-bastok": 17
   },
   "Festauve": {
    "wotg": 5
   },
   "Fhe Maksojha": {
-   "q-toau": 35
+   "q-toau": 37
   },
   "Fhu Madihmin": {
    "toau": 21
@@ -1276,9 +1408,21 @@
   "Fingerfilcher Dradzad": {
    "q-wotg": 6
   },
+  "Finnela": {
+   "q-jeuno": 1
+  },
   "Five Moons": {
    "q-wotg": 144,
    "wotg": 1
+  },
+  "Five of Clubs": {
+   "q-windurst": 2
+  },
+  "Five of Diamonds": {
+   "q-windurst": 3
+  },
+  "Five of Hearts": {
+   "q-windurst": 1
   },
   "Five of Spades": {
    "q-windurst": 5
@@ -1292,20 +1436,27 @@
   "Flit": {
    "q-bastok": 2,
    "q-toau": 10,
-   "toau": 106,
+   "toau": 108,
    "wotg": 20
   },
   "Fochacha": {
-   "q-toau": 45
+   "q-toau": 50
   },
   "Fodderchief Vokdek": {
    "sandoria": 3
   },
+  "Foi-Mui": {
+   "q-windurst": 6,
+   "windurst": 2
+  },
   "Fondactiont": {
-   "q-wotg": 8
+   "q-wotg": 9
   },
   "Fontoumant": {
-   "q-sandoria": 13
+   "q-sandoria": 24
+  },
+  "Foo Beibo": {
+   "windurst": 7
   },
   "Forine": {
    "sandoria": 4
@@ -1313,6 +1464,9 @@
   "Foss": {
    "q-bastok": 5,
    "soa": 15
+  },
+  "Fostaig": {
+   "q-soa": 4
   },
   "Fouagine": {
    "q-other": 3
@@ -1338,17 +1492,28 @@
   "Frescheque": {
    "q-other": 39
   },
+  "Fubruhn": {
+   "q-toau": 19
+  },
+  "Fuepepe": {
+   "q-windurst": 8,
+   "windurst": 4
+  },
+  "Funpo-Shipo": {
+   "q-windurst": 2
+  },
   "Furakku-Norakku": {
-   "q-windurst": 6
+   "q-windurst": 8,
+   "windurst": 4
   },
   "Fyi Chalmwoh": {
-   "q-other": 34
+   "q-other": 42
   },
   "Gabbot": {
    "bastok": 16
   },
   "Gadalar": {
-   "q-toau": 61,
+   "q-toau": 83,
    "rotz": 1
   },
   "Gaheel Ja": {
@@ -1367,7 +1532,7 @@
    "q-sandoria": 7
   },
   "Galmut": {
-   "q-jeuno": 50
+   "q-jeuno": 51
   },
   "Gambilox Wanderling": {
    "q-windurst": 7
@@ -1379,7 +1544,7 @@
    "q-wotg": 2
   },
   "Gantineux": {
-   "q-windurst": 10
+   "q-windurst": 13
   },
   "Gariri": {
    "q-wotg": 1
@@ -1391,6 +1556,9 @@
    "q-jeuno": 2,
    "rotz": 1
   },
+  "Gatita": {
+   "q-sandoria": 1
+  },
   "Gaweesh": {
    "q-toau": 8
   },
@@ -1401,7 +1569,7 @@
    "q-other": 1
   },
   "Gebhardt": {
-   "q-wotg": 19
+   "q-wotg": 24
   },
   "Geebeh": {
    "bastok": 5,
@@ -1416,7 +1584,7 @@
    "q-toau": 10
   },
   "Gentle Tiger": {
-   "q-wotg": 82
+   "q-wotg": 104
   },
   "Gerbaum": {
    "bastok": 1,
@@ -1433,14 +1601,14 @@
   },
   "Gessho": {
    "q-toau": 57,
-   "toau": 250
+   "toau": 312
   },
   "Ghatsad": {
-   "q-toau": 56,
-   "toau": 115
+   "q-toau": 112,
+   "toau": 160
   },
   "Ghebi Damomohe": {
-   "cop": 14,
+   "cop": 15,
    "q-bastok": 9,
    "q-jeuno": 7
   },
@@ -1450,14 +1618,21 @@
   "Ghioggo": {
    "q-wotg": 8
   },
+  "Ghoo Pakya": {
+   "windurst": 2
+  },
   "Ghyo Molkot": {
    "q-wotg": 9
   },
+  "Giaunne": {
+   "q-sandoria": 2
+  },
   "Gilgamesh": {
    "bastok": 15,
-   "q-jeuno": 14,
+   "cop": 14,
+   "q-jeuno": 15,
    "q-outlands": 32,
-   "rotz": 51,
+   "rotz": 85,
    "rov": 107
   },
   "Gimb": {
@@ -1470,7 +1645,7 @@
    "q-wotg": 18
   },
   "Glenne": {
-   "q-sandoria": 9
+   "q-sandoria": 13
   },
   "Goblin Enforcer": {
    "amk": 3
@@ -1479,7 +1654,7 @@
    "amk": 9
   },
   "Goblin Grenadier": {
-   "amk": 13
+   "amk": 14
   },
   "Goblin Intimidator": {
    "amk": 1
@@ -1488,7 +1663,7 @@
    "amk": 23
   },
   "Goggehn": {
-   "bastok": 14
+   "bastok": 22
   },
   "Gogoroon": {
    "toau": 14
@@ -1497,20 +1672,20 @@
    "q-toau": 11
   },
   "Gold Skull": {
-   "bastok": 4
+   "bastok": 7
   },
   "Goldpelt": {
    "soa": 6
   },
   "Gomada-Vulmada": {
    "q-hidden": 1,
-   "q-windurst": 2
+   "q-windurst": 22
   },
   "Gorakbok": {
    "q-wotg": 2
   },
   "Goraow": {
-   "q-bastok": 3
+   "q-bastok": 5
   },
   "Gottah Maporushanoh": {
    "soa": 7
@@ -1522,7 +1697,7 @@
    "q-toau": 11
   },
   "Grasswix": {
-   "q-windurst": 3
+   "q-windurst": 7
   },
   "Gratzigg": {
    "soa": 46
@@ -1543,7 +1718,7 @@
    "soa": 3
   },
   "Grilau": {
-   "sandoria": 35
+   "sandoria": 130
   },
   "Grimr": {
    "q-other": 2
@@ -1551,9 +1726,12 @@
   "Gringey": {
    "sandoria": 1
   },
+  "Griselda": {
+   "q-bastok": 2
+  },
   "Grohm": {
-   "sandoria": 14,
-   "windurst": 14
+   "sandoria": 15,
+   "windurst": 15
   },
   "Gudav": {
    "q-bastok": 11
@@ -1584,10 +1762,13 @@
    "toau": 26
   },
   "Gumbah": {
-   "bastok": 94,
-   "q-bastok": 42,
+   "bastok": 97,
+   "q-bastok": 43,
    "q-hidden": 23,
    "q-wotg": 8
+  },
+  "Gurdern": {
+   "q-jeuno": 2
   },
   "Gurfurlur": {
    "toau": 9
@@ -1599,17 +1780,18 @@
    "wotg": 2
   },
   "Guttrix": {
-   "q-jeuno": 4
+   "q-jeuno": 6
   },
   "Gwill": {
-   "q-bastok": 17,
+   "bastok": 2,
+   "q-bastok": 19,
    "q-hidden": 6
   },
   "Habadahl": {
    "q-toau": 4
   },
   "Hadahda": {
-   "q-toau": 18
+   "q-toau": 19
   },
   "Hades": {
    "soa": 123
@@ -1634,20 +1816,20 @@
   },
   "Hakkuru-Rinkuru": {
    "q-hidden": 3,
-   "q-windurst": 14,
-   "windurst": 3
+   "q-windurst": 18,
+   "windurst": 11
   },
   "Halshaob": {
    "q-toau": 6
   },
   "Halver": {
    "bastok": 24,
-   "q-abyssea": 10,
-   "q-sandoria": 41,
+   "q-abyssea": 11,
+   "q-sandoria": 45,
    "q-toau": 10,
-   "q-wotg": 6,
+   "q-wotg": 7,
    "sandoria": 76,
-   "toau": 57,
+   "toau": 61,
    "windurst": 24,
    "wotg": 10
   },
@@ -1656,7 +1838,7 @@
    "wotg": 27
   },
   "Hanaa Punaa": {
-   "q-sandoria": 24
+   "q-sandoria": 25
   },
   "Hani": {
    "bastok": 8,
@@ -1678,18 +1860,20 @@
    "toau": 2
   },
   "Hariga-Origa": {
-   "q-windurst": 2
+   "q-windurst": 8
   },
   "Harith": {
-   "q-jeuno": 7
+   "q-jeuno": 13
   },
   "Harjeel": {
    "q-toau": 1
   },
   "Harmodios": {
-   "q-jeuno": 3
+   "q-bastok": 2,
+   "q-jeuno": 4
   },
   "Harnek": {
+   "cop": 3,
    "q-windurst": 3
   },
   "Hauberliond": {
@@ -1735,7 +1919,7 @@
    "bastok": 27
   },
   "Helbort": {
-   "q-sandoria": 7
+   "q-sandoria": 11
   },
   "Henchman Moogle": {
    "amk": 4
@@ -1749,6 +1933,9 @@
   "Hersaume": {
    "q-wotg": 4
   },
+  "Heruru": {
+   "windurst": 3
+  },
   "Heruze-Moruze": {
    "windurst": 1
   },
@@ -1759,7 +1946,8 @@
    "q-bastok": 3
   },
   "High Wind": {
-   "bastok": 3,
+   "bastok": 4,
+   "cop": 2,
    "sandoria": 3,
    "windurst": 3
   },
@@ -1768,29 +1956,32 @@
   },
   "Hilda": {
    "bastok": 4,
-   "q-bastok": 25
+   "q-bastok": 28
   },
   "Hildebert": {
    "soa": 136
   },
   "Hinaree": {
-   "cop": 56
+   "cop": 62
+  },
+  "Hinda": {
+   "q-jeuno": 2
   },
   "Hippolite": {
    "q-wotg": 5
   },
   "Hiwon-Biwon": {
-   "q-windurst": 3
+   "q-windurst": 5
   },
   "Honoi-Gomoi": {
    "cop": 30,
-   "q-windurst": 9
+   "q-windurst": 15
   },
   "Horand": {
    "toau": 2
   },
   "Horatius": {
-   "q-bastok": 6
+   "q-bastok": 8
   },
   "Hrichter Karst": {
    "q-wotg": 7
@@ -1799,16 +1990,19 @@
    "q-bastok": 3
   },
   "Hunting Bear": {
-   "q-bastok": 6
+   "q-bastok": 7
   },
   "Ibadeen": {
    "q-toau": 3
   },
   "Ibwam": {
-   "q-windurst": 9
+   "q-windurst": 10
   },
   "Ikhi Askamot": {
    "soa": 44
+  },
+  "Ikucheechee": {
+   "windurst": 2
   },
   "Ildy-Goldy": {
    "q-other": 18,
@@ -1817,17 +2011,21 @@
   "Ilgusin": {
    "q-sandoria": 2
   },
+  "Illauvolahaut": {
+   "q-sandoria": 1
+  },
   "Illeuse": {
+   "q-wotg": 1,
    "wotg": 3
   },
   "Illusory Image": {
    "rotz": 12
   },
   "Ilumida": {
-   "q-jeuno": 44
+   "q-jeuno": 47
   },
   "Imasuke": {
-   "q-jeuno": 18
+   "q-jeuno": 19
   },
   "Imeeya": {
    "q-toau": 7
@@ -1840,21 +2038,28 @@
    "soa": 212
   },
   "Invincible Shield": {
+   "q-bastok": 2,
    "wotg": 4
   },
   "Ipupu": {
    "q-windurst": 3
   },
+  "Irate Destrier": {
+   "q-soa": 8
+  },
   "Iroha": {
-   "rov": 320
+   "rov": 379
   },
   "Iron Eater": {
-   "bastok": 90,
-   "q-bastok": 67,
+   "bastok": 102,
+   "q-bastok": 68,
    "q-toau": 24,
    "q-wotg": 11,
    "sandoria": 2,
-   "windurst": 2
+   "windurst": 3
+  },
+  "Ironclad Gorilla": {
+   "cop": 2
   },
   "Iru-Kuiru": {
    "bastok": 4,
@@ -1862,20 +2067,20 @@
    "windurst": 4
   },
   "Iruki-Waraki": {
-   "q-toau": 115
+   "q-toau": 117
   },
   "Irwyn": {
-   "q-wotg": 8,
-   "wotg": 10
+   "q-wotg": 11,
+   "wotg": 12
   },
   "Isacio": {
-   "q-other": 19
+   "q-other": 21
   },
   "Isween": {
    "q-toau": 27
   },
   "Izabele": {
-   "q-bastok": 6
+   "q-bastok": 7
   },
   "Jabbar": {
    "q-jeuno": 1
@@ -1886,23 +2091,24 @@
    "q-jeuno": 1
   },
   "Jaha Amariyo": {
-   "q-jeuno": 2
+   "q-jeuno": 3
   },
   "Jajaroon": {
    "q-toau": 5
   },
   "Jakoh Wahcondalo": {
-   "q-outlands": 32,
-   "rotz": 2
+   "q-outlands": 43,
+   "rotz": 3,
+   "windurst": 2
   },
   "Janshura-Rashura": {
-   "windurst": 4
+   "windurst": 28
   },
   "Jatan-Paratan": {
-   "q-windurst": 5
+   "q-windurst": 10
   },
   "Jaucribaix": {
-   "q-outlands": 50
+   "q-outlands": 59
   },
   "Jayramus": {
    "q-wotg": 88
@@ -1948,7 +2154,7 @@
    "q-wotg": 13
   },
   "Josef": {
-   "bastok": 2
+   "bastok": 7
   },
   "Joseph": {
    "acp": 2
@@ -1959,25 +2165,34 @@
   "Judith": {
    "wotg": 11
   },
+  "Juna Moshal": {
+   "q-windurst": 1
+  },
   "Juroro": {
-   "q-bastok": 39,
-   "q-windurst": 3
+   "q-bastok": 40,
+   "q-windurst": 9
   },
   "Justinius": {
-   "cop": 47,
+   "cop": 73,
    "q-other": 15
+  },
+  "Kaa Toru the Just": {
+   "windurst": 2
   },
   "Kaduru-Haiduru": {
    "q-toau": 2
   },
   "Kaede": {
-   "q-bastok": 18
+   "q-bastok": 22
+  },
+  "Kaela": {
+   "q-bastok": 2
   },
   "Kagero": {
-   "rov": 10
+   "rov": 16
   },
   "Kagetora": {
-   "q-bastok": 29,
+   "q-bastok": 30,
    "q-outlands": 18
   },
   "Kajeel Ja": {
@@ -1988,6 +2203,9 @@
   },
   "Kalgahn": {
    "toau": 1
+  },
+  "Kalidaaf": {
+   "q-toau": 2
   },
   "Kam'lanaut": {
    "bastok": 17,
@@ -2005,12 +2223,13 @@
    "rov": 3
   },
   "Kapeh Myohrye": {
-   "cop": 3
+   "cop": 3,
+   "q-windurst": 11
   },
   "Karababa": {
    "q-bastok": 17,
    "q-toau": 18,
-   "toau": 152
+   "toau": 215
   },
   "Karaha-Baruha": {
    "bastok": 3,
@@ -2024,14 +2243,14 @@
    "windurst": 2
   },
   "Karl": {
-   "q-jeuno": 2
+   "q-jeuno": 3
   },
   "Karst": {
    "bastok": 85,
    "q-toau": 13
   },
   "Kasaroro": {
-   "windurst": 23
+   "windurst": 24
   },
   "Katharina": {
    "q-sandoria": 1
@@ -2041,33 +2260,53 @@
    "wotg": 13
   },
   "Keal": {
-   "q-outlands": 11
+   "q-outlands": 13
+  },
+  "Ken": {
+   "q-bastok": 2
   },
   "Kenapa-Keppa": {
    "cop": 2,
-   "q-windurst": 23
+   "q-windurst": 29,
+   "windurst": 4
+  },
+  "Keo-Koruo": {
+   "windurst": 20
   },
   "Kerutoto": {
-   "cop": 8,
-   "q-windurst": 43,
-   "windurst": 5
+   "cop": 9,
+   "q-windurst": 48,
+   "windurst": 8
   },
   "Keshab-Menjab": {
-   "q-other": 15
+   "q-other": 19
   },
   "Khio Lezengha": {
    "q-toau": 12
   },
+  "Kimumu": {
+   "q-windurst": 1
+  },
   "King of Hearts": {
    "q-bastok": 7,
    "q-toau": 7,
-   "toau": 84
+   "toau": 137
   },
   "Kingslayer Doggvdegg": {
    "q-wotg": 60
   },
+  "Kinono": {
+   "windurst": 2
+  },
   "Kipligg": {
-   "soa": 31
+   "soa": 32
+  },
+  "Kirarara": {
+   "q-windurst": 3,
+   "windurst": 1
+  },
+  "Kiwawa": {
+   "windurst": 6
   },
   "Klara": {
    "q-wotg": 256,
@@ -2085,8 +2324,11 @@
   "Kobdyu": {
    "q-toau": 42
   },
+  "Kobite-Mojite": {
+   "q-windurst": 2
+  },
   "Koblakiq": {
-   "q-other": 81
+   "q-other": 83
   },
   "Kocchi-Arocchi": {
    "q-abyssea": 22
@@ -2096,25 +2338,32 @@
    "rotz": 3
   },
   "Kohlo-Lakolo": {
-   "q-windurst": 85
+   "q-windurst": 123
   },
   "Koja Salaheem": {
-   "q-toau": 18
+   "q-toau": 65
+  },
+  "Koko Lihzeh": {
+   "q-windurst": 6,
+   "windurst": 1
   },
   "Kongramm": {
-   "q-soa": 4
+   "q-soa": 10
   },
   "Kororo": {
-   "q-windurst": 3
+   "q-windurst": 12
   },
   "Koru-Moru": {
    "asa": 4,
    "cop": 5,
-   "q-windurst": 7,
+   "q-windurst": 18,
    "q-wotg": 36
   },
+  "Kotan-Moritan": {
+   "windurst": 1
+  },
   "Kotan-Purutan": {
-   "q-windurst": 3
+   "q-windurst": 6
   },
   "Krudsmud": {
    "q-wotg": 3
@@ -2123,7 +2372,7 @@
    "q-jeuno": 12
   },
   "Kubhe Ijyuhla": {
-   "q-toau": 70
+   "q-toau": 99
   },
   "Kuchi Eyjhann": {
    "q-abyssea": 41
@@ -2132,12 +2381,18 @@
    "q-toau": 20
   },
   "Kukki-Chebukki": {
-   "cop": 91,
+   "cop": 100,
    "q-bastok": 4,
    "q-jeuno": 1
   },
   "Kumhau": {
    "soa": 11
+  },
+  "Kunchichi": {
+   "q-windurst": 1
+  },
+  "Kuoh Rhel": {
+   "q-windurst": 4
   },
   "Kupatete": {
    "amk": 3
@@ -2149,9 +2404,11 @@
    "amk": 3
   },
   "Kupipi": {
+   "bastok": 7,
    "q-hidden": 7,
    "q-toau": 8,
-   "windurst": 7
+   "sandoria": 7,
+   "windurst": 23
   },
   "Kupiruru": {
    "amk": 4
@@ -2163,17 +2420,18 @@
    "amk": 3
   },
   "Kurando": {
-   "q-bastok": 6
+   "q-bastok": 7
   },
   "Kuroido-Moido": {
    "q-hidden": 1,
-   "q-windurst": 26
+   "q-windurst": 31,
+   "windurst": 10
   },
   "Kurou-Morou": {
-   "q-jeuno": 69
+   "q-jeuno": 75
   },
   "Kushdeel": {
-   "q-hidden": 34,
+   "q-hidden": 46,
    "q-toau": 16
   },
   "Kuu Mohzolhi": {
@@ -2186,19 +2444,29 @@
    "q-toau": 39
   },
   "Kyume-Romeh": {
-   "cop": 11
+   "cop": 11,
+   "q-windurst": 2
+  },
+  "Laa Mozi": {
+   "windurst": 2
   },
   "Lady Lilith": {
    "wotg": 152
   },
+  "Lago-Charago": {
+   "q-windurst": 2
+  },
   "Laila": {
    "bastok": 7,
-   "q-jeuno": 176,
+   "q-jeuno": 185,
    "sandoria": 7,
    "windurst": 7
   },
   "Laisrean": {
-   "q-outlands": 7
+   "q-outlands": 10
+  },
+  "Lamaron": {
+   "q-soa": 3
   },
   "Lamia No.27": {
    "q-toau": 6
@@ -2214,8 +2482,8 @@
    "wotg": 92
   },
   "Lathuya": {
-   "q-hidden": 4,
-   "q-toau": 11
+   "q-hidden": 6,
+   "q-toau": 13
   },
   "Latifah": {
    "q-bastok": 1
@@ -2227,14 +2495,17 @@
    "q-wotg": 33
   },
   "Leepe-Hoppe": {
-   "q-windurst": 35,
-   "windurst": 5
+   "q-windurst": 39,
+   "windurst": 11
   },
   "Legata": {
    "q-sandoria": 2
   },
   "Lehko Habhoka": {
    "wotg": 8
+  },
+  "Leigon-Moigon": {
+   "cop": 2
   },
   "Leillaine": {
    "cop": 1
@@ -2244,25 +2515,25 @@
   },
   "Leleroon": {
    "q-hidden": 14,
-   "q-toau": 17
+   "q-toau": 20
   },
   "Lena": {
    "q-wotg": 12
   },
   "Leodarion": {
-   "q-outlands": 17
+   "q-outlands": 18
   },
   "Leporaitceau": {
    "q-other": 36
   },
   "Lerene": {
-   "q-soa": 34
+   "q-soa": 35
   },
   "Leuonard": {
    "q-wotg": 11
   },
   "Levil": {
-   "soa": 279
+   "soa": 292
   },
   "Lewenhart": {
    "q-jeuno": 32
@@ -2281,8 +2552,8 @@
   },
   "Lilisette": {
    "q-wotg": 88,
-   "rov": 72,
-   "wotg": 665
+   "rov": 75,
+   "wotg": 694
   },
   "Lilith Ascendant": {
    "wotg": 3
@@ -2292,18 +2563,22 @@
   },
   "Lion": {
    "bastok": 39,
-   "q-jeuno": 8,
+   "q-jeuno": 18,
    "q-outlands": 8,
    "rotz": 60,
    "rov": 70,
    "sandoria": 50,
    "windurst": 49
   },
+  "Liphatte": {
+   "cop": 4
+  },
   "Loillie": {
+   "q-wotg": 1,
    "wotg": 3
   },
   "Lokpix": {
-   "q-outlands": 10
+   "q-outlands": 11
   },
   "Loloroon": {
    "q-toau": 1
@@ -2315,16 +2590,16 @@
    "wotg": 4
   },
   "Louverance": {
-   "cop": 290,
+   "cop": 296,
    "q-bastok": 7,
    "q-jeuno": 1
   },
   "Louxiard": {
-   "q-wotg": 16,
+   "q-wotg": 17,
    "wotg": 4
   },
   "Lucius": {
-   "bastok": 51,
+   "bastok": 59,
    "q-bastok": 2,
    "q-toau": 7
   },
@@ -2335,7 +2610,7 @@
    "q-wotg": 1
   },
   "Lumomo": {
-   "q-windurst": 8
+   "q-windurst": 10
   },
   "Luqrabah": {
    "q-toau": 2
@@ -2347,11 +2622,14 @@
    "sandoria": 6
   },
   "Luto Mewrilah": {
-   "q-jeuno": 27
+   "q-jeuno": 29
+  },
+  "Luuh Koplehn": {
+   "q-windurst": 2
   },
   "Luzaf": {
    "q-toau": 6,
-   "toau": 232
+   "toau": 234
   },
   "Lysander": {
    "wotg": 3
@@ -2359,9 +2637,12 @@
   "Lysithea": {
    "wotg": 20
   },
+  "Maabu-Sonbu": {
+   "q-windurst": 2
+  },
   "Maat": {
-   "q-hidden": 49,
-   "q-jeuno": 146
+   "q-hidden": 50,
+   "q-jeuno": 152
   },
   "Maccus": {
    "q-other": 68
@@ -2370,6 +2651,7 @@
    "q-wotg": 49
   },
   "Machionage": {
+   "q-wotg": 1,
    "wotg": 3
   },
   "Machudiaux": {
@@ -2379,7 +2661,7 @@
    "q-toau": 23
   },
   "Mafwahb": {
-   "q-toau": 10
+   "q-toau": 11
   },
   "Magh Bihu": {
    "bastok": 11,
@@ -2401,27 +2683,30 @@
    "q-jeuno": 5
   },
   "Mainchelite": {
-   "q-wotg": 51
+   "q-wotg": 54
   },
   "Makarim": {
    "bastok": 3
   },
   "Makki-Chebukki": {
-   "cop": 114,
+   "cop": 125,
    "q-bastok": 6,
    "q-jeuno": 1
   },
   "Malduc": {
-   "bastok": 8
+   "bastok": 65
   },
   "Malene": {
    "q-bastok": 13
   },
   "Maloquedil": {
-   "q-sandoria": 5
+   "q-sandoria": 8
   },
   "Malzaab": {
    "q-toau": 25
+  },
+  "Manilam": {
+   "q-bastok": 2
   },
   "Marcus": {
    "q-wotg": 3
@@ -2432,6 +2717,9 @@
   "Marilionne": {
    "rov": 4
   },
+  "Marin": {
+   "q-bastok": 1
+  },
   "Marquis Amon": {
    "q-wotg": 52,
    "wotg": 2
@@ -2440,7 +2728,7 @@
    "q-wotg": 4
   },
   "Maryoh Comyujah": {
-   "rotz": 19
+   "rotz": 20
   },
   "Masad": {
    "q-soa": 2
@@ -2451,11 +2739,21 @@
   "Mashubl": {
    "q-toau": 3
   },
+  "Mashuu-Ajuu": {
+   "q-windurst": 6,
+   "windurst": 2
+  },
   "Masked Goblin": {
    "q-wotg": 3
   },
   "Matabe": {
    "q-bastok": 2
+  },
+  "Mataligeat": {
+   "q-jeuno": 11
+  },
+  "Matata": {
+   "q-windurst": 5
   },
   "Mathilde": {
    "cop": 6
@@ -2467,6 +2765,7 @@
    "q-toau": 2
   },
   "Matildie": {
+   "q-sandoria": 3,
    "soa": 6
   },
   "Matoaka": {
@@ -2482,11 +2781,12 @@
    "q-toau": 22
   },
   "Maugie": {
-   "q-sandoria": 5
+   "q-sandoria": 7
   },
   "Maunadolace": {
    "bastok": 1,
    "q-hidden": 1,
+   "q-jeuno": 1,
    "sandoria": 1,
    "windurst": 1
   },
@@ -2516,14 +2816,14 @@
    "wotg": 6
   },
   "Melek": {
-   "bastok": 3
+   "bastok": 5
   },
   "Melvien": {
    "soa": 75
   },
   "Mengrenaux": {
-   "cop": 2,
-   "q-other": 6
+   "cop": 4,
+   "q-other": 7
   },
   "Meransarget": {
    "cop": 26
@@ -2535,32 +2835,32 @@
    "q-wotg": 4
   },
   "Mertaire": {
-   "q-jeuno": 30
+   "q-jeuno": 35
   },
   "Mevreauche": {
    "q-other": 28
   },
   "Meyaada": {
-   "q-toau": 3,
+   "q-toau": 4,
    "toau": 15
   },
   "Mhasbaf": {
-   "q-toau": 15
+   "q-toau": 16
   },
   "Mhebi Juhbily": {
-   "q-outlands": 12
+   "q-outlands": 17
   },
   "Miageau": {
-   "q-sandoria": 4
+   "q-sandoria": 5
   },
   "Miah Riyuh": {
-   "q-wotg": 32
+   "q-wotg": 34
   },
   "Miaux": {
-   "q-sandoria": 7
+   "q-sandoria": 8
   },
   "Michea": {
-   "bastok": 3,
+   "bastok": 4,
    "q-bastok": 24,
    "q-sandoria": 7
   },
@@ -2568,20 +2868,23 @@
    "q-sandoria": 4
   },
   "Miene": {
-   "q-sandoria": 8
+   "q-sandoria": 9
   },
   "Mighty Fist": {
-   "q-bastok": 11
+   "q-bastok": 13
   },
   "Mih Ketto": {
-   "windurst": 1
+   "windurst": 4
   },
   "Mihl Pakorhma": {
    "q-wotg": 15
   },
   "Mihli Aliapoh": {
-   "q-toau": 93,
+   "q-toau": 108,
    "rotz": 1
+  },
+  "Miiri-Wohri": {
+   "windurst": 24
   },
   "Mikilulu": {
    "q-toau": 23
@@ -2590,7 +2893,7 @@
    "q-toau": 33
   },
   "Milchupain": {
-   "sandoria": 5
+   "sandoria": 6
   },
   "Mildaurion": {
    "cop": 62,
@@ -2602,15 +2905,21 @@
   "Millechairale": {
    "q-sandoria": 19
   },
+  "Mimomo": {
+   "windurst": 3
+  },
   "Minautte": {
    "q-wotg": 2
+  },
+  "Mine Konte": {
+   "q-bastok": 1
   },
   "Minfram": {
    "q-toau": 23,
    "toau": 4
   },
   "Mishhar": {
-   "q-toau": 100,
+   "q-toau": 107,
    "toau": 5
   },
   "Missahd": {
@@ -2623,25 +2932,33 @@
    "q-outlands": 3
   },
   "Mnejing": {
-   "q-toau": 4,
-   "toau": 73
+   "q-hidden": 2,
+   "q-toau": 7,
+   "rov": 6,
+   "toau": 102
+  },
+  "Moan-Maon": {
+   "q-windurst": 2
   },
   "Moari-Kaaori": {
-   "q-windurst": 1
+   "q-windurst": 4
+  },
+  "Mojo-Pojo": {
+   "q-windurst": 2
   },
   "Mokop-Sankop": {
    "q-jeuno": 1
   },
   "Mokyokyo": {
-   "windurst": 2
+   "windurst": 28
   },
   "Molaal Ja": {
    "toau": 15
   },
   "Monberaux": {
    "bastok": 6,
-   "cop": 68,
-   "q-jeuno": 9,
+   "cop": 79,
+   "q-jeuno": 11,
    "q-wotg": 12,
    "sandoria": 6,
    "windurst": 6
@@ -2661,14 +2978,18 @@
    "q-jeuno": 3
   },
   "Moreno-Toeno": {
-   "q-windurst": 5,
-   "windurst": 17
+   "q-windurst": 9,
+   "windurst": 33
   },
   "Morimar": {
    "soa": 294
   },
   "Morjean": {
+   "q-sandoria": 2,
    "sandoria": 5
+  },
+  "Moulloie": {
+   "q-sandoria": 1
   },
   "Mourices": {
    "sandoria": 7
@@ -2678,19 +2999,23 @@
    "q-bastok": 10
   },
   "Moyoyo": {
-   "windurst": 1
+   "windurst": 4
   },
   "Muchavatte": {
    "cop": 4
   },
   "Muckvix": {
-   "bastok": 16,
-   "q-bastok": 29,
-   "sandoria": 16,
-   "windurst": 16
+   "bastok": 18,
+   "q-bastok": 30,
+   "sandoria": 18,
+   "windurst": 18
   },
   "Muhk Johldy": {
-   "cop": 3
+   "cop": 3,
+   "q-windurst": 6
+  },
+  "Muhoho": {
+   "q-jeuno": 2
   },
   "Munahda": {
    "q-toau": 3
@@ -2714,42 +3039,52 @@
    "sandoria": 2
   },
   "Nadee Periyaha": {
-   "q-toau": 38
+   "q-toau": 39
   },
   "Nadeey": {
-   "q-toau": 2,
-   "toau": 42
+   "q-toau": 26,
+   "rov": 2,
+   "toau": 70
+  },
+  "Nafiwaa": {
+   "q-toau": 55
   },
   "Nag'molada": {
-   "cop": 302,
+   "cop": 314,
    "q-jeuno": 1,
    "q-wotg": 2,
    "wotg": 41
   },
   "Nahshib": {
-   "q-toau": 9,
+   "q-toau": 10,
    "toau": 16
   },
+  "Naih Arihmepp": {
+   "q-windurst": 2
+  },
   "Naiko-Paneiko": {
-   "q-wotg": 32
+   "q-windurst": 3,
+   "q-wotg": 34
   },
   "Naillina": {
    "rov": 15
   },
   "Naja Salaheem": {
-   "q-toau": 231,
-   "toau": 189
+   "q-hidden": 22,
+   "q-toau": 465,
+   "toau": 887
   },
   "Najelith": {
    "q-toau": 121,
    "rotz": 1
   },
   "Naji": {
-   "bastok": 61,
+   "bastok": 65,
    "cop": 1,
    "q-bastok": 73,
+   "q-wotg": 2,
    "sandoria": 3,
-   "toau": 42,
+   "toau": 57,
    "windurst": 3
   },
   "Najjar": {
@@ -2761,27 +3096,31 @@
   "Nanaa Mihgo": {
    "amk": 3,
    "q-hidden": 3,
-   "q-windurst": 25,
-   "windurst": 4
+   "q-windurst": 39,
+   "windurst": 8
   },
   "Narcheral": {
    "q-sandoria": 22
   },
   "Nareema": {
-   "q-toau": 9,
+   "q-toau": 13,
    "toau": 16
   },
   "Narihira": {
-   "q-jeuno": 30
+   "q-jeuno": 31
+  },
+  "Naruru": {
+   "q-jeuno": 1
   },
   "Narvecaint": {
-   "q-sandoria": 7,
+   "q-sandoria": 10,
    "sandoria": 1
   },
   "Nashmeira": {
-   "q-toau": 17,
-   "rov": 12,
-   "toau": 105
+   "q-hidden": 42,
+   "q-toau": 56,
+   "rov": 88,
+   "toau": 236
   },
   "Nasshawan": {
    "toau": 1
@@ -2789,24 +3128,36 @@
   "Nateeyu": {
    "q-toau": 1
   },
+  "Nayutata": {
+   "windurst": 2
+  },
   "Nbu Latteh": {
-   "q-bastok": 13
+   "q-bastok": 14
+  },
+  "Ndah Tolohjin": {
+   "q-soa": 5
+  },
+  "Nebibi": {
+   "windurst": 5
   },
   "Nelcabrit": {
-   "sandoria": 18
+   "sandoria": 22
   },
   "Neosaliat": {
-   "q-toau": 19
+   "q-toau": 66
   },
   "Neraf-Najiruf": {
-   "cop": 2,
-   "q-jeuno": 9
+   "cop": 4,
+   "q-jeuno": 10
   },
   "Nevela": {
-   "q-jeuno": 23
+   "q-jeuno": 28
   },
   "Nhiko Rhaabel": {
    "q-wotg": 5
+  },
+  "Nhili Uvolep": {
+   "q-soa": 7
   },
   "Nicadio": {
    "q-hidden": 25
@@ -2818,8 +3169,14 @@
    "q-wotg": 275,
    "wotg": 4
   },
+  "Nikkhail": {
+   "soa": 1
+  },
+  "Nine of Clubs": {
+   "windurst": 21
+  },
   "Nivorajean": {
-   "q-other": 16
+   "q-other": 17
   },
   "Nizahluf": {
    "q-toau": 4,
@@ -2844,6 +3201,7 @@
   },
   "Nonterene": {
    "bastok": 1,
+   "q-jeuno": 1,
    "sandoria": 1,
    "windurst": 1
   },
@@ -2851,32 +3209,42 @@
    "q-wotg": 4
   },
   "Norejaie": {
-   "q-sandoria": 8
+   "q-sandoria": 10
   },
   "Norrah": {
    "q-abyssea": 32
   },
   "Nouveil": {
-   "q-sandoria": 1
+   "q-sandoria": 2
   },
   "Novalmauge": {
-   "q-sandoria": 55
+   "q-sandoria": 58
   },
   "Novice Moogle": {
    "q-outlands": 19
+  },
+  "Npopo": {
+   "q-windurst": 2
   },
   "Numi Adaligo": {
    "q-other": 19,
    "rov": 19
   },
+  "Nylene": {
+   "q-soa": 5,
+   "soa": 1
+  },
   "Nyline": {
    "soa": 18
   },
   "Odasel": {
-   "q-jeuno": 30
+   "q-jeuno": 33
   },
   "Odeya": {
-   "q-other": 24
+   "q-other": 26
+  },
+  "Odilia": {
+   "q-windurst": 2
   },
   "Odilon": {
    "q-toau": 19
@@ -2887,12 +3255,16 @@
   "Odin Prime": {
    "toau": 5
   },
+  "Offa": {
+   "q-bastok": 2
+  },
   "Oggbi": {
-   "q-bastok": 72
+   "q-bastok": 73
   },
   "Ohbiru-Dohbiru": {
-   "cop": 4,
-   "q-windurst": 21
+   "cop": 5,
+   "q-windurst": 28,
+   "windurst": 6
   },
   "Ojha Rhawash": {
    "q-windurst": 126
@@ -2904,8 +3276,8 @@
    "q-other": 1
   },
   "Olgald": {
-   "q-hidden": 5,
-   "q-jeuno": 1
+   "q-hidden": 6,
+   "q-jeuno": 5
   },
   "Oliverain": {
    "q-wotg": 1
@@ -2913,6 +3285,9 @@
   "Omer": {
    "acp": 2,
    "q-jeuno": 38
+  },
+  "Omiro-Zamiro": {
+   "q-sandoria": 1
   },
   "Omran": {
    "bastok": 1,
@@ -2948,65 +3323,85 @@
    "soa": 17
   },
   "Osker": {
-   "q-jeuno": 24
+   "q-jeuno": 38
   },
   "Oswald": {
-   "q-other": 33
+   "q-other": 34
   },
   "Otto": {
    "q-bastok": 6
   },
   "Ovjang": {
-   "q-toau": 9,
-   "toau": 91
+   "q-hidden": 7,
+   "q-toau": 11,
+   "rov": 2,
+   "toau": 173
   },
   "Pacomart": {
    "rov": 3
   },
   "Pagdako": {
    "q-bastok": 2,
-   "q-wotg": 17
+   "q-wotg": 19
   },
   "Pagisalis": {
    "q-sandoria": 7
   },
   "Pakh Jatalfih": {
-   "windurst": 16
+   "windurst": 22
+  },
+  "Pakke-Pokke": {
+   "windurst": 22
   },
   "Paku-Nakku": {
-   "q-windurst": 3
+   "q-windurst": 7,
+   "windurst": 2
   },
   "Pale Eagle": {
    "q-wotg": 10
   },
   "Palometa": {
    "bastok": 13,
+   "q-jeuno": 13,
    "sandoria": 13,
    "windurst": 13
   },
+  "Panana": {
+   "q-bastok": 1
+  },
+  "Panna-Donna": {
+   "windurst": 28
+  },
   "Paouala": {
-   "q-sandoria": 3
+   "q-sandoria": 4
   },
   "Papo-Hopo": {
    "q-hidden": 1,
-   "q-windurst": 5
+   "q-windurst": 26
+  },
+  "Parcarin": {
+   "q-sandoria": 2
   },
   "Parelbriaux": {
-   "cop": 3,
+   "cop": 9,
    "q-other": 52
   },
   "Parike-Poranke": {
    "q-jeuno": 11
   },
+  "Parnika": {
+   "q-bastok": 1
+  },
   "Parraggoh": {
    "bastok": 1,
-   "q-bastok": 14
+   "q-bastok": 20
   },
   "Parvipon": {
    "q-sandoria": 2
   },
   "Patient Wheel": {
-   "q-outlands": 16
+   "q-bastok": 1,
+   "q-outlands": 17
   },
   "Patt-Pott": {
    "windurst": 30
@@ -3015,7 +3410,7 @@
    "q-wotg": 8
   },
   "Paujean": {
-   "q-bastok": 2
+   "q-bastok": 5
   },
   "Paul": {
    "q-wotg": 5
@@ -3027,39 +3422,50 @@
    "q-wotg": 3
   },
   "Pavel": {
-   "q-bastok": 1
+   "q-bastok": 3
   },
   "Pavvke": {
-   "bastok": 3,
-   "q-bastok": 25
+   "bastok": 6,
+   "q-bastok": 27
   },
   "Pawnpix": {
    "cop": 3,
    "q-bastok": 21
   },
   "Paya-Sabya": {
-   "bastok": 4,
+   "bastok": 6,
    "rotz": 2,
-   "sandoria": 4,
-   "windurst": 4
+   "sandoria": 6,
+   "windurst": 6
   },
-  "Pechiru-Mashiru": {
+  "Paytah": {
    "q-windurst": 3
   },
+  "Pechiru-Mashiru": {
+   "q-windurst": 11,
+   "windurst": 4
+  },
   "Perchond": {
-   "q-windurst": 7
+   "q-windurst": 10
+  },
+  "Perdiouvilet": {
+   "q-sandoria": 3
   },
   "Perfaumand": {
+   "q-sandoria": 2,
    "sandoria": 5
   },
   "Perih Vashai": {
-   "cop": 26,
+   "cop": 28,
    "q-hidden": 5,
-   "q-windurst": 18,
+   "q-windurst": 27,
    "q-wotg": 16
   },
   "Phairet": {
    "q-sandoria": 4
+  },
+  "Phairupegiont": {
+   "q-sandoria": 3
   },
   "Phara": {
    "q-bastok": 15
@@ -3068,7 +3474,7 @@
    "q-sandoria": 1
   },
   "Pherimociel": {
-   "cop": 21,
+   "cop": 30,
    "toau": 9
   },
   "Phillarceaux": {
@@ -3081,38 +3487,52 @@
    "q-wotg": 13
   },
   "Phillone": {
-   "q-sandoria": 45
+   "q-sandoria": 49
   },
   "Phoochuchu": {
-   "q-outlands": 4
+   "q-outlands": 8
   },
   "Pichichi": {
-   "q-windurst": 8
+   "q-windurst": 25
   },
   "Pieuje": {
    "bastok": 2,
    "q-hidden": 4,
+   "q-jeuno": 2,
    "q-sandoria": 19,
    "q-toau": 4,
-   "sandoria": 66,
+   "sandoria": 69,
    "toau": 104,
    "windurst": 2
   },
   "Pignoit": {
    "q-wotg": 6
   },
+  "Pitantimand": {
+   "q-jeuno": 1
+  },
   "Pius": {
    "sandoria": 7,
    "windurst": 7
   },
   "Ploh Trishbahk": {
-   "soa": 54
+   "q-soa": 4,
+   "soa": 58
+  },
+  "Polikal-Ramikal": {
+   "q-windurst": 2
   },
   "Pollimio": {
    "soa": 35
   },
+  "Pomilla": {
+   "q-sandoria": 3
+  },
+  "Pore-Ohre": {
+   "windurst": 3
+  },
   "Portaure": {
-   "q-sandoria": 21
+   "q-sandoria": 23
   },
   "Portentous Woman": {
    "wotg": 36
@@ -3122,13 +3542,17 @@
   },
   "Portia": {
    "q-wotg": 9,
-   "wotg": 146
+   "rov": 3,
+   "wotg": 152
+  },
+  "Potete": {
+   "cop": 2
   },
   "Povall": {
    "bastok": 11
   },
   "Powhatan": {
-   "q-bastok": 11
+   "q-bastok": 17
   },
   "Pradiulot": {
    "q-other": 36
@@ -3145,7 +3569,7 @@
   },
   "Prishe": {
    "cop": 524,
-   "q-abyssea": 68,
+   "q-abyssea": 70,
    "q-hidden": 51,
    "q-jeuno": 37,
    "q-other": 1,
@@ -3155,11 +3579,20 @@
    "cop": 12
   },
   "Pudith": {
-   "q-soa": 11
+   "q-soa": 12
+  },
+  "Pula Rhatti": {
+   "q-outlands": 1
   },
   "Pulonono": {
    "q-hidden": 2,
    "q-jeuno": 14
+  },
+  "Puo Rhen": {
+   "windurst": 26
+  },
+  "Purequane": {
+   "q-sandoria": 1
   },
   "Putori-Tutori": {
    "wotg": 2
@@ -3168,16 +3601,19 @@
    "soa": 6
   },
   "Pyo Nzon": {
-   "q-windurst": 2
+   "q-windurst": 21
   },
   "Pyopyoroon": {
-   "toau": 17
+   "toau": 22
   },
   "Qarimul": {
    "q-toau": 3
   },
   "Qiji": {
    "q-bastok": 5
+  },
+  "Quam Jitahr": {
+   "soa": 1
   },
   "Quasilumin": {
    "cop": 3
@@ -3193,10 +3629,10 @@
    "q-toau": 60
   },
   "Qutiba": {
-   "q-toau": 59
+   "q-toau": 60
   },
   "Quu Bokye": {
-   "q-bastok": 2,
+   "q-bastok": 3,
    "q-wotg": 1
   },
   "Rabntah": {
@@ -3208,10 +3644,13 @@
    "q-wotg": 2
   },
   "Rachemace": {
-   "q-wotg": 19
+   "q-wotg": 20
+  },
+  "Rachocho": {
+   "q-sandoria": 1
   },
   "Radeivepart": {
-   "q-jeuno": 6
+   "q-jeuno": 7
   },
   "Radford": {
    "wotg": 5
@@ -3231,18 +3670,21 @@
   },
   "Rahal": {
    "q-hidden": 7,
-   "q-sandoria": 4,
+   "q-sandoria": 8,
    "q-wotg": 251,
-   "sandoria": 28,
+   "sandoria": 31,
    "toau": 17
   },
   "Raibaht": {
    "bastok": 4,
    "cop": 4,
-   "q-bastok": 36
+   "q-bastok": 38
   },
   "Raifa": {
-   "q-bastok": 8
+   "q-bastok": 10
+  },
+  "Raillefal": {
+   "toau": 102
   },
   "Raimbroy": {
    "q-sandoria": 9
@@ -3253,11 +3695,15 @@
   "Rainer": {
    "q-wotg": 16
   },
+  "Rainhard": {
+   "bastok": 1,
+   "cop": 4
+  },
   "Rakke": {
    "q-wotg": 7
   },
   "Rakoh Buuma": {
-   "windurst": 6
+   "windurst": 37
   },
   "Rakorok": {
    "cop": 2,
@@ -3279,12 +3725,13 @@
    "q-wotg": 11
   },
   "Ranemaud": {
-   "q-outlands": 3
+   "q-outlands": 4
   },
   "Ranperre": {
    "sandoria": 8
   },
   "Ranpi-Monpi": {
+   "q-windurst": 3,
    "q-wotg": 52
   },
   "Raogrimm": {
@@ -3301,13 +3748,13 @@
    "q-toau": 21
   },
   "Raqtibahl": {
-   "q-hidden": 31
+   "q-hidden": 34
   },
   "Rarcasmeault": {
-   "q-wotg": 15
+   "q-wotg": 16
   },
   "Rashid": {
-   "bastok": 8
+   "bastok": 73
   },
   "Rasmus": {
    "bastok": 1
@@ -3316,40 +3763,40 @@
    "q-wotg": 6
   },
   "Ratihb": {
-   "q-toau": 41
+   "q-toau": 57
   },
   "Ratol Ja": {
    "toau": 5
   },
   "Raubahn": {
-   "q-toau": 128,
-   "toau": 53
+   "q-toau": 139,
+   "toau": 54
   },
   "Raustigne": {
    "q-wotg": 14,
    "wotg": 15
   },
   "Ravorara": {
-   "q-bastok": 53
+   "q-bastok": 56
   },
   "Razfahd": {
-   "q-toau": 32,
-   "toau": 226
+   "q-toau": 54,
+   "toau": 290
   },
   "Red Axe": {
-   "q-wotg": 7
+   "q-wotg": 8
   },
   "Red Ghost": {
-   "q-jeuno": 11
+   "q-jeuno": 13
   },
   "Regal Feline": {
-   "wotg": 8
+   "wotg": 48
   },
   "Reginald": {
    "soa": 2
   },
   "Regine": {
-   "q-sandoria": 3
+   "q-sandoria": 5
   },
   "Reinberta": {
    "q-other": 17
@@ -3367,20 +3814,24 @@
    "sandoria": 3,
    "windurst": 3
   },
+  "Renik": {
+   "q-jeuno": 2
+  },
   "Rhea Myuliah": {
-   "q-jeuno": 45
+   "q-jeuno": 50
   },
   "Rholont": {
-   "q-wotg": 134
+   "q-wotg": 161,
+   "wotg": 2
   },
   "Rhub Wusthamoi": {
    "q-toau": 4
   },
   "Rhy Epocan": {
-   "windurst": 2
+   "windurst": 11
   },
   "Riault": {
-   "sandoria": 10
+   "sandoria": 11
   },
   "Riche": {
    "q-sandoria": 4
@@ -3390,7 +3841,7 @@
   },
   "Rigobertine": {
    "q-hidden": 2,
-   "soa": 8
+   "soa": 9
   },
   "Rikke": {
    "q-wotg": 6
@@ -3398,12 +3849,16 @@
   "Riko Kupenreich": {
    "amk": 39
   },
+  "Rinzei": {
+   "q-jeuno": 2
+  },
   "Rishfee": {
    "q-toau": 37,
-   "toau": 93
+   "toau": 110
   },
   "Rising Solstice": {
-   "q-soa": 10
+   "q-soa": 11,
+   "soa": 2
   },
   "Rivetpounder Mekglok": {
    "q-wotg": 22
@@ -3417,15 +3872,16 @@
   },
   "Rochefogne": {
    "bastok": 4,
-   "sandoria": 81,
+   "q-jeuno": 4,
+   "sandoria": 84,
    "windurst": 4
   },
   "Roderich": {
-   "q-wotg": 14
+   "q-wotg": 16
   },
   "Rodin-Comidin": {
    "q-toau": 1,
-   "toau": 12
+   "toau": 72
   },
   "Roh Latteh": {
    "q-bastok": 5
@@ -3440,8 +3896,9 @@
    "q-wotg": 7
   },
   "Romaa Mihgo": {
-   "q-wotg": 52,
-   "windurst": 3,
+   "q-outlands": 1,
+   "q-wotg": 54,
+   "windurst": 4,
    "wotg": 5
   },
   "Romilda": {
@@ -3452,18 +3909,21 @@
    "q-wotg": 25
   },
   "Ronan": {
-   "q-bastok": 5
+   "q-bastok": 6
   },
   "Rongelouts": {
-   "q-toau": 228,
+   "q-toau": 435,
    "q-wotg": 7
   },
   "Rongelouts N Distaud": {
-   "q-wotg": 76,
+   "q-wotg": 80,
    "wotg": 40
   },
   "Ronta-Onta": {
-   "q-outlands": 26
+   "q-outlands": 27
+  },
+  "Rosaline": {
+   "cop": 5
   },
   "Rosel": {
    "q-sandoria": 18
@@ -3482,7 +3942,7 @@
   },
   "Rouva": {
    "q-other": 19,
-   "q-sandoria": 18
+   "q-sandoria": 21
   },
   "Rubahah": {
    "q-toau": 1
@@ -3494,14 +3954,21 @@
    "q-outlands": 12
   },
   "Rughadjeen": {
-   "q-toau": 131,
+   "q-toau": 163,
    "rotz": 1
+  },
+  "Rugiette": {
+   "q-sandoria": 2
   },
   "Ruillont": {
    "sandoria": 10
   },
+  "Rukuku": {
+   "q-windurst": 6,
+   "windurst": 1
+  },
   "Rukususu": {
-   "q-windurst": 2,
+   "q-windurst": 4,
    "windurst": 18
   },
   "Runga-Kopunga": {
@@ -3511,7 +3978,10 @@
    "q-abyssea": 39
   },
   "Ruslan": {
-   "q-windurst": 6
+   "q-windurst": 9
+  },
+  "Ruth": {
+   "soa": 2
   },
   "Rutta-Watta": {
    "q-toau": 41
@@ -3520,20 +3990,27 @@
    "q-toau": 29
   },
   "Rycharde": {
-   "q-other": 45
+   "q-other": 54
   },
   "Ryoma": {
    "q-bastok": 3,
-   "q-outlands": 18
+   "q-outlands": 20
   },
   "Sabiliont": {
+   "q-wotg": 1,
    "wotg": 4
+  },
+  "Sagheera": {
+   "q-jeuno": 4
   },
   "Sahgo Dhakkario": {
    "q-toau": 9
   },
+  "Sahnadjean": {
+   "q-toau": 17
+  },
   "Sainene": {
-   "soa": 2
+   "soa": 3
   },
   "Sajalda": {
    "q-toau": 1
@@ -3545,40 +4022,46 @@
    "toau": 7
   },
   "Saldinor": {
-   "q-soa": 8
+   "q-soa": 9
   },
   "Salimah": {
    "bastok": 5,
-   "q-bastok": 3
+   "q-bastok": 4
   },
   "Saliyahf": {
    "q-toau": 83
   },
   "Saltvix": {
-   "q-windurst": 4
+   "q-windurst": 7
   },
   "Salwa-Molwa": {
    "q-toau": 139
+  },
+  "Sama Gohjima": {
+   "windurst": 1
   },
   "Sanctia": {
    "q-outlands": 11
   },
   "Sanosuke": {
-   "q-outlands": 4
+   "q-outlands": 7
+  },
+  "Saprut": {
+   "q-jeuno": 2
   },
   "Sattal-Mansal": {
-   "cop": 2,
+   "cop": 3,
    "q-jeuno": 1,
    "rotz": 1
   },
   "Savae E Paleade": {
-   "sandoria": 17
+   "sandoria": 18
   },
   "Sazog": {
    "q-toau": 39
   },
   "Scarred Shark": {
-   "q-wotg": 19
+   "q-wotg": 23
   },
   "Schultz": {
    "bastok": 37,
@@ -3591,6 +4074,7 @@
   },
   "Searcher": {
    "bastok": 6,
+   "q-jeuno": 6,
    "sandoria": 6,
    "windurst": 6
   },
@@ -3599,26 +4083,30 @@
    "q-sandoria": 3
   },
   "Sedal-Godjal": {
-   "q-hidden": 8,
-   "windurst": 4
+   "q-hidden": 10,
+   "windurst": 7
   },
   "Seed Goblin": {
    "bastok": 2,
+   "q-jeuno": 2,
    "sandoria": 2,
    "windurst": 2
   },
   "Seed Orc": {
    "bastok": 2,
+   "q-jeuno": 2,
    "sandoria": 2,
    "windurst": 2
   },
   "Seed Quadav": {
    "bastok": 1,
+   "q-jeuno": 1,
    "sandoria": 1,
    "windurst": 1
   },
   "Seed Yagudo": {
    "bastok": 2,
+   "q-jeuno": 2,
    "sandoria": 2,
    "windurst": 2
   },
@@ -3641,7 +4129,7 @@
    "windurst": 69
   },
   "Serukoko": {
-   "q-windurst": 3
+   "q-windurst": 5
   },
   "Shadow Lord": {
    "bastok": 23,
@@ -3658,50 +4146,56 @@
    "windurst": 4
   },
   "Shaeema": {
-   "q-toau": 6
+   "q-toau": 7
   },
   "Shailham": {
    "q-toau": 4
   },
   "Shakir": {
-   "bastok": 1
+   "bastok": 2
   },
   "Shaldeea": {
    "q-toau": 4
   },
   "Shalott": {
-   "q-jeuno": 2
+   "q-jeuno": 7
   },
   "Shamarhaan": {
-   "q-bastok": 16,
-   "q-toau": 88,
+   "q-bastok": 17,
+   "q-toau": 89,
    "toau": 7
+  },
+  "Shami": {
+   "q-jeuno": 2
   },
   "Shamonde": {
    "q-sandoria": 7,
    "sandoria": 53
+  },
+  "Shanruru": {
+   "q-windurst": 16
   },
   "Shantotto": {
    "amk": 24,
    "asa": 57,
    "cop": 13,
    "q-hidden": 69,
-   "q-windurst": 45,
+   "q-windurst": 60,
    "toau": 55,
    "windurst": 14
   },
   "Sharzalion": {
    "q-jeuno": 1,
-   "q-sandoria": 30
+   "q-sandoria": 33
   },
   "Shayadar": {
-   "q-toau": 41
+   "q-toau": 54
   },
   "Shayeeha": {
    "q-toau": 67
   },
   "Shaz Norem": {
-   "windurst": 1
+   "windurst": 9
   },
   "Shemmie": {
    "q-other": 9
@@ -3725,8 +4219,15 @@
    "q-jeuno": 1,
    "q-other": 13
   },
+  "Shipilolo": {
+   "q-soa": 5,
+   "soa": 2
+  },
+  "Shiroro": {
+   "q-jeuno": 2
+  },
   "Shivivi": {
-   "q-outlands": 8
+   "q-outlands": 9
   },
   "Shomera": {
    "acp": 2
@@ -3734,8 +4235,11 @@
   "Shrouded Piper": {
    "q-jeuno": 17
   },
+  "Sibila-Mobla": {
+   "q-jeuno": 2
+  },
   "Silver Kettle": {
-   "q-toau": 16
+   "q-toau": 43
   },
   "Silver Owl": {
    "q-jeuno": 1
@@ -3760,19 +4264,26 @@
    "q-windurst": 3
   },
   "Sobane": {
-   "q-sandoria": 54
+   "q-sandoria": 61
   },
   "Sohdede": {
    "q-windurst": 2
   },
   "Sohyon": {
-   "q-outlands": 12
+   "q-outlands": 13
+  },
+  "Sola Jaab": {
+   "windurst": 30
   },
   "Solitary Ant": {
-   "q-wotg": 4
+   "q-wotg": 5
   },
   "Soni-Muni": {
+   "q-windurst": 2,
    "soa": 17
+  },
+  "Souren": {
+   "q-jeuno": 6
   },
   "Spare One": {
    "q-windurst": 4
@@ -3782,6 +4293,7 @@
   },
   "Spotter": {
    "bastok": 6,
+   "q-jeuno": 6,
    "sandoria": 6,
    "windurst": 6
   },
@@ -3799,30 +4311,42 @@
    "amk": 55
   },
   "Stout Weir": {
-   "soa": 3
+   "soa": 4
   },
   "Stufstix": {
    "cop": 3,
    "q-bastok": 18
   },
   "Sueleen": {
-   "cop": 10
+   "cop": 15
   },
   "Suibhne": {
    "q-hidden": 5,
    "q-other": 1
   },
   "Suldiran": {
-   "q-toau": 6
+   "q-toau": 7
   },
   "Sunny-Pabonny": {
    "q-other": 15
   },
+  "Suspicious Elvaan": {
+   "q-other": 1
+  },
+  "Suspicious Galka": {
+   "q-other": 1
+  },
   "Suspicious Hume": {
    "q-other": 7
   },
+  "Suspicious Tarutaru": {
+   "q-other": 1
+  },
   "Susuroon": {
    "mog-garden": 75
+  },
+  "Sutarara": {
+   "q-jeuno": 2
   },
   "Svenja": {
    "soa": 75
@@ -3848,13 +4372,13 @@
    "q-toau": 8
   },
   "Take": {
-   "q-other": 10
+   "q-other": 16
   },
   "Talhaal": {
    "q-toau": 50
   },
   "Talib": {
-   "q-bastok": 7
+   "q-bastok": 10
   },
   "Talking Doll": {
    "q-windurst": 1,
@@ -3865,14 +4389,14 @@
    "q-bastok": 1
   },
   "Tami": {
-   "q-bastok": 5
+   "q-bastok": 6
   },
   "Tanja": {
    "wotg": 20
   },
   "Tarnotik": {
-   "cop": 2,
-   "q-bastok": 21
+   "cop": 5,
+   "q-bastok": 23
   },
   "Tataroon": {
    "q-toau": 1
@@ -3884,6 +4408,13 @@
   "Taumila": {
    "q-sandoria": 6
   },
+  "Tautorie": {
+   "q-sandoria": 1
+  },
+  "Tauwawa": {
+   "q-windurst": 2,
+   "windurst": 4
+  },
   "Tedimout": {
    "sandoria": 1
   },
@@ -3891,13 +4422,22 @@
    "q-toau": 39
   },
   "Tehf Kimasnahya": {
-   "q-toau": 68
+   "q-toau": 71
+  },
+  "Teigero-Bangero": {
+   "q-jeuno": 1
+  },
+  "Ten of Clubs": {
+   "windurst": 24
+  },
+  "Ten of Hearts": {
+   "windurst": 25
   },
   "Tenzen": {
-   "cop": 446,
+   "cop": 452,
    "q-jeuno": 2,
    "q-other": 4,
-   "rov": 160
+   "rov": 227
   },
   "Teodor": {
    "q-soa": 18,
@@ -3919,29 +4459,36 @@
    "q-wotg": 4
   },
   "Thierride": {
-   "q-sandoria": 5,
-   "q-wotg": 32
+   "q-sandoria": 7,
+   "q-wotg": 33
   },
   "Thorben": {
    "q-wotg": 11
+  },
+  "Three of Clubs": {
+   "q-windurst": 1
   },
   "Thubu Parohren": {
    "q-windurst": 9
   },
   "Thunder Hawk": {
-   "q-other": 15
+   "q-other": 17
   },
   "Tiana": {
    "soa": 52
   },
   "Tiger Tooth": {
+   "bastok": 2,
    "q-hidden": 3
   },
   "Tih Pikeh": {
-   "windurst": 3
+   "windurst": 30
   },
   "Tihl Midurhi": {
    "q-wotg": 30
+  },
+  "Tilian": {
+   "q-bastok": 2
   },
   "Tinga-Matonga": {
    "q-toau": 39
@@ -3951,7 +4498,7 @@
    "toau": 1
   },
   "Tohka Telposkha": {
-   "q-toau": 25
+   "q-toau": 52
   },
   "Tokaka": {
    "q-windurst": 2
@@ -3963,36 +4510,37 @@
    "q-toau": 53
   },
   "Toppled Tree": {
-   "q-soa": 33
+   "q-soa": 38
   },
   "Topuru-Kuperu": {
-   "windurst": 9
+   "windurst": 13
   },
   "Torino-Samarino": {
-   "q-windurst": 3
+   "cop": 3,
+   "q-windurst": 6
   },
   "Tosuka-Porika": {
-   "cop": 22,
+   "cop": 24,
    "q-windurst": 5,
    "q-wotg": 10,
-   "windurst": 57
+   "windurst": 64
   },
   "Toto Kupeliaure": {
    "amk": 28
   },
   "Totoroon": {
-   "q-toau": 18
+   "q-toau": 19
   },
   "Traiffeaux": {
-   "q-soa": 28
+   "q-soa": 30
   },
   "Travialce": {
    "q-toau": 1,
-   "toau": 58
+   "toau": 64
   },
   "Tressia": {
    "cop": 3,
-   "q-other": 47
+   "q-other": 52
   },
   "Trikotrak": {
    "cop": 12,
@@ -4001,17 +4549,21 @@
   "Trion": {
    "bastok": 7,
    "q-hidden": 6,
+   "q-jeuno": 7,
    "q-sandoria": 9,
    "q-toau": 6,
-   "sandoria": 117,
+   "sandoria": 124,
    "toau": 11,
    "windurst": 7
   },
   "Tsetseroon": {
-   "q-toau": 20
+   "q-toau": 23
   },
   "Tsotsoroon": {
    "q-toau": 1
+  },
+  "Tsuryarya": {
+   "windurst": 2
   },
   "Tsutsuroon": {
    "q-toau": 7
@@ -4020,25 +4572,35 @@
    "q-wotg": 12
   },
   "Turbulent Storm": {
-   "q-wotg": 13
+   "q-wotg": 15
   },
   "Turlough": {
+   "q-jeuno": 2,
    "wotg": 16
   },
   "Two of Cups": {
    "q-wotg": 1
   },
+  "Ufanne": {
+   "q-sandoria": 2
+  },
+  "Ufu Koromoa": {
+   "windurst": 10
+  },
+  "Ugrihd": {
+   "q-toau": 19
+  },
   "Uki Pupakkuh": {
    "q-toau": 7
   },
   "Ulamaal": {
-   "q-toau": 42
+   "q-toau": 44
   },
   "Ulbrecht": {
    "q-wotg": 85
   },
   "Ulmia": {
-   "cop": 387,
+   "cop": 393,
    "q-hidden": 47,
    "q-jeuno": 17,
    "q-other": 3,
@@ -4053,11 +4615,14 @@
    "q-jeuno": 21,
    "q-windurst": 1
   },
+  "Umumu": {
+   "q-windurst": 3
+  },
   "Ungainly Gigas": {
    "q-wotg": 2
   },
   "Unlucky Rat": {
-   "q-bastok": 2
+   "q-bastok": 3
   },
   "Uran-Mafran": {
    "q-other": 26,
@@ -4067,12 +4632,21 @@
   "Usharani": {
    "q-outlands": 2
   },
+  "Utsuitsui": {
+   "windurst": 2
+  },
   "Uu Zhoumo": {
    "bastok": 8,
    "sandoria": 1
   },
+  "Vaghron": {
+   "q-bastok": 2
+  },
+  "Vah Keshura": {
+   "q-outlands": 4
+  },
   "Vahn Paineesha": {
-   "windurst": 1
+   "windurst": 9
   },
   "Vailanice": {
    "q-wotg": 88
@@ -4091,23 +4665,29 @@
    "q-jeuno": 45
   },
   "Valgeir": {
-   "q-other": 21
+   "q-other": 29
   },
   "Valkeng": {
    "q-toau": 23,
    "toau": 14
   },
+  "Vamorcote": {
+   "q-sandoria": 2
+  },
   "Vanono": {
-   "windurst": 3
+   "windurst": 6
+  },
+  "Varchet": {
+   "q-sandoria": 3
   },
   "Varun": {
-   "q-windurst": 2
+   "q-windurst": 6
   },
   "Vaseradoul": {
    "sandoria": 5
   },
   "Vastran": {
-   "q-soa": 14
+   "q-soa": 15
   },
   "Vatharad": {
    "q-toau": 5
@@ -4126,7 +4706,7 @@
    "wotg": 8
   },
   "Vera": {
-   "q-other": 24
+   "q-other": 28
   },
   "Verena": {
    "acp": 2,
@@ -4153,10 +4733,10 @@
    "q-sandoria": 101
   },
   "Vilatroire": {
-   "q-sandoria": 29
+   "q-sandoria": 31
   },
   "Vinairy": {
-   "q-wotg": 6
+   "q-wotg": 7
   },
   "Viresefilant": {
    "q-bastok": 20
@@ -4165,7 +4745,10 @@
    "wotg": 1
   },
   "Virnage": {
-   "q-bastok": 33
+   "q-bastok": 35
+  },
+  "Virsaint": {
+   "q-soa": 3
   },
   "Vishwas": {
    "q-outlands": 7
@@ -4174,17 +4757,17 @@
    "soa": 2
   },
   "Volker": {
-   "bastok": 70,
+   "bastok": 76,
    "q-bastok": 38,
    "q-toau": 7,
    "q-wotg": 212,
    "sandoria": 9,
-   "toau": 47,
+   "toau": 57,
    "windurst": 9,
    "wotg": 2
   },
   "Volto Oscuro": {
-   "rov": 8
+   "rov": 14
   },
   "Vortimere": {
    "soa": 49
@@ -4208,14 +4791,18 @@
   "Wahid": {
    "q-bastok": 9
   },
+  "Wajran": {
+   "q-toau": 2
+  },
   "Waoud": {
-   "q-toau": 79
+   "q-toau": 80
   },
   "Warjal": {
    "q-toau": 3
   },
   "Warlord Rojgnoj": {
    "bastok": 3,
+   "q-jeuno": 3,
    "sandoria": 5,
    "windurst": 3
   },
@@ -4223,7 +4810,7 @@
    "q-toau": 11
   },
   "Washu": {
-   "q-outlands": 25
+   "q-outlands": 28
   },
   "Wasuhd": {
    "q-toau": 51
@@ -4232,7 +4819,7 @@
    "q-toau": 2
   },
   "Watzahl": {
-   "q-hidden": 23
+   "q-hidden": 25
   },
   "Waudeen": {
    "q-toau": 8,
@@ -4249,7 +4836,7 @@
    "q-other": 16
   },
   "Wazyih": {
-   "q-toau": 77
+   "q-toau": 78
   },
   "Wegellion": {
    "soa": 10
@@ -4263,7 +4850,7 @@
    "q-wotg": 24
   },
   "Westerly Breeze": {
-   "q-soa": 21
+   "q-soa": 8
   },
   "Whafael": {
    "toau": 1
@@ -4294,11 +4881,11 @@
   },
   "Wolfgang": {
    "bastok": 11,
-   "cop": 88,
+   "cop": 92,
    "q-jeuno": 9,
    "q-toau": 10,
    "sandoria": 11,
-   "toau": 28,
+   "toau": 35,
    "windurst": 11
   },
   "Wolfram": {
@@ -4306,7 +4893,8 @@
   },
   "Wyatt": {
    "q-jeuno": 7,
-   "q-wotg": 9
+   "q-wotg": 9,
+   "rov": 6
   },
   "Yabeesha": {
    "q-toau": 12
@@ -4315,7 +4903,7 @@
    "q-toau": 66
   },
   "Yafa Yaa": {
-   "q-windurst": 2
+   "q-windurst": 19
   },
   "Yafahb": {
    "q-toau": 51
@@ -4327,6 +4915,9 @@
   },
   "Yajahm": {
    "q-toau": 3
+  },
+  "Yaman-Hachuman": {
+   "q-windurst": 2
   },
   "Yamuld": {
    "q-toau": 9
@@ -4344,7 +4935,7 @@
    "q-bastok": 4
   },
   "Yasmeel": {
-   "q-toau": 43
+   "q-toau": 109
   },
   "Yatniel": {
    "q-windurst": 4
@@ -4352,11 +4943,14 @@
   "Yaucevouchat": {
    "sandoria": 1
   },
+  "Yavoraile": {
+   "q-jeuno": 2
+  },
   "Yaya": {
    "q-other": 1
   },
   "Yazan": {
-   "q-bastok": 4
+   "q-bastok": 5
   },
   "Yazhaal": {
    "q-toau": 2,
@@ -4378,7 +4972,7 @@
    "soa": 32
   },
   "Yin Pocanakhu": {
-   "q-jeuno": 5,
+   "q-jeuno": 6,
    "q-sandoria": 2,
    "rotz": 2
   },
@@ -4387,16 +4981,26 @@
   },
   "Yoran-Oran": {
    "asa": 6,
-   "cop": 59,
-   "q-windurst": 1,
-   "q-wotg": 30,
+   "cop": 70,
+   "q-windurst": 7,
+   "q-wotg": 32,
    "windurst": 7
+  },
+  "Yoriri": {
+   "q-windurst": 2
   },
   "Yrvaulair S Cousseraux": {
    "q-wotg": 7
   },
   "Yujuju": {
-   "cop": 5
+   "cop": 5,
+   "q-windurst": 3
+  },
+  "Yuli Yaam": {
+   "q-windurst": 5
+  },
+  "Yung Yaam": {
+   "q-windurst": 5
   },
   "Yuyuroon": {
    "q-toau": 1
@@ -4407,7 +5011,7 @@
    "rotz": 41
   },
   "Zabahf": {
-   "q-toau": 23
+   "q-toau": 26
   },
   "Zacc": {
    "q-bastok": 36
@@ -4422,7 +5026,7 @@
    "q-toau": 3
   },
   "Zalsuhm": {
-   "q-jeuno": 13
+   "q-jeuno": 17
   },
   "Zalwan": {
    "q-toau": 9
@@ -4430,8 +5034,11 @@
   "Zantaviat": {
    "sandoria": 14
   },
+  "Zaoso": {
+   "q-soa": 4
+  },
   "Zauko": {
-   "q-jeuno": 22
+   "q-jeuno": 27
   },
   "Zazarg": {
    "q-toau": 157,
@@ -4439,13 +5046,16 @@
    "rotz": 1,
    "wotg": 27
   },
+  "Zedduva": {
+   "q-sandoria": 1
+  },
   "Zeelozok": {
    "q-other": 20
   },
   "Zeid": {
    "bastok": 71,
    "q-bastok": 47,
-   "q-jeuno": 2,
+   "q-jeuno": 10,
    "q-wotg": 132,
    "rotz": 34,
    "rov": 58,
@@ -4460,13 +5070,13 @@
    "q-other": 1
   },
   "Zhuk Vojahom": {
-   "q-hidden": 31
+   "q-hidden": 33
   },
   "Zogbog": {
    "q-wotg": 251
   },
   "Zokima-Rokima": {
-   "windurst": 7
+   "windurst": 28
   },
   "Zolku-Azolku": {
    "q-wotg": 2,
@@ -4491,7 +5101,11 @@
   },
   "Zubaba": {
    "q-wotg": 2,
-   "windurst": 5
+   "windurst": 19
+  },
+  "Zuber": {
+   "cop": 19,
+   "q-jeuno": 2
   },
   "Zurtermor": {
    "q-toau": 17

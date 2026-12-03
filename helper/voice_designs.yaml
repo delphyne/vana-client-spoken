@@ -158,19 +158,12 @@ cast:
       An immense, ancient, resonant voice like a cathedral organ; slow, archaic,
       solemn and faintly amused.
     seed: 2150
-  Ekokoko:
-    gender: female
-    age: young
-    race: tarutaru
-    description: >-
-      A small, high, chirpy voice; quick and cheerful, a little flustered.
-    seed: 1957
   Lion:
     gender: female
     age: young adult
     race: hume
     description: >-
-      A warm, bold, slightly husky voice with a relaxed American accent;
+      A warm, bold, slightly husky voice with a relaxed British accent;
       confident, playful, quick to laugh, steel underneath.
     seed: 1078971461
   Siren:
@@ -193,13 +186,6 @@ cast:
     description: >-
       A smooth, low, wry voice with a streetwise American accent; laconic, dry
       humour, quietly protective.
-  Abelard:
-    gender: male
-    age: elderly
-    race: hume
-    description: >-
-      A gruff, weathered, kindly voice with a rural English accent; slow, warm,
-      a little hoarse.
   Nashmeira:
     gender: female
     age: young adult
@@ -220,13 +206,6 @@ cast:
     description: >-
       A deep, velvet, echoing voice from somewhere dark; slow, silky, amused and
       faintly threatening.
-  Kamui:
-    gender: male
-    age: elderly
-    race: elvaan
-    description: >-
-      A dry, thin, scholarly voice with a refined English accent; slow,
-      measured, faintly melancholy.
   Ulmia:
     gender: female
     age: young adult
@@ -257,6 +236,7 @@ cast:
     gender: male
     age: elderly
     race: hume
+    accent: American English
     description: >-
       A gruff, gravelly, impatient old engineer's voice; blunt, fast, barking,
       warm underneath.
@@ -281,6 +261,7 @@ cast:
     gender: male
     age: young adult
     race: hume
+    accent: American English
     description: >-
       A rough, bitter, sharp-edged voice; clipped, sullen, quick to anger.
     seed: 785770587
@@ -288,6 +269,7 @@ cast:
     gender: female
     age: teenager
     race: hume
+    accent: Arabic
     description: >-
       A sweet, gentle, slightly timid girl's voice; soft, hesitant, growing
       braver.
@@ -302,6 +284,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: Arabic
     description: >-
       A smooth, cultured, melancholy pirate captain's voice; low, deliberate,
       wistful.
@@ -325,6 +308,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: Arabic
     description: >-
       A hard, cold, imperious commander's voice; low, controlled, menacing.
     seed: 418359986
@@ -332,6 +316,7 @@ cast:
     gender: female
     age: thirties
     race: mithra
+    accent: Arabic
     description: >-
       A brash, loud, bossy mercenary's voice with a purring drawl; fast,
       sarcastic, money-minded.
@@ -350,6 +335,7 @@ cast:
     gender: female
     age: forties
     race: hume
+    accent: American English
     description: >-
       A cool, scholarly, composed voice; precise, dry, quietly ironic.
     seed: 208067423
@@ -378,7 +364,7 @@ cast:
     gender: female
     age: young adult
     race: hume
-    accent: American
+    accent: American English
     persona: A dancer
     emotion: "soft and sweet, hopeful"
     description: >-
@@ -421,6 +407,7 @@ cast:
     gender: male
     age: teenager
     race: hume
+    accent: American English
     description: >-
       A thin, nervous, well-bred boy's voice; soft, polite, easily rattled.
     seed: 353715974
@@ -428,6 +415,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A deep, gruff, no-nonsense veteran's voice; slow, dependable, stern.
     seed: 1676516770
@@ -435,6 +423,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A calm, steady, honorable captain's voice; measured, firm, quietly warm.
     seed: 303645880
@@ -473,6 +462,7 @@ cast:
     gender: female
     age: young adult
     race: hume
+    accent: American English
     description: >-
       A gentle, soft, earnest young voice; shy, careful, sincere.
     seed: 1048825936
@@ -480,6 +470,7 @@ cast:
     gender: female
     age: young adult
     race: hume
+    accent: American English
     persona: A mischievous demon
     emotion: sarcastic
     description: >-
@@ -492,6 +483,7 @@ cast:
     gender: male
     age: elderly
     race: hume
+    accent: Arabic
     description: >-
       A hoarse, muttering old man's voice; slow, cracked, rambling.
     seed: 567579029
@@ -506,6 +498,7 @@ cast:
     gender: male
     age: forties
     race: hume
+    accent: American English
     description: >-
       A deep, grave, dignified voice; slow, formal, carrying authority.
     seed: 759406607
@@ -526,6 +519,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A plain, dutiful, slightly tired soldier's voice; even, polite,
       matter-of-fact.
@@ -534,6 +528,7 @@ cast:
     gender: male
     age: young adult
     race: hume
+    accent: American English
     description: >-
       A loud, brash, eager young guard's voice; quick, boastful, warm-hearted.
     seed: 2098385058
@@ -582,6 +577,7 @@ cast:
     gender: male
     age: young adult
     race: hume
+    accent: Arabic
     description: >-
       An eager, wide-eyed, clumsy young man's voice; fast, nervous, apologetic.
     seed: 185206740
@@ -589,6 +585,7 @@ cast:
     gender: female
     age: young adult
     race: hume
+    accent: American English
     description: >-
       A bright, polite, earnest young woman's voice; clear, warm, hopeful.
     seed: 2048513470
@@ -603,6 +600,7 @@ cast:
     gender: male
     age: forties
     race: hume
+    accent: Arabic
     description: >-
       A brisk, nasal, bureaucratic clerk's voice; quick, fussy, exasperated.
     seed: 440645395
@@ -640,6 +638,7 @@ cast:
     gender: female
     age: young adult
     race: hume
+    accent: American English
     description: >-
       A sharp, dry, world-weary young woman's voice; clipped, sardonic, brisk.
     seed: 1947336785
@@ -712,6 +711,7 @@ cast:
     gender: female
     age: young adult
     race: hume
+    accent: Japanese
     description: >-
       A clipped, stern, disciplined young warrior's voice; terse, proud, cool.
     seed: 2001723471
@@ -719,6 +719,7 @@ cast:
     gender: female
     age: young adult
     race: hume
+    accent: American English
     description: >-
       A sweet, gentle, quiet young voice; soft, patient, kind.
     seed: 252546537
@@ -785,6 +786,7 @@ cast:
     gender: male
     age: forties
     race: hume
+    accent: American English
     description: >-
       A hearty, loud, rough-edged pioneer's voice; boisterous, warm, impatient.
     seed: 1934187341
@@ -822,6 +824,7 @@ cast:
     gender: female
     age: teenager
     race: hume
+    accent: Arabic
     description: >-
       A small, shy, soft girl's voice; hesitant, sweet, easily frightened.
     seed: 1916422854
@@ -829,6 +832,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A gruff, brusque, world-weary voice; low, terse, grumbling.
     seed: 183562624
@@ -839,16 +843,11 @@ cast:
     description: >-
       A warm, patient, purring voice; slow, motherly, wise.
     seed: 758751115
-  Talking Doll:
-    race: creature
-    description: >-
-      A tinny, sing-song, mechanical doll's voice; flat, chirpy, slightly
-      unsettling.
-    seed: 488325822
   Lucius:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A smooth, unctuous, scheming voice; soft, polite, untrustworthy.
     seed: 1577422924
@@ -887,6 +886,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: Arabic
     description: >-
       A deep, hard, menacing voice; slow, gravelly, threatening.
     seed: 1979181102
@@ -915,12 +915,14 @@ cast:
     age: thirties
     race: elvaan
     description: >-
-      A smooth, courtly, cautious archduke's voice; measured, polite, political.
+      A smooth, courtly, cautious archduke's voice with a French accent;
+      measured, polite, political.
     seed: 1361244346
   Tiana:
     gender: female
     age: young adult
     race: hume
+    accent: American English
     description: >-
       A sweet, soft, slightly sad young voice; gentle, hesitant, wistful.
     seed: 988916994
@@ -971,6 +973,7 @@ cast:
     gender: male
     age: forties
     race: hume
+    accent: American English
     description: >-
       A calm, gentle, devout voice; soft, slow, reassuring.
     seed: 340715077
@@ -985,6 +988,7 @@ cast:
     gender: male
     age: forties
     race: galka
+    accent: Arabic
     description: >-
       A deep, hearty, booming mercenary's voice; loud, jovial, blunt.
     seed: 1012200731
@@ -1014,6 +1018,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A stiff, dutiful, slightly pompous officer's voice; formal, even,
       self-important.
@@ -1037,6 +1042,7 @@ cast:
     gender: male
     age: forties
     race: hume
+    accent: Arabic
     description: >-
       A warm, slightly husky voice; easygoing, chatty, friendly.
     seed: 436544537
@@ -1044,6 +1050,7 @@ cast:
     gender: male
     age: forties
     race: tarutaru
+    accent: Arabic
     description: >-
       A high, squeaky, nervous little voice; fast, flustered, earnest.
     seed: 1566806771
@@ -1084,6 +1091,7 @@ cast:
     gender: female
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A bright, quick, talkative voice; animated, curious, cheerful.
     seed: 2026003710
@@ -1104,6 +1112,7 @@ cast:
     gender: female
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A bright, quick, talkative voice; animated, curious, cheerful.
     seed: 838855958
@@ -1128,6 +1137,7 @@ cast:
     gender: female
     age: forties
     race: hume
+    accent: American English
     description: >-
       A warm, low, unhurried voice; kind, patient, dry.
     seed: 1920894105
@@ -1135,6 +1145,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A plain, steady, mid-pitched voice; even, direct, unremarkable.
     seed: 1095794724
@@ -1149,6 +1160,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A sharp, nasal, quick voice; impatient, brisk, businesslike.
     seed: 1355971438
@@ -1156,6 +1168,7 @@ cast:
     gender: female
     age: forties
     race: mithra
+    accent: Arabic
     description: >-
       A sharp, terse voice with a purring edge; quick, dry, watchful.
     seed: 929107971
@@ -1170,6 +1183,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A plain, steady, mid-pitched voice; even, direct, unremarkable.
     seed: 1669353412
@@ -1177,6 +1191,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A sharp, nasal, quick voice; impatient, brisk, businesslike.
     seed: 695643214
@@ -1211,6 +1226,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A sharp, nasal, quick voice; impatient, brisk, businesslike.
     seed: 2029490422
@@ -1221,26 +1237,6 @@ cast:
     description: >-
       A cool, elegant voice with a French accent; precise, reserved, courteous.
     seed: 509469012
-  Kupatete:
-    race: creature
-    description: >-
-      A dreamy, sing-song moogle's voice; soft, wandering, kupo trailing off.
-    seed: 736294015
-  Kupert:
-    race: creature
-    description: >-
-      A bright, dutiful moogle's voice; quick, polite, kupo at the end.
-    seed: 714304173
-  Kupignol:
-    race: creature
-    description: >-
-      A grumpy, nasal moogle's voice; slow, put-upon, kupo with a sigh.
-    seed: 988434030
-  Kupuckl:
-    race: creature
-    description: >-
-      A gruff, brisk moogle's voice; short, businesslike, kupo clipped.
-    seed: 2090845418
   Toto Kupeliaure:
     race: creature
     description: >-
@@ -1275,6 +1271,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A plain, steady, mid-pitched voice; even, direct, unremarkable.
     seed: 1739978404
@@ -1289,6 +1286,7 @@ cast:
     gender: female
     age: forties
     race: hume
+    accent: American English
     description: >-
       A warm, low, unhurried voice; kind, patient, dry.
     seed: 1123538145
@@ -1319,12 +1317,6 @@ cast:
     description: >-
       A high, slow, thoughtful little voice; calm, studious, kindly.
     seed: 163649218
-  Goblin Grenadier:
-    gender: male
-    race: beastman
-    description: >-
-      A rough, rasping, guttural beastman's voice; harsh, sly, inhuman.
-    seed: 802801554
   Mawl'gofaur:
     gender: male
     race: beastman
@@ -1342,6 +1334,7 @@ cast:
     gender: male
     age: forties
     race: hume
+    accent: American English
     description: >-
       A low, quiet, careful voice; slow, thoughtful, reserved.
     seed: 921388699
@@ -1363,6 +1356,7 @@ cast:
     gender: male
     age: thirties
     race: hume
+    accent: American English
     description: >-
       A sharp, nasal, quick voice; impatient, brisk, businesslike.
     seed: 242033098
@@ -1370,6 +1364,7 @@ cast:
     gender: female
     age: forties
     race: hume
+    accent: American English
     description: >-
       A warm, low, unhurried voice; kind, patient, dry.
     seed: 408747289
@@ -1413,12 +1408,12 @@ pools:
     - age: thirties
       description: "A plain, friendly, commoner with a mid-american accent."
     - age: forties
-      description: "A steady, deep, confident merchant's voice with a Mediterranean accent; warm and persuasive."
+      description: "A steady, deep, confident merchant's voice with an American accent; warm and persuasive."
   hume_m_elder:
     - age: elderly
       description: "A thin, creaky, kindly old man's voice; slow and rambling."
     - age: older
-      description: "A gravelly, tired, working man's voice with a northern English accent; blunt, unhurried."
+      description: "A gravelly, tired, working man's voice with an American accent; blunt, unhurried."
   hume_f_child:
     - age: child
       description: "A small girl's bright, piping voice; quick, curious, giggly."
@@ -1438,10 +1433,10 @@ pools:
     - age: thirties
       description: "A warm, clear, practical voice with a neutral American accent; friendly and brisk."
     - age: forties
-      description: "A cool, low, poised voice with a Spanish accent; measured and wry."
+      description: "A cool, low, poised voice with an American accent; measured and wry."
   hume_f_elder:
     - age: elderly
-      description: "A rich, motherly, slightly husky voice with a Scottish accent; kind but firm."
+      description: "A rich, motherly, slightly husky voice with an American accent; kind but firm."
     - age: older
       description: "A thin, quavering, sweet old woman's voice; slow, gentle, a little forgetful."
   elvaan_m_child:
@@ -1456,19 +1451,19 @@ pools:
       description: "An earnest, soft teenage boy's voice with a French accent; polite, hesitant, sincere."
   elvaan_m_young:
     - age: young adult
-      description: "A clear, earnest, overly flirty, slightly haughty, too sincere."
+      description: "A clear, earnest young man's voice with a French accent; overly flirty, slightly haughty, too sincere."
     - age: twenties
       description: "A bright, brisk, confident young knight's voice with a French accent; quick, proud, cheerful."
   elvaan_m_adult:
     - age: thirties
-      description: "A noble, resonant, precise voice with a formal British accent; proud and courteous."
+      description: "A noble, resonant, precise voice with a formal French accent; proud and courteous."
     - age: forties
-      description: "A smooth, cultured, reserved voice with a British accent; dry and deliberate."
+      description: "A smooth, cultured, reserved voice with a French accent; dry and deliberate."
   elvaan_m_elder:
     - age: elderly
-      description: "A dry, dignified, aristocratic old man's voice with a British accent; slow and precise."
+      description: "A dry, dignified, aristocratic old man's voice with a French accent; slow and precise."
     - age: older
-      description: "A deep, stern, commanding old knight's voice with a received-pronunciation accent; slow and grave."
+      description: "A deep, stern, commanding old knight's voice with a French accent; slow and grave."
   elvaan_f_child:
     - age: child
       description: "A prim little girl's voice with a light French accent; clear, polite, curious."
@@ -1486,12 +1481,12 @@ pools:
       description: "A cool, quick, confident young woman's voice with a French accent; crisp, poised, dry."
   elvaan_f_adult:
     - age: thirties
-      description: "A cool, elegant, precise voice with a formal British accent; reserved and dignified."
+      description: "A cool, elegant, precise voice with a formal French accent; reserved and dignified."
     - age: forties
-      description: "A soft, melodic, devout voice with a British accent; gentle and serene."
+      description: "A soft, melodic, devout voice with a French accent; gentle and serene."
   elvaan_f_elder:
     - age: elderly
-      description: "A low, stern, aristocratic voice with a received-pronunciation accent; slow and exacting."
+      description: "A low, stern, aristocratic voice with a French accent; slow and exacting."
     - age: older
       description: "A warm, worn, kindly old woman's voice with a French accent; slow, gentle, wise."
   taru_m_child:
