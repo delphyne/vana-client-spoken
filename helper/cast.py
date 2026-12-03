@@ -53,7 +53,7 @@ CAST = {
         "Rishfee", "Brenton", "Lucius", "Raubahn", "Justinius", "Ulrich", "Nadeey", "Brandolf", "Magh Bihu", "Helaku",
         "Alois", "Hani", "Prien", "Movamuq", "Nahshib", "Altair", "Oscairn", "Barnabas", "Daswil", "Turlough",
         "Elmric", "Foss", "Pius", "Povall", "Valkeng", "Arnau", "Irwyn", "Ren"],
-    "hume_m_elder": [["President Karst", "Karst"], "Cid", "Ghatsad", "Maat", "Abelard"],
+    "hume_m_elder": [["President Karst", "Karst"], "Abelard", "Cid", "Ghatsad", "Maat"],
     "hume_f_child": [],
     "hume_f_teen": ["Aphmau", "Amnaf"],
     "hume_f_young": ["Arciela", "Ayame", "Cornelia", "Elivira", "Emeline", "Flit", "Fremilla",
