@@ -15,6 +15,22 @@ import spoken_helper as sh  # noqa: E402
 import respell  # noqa: E402
 
 
+def windows_wanted(*sources):
+    """Whether a test may open a Tk window. On macOS creating one brings Python to the front, over whatever the
+    user is doing, and Tk has no way to stop that; so there a window test runs only when one of `sources` (the
+    files it covers, from the repo's root) has uncommitted work, or when asked (make check GUI=1)."""
+    if sys.platform != "darwin" or os.environ.get("SPOKEN_GUI_TESTS"):
+        return True
+    import subprocess
+    root = Path(__file__).resolve().parent.parent
+    try:
+        out = subprocess.run(["git", "status", "--porcelain", "--", *sources], cwd=root, capture_output=True,
+                             text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return True                     # no git to ask: run them
+    return out.returncode != 0 or bool(out.stdout.strip())
+
+
 class QueueTailTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -700,6 +716,8 @@ class ReviewTableTest(unittest.TestCase):
 
     def test_window_table_and_navigation(self):
         g = self.gui
+        if not windows_wanted("helper/review_gui.py", "helper/review.py"):
+            self.skipTest("opens a window (takes the focus on macOS) and its code has no uncommitted work: GUI=1 runs it")
         if not g.available():
             self.skipTest("no display or Tk")
         try:
@@ -750,6 +768,8 @@ class IpaFieldTest(unittest.TestCase):
 
     def test_stand_in_round_trips(self):
         import review_gui
+        if not windows_wanted("helper/review_gui.py", "helper/review.py"):
+            self.skipTest("opens a window (takes the focus on macOS) and its code has no uncommitted work: GUI=1 runs it")
         if not review_gui.available():
             self.skipTest("no display or Tk")
         import tkinter as tk

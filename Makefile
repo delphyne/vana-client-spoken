@@ -7,7 +7,9 @@
 #   make check       Lua syntax and stray globals (luac), mod.toml's rules (tools/check.py), then the tests of the
 #                    mod and of the pipeline
 #   make test        the mod's tests alone: test/run.lua under plain Lua (lib/, and init.lua against stand-ins)
-#   make test-python the pipeline's tests alone (helper/ and tools/, unittest)
+#   make test-python the pipeline's tests alone (helper/ and tools/, unittest). On macOS the three that open a
+#                    review window (which takes the focus there) run only when that window's code has
+#                    uncommitted work, or with GUI=1
 #   make stubs       LuaLS stubs of the client's API into stubs/ (and a .luarc.json), for an editor (needs vana-client)
 #   make enable [PROFILE=cutscenes] [OTHER=1] [GRANTS=1]
 #                    switch Spoken on in a client profile and grant it its permissions (tools/enable.py): the
@@ -182,7 +184,7 @@ help:
 	@echo "  make enable              switch Spoken on in a client profile and grant its permissions [PROFILE=cutscenes]"
 	@echo "  make check               Lua syntax and globals, mod.toml's rules, the mod's tests and the pipeline's"
 	@echo "  make test                the mod's tests alone ($(LUA) test/run.lua)"
-	@echo "  make test-python         the pipeline's tests alone (helper/ and tools/)"
+	@echo "  make test-python         the pipeline's tests alone (helper/ and tools/) [GUI=1: the window tests even with their code unchanged, macOS]"
 	@echo "  make stubs               LuaLS stubs of the client's API, for an editor"
 	@echo ""
 	@echo "Setup:"
@@ -251,8 +253,8 @@ test:
 TEST_PY ?= $(SYS_PY)
 test-python:
 	@$(TEST_PY) -I -c 'import yaml' 2>/dev/null || { echo "$(TEST_PY) has no PyYAML: make venv builds a Python that has" >&2; exit 1; }
-	$(TEST_PY) -I -m unittest discover -s helper -p 'test_*.py'
-	$(TEST_PY) -I -m unittest discover -s tools -p 'test_*.py'
+	$(if $(GUI),SPOKEN_GUI_TESTS=1 )$(TEST_PY) -I -m unittest discover -s helper -p 'test_*.py'
+	$(if $(GUI),SPOKEN_GUI_TESTS=1 )$(TEST_PY) -I -m unittest discover -s tools -p 'test_*.py'
 
 # A link, not a copy: `git pull` here updates the mod, and /lua reload $(MOD_NAME) loads it. An existing link is
 # repointed; anything else under that name is left alone.
