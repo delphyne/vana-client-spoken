@@ -136,18 +136,20 @@ class Sources(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.lsb = Path(self.dir.name)
-        # the hand-kept scenes beside this repo are not this test's: none (tools/test_extra_scenes.py has them)
+        # the scripts are read by the peer repo's scanner; its overrides file is not this test's: none
         import os
         import unittest.mock
-        env = unittest.mock.patch.dict(os.environ, {corpus.extra_scenes.ENV: str(self.lsb / "no-extra-scenes.json")})
+        if not (corpus.storylines.PEER / "tools/catalogue.py").exists():
+            self.skipTest("vana-client-mod-dev-utils is not beside this repo")
+        env = unittest.mock.patch.dict(os.environ, {corpus.storylines.OVERRIDES_ENV: str(self.lsb / "no-overrides.json")})
         env.start()
         self.addCleanup(env.stop)
-        (self.lsb / "sql").mkdir()
-        (self.lsb / "sql/zone_settings.sql").write_text(
-            "INSERT INTO `zone_settings` VALUES (230,'127.0.0.1',54230,'Southern_San_dOria');\n"
-            "INSERT INTO `zone_settings` VALUES (280,'127.0.0.1',54230,'Mog_Garden');\n")
+        (self.lsb / "data/enums").mkdir(parents=True)
+        (self.lsb / "data/enums/zone.yaml").write_text(
+            "meta:\n  lua:\n    table: xi.zone\n\nvalues:\n  southern_san_doria: 230\n  mog_garden: 280\n")
+        (self.lsb / "scripts/zones").mkdir(parents=True)
         script = "[xi.zone.SOUTHERN_SAN_DORIA] =\n{ return quest:progressEvent(%d) }\n"
-        for path, event in (("missions/rov/1.lua", 7), ("quests/jeuno/a.lua", 8), ("quests/jeuno/deep/b.lua", 9),
+        for path, event in (("missions/rov/1.lua", 7), ("quests/jeuno/a.lua", 8), ("quests/jeuno/b.lua", 9),
                             ("quests/loose.lua", 4)):
             p = self.lsb / "scripts" / path
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -170,7 +172,7 @@ class Sources(unittest.TestCase):
             def event_blocks(self, zone):
                 return [{"events": {3: 0, 5: 9}}, {"events": {5: 0}}]
         self.assertEqual(corpus.targets(Client(), self.lsb, "companions/garden", self.companions), ([(280, 3), (280, 5)], None))
-        with self.assertRaisesRegex(FileNotFoundError, "not a LandSandBoat folder"):
+        with self.assertRaisesRegex(FileNotFoundError, "not a storyline"):
             corpus.targets(None, self.lsb, "missions/nowhere", self.companions)
         with self.assertRaisesRegex(ValueError, "not in companions.yaml"):
             corpus.targets(None, self.lsb, "companions/nobody", self.companions)

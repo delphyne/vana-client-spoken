@@ -191,7 +191,7 @@ the right speaker.
 ## Plan
 
 Steps are ordered so each produces something usable. Rhapsodies first in
-every step: `tools/rov_events.py` lists its 59 cutscenes across 22 zones
+every step: `tools/rov_events.py` (since replaced by `tools/storylines.py`) listed its 59 cutscenes across 22 zones
 from LandSandBoat's `scripts/missions/rov/`, and those rows are the test
 set.
 
@@ -282,7 +282,7 @@ addon reads:
   `cutscene` reader, superseded by `tools/xievent.py`: the disassembler
   (`disasm`, `check`, `regen`) and speaker tracker (`lines`), with
   `tools/opcodes.json` and `tools/test_xievent.py`.
-- `tools/rov_events.py`: the Rhapsodies cutscene list.
+- `tools/storylines.py`: every storyline's missions and their scenes (it replaced `tools/rov_events.py`, the Rhapsodies cutscene list).
 - `~/scm/github/atom0s/XiEvents`: structures, VM functions, one page per
   opcode. `Event VM Functions.md` has `getworkofs` and `GetActorIndex`.
 - `~/scm/github/LandSandBoat/server`: `scripts/missions/rov/` for events,

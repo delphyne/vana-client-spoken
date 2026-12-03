@@ -39,7 +39,10 @@ import xidat  # noqa: E402
 
 OPCODES_JSON = HERE / "opcodes.json"
 XIEVENTS_DEFAULT = Path.home() / "scm/github/atom0s/XiEvents"
-LSB_DEFAULT = Path.home() / "scm/github/LandSandBoat/server"
+# A whole clone: the scripts' reader needs data/enums. The cutscene player keeps one; the older scripts-only
+# checkout is the fallback for what reads only scripts/ and sql/.
+LSB_CANDIDATES = (Path.home() / ".cache/vana-cutscenes/lsb", Path.home() / "scm/github/LandSandBoat/server")
+LSB_DEFAULT = next((p for p in LSB_CANDIDATES if (p / "data/enums/zone.yaml").exists()), LSB_CANDIDATES[-1])
 
 
 class DecodeError(Exception):
@@ -606,19 +609,10 @@ def cmd_disasm(client, args):
 
 
 def rov_rows(lsb, missions="rov"):
-    """(zone, event) for every scene the mission scripts in
-    scripts/missions/<missions> run; "rov" is Rhapsodies of Vana'diel."""
-    import rov_events
-    ids = rov_events.zone_ids(Path(lsb))
-    rows = []
-    folder = Path(lsb) / "scripts/missions" / missions
-    if not folder.is_dir():
-        raise FileNotFoundError(f"{folder} is not a LandSandBoat mission folder")
-    for lua in sorted(folder.glob("*.lua")):
-        rows.extend(rov_events.events_in(lua, ids))
-    import extra_scenes   # what LandSandBoat has not scripted, kept by hand
-    return sorted(({(r["zone_id"], r["event"]) for r in rows if r["zone_id"] is not None}
-                   | set(extra_scenes.scenes(f"missions/{missions}"))) - extra_scenes.rehomed(f"missions/{missions}"))
+    """(zone, event) for every scene of the storyline scripts/missions/<missions>; "rov" is Rhapsodies of
+    Vana'diel. Which scenes those are is tools/storylines.py's to say."""
+    import storylines
+    return sorted(storylines.scenes(lsb, f"missions/{missions}"))
 
 
 def renamed_lines(blocks, cs, names, strs, zone=None, undecoded=None):

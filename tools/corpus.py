@@ -49,8 +49,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "helper"))
-import extra_scenes  # noqa: E402
-import rov_events  # noqa: E402
+import storylines  # noqa: E402
 import xidat  # noqa: E402
 import xievent  # noqa: E402
 import spoken_helper as sh  # noqa: E402
@@ -95,36 +94,15 @@ def companions(path=COMPANIONS):
 
 
 def sources(lsb=LSB_DEFAULT, companions_path=COMPANIONS):
-    """Every source id there is, missions first."""
-    lsb = Path(lsb)
-    out = [f"missions/{p.name}" for p in sorted((lsb / "scripts/missions").iterdir()) if p.is_dir()]
-    quests = lsb / "scripts/quests"
-    out += [f"quests/{p.name}" for p in sorted(quests.iterdir()) if p.is_dir()]
-    if any(quests.glob("*.lua")):
-        out.append(f"quests/{MISC}")
-    out += [s for s in extra_scenes.sources() if s not in out]   # ones of our own, not a LandSandBoat folder
-    out += [f"companions/{name}" for name in companions(companions_path)]
-    return out
-
-
-def scripts_of(lsb, source):
-    """The LandSandBoat scripts a missions/ or quests/ source is made of."""
-    kind, _, name = source.partition("/")
-    root = Path(lsb) / "scripts" / kind
-    if kind not in ("missions", "quests") or not name:
-        raise ValueError(f"{source!r} is not missions/<folder> or quests/<region>")
-    if kind == "quests" and name == MISC:
-        return sorted(root.glob("*.lua"))
-    if not (root / name).is_dir():
-        if source in extra_scenes.sources():
-            return []   # a storyline of our own: its scenes are all in the hand-kept file
-        raise FileNotFoundError(f"{root / name} is not a LandSandBoat folder")
-    return sorted((root / name).rglob("*.lua"))
+    """Every source id there is: the storylines (tools/storylines.py), missions first, then the companions."""
+    found = storylines.sources(lsb)
+    out = [s for s in found if s.startswith("missions/")] + [s for s in found if not s.startswith("missions/")]
+    return out + [f"companions/{name}" for name in companions(companions_path)]
 
 
 def targets(client, lsb, source, companions_path=COMPANIONS):
     """(zone, event) for every scene of a source, sorted, and how many
-    scripts they came from (None for a companion)."""
+    missions or quests they came from (None for a companion)."""
     kind, _, name = source.partition("/")
     if kind == "companions":
         entry = companions(companions_path).get(name)
@@ -135,14 +113,9 @@ def targets(client, lsb, source, companions_path=COMPANIONS):
             for block in client.event_blocks(zone):
                 found.update((zone, cs) for cs in block["events"])
         return sorted(found), None
-    ids = rov_events.zone_ids(Path(lsb))
-    scripts = scripts_of(lsb, source)
-    found = set()
-    for lua in scripts:
-        found.update((r["zone_id"], r["event"]) for r in rov_events.events_in(lua, ids) if r["zone_id"] is not None)
-    found.update(extra_scenes.scenes(source))   # what LandSandBoat has not scripted, kept by hand
-    found -= extra_scenes.rehomed(source)       # and what it lists here that belongs elsewhere
-    return sorted(found), len(scripts)
+    if kind not in ("missions", "quests") or not name:
+        raise ValueError(f"{source!r} is not missions/<folder> or quests/<region>")
+    return sorted(storylines.scenes(lsb, source)), len(storylines.entries(lsb, source))
 
 
 # ---------------------------------------------------------------- the deny-list

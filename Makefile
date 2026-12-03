@@ -66,6 +66,11 @@
 #                    in the ffxi collection, or over BUDGET or the month's allowance (characters). Voice ids
 #                    are locked in helper/elevenlabs_voices.json; RELOCK=1 takes a re-made voice's new id.
 #                    Then make pack BACKEND=elevenlabs assembles from what is kept and never sends
+#   make readiness [MISSIONS=rov | SOURCE=quests/jeuno]
+#                    what stands between a storyline and its pack, a row a mission or quest in story order:
+#                    its scenes, lines, lines with no speaker, speakers with no ElevenLabs voice, audio kept
+#                    and characters still to send; then the scripts with no scene at all. Free: it reads the
+#                    game's files, the voice lock and the masters, and asks the service nothing
 #   make elevenlabs-compare [SCENE=261:34] [GO=1] [MODEL=eleven_v4] [DIALOGUE_MODEL=] [CONTEXT=any|same] [WAY=] [LIMIT=N]
 #                    one scene through ElevenLabs three ways, to hear whether the script around a line
 #                    improves its reading: each line alone, each line with the lines around it as context,
@@ -160,24 +165,69 @@ ENGINE_PY := $(if $(filter moss,$(BACKEND)),HF_HOME="$(VOICES)/moss/hf" PYTORCH_
 CUDA_PKGS := onnxruntime-gpu "nvidia-cuda-runtime>=13,<14" nvidia-cudnn-cu13 "nvidia-cublas>=13,<14" \
 	"nvidia-cufft>=12" "nvidia-curand>=10" "nvidia-cuda-nvrtc>=13,<14" "nvidia-nvjitlink>=13,<14"
 
-LSB ?= $(HOME)/scm/github/LandSandBoat/server
+# a whole LandSandBoat clone (the scripts' reader needs data/enums): the cutscene player's, else the older checkout
+LSB ?= $(firstword $(wildcard $(HOME)/.cache/vana-cutscenes/lsb) $(HOME)/scm/github/LandSandBoat/server)
 # The system python3 when it has PyYAML (Fedora's does), else the venv's
 # (Homebrew's python3 has none and will not take one): for the tests and
 # the tools that read the hand-kept YAML files.
 SYS_PY := $(shell python3 -c 'import yaml' 2>/dev/null && echo python3 || echo "$(PY)")
 
 .DEFAULT_GOAL := help
-.PHONY: help install uninstall enable check check-python test test-python stubs helper say venv venv-mlx venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe elevenlabs-compare render voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
+.PHONY: help install uninstall enable check check-python test test-python stubs helper say venv venv-mlx venv-cuda venv-qwen spike-qwen elevenlabs-key elevenlabs-check elevenlabs-describe elevenlabs-compare render readiness voice-prompts design-voices audit-voices listen-voices review-voices voice-stories cast-scenes corpus audit-corpus venv-moss spike-moss voices census nouns review-lexicon pack release
 
 help:
-	@echo "make install     check and test the mod, then link it into $(MODS_DIR) as '$(MOD_NAME)'"
-	@echo "make uninstall   remove that link"
-	@echo "make check       Lua syntax and globals, mod.toml's rules, the mod's tests and the pipeline's"
-	@echo "make test        the mod's tests alone ($(LUA) test/run.lua)"
-	@echo "make test-python the pipeline's tests alone (helper/ and tools/)"
-	@echo "make stubs       LuaLS stubs of the client's API (vana-client: $(VANA_CLIENT))"
-	@echo "make enable      switch Spoken on in a client profile and grant its permissions (PROFILE=cutscenes for the cutscene player's)"
-	@echo "The pipeline's targets (venv, corpus, pack, helper, the reviews) are listed at the top of the Makefile."
+	@echo "The mod:"
+	@echo "  make install             check and test the mod, then link it into $(MODS_DIR) as '$(MOD_NAME)'"
+	@echo "  make uninstall           remove that link"
+	@echo "  make enable              switch Spoken on in a client profile and grant its permissions [PROFILE=cutscenes]"
+	@echo "  make check               Lua syntax and globals, mod.toml's rules, the mod's tests and the pipeline's"
+	@echo "  make test                the mod's tests alone ($(LUA) test/run.lua)"
+	@echo "  make test-python         the pipeline's tests alone (helper/ and tools/)"
+	@echo "  make stubs               LuaLS stubs of the client's API, for an editor"
+	@echo ""
+	@echo "Setup:"
+	@echo "  make venv                build .venv (Python 3.12 via uv) with the TTS engines and PyYAML"
+	@echo "  make venv-mlx            Apple silicon: .venv-mlx, for Kokoro (live), MOSS (packs) and Qwen3 (voice design) on the Mac's GPU"
+	@echo "  make venv-cuda           add the CUDA build of onnxruntime to .venv (NVIDIA)"
+	@echo "  make venv-qwen           build .venv-qwen for Qwen3 voice design (NVIDIA; on Apple silicon venv-mlx does this)"
+	@echo "  make venv-moss           build .venv-moss with MOSS-TTS from a checkout (NVIDIA)"
+	@echo "  make voices              download the Kokoro model and a few Piper voices"
+	@echo ""
+	@echo "What the game says:"
+	@echo "  make corpus              extract and class every line of a source, or of all of them [SOURCE=missions/rov]"
+	@echo "  make audit-corpus        what each exclude rule dropped, and samples of what stayed (SOURCE=quests/jeuno)"
+	@echo "  make census              rebuild helper/census.json (each speaker's race, sex and model) from LandSandBoat"
+	@echo "  make readiness           per mission, what its pack still lacks: voices, audio, speakers [MISSIONS=rov | SOURCE=...]"
+	@echo ""
+	@echo "Pronunciation:"
+	@echo "  make nouns               rank the proper nouns in the dialogue for the lexicon [MISSIONS=rov] [ONLY=1]"
+	@echo "  make review-lexicon      window: listen to each word and build helper/lexicon.yaml [CLI=1] [ENTRIES=1]"
+	@echo ""
+	@echo "Voices and casting:"
+	@echo "  make review-voices       window: edit, audition and accept each pool and own voice; move speakers between groups"
+	@echo "  make listen-voices       a page with every designed voice and its description, to listen to"
+	@echo "  make audit-voices        which voices lack a clip, which are stale, which are current [ONLY=Name] [CHANGED=1]"
+	@echo "  make design-voices       make the reference clips from helper/voice_designs.yaml with Qwen3 (.venv-qwen or .venv-mlx) [ONLY=Name] [CHANGED=1]"
+	@echo "  make voice-prompts       print each own voice's prompt, to paste into ElevenLabs' voice design [ONLY=Name]"
+	@echo "  make voice-stories       rebuild each speaker's lines per storyline, and a few to hear"
+	@echo "  make cast-scenes         keep two speakers of one scene off the same pool voice [DRY=1]"
+	@echo ""
+	@echo "ElevenLabs:"
+	@echo "  make elevenlabs-key      store the API key in the keyring"
+	@echo "  make elevenlabs-check    read the account, spending nothing: plan, characters left, voices, models"
+	@echo "  make elevenlabs-describe set each voice's stored description from its design [ONLY=Name] [WRITE=1]"
+	@echo "  make render              report what is kept and what the rest costs; GO=1 sends (billed) [RENDER_SCENE=261:34 | MISSIONS=rov]"
+	@echo "  make elevenlabs-compare  one scene three ways, to compare by ear; GO=1 sends (billed) [SCENE=261:34]"
+	@echo ""
+	@echo "Packs and speech:"
+	@echo "  make pack                build an audio pack (VERSION=0.1) [PACK=rhapsodies] [MISSIONS=rov] [BACKEND=moss|elevenlabs] [DRY=1]"
+	@echo "  make release             upload a pack's zip as a GitHub Release (VERSION=0.1) [GENERATOR=kokoro|moss]"
+	@echo "  make helper              run the live speech helper for the mod's Helper mode [PROFILE=cutscenes] [BACKEND=piper]"
+	@echo "  make say                 speak one line once (TEXT=\"...\") [SPEAKER=Iroha] [RAW=1] [FRESH=1]"
+	@echo "  make spike-qwen          a fixed set of lines through Kokoro and Qwen3, as a page to judge by ear"
+	@echo "  make spike-moss          the same lines through MOSS, added to that page"
+	@echo ""
+	@echo "Every option of each target is described at the top of the Makefile."
 
 check-python:
 	@command -v $(PYTHON) >/dev/null || { echo "$(PYTHON) not found: install Python 3.11 or newer" >&2; exit 1; }
@@ -348,6 +398,10 @@ render:
 	@$(PY) -I tools/elevenlabs_render.py $(if $(RENDER_SCENE),--scene $(RENDER_SCENE),$(if $(SOURCE),$(foreach s,$(SOURCE),--source $(s)),--missions $(MISSIONS))) \
 		--lsb "$(LSB)" $(if $(SPEAKER),--speaker "$(SPEAKER)") $(if $(BUDGET),--budget $(BUDGET)) $(if $(GO),--go) $(if $(RELOCK),--relock) \
 		$(if $(MODEL),--model $(MODEL))
+
+# What a storyline's pack still lacks, mission by mission (tools/readiness.py). Reads; sends nothing.
+readiness:
+	@$(PY) -I tools/readiness.py $(if $(SOURCE),$(firstword $(SOURCE)),missions/$(MISSIONS)) --lsb "$(LSB)"
 
 SCENE ?= 261:34
 elevenlabs-compare:
