@@ -84,6 +84,25 @@ class RequestTest(Base):
         chosen = er.requests_for(LINES, first + second, VOICES, self.masters)[1]
         self.assertEqual(chosen["body"], paid["body"], "the scene it was rendered in, though another now comes first")
 
+    def test_a_kept_line_is_not_sent_again_when_only_its_neighbours_change(self):
+        before = [[item(0), item(2)]]                      # line 1 has no voice yet: it is not in the script
+        paid = er.requests_for(LINES, before, VOICES)
+        for r in (paid[0], paid[2]):
+            self.masters.store("speech", r["body"], PCM)
+        after = er.requests_for(LINES, [[item(0), item(1), item(2)]], VOICES, self.masters)
+        self.assertEqual(after[0]["body"], paid[0]["body"], "asked for as it was, though a line now follows it")
+        self.assertEqual(after[0]["body"]["next_text"], paid[0]["body"]["next_text"])
+        self.assertTrue(after[0]["body"]["next_text"].startswith("M-master"), "Iroha's line, not the new one between")
+        self.assertEqual(after[0].get("context"), "as kept")
+        self.assertEqual(after[2]["body"], paid[2]["body"])
+        self.assertFalse(self.masters.has("speech", after[1]["body"]), "the new line is the one to send")
+        self.assertEqual(after[1]["body"]["previous_text"], "Oho! Look who we have here!", "with the context of now")
+        self.assertNotIn("context", after[1])
+        table, todo = er.coverage(after, self.masters)
+        self.assertEqual([r["items"][0]["line"] for r in todo], [1, 3], "and the narrator's, never rendered")
+        revoiced = er.requests_for(LINES, [[item(0), item(1), item(2)]], dict(VOICES, Balamor="new"), self.masters)
+        self.assertFalse(self.masters.has("speech", revoiced[0]["body"]), "a change to the line itself is a new request")
+
     def test_a_line_no_script_holds_is_said_alone(self):
         requests = er.requests_for(LINES, [[item(0)]], VOICES)
         self.assertEqual((requests[2]["lines"], requests[2]["body"]["previous_text"]), ([2], ""))

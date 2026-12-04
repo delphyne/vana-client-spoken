@@ -17,10 +17,13 @@ forks, each branch starts with the line before the fork and, after a menu, the p
 script starts where the branches rejoin.
 
 The reply is kept in masters/elevenlabs/ under a digest of the request (tools/elevenlabs_masters.py), so what
-decides whether a line is paid for again is exactly what is sent: the voice's id, the model, the output
-format, the seed, the text (after the player's word, the tag table and the lexicon), and the context (the
-plain text of its neighbours, CONTEXT_CHARS each side). Change any of those for a line and that line is a new
-request. Two rules keep that from happening by accident:
+decides whether a line is paid for again is the line itself: the voice's id, the model, the output format,
+the seed, and the text (after the player's word, the tag table and the lexicon). Change any of those for a
+line and that line is a new request. The context (the plain text of its neighbours, CONTEXT_CHARS each side)
+is sent with a new line and is part of what its reply is kept under, but a change to it alone does not send a
+kept line again: the line keeps the take it has, asked for as it was then (the user, 2026-12-04: "we only
+re-render when there is a change", after naming a "???" speaker would have re-sent the ten lines around it).
+These rules keep a line from being paid for twice by accident:
 
 - A line heard in several scenes has a context in each. It takes the first whose request is already kept,
   else its first scene's: adding a scene to a pack never re-renders a line.
@@ -168,7 +171,10 @@ def pack_scripts(client, rows, lines):
 
 def requests_for(lines, scripts, voice_ids, masters=None, **settings):
     """One request a line, in the lines' order: of the contexts its scenes give it, the first whose reply is
-    already kept, else the first."""
+    already kept, else the first. A line whose reply is kept under none of them, but under another context
+    (the lines around it have changed since: a neighbour was given a speaker, a scene was split another way),
+    is asked for as it was then, so it is found and not sent again: only a change to the line itself (its
+    voice, the text sent, the model, the seed, the format) makes it a new request."""
     chosen = [None] * len(lines)
     for script in scripts:
         for at, item in enumerate(script):
@@ -182,7 +188,15 @@ def requests_for(lines, scripts, voice_ids, masters=None, **settings):
         if chosen[n] is None:
             chosen[n] = (line_request(whole_script([line])[0], 0, [line], voice_ids, **settings), False)
             chosen[n][0]["lines"], chosen[n][0]["items"][0]["line"] = [n], n
-    return [request for request, _ in chosen]
+    out = []
+    for request, kept in chosen:
+        was = masters.kept_as("speech", request["body"]) if masters and not kept and request["body"]["voice_id"] else None
+        if was:   # the take it has, with the context that was paid for
+            request["body"] = {**request["body"], "previous_text": was.get("previous_text", ""),
+                               "next_text": was.get("next_text", "")}
+            request["context"] = "as kept"
+        out.append(request)
+    return out
 
 
 # -- the lock: which voice a name means --------------------------------------------------------------------

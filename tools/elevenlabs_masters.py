@@ -8,8 +8,10 @@
 
 The digest is of the request itself: the call and everything in its body that is sent (voice id, text, model,
 seed, output format, and the context around the line). So asking for the same thing again finds the reply
-here, and changing any of it is a new request, billed, whose reply sits beside the old one. Nothing here is
-ever deleted or overwritten by the tools. The folder is git-ignored and exists on one machine until it is
+here, and changing any of it is a new request, billed, whose reply sits beside the old one. The context is the
+one part that is not the line's own: `kept_as` finds the reply to a line whatever was around it when it was
+asked for, which is how a line stays as it was rendered when only its neighbours change (the user,
+2026-12-04). Nothing here is ever deleted or overwritten by the tools. The folder is git-ignored and exists on one machine until it is
 copied: back it up.
 """
 
@@ -21,12 +23,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "masters" / "elevenlabs"
 SUFFIX = {"speech": ".pcm", "dialogue": ".json"}
+LINE = ("voice_id", "text", "model", "output_format", "seed")   # a speech request's own part; the rest is context
 
 
 def sent(body):
     """A request's body as it goes out: an empty or absent field is not sent, so it is not part of what was
     asked."""
     return {k: v for k, v in body.items() if v not in (None, "")}
+
+
+def line_key(call, body):
+    """What a speech request asks for apart from the context it is asked in."""
+    return (call, *(sent(body).get(k) for k in LINE))
 
 
 def digest(call, body):
@@ -42,6 +50,27 @@ class Masters:
 
     def has(self, call, body):
         return self.path(call, body).exists()
+
+    def kept_as(self, call, body):
+        """The body a kept reply to this line was asked with: this one when its reply is kept, else the
+        first kept (in the index's order) that differs only in its context; None when the line has no reply."""
+        if self.has(call, body):
+            return body
+        for other in self.by_line().get(line_key(call, body), []):
+            if self.has(call, other):
+                return other
+        return None
+
+    def by_line(self):
+        """{line_key: [the bodies indexed for it]}, read from the index once."""
+        if not hasattr(self, "_by_line"):
+            self._by_line = {}
+            path = self.root / "index.jsonl"
+            for row in (path.read_text(encoding="utf-8").splitlines() if path.exists() else []):
+                if row:
+                    entry = json.loads(row)
+                    self._by_line.setdefault(line_key(entry["call"], entry["body"]), []).append(entry["body"])
+        return self._by_line
 
     def load(self, call, body):
         """The kept reply: audio bytes for speech, the decoded JSON for a dialogue."""
@@ -70,6 +99,7 @@ class Masters:
         if key not in self.indexed():
             self.append("index.jsonl", {"digest": key, "call": call, "body": sent(body)})
             self._indexed.add(key)
+            self.by_line().setdefault(line_key(call, body), []).append(sent(body))
 
     def indexed(self):
         if not hasattr(self, "_indexed"):
