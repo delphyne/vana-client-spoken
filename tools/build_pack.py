@@ -3,6 +3,12 @@
 
     .venv/bin/python -I tools/build_pack.py rhapsodies 0.1 [--missions rov] [--dry-run] [--limit N]
     .venv/bin/python -I tools/build_pack.py jeuno 0.1 --source quests/jeuno --source missions/rotz
+    .venv/bin/python -I tools/build_pack.py rhapsodies-ch1 0.1 --source missions/rov:1 --backend elevenlabs
+
+A storyline can be packed a chapter at a time: `missions/rov:1` is the missions of Rhapsodies whose names start
+"1-" (tools/storylines.py), and a pack of it is a whole pack like any other, with its archive, manifest copy and
+index entry. A line heard in two chapters is in both packs, so each stands alone; the mod plays the first
+pack's by name. The manifest's `covers` names the sources a pack was built from.
 
 Takes every line its sources can show and a pack may voice (tools/corpus.py:
 a mission folder, a quest region, or a companion, decoded by
@@ -185,7 +191,7 @@ class Builder:
 
     def __init__(self, out_root, pack, version, synth, encode, lexicon, voice_for, cache_dir,
                  player_word=PLAYER_WORD, phonemes=True, game_text=None, log=print, bitrate=BITRATE, engine=None,
-                 source=None, two_pass=None, generator="kokoro", spoken_for=None, wav_for=None):
+                 source=None, two_pass=None, generator="kokoro", spoken_for=None, wav_for=None, covers=None):
         self.root = Path(out_root)
         self.pack, self.version, self.generator = pack, version, generator
         self.synth, self.encode, self.lexicon, self.voice_for = synth, encode, lexicon, voice_for
@@ -203,6 +209,9 @@ class Builder:
         # an engine whose audio for a line depends on more than its text and voice (ElevenLabs: the script
         # around it) says itself what it was given and where its WAV is
         self.spoken_for, self.wav_for = spoken_for, wav_for
+        # the sources the pack was built from (missions/rov, or a chapter of it: missions/rov:1); None for a
+        # test build of scenes named one by one
+        self.covers = covers
 
     def spoken(self, text):
         """What the engine is given: the player's slot filled, the stage
@@ -296,7 +305,8 @@ class Builder:
             "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "format": {"codec": "opus", "bitrate_kbps": self.bitrate, "channels": 1},
             "engine": self.engine() if callable(self.engine) else self.engine,
-            "source": self.source, "player_word": self.player_word,
+            "source": self.source, **({"covers": list(self.covers)} if self.covers else {}),
+            "player_word": self.player_word,
             "lexicon_sha256": self.lexicon_sha256(),
             "lines": rows, "skipped": skipped,
             "duration": round(sum(r["duration"] for r in rows), 1),
@@ -499,7 +509,7 @@ def main(argv=None):
     ap.add_argument("--missions", default="rov", help="LandSandBoat scripts/missions folder the pack covers")
     ap.add_argument("--source", action="append", default=[],
                     help="a source the pack covers instead: missions/<folder>, quests/<region>, companions/<name> "
-                         "(tools/corpus.py list); repeat for several")
+                         "(tools/corpus.py list), or a chapter of a storyline, missions/rov:1; repeat for several")
     ap.add_argument("--scene", action="append", default=[], metavar="ZONE:EVENT",
                     help="one scene in place of a source, e.g. 261:34; repeat for several. A test build: "
                          "no archive, manifest copy, or index entry")
@@ -540,13 +550,17 @@ def main(argv=None):
         return 0
 
     client = xidat.Client(args.client)
-    rows = []
+    rows, covers = [], None
     if args.scene:
         scenes = [tuple(int(n) for n in scene.split(":")) for scene in args.scene]
         rows = list(xievent.event_lines(client, scenes))
     else:
-        for source in args.source or [f"missions/{args.missions}"]:
-            rows += extraction.rows_of(client, args.lsb, source, args.companions)[0]
+        covers = args.source or [f"missions/{args.missions}"]
+        try:
+            for source in covers:
+                rows += extraction.rows_of(client, args.lsb, source, args.companions)[0]
+        except (FileNotFoundError, ValueError) as e:   # not a storyline, or a chapter it does not have
+            sys.exit(str(e))
     cast_as = cast_as_table(args.cast_as)
     lines, skipped, blocked = corpus(rows, narration=not args.no_narration, cast_as=cast_as,
                                      exclude=extraction.Exclude.load(args.exclude, moves=extraction.MOVES))
@@ -585,7 +599,8 @@ def main(argv=None):
                       game_text=game_text_hasher(client), bitrate=args.bitrate,
                       engine=(lambda: engine_info(backend)) if hasattr(backend, "engine_record") else engine_info(backend),
                       two_pass=two_pass, generator=sh.family(backend_cls.name),
-                      spoken_for=kept.spoken_for if kept else None, wav_for=kept.wav_for if kept else None)
+                      spoken_for=kept.spoken_for if kept else None, wav_for=kept.wav_for if kept else None,
+                      covers=covers)
     if args.dry_run:
         plan = builder.plan(lines[:args.limit] if args.limit else lines)
         summarise(plan, skipped)

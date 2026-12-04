@@ -2,8 +2,9 @@
 """ElevenLabs for packs: every line asked for with the script around it, and nothing asked for twice
 (docs/ElevenLabs-Handoff.md).
 
-    make render [SCENE=261:34 | MISSIONS=rov | SOURCE=quests/jeuno] [SPEAKER=Name] [BUDGET=20000] [GO=1]
-                    what the slice needs, what is already kept, and what the rest would cost; GO=1 sends it
+    make render [SCENE=261:34 | MISSIONS=rov [CHAPTER=1] | SOURCE=quests/jeuno] [SPEAKER=Name] [BUDGET=20000] [GO=1]
+                    what the slice needs, what is already kept, and what the rest would cost; GO=1 sends it.
+                    CHAPTER is one chapter of the storyline (the source missions/rov:1, tools/storylines.py)
     make pack VERSION=0.1 BACKEND=elevenlabs ...
                     the pack from what is kept (tools/build_pack.py): no request is made, so it cannot spend,
                     and it refuses while any line is missing
@@ -389,7 +390,7 @@ def main(argv=None):
     here = HERE.parent
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scene", action="append", default=[], metavar="ZONE:EVENT")
-    ap.add_argument("--source", action="append", default=[], help="missions/<folder>, quests/<region>, companions/<name>")
+    ap.add_argument("--source", action="append", default=[], help="missions/<folder>, quests/<region>, companions/<name>, or a chapter: missions/rov:1")
     ap.add_argument("--missions", default="rov")
     ap.add_argument("--speaker", action="append", help="only this voice's lines; repeatable")
     ap.add_argument("--budget", type=int, default=0, help="send nothing if the slice needs more characters than this")

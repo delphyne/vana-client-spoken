@@ -52,8 +52,8 @@ being brought over; where one disagrees with this page, this page is newer.
 | Client: a `message` / `message_end` event per line, with speaker, message id and whole text | on our fork's `mod-message-event` branch, not in a release |
 | Client: `audio.play` returning a handle, `audio.stop` / `playing` / `volume`, Ogg Opus, the `sound_end` event | on our fork's `mod-audio-handles` branch, not in a release |
 | Speaker attribution from the data files | works; names set by a scene itself (the rename opcodes Seekers of Adoulin uses for its cast) are decoded |
-| Pack builder | writes the mod's layout, `audio/<pack>/<generator>/manifest.json`; releases are not set up for it yet |
-| Packs | one test scene, built here with Kokoro and with MOSS. Rhapsodies of Vana'diel 0.1 exists in the Windower addon's layout only |
+| Pack builder | writes the mod's layout, `audio/<pack>/<generator>/manifest.json`, for a whole storyline or one chapter of it (`make pack CHAPTER=1`); nothing is released yet |
+| Packs | one test scene, built here with Kokoro and with MOSS. Rhapsodies of Vana'diel chapter 1 (missions 1-1 to 1-18, 528 lines) is built with ElevenLabs voices as `rhapsodies-ch1` 0.1, not released: it is still to be checked in game. Rhapsodies 0.1 with Kokoro exists in the Windower addon's layout only |
 | Live speech (helper mode) | written, on Apple silicon too (Kokoro on MLX); not yet tried in the client |
 | Pack engines on a Mac | MOSS and the Qwen3 voice designer run on MLX |
 

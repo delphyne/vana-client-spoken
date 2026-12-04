@@ -34,14 +34,17 @@
 #                    with a table of every word, new and in the lexicon, filtered by status,
 #                    storyline, and speaker (CLI=1 for the terminal loop instead; ENTRIES=1
 #                    reviews the existing entries, ENTRY=Word starts at one)
-#   make pack VERSION=0.1 [PACK=rhapsodies] [MISSIONS=rov | SOURCE="quests/jeuno ..."] [LIMIT=N] [DRY=1] [FORCE=1] [BACKEND=moss]
+#   make pack VERSION=0.1 [PACK=rhapsodies] [MISSIONS=rov [CHAPTER=1] | SOURCE="quests/jeuno ..."] [LIMIT=N] [DRY=1] [FORCE=1] [BACKEND=moss]
 #                    (SOURCE names tools/corpus.py sources in place of a mission folder; a line of
 #                    dialogue with no speaker stops the build, and DRY=1 says where they are)
+#                    (CHAPTER=1 packs one chapter of the storyline, the missions named 1-..., as a pack
+#                    of its own called <pack>-ch1: make render, readiness, pack and release all take it,
+#                    so a storyline can be rendered and released a chapter at a time)
 #                    (BACKEND=moss runs under .venv-moss; MOSS_TEMPERATURE, MOSS_N_VQ, MOSS_INT8,
 #                    MOSS_CODEC=cpu32|gpu16 tune it, see helper/moss.py)
 #                    build an audio pack: audio/<pack>/<generator>/ (the engine's family), the zip beside it,
 #                    and packs/<pack>/<version>/manifest.json plus packs/index.json to commit
-#   make release VERSION=0.1 [PACK=rhapsodies] [GENERATOR=kokoro|moss] [GH_REPO=owner/name]
+#   make release VERSION=0.1 [PACK=rhapsodies] [CHAPTER=1] [GENERATOR=kokoro|moss|elevenlabs] [GH_REPO=owner/name]
 #                    upload that zip as a GitHub Release (tag <pack>-<generator>-<version>) with gh
 #   make helper      run the live speech helper for the mod's Helper mode ([PROFILE=cutscenes] for the
 #                    cutscene player's client; BACKEND=piper to pick an engine; auto takes Kokoro on MLX on
@@ -61,14 +64,14 @@
 #                    set the stored description of each voice in the ffxi collection to the prompt
 #                    voice_designs.yaml composes; without WRITE it only lists what differs. Changes what
 #                    is written about a voice, never how it sounds; needs a key with voices_write
-#   make render [RENDER_SCENE=261:34 | MISSIONS=rov | SOURCE=quests/jeuno] [SPEAKER=Name] [BUDGET=N] [GO=1] [RELOCK=1]
+#   make render [RENDER_SCENE=261:34 | MISSIONS=rov [CHAPTER=1] | SOURCE=quests/jeuno] [SPEAKER=Name] [BUDGET=N] [GO=1] [RELOCK=1]
 #                    ElevenLabs for a pack's lines, each asked for with the script around it: reports per
 #                    voice what is already kept in masters/elevenlabs/ and what the rest would cost, and
 #                    with GO=1 sends for the rest (billed). Stops before sending on a speaker with no voice
 #                    in the ffxi collection, or over BUDGET or the month's allowance (characters). Voice ids
 #                    are locked in helper/elevenlabs_voices.json; RELOCK=1 takes a re-made voice's new id.
 #                    Then make pack BACKEND=elevenlabs assembles from what is kept and never sends
-#   make readiness [MISSIONS=rov | SOURCE=quests/jeuno]
+#   make readiness [MISSIONS=rov [CHAPTER=1] | SOURCE=quests/jeuno]
 #                    what stands between a storyline and its pack, a row a mission or quest in story order:
 #                    its scenes, lines, lines with no speaker, speakers with no ElevenLabs voice, audio kept
 #                    and characters still to send; then the scripts with no scene at all. Free: it reads the
@@ -205,7 +208,7 @@ help:
 	@echo "  make corpus              extract and class every line of a source, or of all of them [SOURCE=missions/rov]"
 	@echo "  make audit-corpus        what each exclude rule dropped, and samples of what stayed (SOURCE=quests/jeuno)"
 	@echo "  make census              rebuild helper/census.json (each speaker's race, sex and model) from LandSandBoat"
-	@echo "  make readiness           per mission, what its pack still lacks: voices, audio, speakers [MISSIONS=rov | SOURCE=...]"
+	@echo "  make readiness           per mission, what its pack still lacks: voices, audio, speakers [MISSIONS=rov [CHAPTER=1] | SOURCE=...]"
 	@echo ""
 	@echo "Pronunciation:"
 	@echo "  make nouns               rank the proper nouns in the dialogue for the lexicon [MISSIONS=rov] [ONLY=1]"
@@ -224,12 +227,12 @@ help:
 	@echo "  make elevenlabs-key      store the API key in the keyring"
 	@echo "  make elevenlabs-check    read the account, spending nothing: plan, characters left, voices, models"
 	@echo "  make elevenlabs-describe set each voice's stored description from its design [ONLY=Name] [WRITE=1]"
-	@echo "  make render              report what is kept and what the rest costs; GO=1 sends (billed) [RENDER_SCENE=261:34 | MISSIONS=rov]"
+	@echo "  make render              report what is kept and what the rest costs; GO=1 sends (billed) [RENDER_SCENE=261:34 | MISSIONS=rov [CHAPTER=1]]"
 	@echo "  make elevenlabs-compare  one scene three ways, to compare by ear; GO=1 sends (billed) [SCENE=261:34]"
 	@echo ""
 	@echo "Packs and speech:"
-	@echo "  make pack                build an audio pack (VERSION=0.1) [PACK=rhapsodies] [MISSIONS=rov] [BACKEND=moss|elevenlabs] [DRY=1]"
-	@echo "  make release             upload a pack's zip as a GitHub Release (VERSION=0.1) [GENERATOR=kokoro|moss]"
+	@echo "  make pack                build an audio pack (VERSION=0.1) [PACK=rhapsodies] [MISSIONS=rov [CHAPTER=1]] [BACKEND=moss|elevenlabs] [DRY=1]"
+	@echo "  make release             upload a pack's zip as a GitHub Release (VERSION=0.1) [CHAPTER=1] [GENERATOR=kokoro|moss|elevenlabs]"
 	@echo "  make helper              run the live speech helper for the mod's Helper mode [PROFILE=cutscenes] [BACKEND=piper]"
 	@echo "  make say                 speak one line once (TEXT=\"...\") [SPEAKER=Iroha] [RAW=1] [FRESH=1]"
 	@echo "  make spike-qwen          a fixed set of lines through Kokoro and Qwen3, as a page to judge by ear"
@@ -336,22 +339,26 @@ nouns data/proper_nouns.tsv:
 # index already names. GH_REPO is the owner/name that URL points at.
 PACK ?= rhapsodies
 MISSIONS ?= rov
+# CHAPTER=1 is one chapter of the storyline: the source missions/rov:1 (tools/storylines.py), and a pack of its
+# own, <pack>-ch1, so that a storyline can be rendered, checked, packed and released a chapter at a time.
+STORY = missions/$(MISSIONS)$(if $(CHAPTER),:$(CHAPTER))
+PACK_NAME = $(PACK)$(if $(CHAPTER),-ch$(CHAPTER))
 GH_REPO ?= delphyne/vana-client-spoken
 # the generator a release is of: the engine's family, as the builder names the pack's folder
 GENERATOR ?= $(if $(filter moss moss-mlx,$(BACKEND)),moss,$(if $(filter elevenlabs,$(BACKEND)),elevenlabs,kokoro))
-RELEASE = $(PACK)-$(GENERATOR)-$(VERSION)
+RELEASE = $(PACK_NAME)-$(GENERATOR)-$(VERSION)
 pack:
-	@if [ -z "$(VERSION)" ]; then echo 'usage: make pack VERSION=0.1 [PACK=rhapsodies] [MISSIONS=rov] [LIMIT=N] [DRY=1] [FORCE=1]' >&2; exit 1; fi; \
-	$(ENGINE_PY) -I tools/build_pack.py $(PACK) $(VERSION) --missions $(MISSIONS) $(foreach s,$(SOURCE),--source $(s)) --backend $(BACKEND) --lsb "$(LSB)" \
+	@if [ -z "$(VERSION)" ]; then echo 'usage: make pack VERSION=0.1 [PACK=rhapsodies] [MISSIONS=rov] [CHAPTER=1] [LIMIT=N] [DRY=1] [FORCE=1]' >&2; exit 1; fi; \
+	$(ENGINE_PY) -I tools/build_pack.py $(PACK_NAME) $(VERSION) $(if $(SOURCE),$(foreach s,$(SOURCE),--source $(s)),--source $(STORY)) --backend $(BACKEND) --lsb "$(LSB)" \
 		--repo $(GH_REPO) $(if $(LIMIT),--limit $(LIMIT)) $(if $(DRY),--dry-run) $(if $(FORCE),--force)
 
 release:
-	@if [ -z "$(VERSION)" ]; then echo 'usage: make release VERSION=0.1 [PACK=rhapsodies] [GENERATOR=kokoro|moss] [GH_REPO=owner/name]' >&2; exit 1; fi; \
+	@if [ -z "$(VERSION)" ]; then echo 'usage: make release VERSION=0.1 [PACK=rhapsodies] [CHAPTER=1] [GENERATOR=kokoro|moss|elevenlabs] [GH_REPO=owner/name]' >&2; exit 1; fi; \
 	test -f audio/$(RELEASE).zip || { echo "audio/$(RELEASE).zip is missing; run make pack first" >&2; exit 1; }; \
-	$(PY) -I tools/build_pack.py $(PACK) $(VERSION) --generator $(GENERATOR) --notes > audio/$(RELEASE).notes && \
+	$(PY) -I tools/build_pack.py $(PACK_NAME) $(VERSION) --generator $(GENERATOR) --notes > audio/$(RELEASE).notes && \
 	gh release create $(RELEASE) audio/$(RELEASE).zip \
 		$(wildcard audio/$(RELEASE)-voices.zip) --repo $(GH_REPO) \
-		--title "$(PACK) $(VERSION) ($(GENERATOR) voices)" --notes-file audio/$(RELEASE).notes
+		--title "$(PACK_NAME) $(VERSION) ($(GENERATOR) voices)" --notes-file audio/$(RELEASE).notes
 
 # Interactive: a accept, r repeat, j reject and type IPA, s skip, e example, q quit;
 # a Tk window with buttons and an IPA palette when a display is there, else the
@@ -403,13 +410,13 @@ elevenlabs-describe:
 
 # ElevenLabs for packs (tools/elevenlabs_render.py). Without GO it reports and sends nothing.
 render:
-	@$(PY) -I tools/elevenlabs_render.py $(if $(RENDER_SCENE),--scene $(RENDER_SCENE),$(if $(SOURCE),$(foreach s,$(SOURCE),--source $(s)),--missions $(MISSIONS))) \
+	@$(PY) -I tools/elevenlabs_render.py $(if $(RENDER_SCENE),--scene $(RENDER_SCENE),$(if $(SOURCE),$(foreach s,$(SOURCE),--source $(s)),--source $(STORY))) \
 		--lsb "$(LSB)" $(if $(SPEAKER),--speaker "$(SPEAKER)") $(if $(BUDGET),--budget $(BUDGET)) $(if $(GO),--go) $(if $(RELOCK),--relock) \
 		$(if $(MODEL),--model $(MODEL))
 
 # What a storyline's pack still lacks, mission by mission (tools/readiness.py). Reads; sends nothing.
 readiness:
-	@$(PY) -I tools/readiness.py $(if $(SOURCE),$(firstword $(SOURCE)),missions/$(MISSIONS)) --lsb "$(LSB)"
+	@$(PY) -I tools/readiness.py $(if $(SOURCE),$(firstword $(SOURCE)),$(STORY)) --lsb "$(LSB)"
 
 SCENE ?= 261:34
 elevenlabs-compare:

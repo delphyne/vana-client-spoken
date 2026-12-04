@@ -191,7 +191,11 @@ to `packs/<pack>/<generator>/<version>/`, and updates `packs/index.json` (one
 entry per pack and generator, `<pack>/<generator>`); those two
 are committed. `DRY=1` lists the lines and voices without rendering;
 `LIMIT=N` renders a test slice and writes no archive, copy, or index
-entry; `FORCE=1` replaces an existing version. The manifest row is as
+entry; `FORCE=1` replaces an existing version. `CHAPTER=1` builds one
+chapter of the storyline (the source `missions/rov:1`: the missions named
+1-...) as a pack of its own, `<pack>-ch1`, whole like any other and with
+`covers` in its manifest naming that source; a line two chapters share is
+in both packs, so each stands alone. The manifest row is as
 described above; `spoken` records the exact text the engine was given,
 and each source carries a short hash of the DAT bytes. The first
 Rhapsodies build: 1,193 files from 32 speakers, 81 naming the player;

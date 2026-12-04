@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """What stands between a storyline and its pack, mission by mission.
 
-    make readiness [MISSIONS=rov | SOURCE=quests/jeuno]
+    make readiness [MISSIONS=rov [CHAPTER=1] | SOURCE=quests/jeuno]
     .venv/bin/python -I tools/readiness.py missions/rov [--json]
+    .venv/bin/python -I tools/readiness.py missions/rov:1          one chapter of it (tools/storylines.py)
 
 A row a mission or quest, in story order (tools/storylines.py), with what a pack of it still lacks:
 
@@ -158,13 +159,16 @@ def voice_needs(pool, voices_path=None, refs=MOSS_REFS):
 
 
 def scripts_without_scenes(lsb, source, entries):
-    """The scripts of a LandSandBoat folder that no entry came from, by file name."""
-    kind, _, name = source.partition("/")
+    """The scripts of a LandSandBoat folder that no entry came from, by file name; of a chapter
+    (`missions/rov:1`), those of its folder whose names start with the chapter (`1_09_...`)."""
+    whole, chapter = storylines.split(source)
+    kind, _, name = whole.partition("/")
     folder = Path(lsb) / "scripts" / kind / name
     if not folder.is_dir():
         return []
     have = {Path(e["file"]).name for e in entries}
-    return sorted(p.stem for p in folder.glob("*.lua") if p.name not in have and p.stem != "helpers")
+    return sorted(p.stem for p in folder.glob("*.lua") if p.name not in have and p.stem != "helpers"
+                  and (chapter is None or p.stem.split("_")[0] == chapter))
 
 
 def gather(source, lsb, game, masters_root, lock, lexicon_path, cast_as, exclude):
@@ -194,7 +198,7 @@ def main(argv=None):
     import xievent
     here = HERE.parent
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("source", help="missions/<folder> or quests/<area> (tools/storylines.py lists them)")
+    ap.add_argument("source", help="missions/<folder> or quests/<area> (tools/storylines.py lists them); missions/rov:1 is a chapter")
     ap.add_argument("--lsb", default=str(xievent.LSB_DEFAULT))
     ap.add_argument("--client", default=None, help="the game's install, for its DATs")
     ap.add_argument("--masters", default=None)

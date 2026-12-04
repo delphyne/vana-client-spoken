@@ -60,6 +60,18 @@ class ReadinessTest(unittest.TestCase):
                          "a voice ElevenLabs has and MOSS lacks is in MOSS's list, not in a mission's row")
         self.assertEqual(out[8], "scripts with no scene at all: 1_09_The_Lions_Roar")
 
+    def test_a_chapters_scripts_with_no_scene_are_its_own(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scripts/missions/rov"
+            folder.mkdir(parents=True)
+            for name in ("1_01", "1_09_The_Lions_Roar", "2_15_Uncertain_Destinations", "helpers"):
+                (folder / f"{name}.lua").write_text("")
+            self.assertEqual(readiness.scripts_without_scenes(tmp, "missions/rov", ENTRIES),
+                             ["1_09_The_Lions_Roar", "2_15_Uncertain_Destinations"])
+            self.assertEqual(readiness.scripts_without_scenes(tmp, "missions/rov:1", ENTRIES), ["1_09_The_Lions_Roar"])
+            self.assertEqual(readiness.scripts_without_scenes(tmp, "missions/rov:2", []), ["2_15_Uncertain_Destinations"])
+
     def test_a_speaker_is_on_their_pool_voice_and_moss_has_a_clip_or_not(self):
         import json
         import tempfile

@@ -66,6 +66,24 @@ class StorylinesTest(unittest.TestCase):
         self.assertEqual(storylines.scenes(self.lsb, "quests/voidwatch", overrides=self.overrides), [(252, 262), (252, 263)])
         self.assertEqual(storylines.scenes(self.lsb, "quests/misc", overrides=self.overrides), [(252, 4)])
 
+    def test_a_chapter_is_the_entries_its_number_starts(self):
+        (self.lsb / "scripts/missions/rov/2_01_Spirits_Awoken.lua").write_text(SCRIPT % ("NORG", 11))
+        kw = {"overrides": self.overrides}
+        self.assertEqual(storylines.split("missions/rov:1"), ("missions/rov", "1"))
+        self.assertEqual(storylines.split("missions/rov"), ("missions/rov", None))
+        self.assertEqual(storylines.chapters(self.lsb, "missions/rov", **kw), ["1", "2"])
+        self.assertEqual([e["name"] for e in storylines.entries(self.lsb, "missions/rov:1", **kw)],
+                         ["1-1 The Start", "1-2 Resonance"])
+        self.assertEqual(storylines.scenes(self.lsb, "missions/rov:2", **kw), [(252, 11)])
+        self.assertEqual(len(storylines.entries(self.lsb, "missions/rov", **kw)), 3, "the whole storyline is as it was")
+        self.assertEqual(storylines.tables(self.lsb, "missions/toau", **kw), {(252, 9): {0}})
+        with self.assertRaisesRegex(FileNotFoundError, "no chapter '3': its chapters are 1, 2"):
+            storylines.entries(self.lsb, "missions/rov:3", **kw)
+        with self.assertRaisesRegex(FileNotFoundError, "not a storyline"):
+            storylines.entries(self.lsb, "missions/nowhere:1", **kw)
+        self.assertEqual(storylines.chapter_of({"name": "2-1-0 Budding Prospects"}), "2", "Adoulin's three numbers")
+        self.assertIsNone(storylines.chapter_of({"name": "A Quest"}))
+
     def test_what_is_not_a_storyline_and_what_is_not_a_whole_clone(self):
         with self.assertRaisesRegex(FileNotFoundError, "not a storyline"):
             storylines.entries(self.lsb, "missions/nowhere", overrides=self.overrides)

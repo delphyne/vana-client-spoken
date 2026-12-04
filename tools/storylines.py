@@ -10,7 +10,10 @@ order scenes play in, scenes the scripts list under the wrong mission. There is 
 record of what we know beyond them, and it is theirs: this module only asks.
 
 A source is `missions/<folder>` or `quests/<area>` as LandSandBoat's folders name them (`quests/misc` for the
-quests not in an area's folder), or one of our own from the overrides (`quests/voidwatch`).
+quests not in an area's folder), or one of our own from the overrides (`quests/voidwatch`). A chapter of one is
+the source, a colon and the chapter: `missions/rov:1` is the entries of missions/rov whose names start "1-"
+(1-1 to 1-18). Every tool that takes a source takes a chapter, which is how a storyline is rendered, checked and
+packed a chapter at a time.
 
 Needs the peer repo beside this one and a LandSandBoat clone with `data/enums` (the one `make cutscenes` keeps in
 ~/.cache/vana-cutscenes/lsb has it; a scripts-only checkout does not).
@@ -19,12 +22,14 @@ Needs the peer repo beside this one and a LandSandBoat clone with `data/enums` (
 import argparse
 import importlib.util
 import os
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PEER = HERE.parent.parent / "vana-client-mod-dev-utils"
 MISC = "misc"
+CHAPTER = re.compile(r"(\d+)-")           # an entry's chapter is the number its name starts with: "1-5 The Beginning"
 OVERRIDES_ENV = "SPOKEN_SCENE_OVERRIDES"   # another overrides file than the peer repo's (the tests: none)
 _built = {}
 
@@ -87,11 +92,42 @@ def sources(lsb, **kw):
     return list(build(lsb, **kw))
 
 
+def split(source):
+    """(storyline, chapter) of a source: `missions/rov:1` is ("missions/rov", "1"), and a whole storyline's
+    chapter is None."""
+    whole, colon, chapter = source.partition(":")
+    return whole, (chapter if colon else None)
+
+
+def chapter_of(entry):
+    """The chapter an entry's name puts it in ("1-5 The Beginning" and "2-1-0 Budding Prospects": 1 and 2), or
+    None for a name that starts with no number."""
+    found = CHAPTER.match(entry["name"])
+    return found.group(1) if found else None
+
+
+def chapters(lsb, source, **kw):
+    """The chapters of a storyline, in story order."""
+    out = []
+    for e in entries(lsb, split(source)[0], **kw):
+        if chapter_of(e) is not None and chapter_of(e) not in out:
+            out.append(chapter_of(e))
+    return out
+
+
 def entries(lsb, source, **kw):
+    """A source's entries in story order; a chapter's (`missions/rov:1`) are those of its storyline in it."""
+    whole, chapter = split(source)
     built = build(lsb, **kw)
-    if source not in built:
-        raise FileNotFoundError(f"{source!r} is not a storyline of the scripts in {lsb} or of scene-overrides.json")
-    return built[source]
+    if whole not in built:
+        raise FileNotFoundError(f"{whole!r} is not a storyline of the scripts in {lsb} or of scene-overrides.json")
+    if chapter is None:
+        return built[whole]
+    part = [e for e in built[whole] if chapter_of(e) == chapter]
+    if not part:
+        raise FileNotFoundError(f"{whole} has no chapter {chapter!r}: its chapters are "
+                                + (", ".join(chapters(lsb, whole, **kw)) or "none, its entries are not numbered"))
+    return part
 
 
 def scenes(lsb, source, **kw):

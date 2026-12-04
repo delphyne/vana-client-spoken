@@ -230,6 +230,13 @@ class Build(unittest.TestCase):
         self.assertEqual(written["engine"]["name"], "fake")
         self.assertEqual(written["source"]["commit"], "abc123")
 
+    def test_the_manifest_names_the_sources_a_pack_covers(self):
+        lines, skipped = self.lines()
+        self.assertNotIn("covers", self.builder().build(lines, skipped), "a build of scenes named one by one covers none")
+        chapter = self.builder()
+        chapter.covers = ["missions/rov:1"]
+        self.assertEqual(chapter.build(lines, skipped, force=True)["covers"], ["missions/rov:1"])
+
     def test_two_pass_backend_renders_codes_then_audio(self):
         calls = []
 
