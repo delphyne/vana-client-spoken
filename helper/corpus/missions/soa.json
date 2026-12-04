@@ -16,8 +16,8 @@
    "chars": 20608
   },
   "unattributed": {
-   "lines": 282,
-   "chars": 19768
+   "lines": 387,
+   "chars": 26837
   },
   "system": {
    "lines": 32,
@@ -36,8 +36,8 @@
    "chars": 213
   },
   "silent": {
-   "lines": 105,
-   "chars": 7069
+   "lines": 0,
+   "chars": 0
   }
  },
  "voiced": {
@@ -46,7 +46,7 @@
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 282
+   "no speaker": 387
   },
   "system": {
    "a labelled readout": 1,
@@ -67,9 +67,6 @@
    "live-only: too many variants": 3,
    "punctuation only": 23,
    "stage direction only": 12
-  },
-  "silent": {
-   "silent speaker: ???": 105
   }
  },
  "speakers": {
@@ -396,9 +393,34 @@
  },
  "unattributed": [
   {
+   "zone": 256,
+   "event": 156,
+   "lines": 1
+  },
+  {
    "zone": 257,
    "event": 1500,
    "lines": 3
+  },
+  {
+   "zone": 257,
+   "event": 1506,
+   "lines": 1
+  },
+  {
+   "zone": 257,
+   "event": 1507,
+   "lines": 11
+  },
+  {
+   "zone": 257,
+   "event": 1549,
+   "lines": 19
+  },
+  {
+   "zone": 257,
+   "event": 1551,
+   "lines": 1
   },
   {
    "zone": 258,
@@ -408,12 +430,17 @@
   {
    "zone": 258,
    "event": 343,
-   "lines": 44
+   "lines": 46
   },
   {
    "zone": 258,
    "event": 356,
    "lines": 2
+  },
+  {
+   "zone": 258,
+   "event": 368,
+   "lines": 33
   },
   {
    "zone": 261,
@@ -446,6 +473,21 @@
    "lines": 11
   },
   {
+   "zone": 267,
+   "event": 30,
+   "lines": 1
+  },
+  {
+   "zone": 267,
+   "event": 33,
+   "lines": 1
+  },
+  {
+   "zone": 267,
+   "event": 58,
+   "lines": 8
+  },
+  {
    "zone": 270,
    "event": 29,
    "lines": 6
@@ -462,13 +504,23 @@
   },
   {
    "zone": 277,
+   "event": 1,
+   "lines": 1
+  },
+  {
+   "zone": 277,
    "event": 3,
    "lines": 1
   },
   {
    "zone": 281,
-   "event": 10,
+   "event": 3,
    "lines": 17
+  },
+  {
+   "zone": 281,
+   "event": 10,
+   "lines": 18
   },
   {
    "zone": 281,
@@ -479,6 +531,11 @@
    "zone": 284,
    "event": 4,
    "lines": 12
+  },
+  {
+   "zone": 284,
+   "event": 5,
+   "lines": 8
   }
  ]
 }

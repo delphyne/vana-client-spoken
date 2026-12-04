@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 3565,
-   "chars": 268627
+   "lines": 3572,
+   "chars": 268981
   },
   "narration": {
    "lines": 15,
    "chars": 657
   },
   "unattributed": {
-   "lines": 0,
-   "chars": 0
+   "lines": 14,
+   "chars": 410
   },
   "system": {
    "lines": 18,
@@ -36,15 +36,18 @@
    "chars": 460
   },
   "silent": {
-   "lines": 21,
-   "chars": 764
+   "lines": 0,
+   "chars": 0
   }
  },
  "voiced": {
-  "lines": 3580,
-  "chars": 269284
+  "lines": 3587,
+  "chars": 269638
  },
  "reasons": {
+  "unattributed": {
+   "no speaker": 14
+  },
   "system": {
    "told to the player about the player": 18
   },
@@ -58,12 +61,6 @@
    "live-only: item": 59,
    "live-only: number": 14,
    "punctuation only": 83
-  },
-  "silent": {
-   "silent speaker: 1": 2,
-   "silent speaker: 2": 3,
-   "silent speaker: 4": 2,
-   "silent speaker: ???": 14
   }
  },
  "speakers": {
@@ -411,6 +408,10 @@
    "lines": 4,
    "chars": 397
   },
+  "2": {
+   "lines": 3,
+   "chars": 130
+  },
   "Andagge": {
    "lines": 3,
    "chars": 238
@@ -434,6 +435,14 @@
   "Machionage": {
    "lines": 3,
    "chars": 294
+  },
+  "1": {
+   "lines": 2,
+   "chars": 156
+  },
+  "4": {
+   "lines": 2,
+   "chars": 68
   },
   "Atomos": {
    "lines": 2,
@@ -528,5 +537,46 @@
    "chars": 186
   }
  },
- "unattributed": []
+ "unattributed": [
+  {
+   "zone": 82,
+   "event": 3,
+   "lines": 2
+  },
+  {
+   "zone": 84,
+   "event": 3,
+   "lines": 1
+  },
+  {
+   "zone": 85,
+   "event": 1,
+   "lines": 1
+  },
+  {
+   "zone": 85,
+   "event": 2,
+   "lines": 2
+  },
+  {
+   "zone": 85,
+   "event": 6,
+   "lines": 4
+  },
+  {
+   "zone": 136,
+   "event": 19,
+   "lines": 2
+  },
+  {
+   "zone": 137,
+   "event": 23,
+   "lines": 1
+  },
+  {
+   "zone": 138,
+   "event": 3,
+   "lines": 1
+  }
+ ]
 }

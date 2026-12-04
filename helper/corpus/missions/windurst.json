@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 2046,
-   "chars": 186948
+   "lines": 2047,
+   "chars": 186954
   },
   "narration": {
    "lines": 14,
    "chars": 1031
   },
   "unattributed": {
-   "lines": 54,
-   "chars": 4152
+   "lines": 57,
+   "chars": 4268
   },
   "system": {
    "lines": 123,
@@ -36,17 +36,17 @@
    "chars": 91
   },
   "silent": {
-   "lines": 4,
-   "chars": 122
+   "lines": 0,
+   "chars": 0
   }
  },
  "voiced": {
-  "lines": 2060,
-  "chars": 187979
+  "lines": 2061,
+  "chars": 187985
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 54
+   "no speaker": 57
   },
   "system": {
    "a labelled readout": 1,
@@ -60,10 +60,6 @@
    "live-only: item": 91,
    "live-only: number": 36,
    "punctuation only": 18
-  },
-  "silent": {
-   "silent speaker: ???": 3,
-   "silent speaker: Mandragora Warden": 1
   }
  },
  "speakers": {
@@ -655,6 +651,10 @@
    "lines": 1,
    "chars": 108
   },
+  "Mandragora Warden": {
+   "lines": 1,
+   "chars": 6
+  },
   "Maunadolace": {
    "lines": 1,
    "chars": 105
@@ -684,7 +684,12 @@
   {
    "zone": 206,
    "event": 32001,
-   "lines": 54
+   "lines": 56
+  },
+  {
+   "zone": 242,
+   "event": 335,
+   "lines": 1
   }
  ]
 }

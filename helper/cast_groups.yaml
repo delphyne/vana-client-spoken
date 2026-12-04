@@ -15,10 +15,6 @@
 # until someone works out who is speaking; the review window lists them
 # under the status "silent". Run make corpus and make voice-stories after.
 
-"1": silent
-"2": silent
-"4": silent
-"???": silent
 "Abeaule": elvaan_m_adult
 "Abioleget": elvaan_m_adult
 "Ace of Cups": automaton
@@ -52,11 +48,6 @@
 "Blatherix": goblin
 "Bluffnix": goblin
 "Brakobrik": goblin
-"Breeding Monster": silent
-"Breeding Monster00": silent
-"Breeding Monster01": silent
-"Breeding Monster02": silent
-"Breeding Monster03": silent
 "Briallen": hume_f_child
 "Brutus": hume_m_adult
 "Buburoon": qiqirn
@@ -73,13 +64,11 @@
 "Chomoro-Kyotoro": taru_m_child
 "Collet": hume_f_child
 "Daa Bola the Seer": yagudo
-"Dawdlix": silent
 "Demon Befouler": dark_kindred
 "Demon Suppressor": dark_kindred
 "Derrick": hume_m_adult
 "Detzo": galka_m_child
 "Dewalt": hume_m_adult
-"DIRECTOR2": silent
 "Dixon": elvaan_m_adult
 "Domingart": hume_m_child
 "Drangord": galka_m_adult
@@ -176,7 +165,6 @@
 "Maccus": monstrosity
 "Magian Moogle": moogle
 "Malene": hume_f_elder
-"Mandragora Warden": silent
 "Marquis Amon": dark_kindred
 "Mashira": hume_m_adult
 "Masked Goblin": goblin
@@ -202,11 +190,6 @@
 "Noam": hume_f_child
 "Nouveil": hume_m_adult
 "Novice Moogle": moogle
-"NPC01": silent
-"NPC02": silent
-"NPC03": silent
-"NPC04": silent
-"NPC05": silent
 "Odeya": hume_f_adult
 "Odin Prime": deity_m
 "Ojha Rhawash": mithra_f_teen
@@ -317,7 +300,6 @@
 "Yatniel": hume_m_adult
 "Yaya": hume_f_adult
 "Yazan": hume_m_adult
-"Yeestog": silent
 "Yuyuroon": qiqirn
 "Zeelozok": goblin
 "Zelman": hume_m_adult

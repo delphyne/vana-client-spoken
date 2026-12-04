@@ -16,8 +16,8 @@
    "chars": 818
   },
   "unattributed": {
-   "lines": 0,
-   "chars": 0
+   "lines": 89,
+   "chars": 3755
   },
   "system": {
    "lines": 25,
@@ -36,8 +36,8 @@
    "chars": 456
   },
   "silent": {
-   "lines": 89,
-   "chars": 3755
+   "lines": 0,
+   "chars": 0
   }
  },
  "voiced": {
@@ -45,6 +45,9 @@
   "chars": 292078
  },
  "reasons": {
+  "unattributed": {
+   "no speaker": 89
+  },
   "system": {
    "told to the player about the player": 25
   },
@@ -58,9 +61,6 @@
    "live-only: item, number": 19,
    "live-only: number": 13,
    "punctuation only": 106
-  },
-  "silent": {
-   "silent speaker: ???": 89
   }
  },
  "speakers": {
@@ -389,5 +389,136 @@
    "chars": 115
   }
  },
- "unattributed": []
+ "unattributed": [
+  {
+   "zone": 50,
+   "event": 3020,
+   "lines": 2
+  },
+  {
+   "zone": 50,
+   "event": 3027,
+   "lines": 14
+  },
+  {
+   "zone": 50,
+   "event": 3052,
+   "lines": 15
+  },
+  {
+   "zone": 50,
+   "event": 3078,
+   "lines": 3
+  },
+  {
+   "zone": 50,
+   "event": 3090,
+   "lines": 3
+  },
+  {
+   "zone": 50,
+   "event": 3092,
+   "lines": 1
+  },
+  {
+   "zone": 50,
+   "event": 3093,
+   "lines": 2
+  },
+  {
+   "zone": 50,
+   "event": 3136,
+   "lines": 2
+  },
+  {
+   "zone": 50,
+   "event": 3137,
+   "lines": 2
+  },
+  {
+   "zone": 50,
+   "event": 3138,
+   "lines": 1
+  },
+  {
+   "zone": 50,
+   "event": 3140,
+   "lines": 1
+  },
+  {
+   "zone": 51,
+   "event": 22,
+   "lines": 1
+  },
+  {
+   "zone": 54,
+   "event": 8,
+   "lines": 1
+  },
+  {
+   "zone": 54,
+   "event": 12,
+   "lines": 2
+  },
+  {
+   "zone": 54,
+   "event": 14,
+   "lines": 1
+  },
+  {
+   "zone": 54,
+   "event": 34,
+   "lines": 3
+  },
+  {
+   "zone": 64,
+   "event": 1,
+   "lines": 6
+  },
+  {
+   "zone": 67,
+   "event": 4,
+   "lines": 3
+  },
+  {
+   "zone": 67,
+   "event": 32001,
+   "lines": 1
+  },
+  {
+   "zone": 68,
+   "event": 10,
+   "lines": 2
+  },
+  {
+   "zone": 68,
+   "event": 11,
+   "lines": 5
+  },
+  {
+   "zone": 72,
+   "event": 1,
+   "lines": 9
+  },
+  {
+   "zone": 72,
+   "event": 6,
+   "lines": 1
+  },
+  {
+   "zone": 79,
+   "event": 21,
+   "lines": 1
+  },
+  {
+   "zone": 243,
+   "event": 10094,
+   "lines": 3
+  },
+  {
+   "zone": 243,
+   "event": 10097,
+   "lines": 4
+  }
+ ]
 }

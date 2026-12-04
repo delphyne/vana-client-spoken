@@ -16,8 +16,8 @@
    "chars": 3352
   },
   "unattributed": {
-   "lines": 0,
-   "chars": 0
+   "lines": 73,
+   "chars": 4305
   },
   "system": {
    "lines": 52,
@@ -36,8 +36,8 @@
    "chars": 556
   },
   "silent": {
-   "lines": 73,
-   "chars": 4305
+   "lines": 0,
+   "chars": 0
   }
  },
  "voiced": {
@@ -45,6 +45,9 @@
   "chars": 568655
  },
  "reasons": {
+  "unattributed": {
+   "no speaker": 73
+  },
   "system": {
    "a labelled readout": 1,
    "an instruction or prompt": 2,
@@ -61,9 +64,6 @@
    "live-only: item, number": 20,
    "live-only: number": 213,
    "punctuation only": 151
-  },
-  "silent": {
-   "silent speaker: ???": 73
   }
  },
  "speakers": {
@@ -984,5 +984,116 @@
    "chars": 30
   }
  },
- "unattributed": []
+ "unattributed": [
+  {
+   "zone": 50,
+   "event": 1,
+   "lines": 2
+  },
+  {
+   "zone": 50,
+   "event": 722,
+   "lines": 6
+  },
+  {
+   "zone": 50,
+   "event": 825,
+   "lines": 1
+  },
+  {
+   "zone": 50,
+   "event": 889,
+   "lines": 1
+  },
+  {
+   "zone": 50,
+   "event": 894,
+   "lines": 1
+  },
+  {
+   "zone": 50,
+   "event": 896,
+   "lines": 6
+  },
+  {
+   "zone": 50,
+   "event": 897,
+   "lines": 1
+  },
+  {
+   "zone": 50,
+   "event": 928,
+   "lines": 1
+  },
+  {
+   "zone": 50,
+   "event": 929,
+   "lines": 2
+  },
+  {
+   "zone": 50,
+   "event": 5071,
+   "lines": 3
+  },
+  {
+   "zone": 50,
+   "event": 5073,
+   "lines": 2
+  },
+  {
+   "zone": 50,
+   "event": 5080,
+   "lines": 4
+  },
+  {
+   "zone": 50,
+   "event": 5084,
+   "lines": 3
+  },
+  {
+   "zone": 61,
+   "event": 16,
+   "lines": 3
+  },
+  {
+   "zone": 61,
+   "event": 17,
+   "lines": 10
+  },
+  {
+   "zone": 61,
+   "event": 18,
+   "lines": 2
+  },
+  {
+   "zone": 65,
+   "event": 213,
+   "lines": 2
+  },
+  {
+   "zone": 67,
+   "event": 32001,
+   "lines": 1
+  },
+  {
+   "zone": 68,
+   "event": 3,
+   "lines": 16
+  },
+  {
+   "zone": 68,
+   "event": 9,
+   "lines": 4
+  },
+  {
+   "zone": 68,
+   "event": 34,
+   "lines": 1
+  },
+  {
+   "zone": 72,
+   "event": 3,
+   "lines": 1
+  }
+ ]
 }

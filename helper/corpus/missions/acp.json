@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 16,
-   "chars": 1072
+   "lines": 43,
+   "chars": 2646
   },
   "narration": {
    "lines": 10,
    "chars": 392
   },
   "unattributed": {
-   "lines": 0,
-   "chars": 0
+   "lines": 21,
+   "chars": 1529
   },
   "system": {
    "lines": 2,
@@ -36,15 +36,18 @@
    "chars": 0
   },
   "silent": {
-   "lines": 48,
-   "chars": 3103
+   "lines": 0,
+   "chars": 0
   }
  },
  "voiced": {
-  "lines": 26,
-  "chars": 1464
+  "lines": 53,
+  "chars": 3038
  },
  "reasons": {
+  "unattributed": {
+   "no speaker": 21
+  },
   "system": {
    "an instruction or prompt": 1,
    "told to the player about the player": 1
@@ -55,20 +58,28 @@
   "unvoiceable": {
    "empty text": 5,
    "live-only: item": 1
-  },
-  "silent": {
-   "silent speaker: ???": 21,
-   "silent speaker: NPC01": 10,
-   "silent speaker: NPC02": 8,
-   "silent speaker: NPC03": 5,
-   "silent speaker: NPC04": 3,
-   "silent speaker: NPC05": 1
   }
  },
  "speakers": {
+  "NPC01": {
+   "lines": 10,
+   "chars": 420
+  },
   "Aldo": {
    "lines": 8,
    "chars": 666
+  },
+  "NPC02": {
+   "lines": 8,
+   "chars": 595
+  },
+  "NPC03": {
+   "lines": 5,
+   "chars": 234
+  },
+  "NPC04": {
+   "lines": 3,
+   "chars": 279
   },
   "Joseph": {
    "lines": 2,
@@ -85,7 +96,17 @@
   "Verena": {
    "lines": 2,
    "chars": 52
+  },
+  "NPC05": {
+   "lines": 1,
+   "chars": 46
   }
  },
- "unattributed": []
+ "unattributed": [
+  {
+   "zone": 245,
+   "event": 10094,
+   "lines": 21
+  }
+ ]
 }

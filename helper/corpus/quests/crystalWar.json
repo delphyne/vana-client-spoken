@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 5955,
-   "chars": 479288
+   "lines": 5962,
+   "chars": 480098
   },
   "narration": {
    "lines": 43,
    "chars": 2329
   },
   "unattributed": {
-   "lines": 0,
-   "chars": 0
+   "lines": 89,
+   "chars": 4235
   },
   "system": {
    "lines": 19,
@@ -36,15 +36,18 @@
    "chars": 461
   },
   "silent": {
-   "lines": 96,
-   "chars": 5045
+   "lines": 0,
+   "chars": 0
   }
  },
  "voiced": {
-  "lines": 5998,
-  "chars": 481617
+  "lines": 6005,
+  "chars": 482427
  },
  "reasons": {
+  "unattributed": {
+   "no speaker": 89
+  },
   "system": {
    "a labelled readout": 1,
    "an instruction or prompt": 1,
@@ -61,10 +64,6 @@
    "live-only: number": 3,
    "punctuation only": 110,
    "stage direction only": 2
-  },
-  "silent": {
-   "silent speaker: ???": 89,
-   "silent speaker: Dawdlix": 7
   }
  },
  "speakers": {
@@ -532,6 +531,10 @@
    "lines": 7,
    "chars": 676
   },
+  "Dawdlix": {
+   "lines": 7,
+   "chars": 810
+  },
   "Gerwulf": {
    "lines": 7,
    "chars": 603
@@ -917,5 +920,231 @@
    "chars": 93
   }
  },
- "unattributed": []
+ "unattributed": [
+  {
+   "zone": 80,
+   "event": 22,
+   "lines": 1
+  },
+  {
+   "zone": 80,
+   "event": 23,
+   "lines": 2
+  },
+  {
+   "zone": 80,
+   "event": 55,
+   "lines": 1
+  },
+  {
+   "zone": 80,
+   "event": 59,
+   "lines": 2
+  },
+  {
+   "zone": 80,
+   "event": 60,
+   "lines": 1
+  },
+  {
+   "zone": 82,
+   "event": 204,
+   "lines": 1
+  },
+  {
+   "zone": 82,
+   "event": 215,
+   "lines": 2
+  },
+  {
+   "zone": 83,
+   "event": 113,
+   "lines": 4
+  },
+  {
+   "zone": 84,
+   "event": 115,
+   "lines": 3
+  },
+  {
+   "zone": 84,
+   "event": 117,
+   "lines": 3
+  },
+  {
+   "zone": 87,
+   "event": 16,
+   "lines": 1
+  },
+  {
+   "zone": 87,
+   "event": 56,
+   "lines": 1
+  },
+  {
+   "zone": 87,
+   "event": 71,
+   "lines": 1
+  },
+  {
+   "zone": 87,
+   "event": 345,
+   "lines": 2
+  },
+  {
+   "zone": 87,
+   "event": 349,
+   "lines": 1
+  },
+  {
+   "zone": 88,
+   "event": 5,
+   "lines": 1
+  },
+  {
+   "zone": 88,
+   "event": 10,
+   "lines": 1
+  },
+  {
+   "zone": 88,
+   "event": 16,
+   "lines": 1
+  },
+  {
+   "zone": 88,
+   "event": 106,
+   "lines": 1
+  },
+  {
+   "zone": 89,
+   "event": 6,
+   "lines": 1
+  },
+  {
+   "zone": 90,
+   "event": 2,
+   "lines": 5
+  },
+  {
+   "zone": 90,
+   "event": 105,
+   "lines": 1
+  },
+  {
+   "zone": 92,
+   "event": 1,
+   "lines": 1
+  },
+  {
+   "zone": 94,
+   "event": 128,
+   "lines": 2
+  },
+  {
+   "zone": 94,
+   "event": 133,
+   "lines": 2
+  },
+  {
+   "zone": 94,
+   "event": 151,
+   "lines": 5
+  },
+  {
+   "zone": 96,
+   "event": 103,
+   "lines": 4
+  },
+  {
+   "zone": 98,
+   "event": 4,
+   "lines": 1
+  },
+  {
+   "zone": 98,
+   "event": 105,
+   "lines": 2
+  },
+  {
+   "zone": 104,
+   "event": 44,
+   "lines": 1
+  },
+  {
+   "zone": 136,
+   "event": 2,
+   "lines": 1
+  },
+  {
+   "zone": 136,
+   "event": 6,
+   "lines": 1
+  },
+  {
+   "zone": 137,
+   "event": 2,
+   "lines": 1
+  },
+  {
+   "zone": 137,
+   "event": 6,
+   "lines": 1
+  },
+  {
+   "zone": 137,
+   "event": 7,
+   "lines": 1
+  },
+  {
+   "zone": 137,
+   "event": 9,
+   "lines": 9
+  },
+  {
+   "zone": 137,
+   "event": 10,
+   "lines": 6
+  },
+  {
+   "zone": 138,
+   "event": 13,
+   "lines": 1
+  },
+  {
+   "zone": 155,
+   "event": 15,
+   "lines": 1
+  },
+  {
+   "zone": 155,
+   "event": 16,
+   "lines": 1
+  },
+  {
+   "zone": 164,
+   "event": 32,
+   "lines": 2
+  },
+  {
+   "zone": 164,
+   "event": 33,
+   "lines": 1
+  },
+  {
+   "zone": 175,
+   "event": 10,
+   "lines": 1
+  },
+  {
+   "zone": 175,
+   "event": 14,
+   "lines": 6
+  },
+  {
+   "zone": 175,
+   "event": 27,
+   "lines": 1
+  }
+ ]
 }

@@ -2,6 +2,7 @@
   "kokoro": {
     "default": "am_adam",
     "": "bm_fable",
+    "???": "bm_fable",
     "Abda-Lurabda": "am_puck",
     "Abeaule": "bm_daniel",
     "Abelard": "am_adam",
@@ -693,6 +694,7 @@
   "piper": {
     "default": "en_US-lessac-medium",
     "": "en_GB-alan-medium",
+    "???": "en_GB-alan-medium",
     "Abda-Lurabda": "en_US-lessac-medium",
     "Abeaule": "en_GB-alan-medium",
     "Abelard": "en_US-lessac-medium",
@@ -1384,6 +1386,7 @@
   "moss": {
     "default": "hume_m_adult-0",
     "": "narrator-0",
+    "???": "narrator-0",
     "Abda-Lurabda": "abda-lurabda",
     "Abeaule": "elvaan_m_adult-0",
     "Abelard": "hume_m_elder-0",
@@ -1791,7 +1794,7 @@
     "Moogle": "moogle",
     "Moreno-Toeno": "moreno-toeno",
     "Morimar": "morimar",
-    "Mothercrystal": "mothercrystal",
+    "Mothercrystal": "deity_f-0",
     "Mourices": "elvaan_m_adult-1",
     "Movamuq": "hume_m_adult-0",
     "Muchavatte": "elvaan_m_elder-0",
