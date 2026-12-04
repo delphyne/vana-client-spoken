@@ -173,8 +173,9 @@ def requests_for(lines, scripts, voice_ids, masters=None, **settings):
     """One request a line, in the lines' order: of the contexts its scenes give it, the first whose reply is
     already kept, else the first. A line whose reply is kept under none of them, but under another context
     (the lines around it have changed since: a neighbour was given a speaker, a scene was split another way),
-    is asked for as it was then, so it is found and not sent again: only a change to the line itself (its
-    voice, the text sent, the model, the seed, the format) makes it a new request."""
+    is asked for as it was then, so it is found and not sent again: only a change to what is heard (the
+    voice, the text sent, the model, the format) makes it a new request. The seed is made from the name a line
+    is shown under, so a line the decoder renames keeps its take too."""
     chosen = [None] * len(lines)
     for script in scripts:
         for at, item in enumerate(script):
@@ -191,9 +192,9 @@ def requests_for(lines, scripts, voice_ids, masters=None, **settings):
     out = []
     for request, kept in chosen:
         was = masters.kept_as("speech", request["body"]) if masters and not kept and request["body"]["voice_id"] else None
-        if was:   # the take it has, with the context that was paid for
-            request["body"] = {**request["body"], "previous_text": was.get("previous_text", ""),
-                               "next_text": was.get("next_text", "")}
+        if was:   # the take it has, with the context (and the seed) that was paid for
+            request["body"] = {**request["body"], "seed": was.get("seed"),
+                               "previous_text": was.get("previous_text", ""), "next_text": was.get("next_text", "")}
             request["context"] = "as kept"
         out.append(request)
     return out
@@ -221,15 +222,20 @@ def relock(locked, account, relock_all=False):
 
 class Voices(dict):
     """The lock as a line asks it: `get(speaker)` is the id of the voice named as the speaker, else of the
-    speaker's pool voice (`pools`: speaker -> pool voice name). `key(speaker)` is the name it was found under."""
+    character whose voice the speaker shares (`shares`: Cait Sith Naoi -> Cait Sith), else of the speaker's
+    pool voice (`pools`: speaker -> pool voice name). `key(speaker)` is the name it was found under."""
 
-    def __init__(self, locked, pools=None):
+    def __init__(self, locked, pools=None, shares=None):
         super().__init__(locked)
         self.pools = pools or (lambda name: None)
+        self.shares = shares or (lambda name: None)
 
     def key(self, name):
         if name in self:
             return name
+        owner = self.shares(name) if name else None
+        if owner in self:
+            return owner
         pool = self.pools(name) if name else None
         return pool if pool in self else None
 
@@ -255,9 +261,28 @@ def pool_of(voices_path=None, census_path=None):
     return pools
 
 
-def cast_lock(locked, pools=None):
-    """The lock with the pool voices behind it: what requests_for is given."""
-    return Voices(locked, pools or pool_of())
+def shares_of(designs=None):
+    """speaker -> the character whose own voice they speak with, when it is not theirs by name: a design's
+    `also` in helper/voice_designs.yaml (Cait Sith Naoi and the other Cait Siths share Cait Sith's; Iroha Red
+    Iroha's). The game shows the numbered Cait Siths by their own names, and ElevenLabs has one voice, named
+    as the character. None for a speaker with no design, or whose design is their own."""
+    if designs is None:
+        import designs as designs_module
+        designs = designs_module.load_default()
+    by_design = {}
+    for name, voice in designs.speakers.items():
+        by_design.setdefault(voice, []).append(name)
+    owner = {voice: names[0] for voice, names in by_design.items()}   # the design's own name is listed first
+
+    def shares(name):
+        first = owner.get(designs.voice_for_speaker(name))
+        return first if first and first != name else None
+    return shares
+
+
+def cast_lock(locked, pools=None, shares=None):
+    """The lock with the shared and the pool voices behind it: what requests_for is given."""
+    return Voices(locked, pools or pool_of(), shares or shares_of())
 
 
 def write_lock(voices, path=LOCK):

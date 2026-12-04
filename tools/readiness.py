@@ -143,7 +143,7 @@ def report(source, rows, sceneless, log=print):
 MOSS_REFS = HERE.parent / "helper" / "voices" / "moss" / "refs"
 
 
-def voice_needs(pool, voices_path=None, refs=MOSS_REFS):
+def voice_needs(pool, voices_path=None, refs=MOSS_REFS, shares=None):
     """What `table` asks of a speaker: (the voice they are on, whether MOSS has its clip). `pool` is
     elevenlabs_render.pool_of's: a speaker's pool voice, or None for one with a voice of their own. MOSS's name
     for the voice is helper/voices.json's (a pool voice's own name; `cait-sith` for Cait Sith; `iroha` for Volto
@@ -152,7 +152,8 @@ def voice_needs(pool, voices_path=None, refs=MOSS_REFS):
     moss = json.loads(Path(voices_path or cast.VOICES).read_text(encoding="utf-8")).get("moss") or {}
 
     def needs(speaker):
-        on = pool(speaker) or speaker
+        # a speaker who shares a character's own voice (Cait Sith Naoi: Cait Sith's) is on that voice
+        on = pool(speaker) or (shares(speaker) if shares else None) or speaker
         clip = moss.get(speaker) or moss.get("" if on.startswith("narrator") else on) or on
         return on, (Path(refs) / f"{clip}.wav").exists()
     return needs
@@ -190,7 +191,7 @@ def gather(source, lsb, game, masters_root, lock, lexicon_path, cast_as, exclude
                                er.cast_lock(er.load_lock(lock or er.LOCK)), masters,
                                lexicon=sh.Lexicon.load(lexicon_path, backend="elevenlabs"))
     made = table(entries, lines, requests, lambda r: masters.has("speech", r["body"]), blocked, set(undecoded),
-                 voice_needs(er.pool_of()))
+                 voice_needs(er.pool_of(), shares=er.shares_of()))
     return made, scripts_without_scenes(lsb, source, entries)
 
 

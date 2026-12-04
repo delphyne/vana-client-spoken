@@ -100,6 +100,10 @@ class RequestTest(Base):
         self.assertNotIn("context", after[1])
         table, todo = er.coverage(after, self.masters)
         self.assertEqual([r["items"][0]["line"] for r in todo], [1, 3], "and the narrator's, never rendered")
+        shown = [dict(LINES[0], speaker="???"), *LINES[1:]]     # the decoder learns the name the game shows
+        renamed = er.requests_for(shown, [[item(0), item(1), item(2)]], dict(VOICES, **{"???": "vb"}), self.masters)
+        self.assertNotEqual(er.seed_of("???", LINES[0]["text"]), paid[0]["body"]["seed"])
+        self.assertEqual(renamed[0]["body"], paid[0]["body"], "the same voice and words: the take it has, seed and all")
         revoiced = er.requests_for(LINES, [[item(0), item(1), item(2)]], dict(VOICES, Balamor="new"), self.masters)
         self.assertFalse(self.masters.has("speech", revoiced[0]["body"]), "a change to the line itself is a new request")
 
@@ -132,6 +136,21 @@ class LockTest(Base):
         out = []
         er.report(table, out.append)
         self.assertTrue(out[2].endswith("vh0  (hume_m_adult-0)"), out[2])
+
+    def test_a_speaker_who_shares_a_characters_voice_takes_it(self):
+        class Designs:
+            speakers = {"Cait Sith": "cait-sith", "Cait Sith Naoi": "cait-sith", "Iroha": "iroha"}
+
+            def voice_for_speaker(self, name):
+                return self.speakers.get(name)
+        shares = er.shares_of(Designs())
+        self.assertEqual((shares("Cait Sith Naoi"), shares("Cait Sith"), shares("Iroha"), shares("Gottna")),
+                         ("Cait Sith", None, None, None))
+        voices = er.Voices({"Cait Sith": "vc", "hume_m_adult-0": "vp"}, lambda name: "hume_m_adult-0", shares)
+        self.assertEqual((voices.get("Cait Sith Naoi"), voices.key("Cait Sith Naoi")), ("vc", "Cait Sith"))
+        self.assertEqual(voices.key("Gottna"), "hume_m_adult-0")
+        named = er.Voices({"Cait Sith": "vc", "Cait Sith Naoi": "vn"}, None, shares)
+        self.assertEqual(named.get("Cait Sith Naoi"), "vn", "a voice of their own name comes first")
 
     def test_the_pool_voice_is_the_casts_then_the_census(self):
         (self.dir / "voices.json").write_text(json.dumps({"moss": {"default": "hume_m_adult-0", "Wyatt": "hume_m_adult-1",

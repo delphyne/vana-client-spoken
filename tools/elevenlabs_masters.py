@@ -24,6 +24,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "masters" / "elevenlabs"
 SUFFIX = {"speech": ".pcm", "dialogue": ".json"}
 LINE = ("voice_id", "text", "model", "output_format", "seed")   # a speech request's own part; the rest is context
+# What is heard: the seed is made from the name a line is shown under, so a line whose shown name changes (the
+# decoder learns Iroha is "???" in a scene) has another seed and the same voice saying the same words. Its take
+# is kept and found by this (the user, 2026-12-04: rekey a line rather than render it again)
+HEARD = ("voice_id", "text", "model", "output_format")
 
 
 def sent(body):
@@ -32,9 +36,9 @@ def sent(body):
     return {k: v for k, v in body.items() if v not in (None, "")}
 
 
-def line_key(call, body):
+def line_key(call, body, fields=LINE):
     """What a speech request asks for apart from the context it is asked in."""
-    return (call, *(sent(body).get(k) for k in LINE))
+    return (call, *(sent(body).get(k) for k in fields))
 
 
 def digest(call, body):
@@ -53,12 +57,14 @@ class Masters:
 
     def kept_as(self, call, body):
         """The body a kept reply to this line was asked with: this one when its reply is kept, else the
-        first kept (in the index's order) that differs only in its context; None when the line has no reply."""
+        first kept (in the index's order) that differs only in its context, else the first that differs in
+        its seed as well (the same voice saying the same text: HEARD); None when the line has no reply."""
         if self.has(call, body):
             return body
-        for other in self.by_line().get(line_key(call, body), []):
-            if self.has(call, other):
-                return other
+        for fields in (LINE, HEARD):
+            for other in self.by_line().get(line_key(call, body, fields), []):
+                if self.has(call, other):
+                    return other
         return None
 
     def by_line(self):
@@ -69,7 +75,8 @@ class Masters:
             for row in (path.read_text(encoding="utf-8").splitlines() if path.exists() else []):
                 if row:
                     entry = json.loads(row)
-                    self._by_line.setdefault(line_key(entry["call"], entry["body"]), []).append(entry["body"])
+                    for fields in (LINE, HEARD):
+                        self._by_line.setdefault(line_key(entry["call"], entry["body"], fields), []).append(entry["body"])
         return self._by_line
 
     def load(self, call, body):
@@ -99,7 +106,8 @@ class Masters:
         if key not in self.indexed():
             self.append("index.jsonl", {"digest": key, "call": call, "body": sent(body)})
             self._indexed.add(key)
-            self.by_line().setdefault(line_key(call, body), []).append(sent(body))
+            for fields in (LINE, HEARD):
+                self.by_line().setdefault(line_key(call, body, fields), []).append(sent(body))
 
     def indexed(self):
         if not hasattr(self, "_indexed"):
