@@ -24,8 +24,10 @@ another group here and re-running, or with a line in cast_groups.yaml
 voice review's Move writes; hand edits to voices.json are lost.
 cast_scenes.json (tools/cast_scenes.py, make cast-scenes) then names the
 pool voice of a speaker who would otherwise share one with someone in the
-same scene; cast_voices.yaml (speaker: pool voice, kept by hand) wins over
-that and is a voice the tool may not move anyone off.
+same scene; cast_voices.yaml (speaker: pool voice) wins over that and is a
+voice the tool may not move anyone off: entries are written by hand, and
+for a pooled speaker once lines of theirs are rendered (hold, called by
+the render and by cast-scenes).
 
     python3 helper/cast.py            # rewrite helper/voices.json
     python3 helper/cast.py --check    # exit 1 if voices.json is stale
@@ -201,6 +203,34 @@ def load_fixed(path=FIXED):
     if not isinstance(data, dict):
         raise ValueError(f"{path.name}: expected speaker: pool voice lines")
     return {str(name): pool_voice(voice, str(name), path.name) for name, voice in data.items()}
+
+
+def hold(voices, path=FIXED):
+    """Add speaker -> pool voice ('hume_m_adult-0' or (group, index)) to
+    cast_voices.yaml for each speaker it does not name yet, and return
+    the names added. An entry already there is left as it is, and so is
+    the comment block that opens the file. The render and cast-scenes call
+    this for a pooled speaker once lines of theirs are rendered, so that
+    no later recast moves them off the voice that was paid for."""
+    path = Path(path)
+    held = {name: f"{group}-{index}" for name, (group, index) in load_fixed(path).items()}
+    added = sorted(name for name in voices if name not in held)
+    if not added:
+        return []
+    for name in added:
+        voice = voices[name]
+        held[name] = "-".join(map(str, pool_voice(voice if isinstance(voice, str) else f"{voice[0]}-{voice[1]}",
+                                                  name, path.name)))
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    lines = old.splitlines(keepends=True)
+    head = "".join(lines[:next((i for i, line in enumerate(lines) if line.strip() and not line.startswith("#")),
+                               len(lines))])
+    body = "".join(f"{json.dumps(name, ensure_ascii=False)}: {voice}\n"
+                   for name, voice in sorted(held.items(), key=lambda kv: kv[0].lower()))
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(head + body, encoding="utf-8")
+    tmp.replace(path)
+    return added
 
 
 def load_pins(path=PINS, fixed=None):

@@ -189,6 +189,15 @@ class SliceTest(Base):
         ready, _ = er.coverage(er.requests_for(LINES, SCENE, VOICES), self.masters)
         self.assertEqual(er.stops(ready, 100, budget=100, allowance=100), [])
 
+    def test_a_pooled_speaker_sent_is_held_on_their_pool_voice(self):
+        item = lambda voice, pool=None: {"items": [{"voice": voice, **({"pool": pool} if pool else {})}]}  # noqa: E731
+        with tempfile.TemporaryDirectory() as tmp:
+            fixed = Path(tmp) / "cast_voices.yaml"
+            sent = [item("Aldo"), item("Wyatt", "hume_m_adult-1"), item("Wyatt", "hume_m_adult-1"), item("", "narrator-0")]
+            self.assertEqual(er.hold_sent(sent, fixed), ["Wyatt"])
+            self.assertEqual(fixed.read_text(), '"Wyatt": hume_m_adult-1\n')
+            self.assertEqual(er.hold_sent(sent, fixed), [])
+
     def test_each_reply_is_kept_as_it_arrives(self):
         requests = er.requests_for(LINES, SCENE, VOICES)
         sent, error = er.send(FakeClient(fail_at=2), requests, self.masters, log=lambda _: None)

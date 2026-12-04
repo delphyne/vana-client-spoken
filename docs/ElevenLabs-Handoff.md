@@ -288,7 +288,9 @@ has one; else the run stops, naming both. `make render` shows the pool
 voice beside the id. Moving a speaker to another voice of their pool
 (`make cast-scenes`) gives every line of theirs a new voice id, so lines
 already kept would be sent again: `helper/cast_voices.yaml` keeps a
-speaker on a voice.
+speaker on a voice. A pooled speaker is added to it once lines of theirs
+are rendered (`make render` after it sends; `make cast-scenes` for any it
+finds in the masters), so no later recast moves them.
 
 **What decides a request, and so whether a line is paid for again:** the
 locked voice id, the model, the output format, the seed (from speaker and

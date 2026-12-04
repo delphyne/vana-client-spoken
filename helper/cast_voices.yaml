@@ -1,4 +1,7 @@
-# Fixed voices: a speaker and the pool voice they stay on, kept by hand.
+# Fixed voices: a speaker and the pool voice they stay on. Written by hand,
+# and by the tools for a pooled speaker once lines of theirs are rendered
+# (make render after it sends, make cast-scenes for any it finds in the
+# masters), so that a later recast cannot move them and send them again.
 #
 #   "Zeid": galka_m_adult-1
 #
@@ -13,6 +16,18 @@
 # a voice of their own, is in another group than the voice's
 # (helper/cast_groups.yaml moves a speaker between groups), or the pool
 # has no voice of that number.
----
-Marilionne: elvaan_f_adult-0
-Mothercrystal: deity_f-0
+"Abelard": hume_m_elder-0
+"Altana": deity_f-0
+"Comitiolus": hume_m_adult-1
+"Ekokoko": taru_f_young-0
+"Esteban": hume_m_adult-0
+"Eunsoo": hume_m_adult-1
+"Gottna": galka_m_adult-0
+"Heillal": hume_m_adult-0
+"Kamui": elvaan_m_elder-0
+"Marilionne": elvaan_f_adult-0
+"Mothercrystal": deity_f-0
+"Naillina": elvaan_f_adult-1
+"Numi Adaligo": mithra_f_adult-0
+"Pacomart": elvaan_m_adult-1
+"Tonasav": hume_m_adult-1

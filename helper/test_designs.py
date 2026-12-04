@@ -313,6 +313,24 @@ class MossCastingTest(unittest.TestCase):
                 cast.load_pins(path)
         cast.load_fixed()   # the committed file loads
 
+    def test_hold_adds_who_is_missing_and_keeps_the_rest(self):
+        import cast
+        with tempfile.TemporaryDirectory() as tmp:
+            fixed = Path(tmp) / "cast_voices.yaml"
+            fixed.write_text("# why\n#\n\"Zeid\": galka_m_adult-1\n")
+            added = cast.hold({"Gumbah": "galka_m_adult-0", "Zeid": "galka_m_adult-0", "Aldo": ("hume_m_adult", 1)}, fixed)
+            self.assertEqual(added, ["Aldo", "Gumbah"])
+            self.assertEqual(fixed.read_text(), "# why\n#\n\"Aldo\": hume_m_adult-1\n\"Gumbah\": galka_m_adult-0\n"
+                                                "\"Zeid\": galka_m_adult-1\n", "the entry already there wins")
+            before = fixed.stat().st_mtime_ns
+            self.assertEqual(cast.hold({"Zeid": "galka_m_adult-0"}, fixed), [])
+            self.assertEqual(fixed.stat().st_mtime_ns, before, "nothing to add writes nothing")
+            with self.assertRaisesRegex(ValueError, "not a pool voice"):
+                cast.hold({"Bob": "nosuch-0"}, fixed)
+            new = Path(tmp) / "new.yaml"
+            self.assertEqual(cast.hold({"Gumbah": "galka_m_adult-0"}, new), ["Gumbah"])
+            self.assertEqual(cast.load_fixed(new), {"Gumbah": ("galka_m_adult", 0)})
+
     def test_a_silent_speaker_has_no_voice(self):
         import cast
         plain = cast.build(self.d, moves={}, pins={})

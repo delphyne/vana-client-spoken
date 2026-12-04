@@ -33,7 +33,8 @@ These rules keep a line from being paid for twice by accident:
 - A speaker with no voice of their own name in the lock takes their pool voice's (helper/voices.json's moss
   section, else the census: hume_m_adult-0), when the collection has a voice of that name. Moving a speaker
   to another voice of their pool (make cast-scenes) is then a new voice id for every line of theirs;
-  helper/cast_voices.yaml keeps a speaker where they are.
+  helper/cast_voices.yaml keeps a speaker where they are, and a pooled speaker this sends lines for is
+  added to it (hold_sent), so nobody rendered is moved afterwards.
 
 The same request sent twice does not return the same audio (seen 2026-12-02: equal lengths, different
 samples), so a kept reply is the only copy of that take.
@@ -361,6 +362,15 @@ def send(client, todo, masters, log=print):
     return len(todo), None
 
 
+def hold_sent(requests, path=None):
+    """Keep each pooled speaker of the requests just sent on the pool voice they were sent on: a line in
+    helper/cast_voices.yaml (cast.hold), unless they have one. Returns the names added."""
+    import cast
+    voices = {r["items"][0]["voice"]: r["items"][0]["pool"] for r in requests
+              if r["items"][0].get("pool") and r["items"][0]["voice"]}
+    return cast.hold(voices, path or cast.FIXED)
+
+
 # -- the pack builder's side: audio from what is kept, never from the service ----------------------------
 
 class Kept:
@@ -441,6 +451,7 @@ def main(argv=None):
     ap.add_argument("--no-narration", action="store_true")
     ap.add_argument("--masters", default=str(elevenlabs_masters.ROOT))
     ap.add_argument("--lock", default=str(LOCK))
+    ap.add_argument("--fixed", default=None, help="helper/cast_voices.yaml: a pooled speaker sent is added to it")
     ap.add_argument("--client", default=None, help="the game's install, for its DATs")
     ap.add_argument("--lsb", default=None)
     ap.add_argument("--lexicon", default=str(here / "helper/lexicon.yaml"))
@@ -489,6 +500,9 @@ def main(argv=None):
             return 0
         sent, error = send(client, todo, masters)
         print(f"{sent} of {len(todo)} sent" + (f"; stopped: {error}" if error else ""))
+        held = hold_sent(todo[:sent], args.fixed)
+        if held:
+            print(f"cast_voices.yaml: {', '.join(held)} added, to stay on the pool voice just rendered")
         return 1 if error else 0
     except (el.KeyMissing, el.ApiError, ValueError, FileNotFoundError) as e:
         print(e, file=sys.stderr)

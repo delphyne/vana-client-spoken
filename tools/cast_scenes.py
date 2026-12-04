@@ -593,6 +593,9 @@ def main(argv=None):
         print(f"  {Path(args.fixed).name}: {name} is not kept on {voice}: {name} {why}")
     if args.dry_run:
         return 0
+    held = cast.hold({name: stay[name] for name in stay if name not in fixed}, args.fixed)
+    if held:
+        print(f"{Path(args.fixed).name}: {len(held)} rendered speakers added, to stay where they are: {', '.join(held)}")
     cast.write_pins(pins, args.out)
     cast.VOICES.write_text(cast.render(), encoding="utf-8")
     print(f"wrote {Path(args.out).name} and {cast.VOICES.name}")
