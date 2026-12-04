@@ -39,6 +39,10 @@ class CleanMirrorsLua(unittest.TestCase):
     def test_ideographic_space_and_star(self):
         self.assertEqual(clean(b"Iroha : \x81\x40indented\x81\x99")[1], "indented\u2606")
 
+    def test_a_long_wait_takes_its_two_number_bytes_with_it(self):
+        raw = b"The crystal resonates deep within your soul!\x7f\x38\xc8\x00"   # a wait of 200
+        self.assertEqual(clean(raw, with_speaker=False)[1:], ("The crystal resonates deep within your soul!", False))
+
     def test_auto_prompt_stripped_not_prompted(self):
         self.assertEqual(clean(b"Iroha : So..." + AUTO_PROMPT + b"\x07So what?")[1:], ("So... So what?", False))
 

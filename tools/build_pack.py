@@ -67,6 +67,13 @@ import xievent  # noqa: E402
 
 PLAYER_WORD = "adventurer"
 BITRATE = 48
+# Every line is brought to one loudness as it is encoded, because an engine returns each take at a level of its
+# own (ElevenLabs: chapter 1 of Rhapsodies ran from -35 to -16 LUFS, a median of -19.5, and was too quiet under
+# the game's music; the user, 2026-12-04). LOUDNESS is the level aimed at (integrated, EBU R 128), MAX_GAIN the
+# most a line is raised (a whisper stays quieter than a shout), and PEAK the highest a sample may then reach: a
+# line whose peaks the gain would carry past it goes through a limiter, which holds them there. (Gain alone,
+# stopped at the peak, moved the median 1.4 dB: ElevenLabs' takes already peak near -3.5 dBFS.)
+LOUDNESS, PEAK, MAX_GAIN = -16.0, -1.0, 12.0
 UNSAFE = re.compile(r'[<>:"/\\|?*\x00-\x1f]')  # not allowed in a Windows file name
 
 
@@ -162,26 +169,62 @@ def wav_duration(path):
         return round(w.getnframes() / w.getframerate(), 3)
 
 
-class Encoder:
-    """WAV to Opus, mono at `bitrate` kbit/s, through opusenc or ffmpeg."""
+def gain_for(loudness, peak, target=LOUDNESS, ceiling=PEAK, most=MAX_GAIN):
+    """(gain, limited): the decibels to add to a line measured at `loudness` LUFS with its highest sample at
+    `peak` dBFS to bring it to `target`, never more than `most`; and whether its peaks would then pass
+    `ceiling`, so that a limiter must hold them. A line too short to have a loudness (None) is raised by its
+    peak alone, to the ceiling, by at most `most`, and needs no limiter."""
+    if loudness is None:
+        return round(min(ceiling - peak, most), 1), False
+    gain = round(min(target - loudness, most), 1)
+    return gain, peak + gain > ceiling
 
-    def __init__(self, bitrate=BITRATE):
-        self.bitrate = bitrate
-        if shutil.which("opusenc"):
+
+def measure(wav):
+    """(integrated loudness in LUFS or None, highest sample in dBFS) of a WAV, by ffmpeg's ebur128. A line
+    shorter than the measure's 400 ms block, or silent, has no loudness."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af", "ebur128=peak=sample",
+                          "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+    summary = log[log.rfind("Summary:"):]
+    loud = re.search(r"I:\s+(-?[\d.]+) LUFS", summary)
+    peak = re.search(r"Peak:\s+(-?[\d.]+|-inf) dBFS", summary)
+    loudness = float(loud.group(1)) if loud and float(loud.group(1)) > -69 else None
+    return loudness, (float(peak.group(1)) if peak and peak.group(1) != "-inf" else -120.0)
+
+
+class Encoder:
+    """WAV to Opus, mono at `bitrate` kbit/s, through opusenc or ffmpeg. With `loudness` (LUFS; None for the
+    audio as it is) each file is measured and raised or lowered to it first (gain_for), its peaks held by a
+    limiter where the gain would carry them past PEAK; that needs ffmpeg. A call returns the gain it gave."""
+
+    def __init__(self, bitrate=BITRATE, loudness=None):
+        self.bitrate, self.loudness = bitrate, loudness
+        if shutil.which("opusenc") and loudness is None:
             self.tool = "opusenc"
         elif shutil.which("ffmpeg"):
             self.tool = "ffmpeg"
+        elif loudness is not None:
+            raise RuntimeError("bringing a pack to one loudness needs ffmpeg (or --loudness none)")
         else:
             raise RuntimeError("no Opus encoder: install opus-tools (opusenc) or ffmpeg")
 
     def __call__(self, wav, opus):
         Path(opus).parent.mkdir(parents=True, exist_ok=True)
+        gain = None
         if self.tool == "opusenc":
             cmd = ["opusenc", "--quiet", "--bitrate", str(self.bitrate), "--downmix-mono", str(wav), str(opus)]
         else:
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1", "-c:a", "libopus",
+            chain = []
+            if self.loudness is not None:
+                gain, limited = gain_for(*measure(wav), target=self.loudness)
+                chain = [f"volume={gain}dB"] if gain else []
+                if limited:   # level=false: the limiter holds the peaks and makes nothing up
+                    chain.append(f"alimiter=limit={10 ** (PEAK / 20):.4f}:level=false:attack=5:release=50")
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1",
+                   *(["-af", ",".join(chain)] if chain else []), "-c:a", "libopus",
                    "-b:a", f"{self.bitrate}k", str(opus)]
         subprocess.run(cmd, check=True)
+        return gain
 
 
 class Builder:
@@ -191,7 +234,8 @@ class Builder:
 
     def __init__(self, out_root, pack, version, synth, encode, lexicon, voice_for, cache_dir,
                  player_word=PLAYER_WORD, phonemes=True, game_text=None, log=print, bitrate=BITRATE, engine=None,
-                 source=None, two_pass=None, generator="kokoro", spoken_for=None, wav_for=None, covers=None):
+                 source=None, two_pass=None, generator="kokoro", spoken_for=None, wav_for=None, covers=None,
+                 loudness=None):
         self.root = Path(out_root)
         self.pack, self.version, self.generator = pack, version, generator
         self.synth, self.encode, self.lexicon, self.voice_for = synth, encode, lexicon, voice_for
@@ -212,6 +256,7 @@ class Builder:
         # the sources the pack was built from (missions/rov, or a chapter of it: missions/rov:1); None for a
         # test build of scenes named one by one
         self.covers = covers
+        self.loudness = loudness   # what the encoder brings each line to, for the manifest; None: as the engine made it
 
     def spoken(self, text):
         """What the engine is given: the player's slot filled, the stage
@@ -280,7 +325,9 @@ class Builder:
             wav.parent.mkdir(parents=True, exist_ok=True)
             self.synth(row["spoken"], row["voice"], wav)
         opus = self.part / row["file"]
-        self.encode(wav, opus)
+        gain = self.encode(wav, opus)
+        if gain is not None:
+            row["gain_db"] = gain   # what bringing the line to the pack's loudness added to the engine's audio
         row["duration"] = wav_duration(wav)
         row["sha256"] = sha256_file(opus)
         row["bytes"] = opus.stat().st_size
@@ -303,7 +350,9 @@ class Builder:
         manifest = {
             "pack": self.pack, "generator": self.generator, "version": self.version,
             "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "format": {"codec": "opus", "bitrate_kbps": self.bitrate, "channels": 1},
+            "format": {"codec": "opus", "bitrate_kbps": self.bitrate, "channels": 1,
+                       **({"loudness_lufs": self.loudness, "peak_dbfs": PEAK, "max_gain_db": MAX_GAIN}
+                          if self.loudness is not None else {})},
             "engine": self.engine() if callable(self.engine) else self.engine,
             "source": self.source, **({"covers": list(self.covers)} if self.covers else {}),
             "player_word": self.player_word,
@@ -530,6 +579,8 @@ def main(argv=None):
     ap.add_argument("--cache", default=str(here / "helper/cache"), help="the helper's WAV cache; shared with live play")
     ap.add_argument("--player-word", default=PLAYER_WORD, help="what is said where the player's name goes")
     ap.add_argument("--bitrate", type=int, default=BITRATE, help="Opus kbit/s")
+    ap.add_argument("--loudness", default=str(LOUDNESS), metavar="LUFS",
+                    help="the loudness every line is brought to (default: %(default)s); none leaves each as the engine made it")
     ap.add_argument("--no-narration", action="store_true", help="leave out lines with no speaker")
     ap.add_argument("--limit", type=int, default=0, help="render only the first N lines (a test build)")
     ap.add_argument("--dry-run", action="store_true", help="list the lines and voices; render nothing")
@@ -593,14 +644,16 @@ def main(argv=None):
         lexicon = sh.Lexicon.load(args.lexicon, backend=backend_cls.name)
         lexicon.path = args.lexicon
     two_pass = backend if getattr(backend, "two_pass", False) else None
-    builder = Builder(args.out, args.pack, args.version, backend.synthesise, Encoder(args.bitrate), lexicon,
+    loudness = None if args.loudness.lower() in ("none", "off", "") else float(args.loudness)
+    builder = Builder(args.out, args.pack, args.version, backend.synthesise,
+                      None if args.dry_run else Encoder(args.bitrate, loudness), lexicon,
                       backend.voice_for, args.cache, player_word=args.player_word,
                       phonemes=getattr(backend, "phonemes", True),
                       game_text=game_text_hasher(client), bitrate=args.bitrate,
                       engine=(lambda: engine_info(backend)) if hasattr(backend, "engine_record") else engine_info(backend),
                       two_pass=two_pass, generator=sh.family(backend_cls.name),
                       spoken_for=kept.spoken_for if kept else None, wav_for=kept.wav_for if kept else None,
-                      covers=covers)
+                      covers=covers, loudness=loudness)
     if args.dry_run:
         plan = builder.plan(lines[:args.limit] if args.limit else lines)
         summarise(plan, skipped)

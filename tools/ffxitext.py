@@ -32,6 +32,9 @@ PLAYER = "<player>"
 PROMPT = re.compile(rb"\x7f[\x31-\x33\x37]")
 PROMPT_END = re.compile(rb"\x7f[\x31-\x33\x37]$")
 AUTO_PROMPT = re.compile(rb"\x7f[\x34-\x36].", re.S)
+# 0x7F 0x38 lo hi: continues after a wait of sixteen bits (vana-client's dat/dialog.rs sub_code: four bytes).
+# Left in, its two number bytes came out as text: "...within your soul!8ﾈ" for a wait of 200
+LONG_WAIT = re.compile(rb"\x7f\x38..", re.S)
 # the "Name : " prefix of a chat-log line; Lua's `^.- : ` with the match ending before column 32
 SPEAKER = re.compile(rb"^(.*?) : ", re.S)
 
@@ -147,6 +150,7 @@ def clean(raw, with_speaker=True):
     prompted = PROMPT_END.search(raw) is not None
     line = PROMPT.sub(b"", raw)
     line = AUTO_PROMPT.sub(b"", line)
+    line = LONG_WAIT.sub(b"", line)
 
     speaker = ""
     if with_speaker:

@@ -230,6 +230,27 @@ class Build(unittest.TestCase):
         self.assertEqual(written["engine"]["name"], "fake")
         self.assertEqual(written["source"]["commit"], "abc123")
 
+    def test_a_line_is_brought_to_the_packs_loudness_within_limits(self):
+        self.assertEqual(bp.gain_for(-19.5, -3.5), (3.5, True), "to the loudness aimed at; a limiter holds the peaks")
+        self.assertEqual(bp.gain_for(-19.5, -8.0), (3.5, False), "the peaks stay under the ceiling by themselves")
+        self.assertEqual(bp.gain_for(-34.6, -20.0), (12.0, False), "a whisper is raised by no more than the most")
+        self.assertEqual(bp.gain_for(-12.0, -0.5), (-4.0, False), "a loud line comes down")
+        self.assertEqual(bp.gain_for(None, -9.0), (8.0, False), "too short to have a loudness: by its peak")
+        self.assertEqual(bp.gain_for(None, -30.0), (12.0, False))
+
+    def test_the_manifest_says_what_loudness_and_each_lines_gain(self):
+        lines, skipped = self.lines()
+        b = self.builder()
+        b.loudness = -16.0
+        encode = b.encode
+        b.encode = lambda wav, opus: (encode(wav, opus), 2.5)[1]
+        m = b.build(lines, skipped)
+        self.assertEqual(m["format"]["loudness_lufs"], -16.0)
+        self.assertEqual([r["gain_db"] for r in m["lines"]], [2.5, 2.5])
+        plain = self.builder().build(lines, skipped, force=True)
+        self.assertNotIn("loudness_lufs", plain["format"])
+        self.assertNotIn("gain_db", plain["lines"][0])
+
     def test_the_manifest_names_the_sources_a_pack_covers(self):
         lines, skipped = self.lines()
         self.assertNotIn("covers", self.builder().build(lines, skipped), "a build of scenes named one by one covers none")
