@@ -9,6 +9,18 @@
    "files": 1193,
    "duration": 4499.5,
    "manifest": "packs/rhapsodies/0.1/manifest.json"
+  },
+  "rhapsodies-ch1/elevenlabs": {
+   "pack": "rhapsodies-ch1",
+   "generator": "elevenlabs",
+   "version": "0.1",
+   "built": "2026-12-04T17:31:34Z",
+   "url": "https://github.com/delphyne/vana-client-spoken/releases/download/rhapsodies-ch1-elevenlabs-0.1/rhapsodies-ch1-elevenlabs-0.1.zip",
+   "sha256": "51672182ef15a45023fd27b5d6df7e8a1e59e10b662ec377020c2d6dba9e61c4",
+   "bytes": 16265851,
+   "files": 528,
+   "duration": 2653.0,
+   "manifest": "packs/rhapsodies-ch1/elevenlabs/0.1/manifest.json"
   }
  }
 }
