@@ -184,6 +184,7 @@ def gather(source, lsb, game, masters_root, lock, lexicon_path, cast_as, exclude
     undecoded = []
     rows = list(extraction.decoded(client, storylines.scenes(lsb, source), undecoded,
                                    storylines.tables(lsb, source)))
+    rows = extraction.as_shown(client, lsb, source, rows)[0]
     lines, _, blocked = bp.corpus(rows, cast_as=bp.cast_as_table(cast_as),
                                   exclude=extraction.Exclude.load(exclude, moves=extraction.MOVES))
     masters = elevenlabs_masters.Masters(masters_root or elevenlabs_masters.ROOT)

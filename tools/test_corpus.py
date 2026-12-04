@@ -73,6 +73,18 @@ class Silent(unittest.TestCase):
         lines, _ = corpus.extract([hidden])
         self.assertEqual([(r["class"], r["speaker"], r["as"]) for r in lines], [("dialogue", "???", "Iroha")])
 
+    def test_the_lists_name_does_not_settle_a_line_that_is_nobodys_elsewhere(self):
+        laugh = dict(row("???", ["Ohohohoho!"], event=3092, text_id=7), renamed_from="Karababa")
+        unnamed = row("???", ["Ohohohoho!"], event=3090, text_id=8)
+        other = dict(row("???", ["Well, well."], event=3092, text_id=9), renamed_from="Karababa")
+        lines, _ = corpus.extract([laugh, unnamed, other])
+        self.assertEqual([(r["class"], r["text"], r.get("as")) for r in lines],
+                         [("unattributed", "Ohohohoho!", None), ("dialogue", "Well, well.", "Karababa")],
+                         "one file for the key, and it may be two characters: cast_as.yaml's to say")
+        self.assertEqual(len(lines[0]["sources"]), 2)
+        lines, _ = corpus.extract([laugh, unnamed], cast_as=FakeCast({(1, 7): "Karababa", (1, 8): "Karababa"}))
+        self.assertEqual([(r["class"], r["as"]) for r in lines], [("dialogue", "Karababa")])
+
     def test_a_silent_speaker_is_never_voiced_and_blocks_nothing(self):
         quiet = corpus.Exclude(silent={"DIRECTOR2", "???"})
         self.assertEqual(corpus.classify(row("DIRECTOR2", ["Hop to it!"]), "Hop to it!", quiet),

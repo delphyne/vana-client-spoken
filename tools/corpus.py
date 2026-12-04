@@ -195,11 +195,29 @@ def spoken_by(row, cast_as):
     nothing; failing that, the name the game's own list has for a speaker
     the scene renamed to nothing (Iroha, shown as "???" until she gives her
     name: the row's `renamed_from`); or None."""
-    who = cast_as.who(row) if cast_as else None
-    if who:
-        return who
+    return (cast_as.who(row) if cast_as else None) or renamed(row)
+
+
+def renamed(row):
+    """Who the game's own list says a speaker is whom the scene renamed to nothing, or None."""
     was = row.get("renamed_from") or ""
     return was if unnamed(row.get("speaker") or "") and was and not unnamed(was) else None
+
+
+def undecided(rows, cast_as):
+    """The (shown name, text) keys the list's name must not settle: a line that is one character's by the
+    list in one scene (`renamed`) and nobody's, or another's, in another. "???" laughing "Ohohohoho!" is
+    Karababa in one Whitegate event and unnamed in another, where it may as well be Shantotto: a pack holds
+    one file for the key, so who says it is cast_as.yaml's to decide, and until then it is nobody's."""
+    seen = {}
+    for row in rows:
+        if not unnamed(row.get("speaker") or ""):
+            continue
+        told = cast_as.who(row) if cast_as else None
+        for text in row.get("variants") or []:
+            seen.setdefault((row["speaker"], text), set()).add((told or renamed(row), bool(told)))
+    return {key for key, found in seen.items()
+            if len({who for who, _ in found}) > 1 and not all(told for _, told in found)}
 
 
 def unnamed(speaker):
@@ -252,9 +270,12 @@ def extract(rows, exclude=None, cast_as=None):
     cast = {}        # (speaker, text) -> (who, its first source), for lines a pack could hold
     reasons = {c: {} for c in CLASSES}
     where = {}       # (zone, event) -> unattributed lines
+    rows = list(rows)
+    open_keys = undecided(rows, cast_as)
     for row in rows:
-        who = spoken_by(row, cast_as)
+        told = cast_as.who(row) if cast_as else None
         for text in (row.get("variants") or [None]):
+            who = told or (None if (row["speaker"], text) in open_keys else renamed(row))
             cls, reason = classify(row, text, exclude, who)
             source = {"zone": row["zone"], "event": row["event"], "text_id": row.get("text_id")}
             if "file" in row:
@@ -313,10 +334,13 @@ def decoded(client, found, undecoded, tables=None):
         yield from xievent.scene_rows(client, zone, cs, tables, cache, undecoded)
 
 
-def rows_of(client, lsb, source, companions_path=COMPANIONS):
+def rows_of(client, lsb, source, companions_path=COMPANIONS, runner="default"):
     """The decoder's rows for one source, and its counts' head: what
     extract and classed are given, and what the pack builder and the story
-    counter read."""
+    counter read. A storyline's rows are then as vana-client shows them
+    (tools/runner.py: its event code run headless over every menu path),
+    where a client that can do it is built; `runner` None leaves them the
+    decoder's, and the head's `runner` says what it did."""
     found, scripts = targets(client, lsb, source, companions_path)
     kind, _, name = source.partition("/")
     only = companions(companions_path)[name]["speakers"] if kind == "companions" else None
@@ -333,7 +357,23 @@ def rows_of(client, lsb, source, companions_path=COMPANIONS):
     if scripts is not None:
         head["scripts"] = scripts
     head["scenes"] = {"named": len(found), "with_lines": len(present), "undecoded": len(set(undecoded))}
+    if scripts is not None:
+        rows, shown = as_shown(client, lsb, source, rows, runner)
+        if shown:
+            head["runner"] = shown
     return rows, head
+
+
+def as_shown(client, lsb, source, rows, runner="default"):
+    """A storyline's rows with the runner's lines over them, and what it did: {"scenes", "runs", "shown",
+    "filled", "unreached", "unfinished"} (None with no runner)."""
+    import runner as running
+    if runner == "default":
+        runner = running.default()
+    if runner is None:
+        return rows, None
+    rows, counts = running.as_shown(rows, runner, client, storylines.params(lsb, source))
+    return rows, {k: (len(v) if isinstance(v, list) else v) for k, v in counts.items()}
 
 
 def run(client, lsb, source, exclude, cast_as, companions_path=COMPANIONS):

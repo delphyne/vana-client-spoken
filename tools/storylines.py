@@ -74,7 +74,7 @@ def build(lsb, peer=PEER, overrides=None):
     for line in catalogue["storylines"]:
         entries = []
         for e in line["entries"]:
-            scenes, tables = [], {}
+            scenes, tables, params = [], {}, {}
             for top in e["scenes"]:
                 for s in cat.plain_scenes(top):
                     scenes += [p for p in cat.places(s) if p not in scenes]
@@ -82,7 +82,13 @@ def build(lsb, peer=PEER, overrides=None):
                     if started - {None}:
                         for p in cat.places(s):
                             tables.setdefault(p, set()).update(started)
-            entries.append({"name": e["name"], "file": e["file"], "scenes": scenes, "tables": tables})
+                    for v in s.get("variants") or []:
+                        row = tuple(n if isinstance(n, int) else 0 for n in v.get("params") or [])
+                        for p in cat.places(s):
+                            if row not in params.setdefault(p, []):
+                                params[p].append(row)
+            entries.append({"name": e["name"], "file": e["file"], "scenes": scenes, "tables": tables,
+                            "params": params})
         out[source_of(line)] = entries
     _built[key] = out
     return out
@@ -145,6 +151,18 @@ def tables(lsb, source, **kw):
     for e in entries(lsb, source, **kw):
         for place, started in e["tables"].items():
             out.setdefault(place, set()).update(started)
+    return out
+
+
+def params(lsb, source, **kw):
+    """{(zone, event): [the numbers a script starts the scene with, a tuple a way]} for a source: what the
+    server sends, as far as LandSandBoat's scripts say it with plain numbers (a value a script computes is 0)."""
+    out = {}
+    for e in entries(lsb, source, **kw):
+        for place, rows in (e.get("params") or {}).items():
+            for row in rows:
+                if row not in out.setdefault(place, []):
+                    out[place].append(row)
     return out
 
 
