@@ -1,5 +1,5 @@
 name = "Spoken"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reads NPC dialogue aloud from installed audio packs. Work in progress."
 authors = ["delphyne"]
 # automation: auto-advance confirms a line when its audio has finished, from the frame handler rather than from a
@@ -32,6 +32,15 @@ max = 100
 step = 5
 label = "Voice Volume"
 help = "Volume of the spoken lines, on top of the game's effects volume."
+
+[settings.duck]
+type = "int"
+default = 50
+min = 0
+max = 100
+step = 5
+label = "Music Under Voices"
+help = "The loudest the music may be, as a percentage of full volume, from an event's first spoken line until the event ends. Music already quieter is left alone; 100 never lowers it."
 
 [settings.log]
 type = "bool"

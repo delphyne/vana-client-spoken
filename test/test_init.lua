@@ -20,7 +20,7 @@ local MOSS = { pack = "test", generator = "moss", version = "0.1", lines = {
 local function client(overrides, moss)
   local c = {
     generators = moss and { "kokoro/", "moss/" } or { "kokoro/" }, moss = moss,
-    lines = {}, advances = 0, appended = {}, files = {}, live = {}, stopped = {}, played = {}, levels = {},
+    lines = {}, advances = 0, appended = {}, files = {}, live = {}, stopped = {}, played = {}, levels = {}, ducks = {},
     settings = { enabled = true, narration = true, auto_advance = false, volume = 100, log = false, mode = "audio" },
     menu = false, me = { name = "Lion", pos = { x = 1, y = 2, z = 3 } }, handle = 0,
   }
@@ -56,6 +56,7 @@ local function client(overrides, moss)
       stop = function(h) c.live[h] = nil; c.stopped[#c.stopped + 1] = h end,
       playing = function(h) return c.live[h] == true end,
       volume = function(h, v) c.levels[h] = v end,
+      duck_music = function(level) c.ducks[#c.ducks + 1] = level or "lifted" end,
     },
     fs = {
       list = function(path)
@@ -154,6 +155,34 @@ return {
     c.message(2, "Balamor", "Hm? Her?", true)
     c.fire("event_end", 34, 261, false)
     T.equal(#c.stopped, 2)
+  end,
+  ["the music is capped from an event's first spoken line until the event ends"] = function()
+    local c = client()
+    c.message(1, "Balamor", "No pack has this line.", true)
+    T.equal(c.ducks, {})
+    c.message(2, "Balamor", "Hm? Her?", true)
+    c.message(3, "Iroha", "Master... I met him...the ambassador.", true)
+    T.equal(c.ducks, { 0.5 })
+    c.fire("event_end", 34, 261, false)
+    T.equal(c.ducks, { 0.5, "lifted" })
+    c.fire("event_end", 34, 261, false)
+    T.equal(c.ducks, { 0.5, "lifted" })
+    c.message(4, "Balamor", "Hm? Her?", true)
+    T.equal(c.ducks, { 0.5, "lifted", 0.5 })
+    c.settings.duck = 30
+    c.fire("settings_changed", "duck")
+    T.equal(c.ducks, { 0.5, "lifted", 0.5, "lifted", 0.3 })
+    c.fire("unload")
+    T.equal(#c.ducks, 6)
+  end,
+  ["the music is left alone at 100, and by a line outside an event"] = function()
+    local c = client({ duck = 100 })
+    c.message(1, "Balamor", "Hm? Her?", true)
+    T.equal(c.ducks, {})
+    c = client()
+    c.fire("message", { serial = 1, id = 9, zone = 261, speaker = "Balamor", text = "Hm? Her?", waiting = false, kind = "npc" })
+    T.equal(c.played, { "audio/test/kokoro/Balamor/hm-her.opus" })
+    T.equal(c.ducks, {})
   end,
   ["narration is spoken unless switched off"] = function()
     local c = client()

@@ -24,10 +24,13 @@ the voices are produced ahead of time from the game's own text and shipped as pa
   setting picks which you hear: ElevenLabs, MOSS or Kokoro, or the best installed. A line the chosen engine's
   packs lack is spoken from another's.
 - Auto-advance (off by default) confirms a waiting line once everything sounding has finished.
+- `Music Under Voices` caps the music (50% of full volume unless changed) from an event's first spoken line until the
+  event ends, and leaves music that is already quieter alone. It needs the client's `audio.duck_music` (our branch
+  `mod-music-duck`); without it the music is untouched.
 - `Log Missed Lines` writes each line no pack has to `misses.jsonl` in the mod's data folder, with the zone, the
   event, the message id, and the nearest lines the packs do have.
 - Settings are on the mod's page in the client (or `/lua set spoken <key> <value>`): `enabled`, `narration`,
-  `auto_advance`, `volume`, `log`, `generator`, `mode`. Commands: `//spoken stop | status | packs | reload |
+  `auto_advance`, `volume`, `duck`, `log`, `generator`, `mode`. Commands: `//spoken stop | status | packs | reload |
   test <name> : <text> | debug`.
 
 Two parts:

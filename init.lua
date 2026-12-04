@@ -13,6 +13,8 @@
 --   branch mod-audio-handles: audio.play(path, volume) -> handle; audio.stop(handle); audio.playing(handle);
 --     audio.volume(handle, level); Ogg Opus files; several handles at once; event "sound_end" (handle, how):
 --     how is "finished", "stopped", "taken" or "failed".
+--   branch mod-music-duck: audio.duck_music(level?) caps the music at a share of full volume, or lifts the cap.
+--     Without it the mod speaks as before and leaves the music alone.
 local text = require("lib.text")
 local packs = require("lib.packs")
 local Voice = require("lib.voice")
@@ -145,6 +147,23 @@ local function keyed(info)
   }
 end
 
+-- The music under an event's voices (the "duck" setting): capped from the first line of an event that is spoken
+-- until the event ends, with audio.duck_music (branch mod-music-duck; without it the music is left alone). The
+-- client lowers only music that is louder than the cap, and puts it back when the cap is lifted.
+local ducked = false
+
+local function duck()
+  local cap = math.max(0, math.min(100, settings.get("duck") or 50))
+  if not audio.duck_music or cap >= 100 then return end
+  audio.duck_music(cap / 100)
+  ducked = true
+end
+
+local function lift()
+  if ducked and audio.duck_music then audio.duck_music() end
+  ducked = false
+end
+
 -- Speaks one message; true, or false with the reason.
 local function speak(info)
   local line = keyed(info)
@@ -157,6 +176,7 @@ local function speak(info)
     helper.pending[id] = { serial = info.serial, line = line }
     helper.count = helper.count + 1
     voice:expect(info.serial, level(), line.waiting, line.speaker)
+    if info.event and not ducked then duck() end
     return true
   end
   local entry = packs.lookup(index, line.speaker, line.text)
@@ -172,6 +192,7 @@ local function speak(info)
   end
   last.path = entry.path
   note("playing " .. entry.path)   -- the path names the pack and the generator
+  if info.event and not ducked then duck() end   -- a line outside an event has no end to lift it at
   return true
 end
 
@@ -212,17 +233,22 @@ end)
 -- A zone change ends the event first, so this covers zoning too.
 events.on("event_end", function()
   stop_all("release")
+  lift()
 end)
 
 events.on("unload", function()
   voice:stop_all()
+  lift()
 end)
 
 events.on("settings_changed", function(key)
   if key == "volume" then
     voice:set_volume(level())
+  elseif key == "duck" then
+    if ducked then lift(); duck() end   -- the new level now, for the event under way
   elseif key == "enabled" and not settings.get("enabled") then
     stop_all("command")
+    lift()
   elseif key == "mode" then
     stop_all("mode")
   elseif key == "generator" then
