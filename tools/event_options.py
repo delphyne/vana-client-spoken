@@ -15,9 +15,23 @@ script reader has to know to say which lines a player hears. LandSandBoat's scri
 (`{[7] = isLionGhost}`) but not what it does; this says what it does.
 
 For each test of a parameter (directly, or of a local it was copied to) against a number: the lines first
-reached when it holds and when it does not. A parameter's values are the numbers it is tested against, plus one
-that none of the tests names ("otherwise"). The options are every combination of the parameters' values, each
+reached when it holds and when it does not. A parameter's values are the numbers that make its tests come out
+differently, plus one that none of the tests names ("otherwise") where that is a different outcome again. The options are every combination of the parameters' values, each
 with the lines that tell it apart, up to LIMIT combinations.
+
+An IF's kind of test is the low four bits of its sixth byte: the retail client's handler (FUN_100afd10 in
+FFXiMain.dll) switches on `byte & 0xf` and reads nothing else of it, so 0x80, which about a quarter of the game's
+tests carry, is 0 (equal) and 0x81 is 1 (not equal). With A the operand at byte 1 and B the one at byte 3, the
+test holds (the event goes on to the next instruction instead of jumping) when, as that function decompiles:
+
+    0  A == B        2  A > B         4  A >= B        6, 9  A & B is not 0       8   A and B are not both 0
+    1  A != B        3  A < B         5  A <= B        7     A != B               10  B has a bit A lacks
+
+and every kind is followed here, the sizes as signed numbers as the client compares them. A test is kept as what
+it asks of the parameter (KINDS below): the parameter may be either operand, so `5 > parameter` is kept as
+"less than 5". A parameter's values are then one for each different way its tests can come out: the numbers
+tested for equality, the two sides of each size (4 and 5 for "less than 5"), 0 and the bits for a test of bits.
+Not followed: kind 10 with the parameter as B, and kind 8 against a number that is not 0 (it always holds).
 
 What it does not see: a parameter used in arithmetic or as a table index before it is tested, a test against
 another variable, and anything the server sends in mid-event (an update's answer lands in the same variables;
@@ -40,6 +54,36 @@ import xievent  # noqa: E402
 PARAM_BASE, PARAMS = 0x1002, 8
 IF, MOV, CALL, RETURN = 0x02, 0x03, 0x1A, 0x1B
 EQUAL, NOT_EQUAL = 0, 1
+KIND = 0x0F                # the bits of an IF's sixth byte that say what it tests (FUN_100afd10: `& 0xf`)
+# What a test asks of the parameter, as a test's "kind" says it ("==" when a test has none): how it is written,
+# whether a value passes, and the values that show both ways it can come out.
+KINDS = {
+    "==": (lambda v, n: v == n, lambda n: [n]),
+    ">": (lambda v, n: v > n, lambda n: [n, n + 1]),
+    "<": (lambda v, n: v < n, lambda n: [n - 1, n]),
+    ">=": (lambda v, n: v >= n, lambda n: [n - 1, n]),
+    "<=": (lambda v, n: v <= n, lambda n: [n, n + 1]),
+    "has a bit of": (lambda v, n: v & n != 0, lambda n: [0, n]),
+    "lacks a bit of": (lambda v, n: n & ~v != 0, lambda n: [0, n]),
+}
+# (kind, the parameter is operand A) -> (what is asked of the parameter, whether the test holds when that is so)
+ASKS = {(0, True): ("==", True), (0, False): ("==", True), (1, True): ("==", False), (1, False): ("==", False),
+        (7, True): ("==", False), (7, False): ("==", False),
+        (2, True): (">", True), (2, False): ("<", True), (3, True): ("<", True), (3, False): (">", True),
+        (4, True): (">=", True), (4, False): ("<=", True), (5, True): ("<=", True), (5, False): (">=", True),
+        (6, True): ("has a bit of", True), (6, False): ("has a bit of", True),
+        (9, True): ("has a bit of", True), (9, False): ("has a bit of", True),
+        (10, True): ("lacks a bit of", True)}
+
+
+def signed(n):
+    """An immediate as the client compares it: a signed 32-bit number."""
+    return n - (1 << 32) if n >= 1 << 31 else n
+
+
+def passes(test, value):
+    """Whether a value the server sends (unsigned) passes a test, compared as the client does (signed)."""
+    return KINDS[test.get("kind", "==")][0](signed(value), signed(test["value"]))
 LIMIT = 8
 
 
@@ -101,7 +145,9 @@ def first_lines(block, start, texts, limit=2):
 
 
 def tests(block, cs, texts):
-    """[{"param", "value", "holds": [text], "else": [text]}] for each IF on a parameter whose sides differ."""
+    """[{"param", "kind", "value", "holds": [text], "else": [text]}] for each IF on a parameter whose sides
+    differ: `holds` is what is said when the parameter is `kind` the value ("==", "<", "has a bit of": KINDS),
+    `else` when it is not. A test of equality has no "kind"."""
     imm = block["imm"]
     instrs = reachable(block, cs)
     alias = {}
@@ -111,58 +157,85 @@ def tests(block, cs, texts):
     out = []
     for pos in sorted(instrs):
         ins = instrs[pos]
-        if ins.op != IF or ins.data[5] not in (EQUAL, NOT_EQUAL):
+        if ins.op != IF:
             continue
+        kind = ins.data[5] & KIND
         a, b = ins.u16(1), ins.u16(3)
+        first = True
         param, value = param_of(a, alias), xidat.resolve_ref(imm, ins.data[3], ins.data[4])
         if param is None:
+            first = False
             param, value = param_of(b, alias), xidat.resolve_ref(imm, ins.data[1], ins.data[2])
         if param is None or value is None:
             continue
+        if kind == 8 and value == 0:               # "not both 0" against 0: the parameter is not 0
+            asks, when = "==", False
+        elif (kind, first) in ASKS:
+            asks, when = ASKS[kind, first]
+        else:
+            continue
         yes, no = first_lines(block, ins.end, texts), first_lines(block, ins.u16(6), texts)
-        if ins.data[5] == NOT_EQUAL:
+        if not when:
             yes, no = no, yes
         if yes != no:
-            out.append({"param": param, "value": value, "holds": [texts[p] for p in yes if p not in no],
+            # a number tested for equality stays as the server would send it (4294967295 for -1); a size is
+            # kept signed, as the client compares it
+            row = {"param": param, "value": value} if asks == "==" else \
+                {"param": param, "kind": asks, "value": signed(value)}
+            out.append({**row, "holds": [texts[p] for p in yes if p not in no],
                         "else": [texts[p] for p in no if p not in yes]})
     return out
 
 
-def choices(found):
-    """[{"param", "values": [{"value", "says"}]}] for each parameter that matters: the numbers it is tested
-    against, then one none of the tests names (what "otherwise" looks like), each with the first line it leads to
-    where a test tells."""
-    values, says = {}, {}
+def values_of(found):
+    """{param: [(value, says)]}: for each parameter, a value for each different way its tests can come out,
+    with the first line that tells it. The values each test is about come first, in order, then the numbers
+    beside them, the smallest number none of them is ("otherwise") and every tested bit at once; of two that
+    every test treats alike, the first is kept. A value says
+    the first line of a test it passes, or, passing none, of a test it fails."""
+    by_param = {}
     for t in found:
-        values.setdefault(t["param"], set()).add(t["value"])
-        if t["holds"]:
-            says.setdefault((t["param"], t["value"]), t["holds"][0])
-        if t["else"]:
-            says.setdefault((t["param"], None), t["else"][0])
-    out = []
-    for p in sorted(values):
-        other = next(n for n in itertools.count() if n not in values[p])
-        out.append({"param": p, "values": [{"value": v, "says": says.get((p, v)) or ""} for v in sorted(values[p])]
-                    + [{"value": other, "says": says.get((p, None)) or ""}]})
+        by_param.setdefault(t["param"], []).append(t)
+    out = {}
+    for p in sorted(by_param):
+        ts = by_param[p]
+        named = sorted({v for t in ts for v in KINDS[t.get("kind", "==")][1](t["value"]) if v >= 0})   # sendable
+        other = next(n for n in itertools.count() if n not in named)
+        # what several tests can only tell together: the numbers beside each (above a size and not the number
+        # another test names), and every tested bit at once
+        bits = 0
+        for t in ts:
+            if "bit" in t.get("kind", "=="):
+                bits |= t["value"]
+        beside = sorted({n for v in named for n in (v - 1, v + 1) if n >= 0} | {other, bits})
+        seen, values = set(), []
+        for v in named + [n for n in beside if n not in named]:
+            outcome = tuple(passes(t, v) for t in ts)
+            if outcome in seen:
+                continue
+            seen.add(outcome)
+            if any(outcome):
+                says = next((t["holds"][0] for t, ok in zip(ts, outcome) if ok and t["holds"]), "")
+            else:
+                says = next((t["else"][0] for t in ts if t["else"]), "")
+            values.append((v, says))
+        out[p] = values
     return out
+
+
+def choices(found):
+    """[{"param", "values": [{"value", "says"}]}] for each parameter that matters: a value for each way its
+    tests can come out (values_of), each with the first line it leads to where a test tells."""
+    return [{"param": p, "values": [{"value": v, "says": says} for v, says in values]}
+            for p, values in values_of(found).items()]
 
 
 def options(found, limit=LIMIT):
     """(params, options): the parameters that matter, and [{"params": [8 numbers trimmed], "label"}] for every
     combination of their values, or None when there are more than `limit`."""
-    values, says = {}, {}
-    for t in found:
-        values.setdefault(t["param"], set()).add(t["value"])
-        if t["holds"]:
-            says.setdefault((t["param"], t["value"]), t["holds"][0])
-        if t["else"]:
-            says.setdefault((t["param"], None), t["else"][0])
+    values = values_of(found)
     params = sorted(values)
-    choices = []
-    for p in params:
-        other = next(n for n in itertools.count() if n not in values[p])
-        choices.append([(p, v, says.get((p, v))) for v in sorted(values[p])] + [(p, other, says.get((p, None)))])
-    combos = list(itertools.product(*choices)) if params else []
+    combos = list(itertools.product(*([(p, v, says) for v, says in values[p]] for p in params))) if params else []
     if not combos or len(combos) > limit:
         return params, None
     out = []
@@ -225,7 +298,7 @@ def main(argv=None):
         print(f"{s['zone']}:{s['event']}: " + ("no parameter changes what is said" if not s["params"] else
               "parameters " + ", ".join(str(p + 1) for p in s["params"])))
         for t in s["tests"]:
-            print(f"  parameter {t['param'] + 1} == {t['value']}: {t['holds'][:1] or '(nothing more)'}  otherwise: "
+            print(f"  parameter {t['param'] + 1} {t.get('kind', '==')} {t['value']}: {t['holds'][:1] or '(nothing more)'}  otherwise: "
                   f"{t['else'][:1] or '(nothing more)'}")
         if s["params"] and s["options"] is None:
             print("  too many combinations to list as options")
