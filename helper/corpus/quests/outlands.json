@@ -6,22 +6,32 @@
   "with_lines": 190,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 190,
+  "runs": 1424,
+  "shown": 823,
+  "unreached": 73,
+  "unfinished": 1,
+  "renamed": 0,
+  "filled": 125,
+  "stand_in": 16
+ },
  "classes": {
   "dialogue": {
-   "lines": 637,
-   "chars": 63292
+   "lines": 746,
+   "chars": 77654
   },
   "narration": {
-   "lines": 34,
-   "chars": 1645
+   "lines": 38,
+   "chars": 2199
   },
   "unattributed": {
-   "lines": 18,
-   "chars": 1003
+   "lines": 19,
+   "chars": 1088
   },
   "system": {
-   "lines": 48,
-   "chars": 2861
+   "lines": 56,
+   "chars": 3398
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 1187
   },
   "unvoiceable": {
-   "lines": 176,
+   "lines": 30,
    "chars": 16
   },
   "silent": {
@@ -41,100 +51,118 @@
   }
  },
  "voiced": {
-  "lines": 671,
-  "chars": 64937
+  "lines": 784,
+  "chars": 79853
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 18
+   "no speaker": 19
   },
   "system": {
-   "told to the player about the player": 48
+   "told to the player about the player": 56
   },
   "menu": {
    "menu": 46
   },
   "unvoiceable": {
-   "empty text": 5,
-   "live-only: 7f80, item": 14,
-   "live-only: item": 138,
+   "live-only: item": 12,
    "live-only: item, number": 1,
-   "live-only: number": 14,
+   "live-only: number": 13,
    "punctuation only": 4
   }
  },
  "speakers": {
   "Jaucribaix": {
-   "lines": 59,
-   "chars": 6836
+   "lines": 86,
+   "chars": 11004
   },
   "Jakoh Wahcondalo": {
-   "lines": 46,
-   "chars": 4608
+   "lines": 48,
+   "chars": 4936
   },
   "Gilgamesh": {
-   "lines": 33,
-   "chars": 4383
-  },
-  "Washu": {
-   "lines": 28,
-   "chars": 2851
+   "lines": 37,
+   "chars": 4967
   },
   "Ronta-Onta": {
+   "lines": 31,
+   "chars": 2870
+  },
+  "Washu": {
+   "lines": 31,
+   "chars": 3195
+  },
+  "Ryoma": {
    "lines": 27,
-   "chars": 2469
+   "chars": 3520
+  },
+  "Leodarion": {
+   "lines": 22,
+   "chars": 2055
+  },
+  "Yve'noile": {
+   "lines": 22,
+   "chars": 1673
+  },
+  "Kagetora": {
+   "lines": 21,
+   "chars": 1888
   },
   "Novice Moogle": {
-   "lines": 22,
-   "chars": 1386
+   "lines": 21,
+   "chars": 1360
   },
   "Ren": {
    "lines": 20,
    "chars": 2482
   },
-  "Ryoma": {
-   "lines": 20,
-   "chars": 2717
-  },
-  "Kagetora": {
+  "Patient Wheel": {
    "lines": 19,
-   "chars": 1703
+   "chars": 1583
   },
   "Zoriboh": {
    "lines": 19,
    "chars": 1700
   },
-  "Leodarion": {
-   "lines": 18,
-   "chars": 1540
-  },
   "Mhebi Juhbily": {
-   "lines": 17,
-   "chars": 1365
-  },
-  "Patient Wheel": {
-   "lines": 17,
-   "chars": 1456
-  },
-  "Yve'noile": {
-   "lines": 16,
-   "chars": 1306
+   "lines": 18,
+   "chars": 1427
   },
   "Etteh Sulaej": {
+   "lines": 16,
+   "chars": 1507
+  },
+  "Lokpix": {
+   "lines": 16,
+   "chars": 2308
+  },
+  "Ranemaud": {
+   "lines": 16,
+   "chars": 2219
+  },
+  "Alfesar": {
    "lines": 15,
-   "chars": 1439
+   "chars": 1893
+  },
+  "Keal": {
+   "lines": 15,
+   "chars": 1867
   },
   "Sohyon": {
    "lines": 14,
    "chars": 1130
   },
-  "Keal": {
+  "Aeka": {
    "lines": 13,
-   "chars": 1495
+   "chars": 1661
   },
   "Ensetsu": {
+   "lines": 13,
+   "chars": 1169
+  },
+  "Laisrean": {
    "lines": 12,
-   "chars": 1077
+   "chars": 1528
   },
   "Rudolfo": {
    "lines": 12,
@@ -144,25 +172,17 @@
    "lines": 11,
    "chars": 691
   },
-  "Laisrean": {
-   "lines": 11,
-   "chars": 1341
-  },
-  "Lokpix": {
-   "lines": 11,
-   "chars": 1527
-  },
   "Sanctia": {
    "lines": 11,
    "chars": 652
   },
+  "Shivivi": {
+   "lines": 11,
+   "chars": 1268
+  },
   "Abelard": {
    "lines": 9,
    "chars": 951
-  },
-  "Alfesar": {
-   "lines": 9,
-   "chars": 1071
   },
   "Atori-Tutori": {
    "lines": 9,
@@ -175,10 +195,6 @@
   "Datta": {
    "lines": 9,
    "chars": 1121
-  },
-  "Shivivi": {
-   "lines": 9,
-   "chars": 1040
   },
   "Lion": {
    "lines": 8,
@@ -196,6 +212,10 @@
    "lines": 7,
    "chars": 483
   },
+  "Charlaimagnat": {
+   "lines": 6,
+   "chars": 678
+  },
   "Hani": {
    "lines": 6,
    "chars": 603
@@ -212,9 +232,13 @@
    "lines": 6,
    "chars": 519
   },
-  "Charlaimagnat": {
+  "Heiji": {
    "lines": 5,
-   "chars": 517
+   "chars": 554
+  },
+  "Heizo": {
+   "lines": 5,
+   "chars": 609
   },
   "Yomi": {
    "lines": 5,
@@ -232,17 +256,9 @@
    "lines": 4,
    "chars": 312
   },
-  "Ranemaud": {
-   "lines": 4,
-   "chars": 566
-  },
   "Vah Keshura": {
    "lines": 4,
    "chars": 359
-  },
-  "Aeka": {
-   "lines": 3,
-   "chars": 362
   },
   "Angelica": {
    "lines": 3,
@@ -252,17 +268,13 @@
    "lines": 3,
    "chars": 110
   },
-  "Heiji": {
-   "lines": 3,
-   "chars": 280
-  },
-  "Heizo": {
-   "lines": 3,
-   "chars": 293
-  },
   "Mitsunari": {
    "lines": 3,
    "chars": 410
+  },
+  "Romaa Mihgo": {
+   "lines": 3,
+   "chars": 224
   },
   "Chef Nonberry": {
    "lines": 2,
@@ -276,20 +288,21 @@
    "lines": 2,
    "chars": 273
   },
+  "Pula Rhatti": {
+   "lines": 2,
+   "chars": 159
+  },
   "Usharani": {
    "lines": 2,
    "chars": 178
-  },
-  "Pula Rhatti": {
-   "lines": 1,
-   "chars": 81
-  },
-  "Romaa Mihgo": {
-   "lines": 1,
-   "chars": 51
   }
  },
  "unattributed": [
+  {
+   "zone": 178,
+   "event": 57,
+   "lines": 1
+  },
   {
    "zone": 250,
    "event": 273,

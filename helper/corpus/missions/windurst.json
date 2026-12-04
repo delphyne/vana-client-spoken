@@ -6,22 +6,32 @@
   "with_lines": 526,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 526,
+  "runs": 2302,
+  "shown": 1972,
+  "unreached": 412,
+  "unfinished": 1,
+  "renamed": 0,
+  "filled": 72,
+  "stand_in": 3
+ },
  "classes": {
   "dialogue": {
-   "lines": 2047,
-   "chars": 186954
+   "lines": 2090,
+   "chars": 191379
   },
   "narration": {
-   "lines": 14,
-   "chars": 1031
+   "lines": 17,
+   "chars": 1184
   },
   "unattributed": {
    "lines": 57,
    "chars": 4268
   },
   "system": {
-   "lines": 123,
-   "chars": 7656
+   "lines": 124,
+   "chars": 7707
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 2054
   },
   "unvoiceable": {
-   "lines": 148,
+   "lines": 71,
    "chars": 91
   },
   "silent": {
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 2061,
-  "chars": 187985
+  "lines": 2107,
+  "chars": 192563
  },
  "reasons": {
   "unattributed": {
@@ -50,14 +60,14 @@
   },
   "system": {
    "a labelled readout": 1,
-   "told to the player about the player": 122
+   "told to the player about the player": 123
   },
   "menu": {
    "menu": 25
   },
   "unvoiceable": {
-   "empty text": 3,
-   "live-only: item": 91,
+   "empty text": 1,
+   "live-only: item": 16,
    "live-only: number": 36,
    "punctuation only": 18
   }
@@ -67,33 +77,33 @@
    "lines": 111,
    "chars": 10470
   },
-  "Star Sibyl": {
-   "lines": 77,
-   "chars": 6972
-  },
   "Apururu": {
-   "lines": 73,
-   "chars": 6501
+   "lines": 78,
+   "chars": 6926
+  },
+  "Star Sibyl": {
+   "lines": 78,
+   "chars": 7043
   },
   "Semih Lafihna": {
-   "lines": 71,
-   "chars": 5551
+   "lines": 72,
+   "chars": 5627
+  },
+  "Tosuka-Porika": {
+   "lines": 70,
+   "chars": 7307
   },
   "Palometa": {
    "lines": 69,
    "chars": 1628
-  },
-  "Tosuka-Porika": {
-   "lines": 64,
-   "chars": 6727
   },
   "Zonpa-Zippa": {
    "lines": 56,
    "chars": 6658
   },
   "Lion": {
-   "lines": 49,
-   "chars": 3755
+   "lines": 50,
+   "chars": 3928
   },
   "Zeid": {
    "lines": 44,
@@ -112,20 +122,20 @@
    "chars": 4737
   },
   "Moreno-Toeno": {
-   "lines": 34,
-   "chars": 4140
+   "lines": 35,
+   "chars": 4239
   },
   "Verena": {
    "lines": 33,
    "chars": 1771
   },
+  "Patt-Pott": {
+   "lines": 32,
+   "chars": 2931
+  },
   "Halver": {
    "lines": 31,
    "chars": 3934
-  },
-  "Patt-Pott": {
-   "lines": 30,
-   "chars": 2758
   },
   "Tih Pikeh": {
    "lines": 30,
@@ -159,6 +169,10 @@
    "lines": 25,
    "chars": 2733
   },
+  "Kasaroro": {
+   "lines": 25,
+   "chars": 2555
+  },
   "Talking Doll": {
    "lines": 25,
    "chars": 1907
@@ -167,21 +181,21 @@
    "lines": 25,
    "chars": 1772
   },
-  "Kasaroro": {
+  "Kupipi": {
    "lines": 24,
-   "chars": 2414
+   "chars": 2159
   },
   "Miiri-Wohri": {
    "lines": 24,
    "chars": 2865
   },
+  "Pakh Jatalfih": {
+   "lines": 24,
+   "chars": 2059
+  },
   "Ten of Clubs": {
    "lines": 24,
    "chars": 1563
-  },
-  "Kupipi": {
-   "lines": 23,
-   "chars": 2040
   },
   "Shadow Lord": {
    "lines": 23,
@@ -191,17 +205,25 @@
    "lines": 22,
    "chars": 1815
   },
-  "Pakh Jatalfih": {
-   "lines": 22,
-   "chars": 1919
-  },
   "Pakke-Pokke": {
    "lines": 22,
    "chars": 3166
   },
+  "Muckvix": {
+   "lines": 21,
+   "chars": 1754
+  },
   "Nine of Clubs": {
    "lines": 21,
    "chars": 1278
+  },
+  "Grohm": {
+   "lines": 20,
+   "chars": 2105
+  },
+  "Kam'lanaut": {
+   "lines": 20,
+   "chars": 1528
   },
   "Keo-Koruo": {
    "lines": 20,
@@ -211,49 +233,37 @@
    "lines": 20,
    "chars": 1010
   },
-  "Muckvix": {
-   "lines": 19,
-   "chars": 1552
-  },
   "Zubaba": {
+   "lines": 20,
+   "chars": 2302
+  },
+  "Rukususu": {
    "lines": 19,
-   "chars": 2178
+   "chars": 1707
   },
   "Chawo Shipeynyo": {
    "lines": 18,
    "chars": 1817
   },
-  "Rukususu": {
-   "lines": 18,
-   "chars": 1610
+  "Aldo": {
+   "lines": 17,
+   "chars": 1584
   },
   "Heimji-Keimji": {
    "lines": 17,
    "chars": 1568
   },
-  "Kam'lanaut": {
+  "Shantotto": {
    "lines": 17,
-   "chars": 1165
-  },
-  "Aldo": {
-   "lines": 16,
-   "chars": 1581
+   "chars": 1670
   },
   "Dazbog": {
    "lines": 16,
    "chars": 585
   },
-  "Grohm": {
-   "lines": 16,
-   "chars": 1562
-  },
   "Francmage": {
    "lines": 14,
    "chars": 1229
-  },
-  "Shantotto": {
-   "lines": 14,
-   "chars": 1430
   },
   "Eald'narche": {
    "lines": 13,
@@ -263,6 +273,10 @@
    "lines": 13,
    "chars": 1052
   },
+  "Hakkuru-Rinkuru": {
+   "lines": 12,
+   "chars": 1579
+  },
   "Joker": {
    "lines": 12,
    "chars": 1136
@@ -270,10 +284,6 @@
   "Ulrich": {
    "lines": 12,
    "chars": 524
-  },
-  "Hakkuru-Rinkuru": {
-   "lines": 11,
-   "chars": 1408
   },
   "Leepe-Hoppe": {
    "lines": 11,
@@ -299,6 +309,10 @@
    "lines": 10,
    "chars": 931
   },
+  "Sedal-Godjal": {
+   "lines": 10,
+   "chars": 982
+  },
   "Ufu Koromoa": {
    "lines": 10,
    "chars": 948
@@ -310,6 +324,10 @@
   "Fenrir": {
    "lines": 9,
    "chars": 854
+  },
+  "Nanaa Mihgo": {
+   "lines": 9,
+   "chars": 780
   },
   "Pius": {
    "lines": 9,
@@ -327,6 +345,10 @@
    "lines": 9,
    "chars": 468
   },
+  "Yoran-Oran": {
+   "lines": 9,
+   "chars": 1125
+  },
   "Eideialc": {
    "lines": 8,
    "chars": 616
@@ -334,10 +356,6 @@
   "Kerutoto": {
    "lines": 8,
    "chars": 741
-  },
-  "Nanaa Mihgo": {
-   "lines": 8,
-   "chars": 608
   },
   "Foo Beibo": {
    "lines": 7,
@@ -347,17 +365,9 @@
    "lines": 7,
    "chars": 613
   },
-  "Sedal-Godjal": {
-   "lines": 7,
-   "chars": 707
-  },
   "Trion": {
    "lines": 7,
    "chars": 604
-  },
-  "Yoran-Oran": {
-   "lines": 7,
-   "chars": 887
   },
   "Ayame": {
    "lines": 6,

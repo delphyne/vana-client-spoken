@@ -6,14 +6,24 @@
   "with_lines": 187,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 187,
+  "runs": 1348,
+  "shown": 1831,
+  "unreached": 387,
+  "unfinished": 0,
+  "renamed": 0,
+  "filled": 46,
+  "stand_in": 37
+ },
  "classes": {
   "dialogue": {
-   "lines": 1940,
-   "chars": 167699
+   "lines": 2008,
+   "chars": 175877
   },
   "narration": {
-   "lines": 6,
-   "chars": 523
+   "lines": 7,
+   "chars": 566
   },
   "unattributed": {
    "lines": 66,
@@ -32,7 +42,7 @@
    "chars": 1338
   },
   "unvoiceable": {
-   "lines": 130,
+   "lines": 45,
    "chars": 24
   },
   "silent": {
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 1946,
-  "chars": 168222
+  "lines": 2015,
+  "chars": 176443
  },
  "reasons": {
   "unattributed": {
@@ -55,53 +65,55 @@
    "menu": 14
   },
   "unvoiceable": {
-   "empty text": 2,
-   "live-only: 7f80, item": 2,
-   "live-only: item": 97,
+   "live-only: item": 16,
    "live-only: number": 21,
    "punctuation only": 8
   }
  },
  "speakers": {
   "Iron Eater": {
-   "lines": 108,
-   "chars": 9089
+   "lines": 110,
+   "chars": 9303
   },
   "Gumbah": {
-   "lines": 98,
-   "chars": 7729
+   "lines": 102,
+   "chars": 8254
   },
   "Cid": {
-   "lines": 89,
-   "chars": 8759
+   "lines": 100,
+   "chars": 9889
   },
   "Karst": {
    "lines": 85,
    "chars": 8491
   },
+  "Argus": {
+   "lines": 81,
+   "chars": 8565
+  },
   "Cornelia": {
    "lines": 80,
    "chars": 6250
   },
-  "Argus": {
-   "lines": 76,
-   "chars": 7856
+  "Rashid": {
+   "lines": 78,
+   "chars": 8301
   },
   "Volker": {
    "lines": 76,
    "chars": 6720
   },
-  "Rashid": {
-   "lines": 73,
-   "chars": 7592
+  "Cleades": {
+   "lines": 74,
+   "chars": 7791
   },
   "Zeid": {
    "lines": 71,
    "chars": 7104
   },
-  "Cleades": {
-   "lines": 69,
-   "chars": 7082
+  "Malduc": {
+   "lines": 70,
+   "chars": 7509
   },
   "Palometa": {
    "lines": 69,
@@ -111,21 +123,17 @@
    "lines": 66,
    "chars": 4874
   },
-  "Malduc": {
-   "lines": 65,
-   "chars": 6800
-  },
   "Lucius": {
-   "lines": 59,
-   "chars": 6310
+   "lines": 62,
+   "chars": 6700
   },
   "Ayame": {
    "lines": 55,
    "chars": 5890
   },
   "Lion": {
-   "lines": 39,
-   "chars": 3028
+   "lines": 40,
+   "chars": 3201
   },
   "Schultz": {
    "lines": 37,
@@ -140,52 +148,56 @@
    "chars": 3928
   },
   "Helaku": {
-   "lines": 27,
-   "chars": 2719
+   "lines": 28,
+   "chars": 2891
   },
   "Fickblix": {
    "lines": 26,
    "chars": 1012
   },
   "Goggehn": {
-   "lines": 23,
-   "chars": 1942
+   "lines": 25,
+   "chars": 2082
   },
   "Shadow Lord": {
    "lines": 23,
    "chars": 1917
   },
+  "Alois": {
+   "lines": 22,
+   "chars": 2191
+  },
   "Duke Alloces": {
    "lines": 22,
    "chars": 1815
+  },
+  "Muckvix": {
+   "lines": 21,
+   "chars": 1754
   },
   "Werei": {
    "lines": 21,
    "chars": 2250
   },
-  "Alois": {
+  "Kam'lanaut": {
    "lines": 20,
-   "chars": 1942
+   "chars": 1528
   },
   "Raogrimm": {
    "lines": 20,
    "chars": 1010
   },
-  "Muckvix": {
-   "lines": 19,
-   "chars": 1552
+  "Aldo": {
+   "lines": 17,
+   "chars": 1584
   },
   "Altair": {
    "lines": 17,
    "chars": 1546
   },
-  "Kam'lanaut": {
+  "Gilgamesh": {
    "lines": 17,
-   "chars": 1165
-  },
-  "Aldo": {
-   "lines": 16,
-   "chars": 1581
+   "chars": 1723
   },
   "Dazbog": {
    "lines": 16,
@@ -195,9 +207,9 @@
    "lines": 16,
    "chars": 1259
   },
-  "Gilgamesh": {
-   "lines": 15,
-   "chars": 1481
+  "Dancing Wolf": {
+   "lines": 14,
+   "chars": 1108
   },
   "Francmage": {
    "lines": 14,
@@ -211,21 +223,21 @@
    "lines": 13,
    "chars": 908
   },
+  "Drake Fang": {
+   "lines": 12,
+   "chars": 1131
+  },
+  "Povall": {
+   "lines": 12,
+   "chars": 816
+  },
   "Ulrich": {
    "lines": 12,
    "chars": 524
   },
-  "Drake Fang": {
-   "lines": 11,
-   "chars": 1018
-  },
   "Magh Bihu": {
    "lines": 11,
    "chars": 462
-  },
-  "Povall": {
-   "lines": 11,
-   "chars": 639
   },
   "Wolfgang": {
    "lines": 11,
@@ -259,10 +271,6 @@
    "lines": 7,
    "chars": 588
   },
-  "Dancing Wolf": {
-   "lines": 7,
-   "chars": 422
-  },
   "Gold Skull": {
    "lines": 7,
    "chars": 639
@@ -282,6 +290,10 @@
   "Trion": {
    "lines": 7,
    "chars": 604
+  },
+  "Davyad": {
+   "lines": 6,
+   "chars": 565
   },
   "Mawl'gofaur": {
    "lines": 6,
@@ -311,13 +323,17 @@
    "lines": 6,
    "chars": 472
   },
-  "Davyad": {
-   "lines": 5,
-   "chars": 345
+  "Tall Mountain": {
+   "lines": 6,
+   "chars": 557
   },
   "Geebeh": {
    "lines": 5,
    "chars": 190
+  },
+  "High Wind": {
+   "lines": 5,
+   "chars": 195
   },
   "Medicine Eagle": {
    "lines": 5,
@@ -334,10 +350,6 @@
   "Courisaille": {
    "lines": 4,
    "chars": 140
-  },
-  "High Wind": {
-   "lines": 4,
-   "chars": 151
   },
   "Hilda": {
    "lines": 4,
@@ -363,13 +375,13 @@
    "lines": 4,
    "chars": 321
   },
+  "Semih Lafihna": {
+   "lines": 4,
+   "chars": 561
+  },
   "Shadow of Darkness": {
    "lines": 4,
    "chars": 293
-  },
-  "Tall Mountain": {
-   "lines": 4,
-   "chars": 334
   },
   "Echo Hawk": {
    "lines": 3,
@@ -386,10 +398,6 @@
   "Ren": {
    "lines": 3,
    "chars": 212
-  },
-  "Semih Lafihna": {
-   "lines": 3,
-   "chars": 485
   },
   "Warlord Rojgnoj": {
    "lines": 3,

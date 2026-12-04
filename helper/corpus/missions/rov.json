@@ -6,10 +6,20 @@
   "with_lines": 108,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 103,
+  "runs": 3110,
+  "shown": 1936,
+  "unreached": 110,
+  "unfinished": 3,
+  "renamed": 35,
+  "filled": 29,
+  "stand_in": 0
+ },
  "classes": {
   "dialogue": {
-   "lines": 1540,
-   "chars": 103996
+   "lines": 1555,
+   "chars": 105464
   },
   "narration": {
    "lines": 4,
@@ -32,7 +42,7 @@
    "chars": 2985
   },
   "unvoiceable": {
-   "lines": 69,
+   "lines": 9,
    "chars": 31
   },
   "silent": {
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 1544,
-  "chars": 104199
+  "lines": 1559,
+  "chars": 105667
  },
  "reasons": {
   "unattributed": {
@@ -56,25 +66,24 @@
    "menu": 43
   },
   "unvoiceable": {
-   "empty text": 34,
-   "live-only: item": 26,
-   "live-only: item, number": 6,
+   "empty text": 5,
+   "live-only: item": 1,
    "punctuation only": 1,
    "stage direction only": 2
   }
  },
  "speakers": {
   "Iroha": {
-   "lines": 397,
-   "chars": 26449
+   "lines": 399,
+   "chars": 26629
   },
   "Tenzen": {
    "lines": 252,
    "chars": 17225
   },
   "Gilgamesh": {
-   "lines": 109,
-   "chars": 7595
+   "lines": 110,
+   "chars": 7704
   },
   "Aphmau": {
    "lines": 95,
@@ -88,13 +97,13 @@
    "lines": 79,
    "chars": 4867
   },
-  "Cait Sith Naoi": {
-   "lines": 78,
-   "chars": 5283
+  "Cait Sith": {
+   "lines": 73,
+   "chars": 4979
   },
   "Lion": {
-   "lines": 70,
-   "chars": 4067
+   "lines": 71,
+   "chars": 4167
   },
   "Zeid": {
    "lines": 58,
@@ -116,6 +125,14 @@
    "lines": 24,
    "chars": 2038
   },
+  "Ekokoko": {
+   "lines": 20,
+   "chars": 1963
+  },
+  "Abelard": {
+   "lines": 19,
+   "chars": 1371
+  },
   "Arzizah": {
    "lines": 19,
    "chars": 1195
@@ -132,14 +149,6 @@
    "lines": 18,
    "chars": 1034
   },
-  "Abelard": {
-   "lines": 16,
-   "chars": 1051
-  },
-  "Ekokoko": {
-   "lines": 16,
-   "chars": 1532
-  },
   "Naillina": {
    "lines": 15,
    "chars": 1249
@@ -149,16 +158,20 @@
    "chars": 461
   },
   "Mothercrystal": {
+   "lines": 10,
+   "chars": 911
+  },
+  "Wyatt": {
    "lines": 9,
-   "chars": 848
+   "chars": 1173
+  },
+  "Cait Sith Naoi": {
+   "lines": 6,
+   "chars": 348
   },
   "Mnejing": {
    "lines": 6,
    "chars": 505
-  },
-  "Wyatt": {
-   "lines": 6,
-   "chars": 908
   },
   "Comitiolus": {
    "lines": 4,
@@ -215,10 +228,6 @@
   "Ulmia": {
    "lines": 2,
    "chars": 112
-  },
-  "Cait Sith": {
-   "lines": 1,
-   "chars": 44
   },
   "Cavernous Maw": {
    "lines": 1,

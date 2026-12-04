@@ -6,22 +6,32 @@
   "with_lines": 121,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 58,
+  "runs": 482,
+  "shown": 3320,
+  "unreached": 328,
+  "unfinished": 3,
+  "renamed": 4,
+  "filled": 48,
+  "stand_in": 0
+ },
  "classes": {
   "dialogue": {
-   "lines": 5171,
-   "chars": 291260
+   "lines": 5202,
+   "chars": 293471
   },
   "narration": {
-   "lines": 18,
-   "chars": 818
+   "lines": 20,
+   "chars": 895
   },
   "unattributed": {
-   "lines": 89,
-   "chars": 3755
+   "lines": 90,
+   "chars": 3795
   },
   "system": {
-   "lines": 25,
-   "chars": 1466
+   "lines": 28,
+   "chars": 1576
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 4240
   },
   "unvoiceable": {
-   "lines": 309,
+   "lines": 235,
    "chars": 456
   },
   "silent": {
@@ -41,52 +51,53 @@
   }
  },
  "voiced": {
-  "lines": 5189,
-  "chars": 292078
+  "lines": 5222,
+  "chars": 294366
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 89
+   "no speaker": 90
   },
   "system": {
-   "told to the player about the player": 25
+   "battle message": 2,
+   "told to the player about the player": 26
   },
   "menu": {
    "menu": 86
   },
   "unvoiceable": {
-   "empty text": 60,
-   "live-only: 7f80, item": 10,
-   "live-only: item": 101,
-   "live-only: item, number": 19,
+   "empty text": 34,
+   "live-only: 7f80, item": 7,
+   "live-only: item": 59,
+   "live-only: item, number": 16,
    "live-only: number": 13,
    "punctuation only": 106
   }
  },
  "speakers": {
   "Naja Salaheem": {
-   "lines": 1073,
-   "chars": 67375
+   "lines": 1075,
+   "chars": 67465
   },
   "Gessho": {
-   "lines": 314,
-   "chars": 20720
+   "lines": 315,
+   "chars": 20794
   },
   "Aphmau": {
    "lines": 301,
    "chars": 10583
   },
   "Razfahd": {
-   "lines": 292,
-   "chars": 15612
+   "lines": 293,
+   "chars": 15701
+  },
+  "Luzaf": {
+   "lines": 241,
+   "chars": 11406
   },
   "Nashmeira": {
    "lines": 238,
    "chars": 11673
-  },
-  "Luzaf": {
-   "lines": 237,
-   "chars": 11066
   },
   "Abquhbah": {
    "lines": 229,
@@ -101,8 +112,8 @@
    "chars": 5810
   },
   "Ghatsad": {
-   "lines": 160,
-   "chars": 12480
+   "lines": 162,
+   "chars": 12579
   },
   "King of Hearts": {
    "lines": 138,
@@ -110,11 +121,11 @@
   },
   "Flit": {
    "lines": 117,
-   "chars": 6374
+   "chars": 6282
   },
   "Pieuje": {
-   "lines": 113,
-   "chars": 8503
+   "lines": 111,
+   "chars": 8317
   },
   "Rishfee": {
    "lines": 110,
@@ -129,8 +140,8 @@
    "chars": 6685
   },
   "Amnaf": {
-   "lines": 92,
-   "chars": 5150
+   "lines": 93,
+   "chars": 5249
   },
   "Rodin-Comidin": {
    "lines": 72,
@@ -180,6 +191,10 @@
    "lines": 35,
    "chars": 2283
   },
+  "Pyopyoroon": {
+   "lines": 28,
+   "chars": 1329
+  },
   "Wawaroon": {
    "lines": 27,
    "chars": 856
@@ -188,25 +203,29 @@
    "lines": 26,
    "chars": 963
   },
-  "Pyopyoroon": {
-   "lines": 22,
-   "chars": 863
-  },
   "Fhu Madihmin": {
-   "lines": 21,
-   "chars": 767
+   "lines": 25,
+   "chars": 991
+  },
+  "Jazaraat": {
+   "lines": 19,
+   "chars": 897
+  },
+  "Nahshib": {
+   "lines": 19,
+   "chars": 1452
   },
   "Arzizah": {
    "lines": 18,
    "chars": 1067
   },
-  "Jazaraat": {
-   "lines": 18,
-   "chars": 820
-  },
   "Falzum": {
    "lines": 17,
    "chars": 553
+  },
+  "Nareema": {
+   "lines": 17,
+   "chars": 1407
   },
   "Rahal": {
    "lines": 17,
@@ -216,33 +235,29 @@
    "lines": 16,
    "chars": 824
   },
-  "Nahshib": {
+  "Daswil": {
    "lines": 16,
-   "chars": 1238
+   "chars": 1611
   },
-  "Nareema": {
+  "Meyaada": {
    "lines": 16,
-   "chars": 1362
+   "chars": 779
   },
   "Vavaroon": {
    "lines": 16,
    "chars": 620
   },
+  "Waudeen": {
+   "lines": 16,
+   "chars": 1552
+  },
   "Ayame": {
    "lines": 15,
    "chars": 908
   },
-  "Meyaada": {
-   "lines": 15,
-   "chars": 752
-  },
   "Molaal Ja": {
    "lines": 15,
    "chars": 625
-  },
-  "Daswil": {
-   "lines": 14,
-   "chars": 1340
   },
   "Gogoroon": {
    "lines": 14,
@@ -255,10 +270,6 @@
   "Tateeya": {
    "lines": 13,
    "chars": 496
-  },
-  "Waudeen": {
-   "lines": 13,
-   "chars": 1205
   },
   "Alexander": {
    "lines": 12,
@@ -276,6 +287,10 @@
    "lines": 11,
    "chars": 925
   },
+  "Guilerme": {
+   "lines": 9,
+   "chars": 499
+  },
   "Gurfurlur": {
    "lines": 9,
    "chars": 327
@@ -287,10 +302,6 @@
   "Pherimociel": {
    "lines": 9,
    "chars": 585
-  },
-  "Guilerme": {
-   "lines": 8,
-   "chars": 472
   },
   "Uran-Mafran": {
    "lines": 8,
@@ -458,7 +469,7 @@
   {
    "zone": 54,
    "event": 12,
-   "lines": 2
+   "lines": 3
   },
   {
    "zone": 54,

@@ -6,14 +6,24 @@
   "with_lines": 160,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 156,
+  "runs": 2474,
+  "shown": 1915,
+  "unreached": 113,
+  "unfinished": 21,
+  "renamed": 0,
+  "filled": 186,
+  "stand_in": 20
+ },
  "classes": {
   "dialogue": {
-   "lines": 963,
-   "chars": 77680
+   "lines": 1026,
+   "chars": 83808
   },
   "narration": {
-   "lines": 16,
-   "chars": 1975
+   "lines": 13,
+   "chars": 1403
   },
   "unattributed": {
    "lines": 0,
@@ -24,15 +34,15 @@
    "chars": 215
   },
   "boilerplate": {
-   "lines": 672,
-   "chars": 85280
+   "lines": 744,
+   "chars": 94716
   },
   "menu": {
    "lines": 70,
    "chars": 3403
   },
   "unvoiceable": {
-   "lines": 298,
+   "lines": 92,
    "chars": 56
   },
   "silent": {
@@ -41,112 +51,111 @@
   }
  },
  "voiced": {
-  "lines": 979,
-  "chars": 79655
+  "lines": 1039,
+  "chars": 85211
  },
  "reasons": {
   "system": {
    "told to the player about the player": 3
   },
   "boilerplate": {
-   "the tutorial, word for word in each nation": 672
+   "the tutorial, word for word in each nation": 744
   },
   "menu": {
    "menu": 70
   },
   "unvoiceable": {
-   "live-only: 7f80, item": 12,
-   "live-only: item": 239,
-   "live-only: item, number": 28,
-   "live-only: number": 9,
+   "live-only: item": 63,
+   "live-only: item, number": 14,
+   "live-only: number": 5,
    "punctuation only": 8,
    "stage direction only": 2
   }
  },
  "speakers": {
   "Shantotto": {
-   "lines": 75,
-   "chars": 8353
+   "lines": 76,
+   "chars": 8501
   },
   "Shikaree Z": {
-   "lines": 71,
-   "chars": 5500
+   "lines": 72,
+   "chars": 5539
+  },
+  "Kushdeel": {
+   "lines": 60,
+   "chars": 5276
+  },
+  "Maat": {
+   "lines": 55,
+   "chars": 4769
   },
   "Prishe": {
    "lines": 54,
    "chars": 4652
   },
-  "Maat": {
-   "lines": 53,
-   "chars": 4632
-  },
   "Ulmia": {
    "lines": 47,
    "chars": 3109
-  },
-  "Kushdeel": {
-   "lines": 46,
-   "chars": 4220
   },
   "Nashmeira": {
    "lines": 45,
    "chars": 3668
   },
   "Ingrid": {
-   "lines": 37,
-   "chars": 2777
+   "lines": 39,
+   "chars": 2877
   },
   "Raqtibahl": {
-   "lines": 34,
-   "chars": 2369
+   "lines": 39,
+   "chars": 2785
   },
   "Zhuk Vojahom": {
-   "lines": 33,
-   "chars": 1848
+   "lines": 38,
+   "chars": 2381
+  },
+  "Dhima Polevhia": {
+   "lines": 31,
+   "chars": 2946
+  },
+  "Watzahl": {
+   "lines": 31,
+   "chars": 2175
   },
   "Cherukiki": {
    "lines": 29,
    "chars": 1790
   },
-  "Ceraule": {
-   "lines": 26,
-   "chars": 2436
+  "Matthias": {
+   "lines": 29,
+   "chars": 2670
   },
-  "Dhima Polevhia": {
-   "lines": 25,
-   "chars": 2120
+  "Ceraule": {
+   "lines": 27,
+   "chars": 2548
   },
   "Nicadio": {
-   "lines": 25,
-   "chars": 2381
-  },
-  "Watzahl": {
-   "lines": 25,
-   "chars": 1698
+   "lines": 26,
+   "chars": 2503
   },
   "Gumbah": {
+   "lines": 24,
+   "chars": 2076
+  },
+  "Avandale": {
    "lines": 23,
-   "chars": 1937
+   "chars": 2529
   },
   "Naja Salaheem": {
    "lines": 23,
    "chars": 1195
   },
-  "Avandale": {
-   "lines": 22,
-   "chars": 2392
-  },
-  "Matthias": {
-   "lines": 22,
-   "chars": 1749
-  },
   "Valdemar": {
-   "lines": 20,
-   "chars": 1900
+   "lines": 21,
+   "chars": 2015
   },
   "Magian Moogle": {
-   "lines": 17,
-   "chars": 1129
+   "lines": 18,
+   "chars": 1189
   },
   "Leleroon": {
    "lines": 14,
@@ -161,8 +170,8 @@
    "chars": 835
   },
   "Sedal-Godjal": {
-   "lines": 10,
-   "chars": 915
+   "lines": 12,
+   "chars": 1107
   },
   "Cornelia": {
    "lines": 9,
@@ -171,6 +180,10 @@
   "Curilla": {
    "lines": 9,
    "chars": 797
+  },
+  "Lathuya": {
+   "lines": 9,
+   "chars": 676
   },
   "Nomad Moogle": {
    "lines": 9,
@@ -181,12 +194,16 @@
    "chars": 872
   },
   "Hantileon": {
-   "lines": 7,
-   "chars": 454
+   "lines": 8,
+   "chars": 624
   },
   "Kupipi": {
+   "lines": 8,
+   "chars": 639
+  },
+  "Olgald": {
    "lines": 7,
-   "chars": 584
+   "chars": 763
   },
   "Ovjang": {
    "lines": 7,
@@ -215,14 +232,6 @@
   "Hani": {
    "lines": 6,
    "chars": 313
-  },
-  "Lathuya": {
-   "lines": 6,
-   "chars": 419
-  },
-  "Olgald": {
-   "lines": 6,
-   "chars": 647
   },
   "Trion": {
    "lines": 6,

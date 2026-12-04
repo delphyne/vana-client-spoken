@@ -6,22 +6,32 @@
   "with_lines": 425,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 425,
+  "runs": 5502,
+  "shown": 3021,
+  "unreached": 757,
+  "unfinished": 6,
+  "renamed": 12,
+  "filled": 210,
+  "stand_in": 37
+ },
  "classes": {
   "dialogue": {
-   "lines": 3090,
-   "chars": 247744
+   "lines": 3261,
+   "chars": 266090
   },
   "narration": {
-   "lines": 47,
-   "chars": 2811
+   "lines": 55,
+   "chars": 3435
   },
   "unattributed": {
    "lines": 62,
    "chars": 4386
   },
   "system": {
-   "lines": 194,
-   "chars": 11140
+   "lines": 197,
+   "chars": 11085
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 6577
   },
   "unvoiceable": {
-   "lines": 429,
+   "lines": 181,
    "chars": 45
   },
   "silent": {
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 3137,
-  "chars": 250555
+  "lines": 3316,
+  "chars": 269525
  },
  "reasons": {
   "unattributed": {
@@ -52,55 +62,59 @@
    "a labelled readout": 21,
    "battle message": 11,
    "emote or a sentence missing its subject": 18,
-   "item, key item, or gil changing hands": 1,
-   "told to the player about the player": 143
+   "item, key item, or gil changing hands": 3,
+   "told to the player about the player": 144
   },
   "menu": {
    "menu": 143
   },
   "unvoiceable": {
-   "empty text": 11,
-   "live-only: 7f80, item": 22,
+   "empty text": 6,
+   "live-only: 7f80, item": 3,
    "live-only: 7fab, 7fac, item": 1,
-   "live-only: item": 236,
-   "live-only: item, number": 12,
-   "live-only: number": 129,
-   "live-only: too many variants": 4,
+   "live-only: item": 37,
+   "live-only: item, number": 10,
+   "live-only: number": 108,
+   "live-only: too many variants": 2,
    "punctuation only": 14
   }
  },
  "speakers": {
   "Laila": {
-   "lines": 185,
-   "chars": 12555
+   "lines": 193,
+   "chars": 13406
   },
   "Maat": {
-   "lines": 175,
-   "chars": 16568
+   "lines": 182,
+   "chars": 17597
   },
   "Nomad Moogle": {
-   "lines": 173,
-   "chars": 17851
+   "lines": 178,
+   "chars": 18139
   },
   "Brutus": {
-   "lines": 164,
-   "chars": 14464
+   "lines": 173,
+   "chars": 15722
   },
   "Zona Shodhun": {
-   "lines": 133,
-   "chars": 7125
+   "lines": 134,
+   "chars": 7164
+  },
+  "Kurou-Morou": {
+   "lines": 90,
+   "chars": 7372
   },
   "Luto Mewrilah": {
    "lines": 85,
    "chars": 3396
   },
-  "Kurou-Morou": {
-   "lines": 80,
-   "chars": 6317
-  },
   "Atori-Tutori": {
-   "lines": 77,
-   "chars": 8413
+   "lines": 82,
+   "chars": 8980
+  },
+  "Faursel": {
+   "lines": 78,
+   "chars": 8020
   },
   "Chululu": {
    "lines": 72,
@@ -126,61 +140,61 @@
    "lines": 66,
    "chars": 4928
   },
-  "Faursel": {
-   "lines": 61,
-   "chars": 6236
-  },
   "Dietmund": {
    "lines": 56,
    "chars": 3405
   },
   "Galmut": {
-   "lines": 51,
-   "chars": 3094
+   "lines": 55,
+   "chars": 3405
   },
   "Rhea Myuliah": {
-   "lines": 50,
-   "chars": 4166
+   "lines": 54,
+   "chars": 4593
   },
   "Ilumida": {
-   "lines": 48,
-   "chars": 3902
-  },
-  "Valeriano": {
-   "lines": 45,
-   "chars": 3221
+   "lines": 52,
+   "chars": 4534
   },
   "Baudin": {
-   "lines": 43,
-   "chars": 2498
+   "lines": 48,
+   "chars": 2882
+  },
+  "Omer": {
+   "lines": 47,
+   "chars": 3326
+  },
+  "Valeriano": {
+   "lines": 46,
+   "chars": 3287
   },
   "Esha'ntarl": {
    "lines": 42,
    "chars": 3827
   },
   "Bluffnix": {
-   "lines": 40,
-   "chars": 4368
+   "lines": 41,
+   "chars": 4442
   },
-  "Omer": {
-   "lines": 38,
-   "chars": 2462
+  "Odasel": {
+   "lines": 40,
+   "chars": 2966
   },
   "Osker": {
-   "lines": 38,
-   "chars": 2718
+   "lines": 39,
+   "chars": 2817
   },
   "Prishe": {
-   "lines": 37,
-   "chars": 2405
+   "lines": 39,
+   "chars": 2545
   },
   "Mertaire": {
    "lines": 35,
    "chars": 2720
   },
-  "Odasel": {
-   "lines": 33,
-   "chars": 2461
+  "Narihira": {
+   "lines": 34,
+   "chars": 2347
   },
   "Chalvatot": {
    "lines": 32,
@@ -190,69 +204,69 @@
    "lines": 32,
    "chars": 2921
   },
-  "Narihira": {
-   "lines": 32,
-   "chars": 2136
+  "Aldo": {
+   "lines": 30,
+   "chars": 2178
+  },
+  "Degenhard": {
+   "lines": 30,
+   "chars": 1587
   },
   "Hantileon": {
    "lines": 29,
    "chars": 2247
   },
-  "Aldo": {
-   "lines": 28,
-   "chars": 2078
-  },
-  "Degenhard": {
-   "lines": 28,
-   "chars": 1314
+  "Zauko": {
+   "lines": 29,
+   "chars": 2528
   },
   "Nevela": {
    "lines": 28,
    "chars": 1963
   },
   "Wobke": {
-   "lines": 27,
-   "chars": 2275
+   "lines": 28,
+   "chars": 2359
   },
-  "Zauko": {
+  "Taillegeas": {
    "lines": 27,
-   "chars": 2309
+   "chars": 2856
   },
   "Albrecht": {
    "lines": 26,
    "chars": 1424
   },
+  "Imasuke": {
+   "lines": 25,
+   "chars": 1985
+  },
   "Guslam": {
    "lines": 24,
    "chars": 2398
-  },
-  "Taillegeas": {
-   "lines": 24,
-   "chars": 2502
   },
   "Annika": {
    "lines": 22,
    "chars": 2041
   },
-  "Imasuke": {
-   "lines": 21,
-   "chars": 1651
-  },
   "Ulzana": {
-   "lines": 21,
-   "chars": 1556
+   "lines": 22,
+   "chars": 1650
   },
   "Bki Tbujhja": {
-   "lines": 18,
-   "chars": 1787
+   "lines": 21,
+   "chars": 2149
+  },
+  "Shrouded Piper": {
+   "lines": 19,
+   "chars": 1738
   },
   "Lion": {
    "lines": 18,
    "chars": 1188
   },
-  "Shrouded Piper": {
+  "Gilgamesh": {
    "lines": 17,
-   "chars": 1607
+   "chars": 1801
   },
   "Ulmia": {
    "lines": 17,
@@ -266,9 +280,21 @@
    "lines": 16,
    "chars": 700
   },
-  "Gilgamesh": {
-   "lines": 16,
-   "chars": 1773
+  "Chamama": {
+   "lines": 15,
+   "chars": 1195
+  },
+  "Ghebi Damomohe": {
+   "lines": 15,
+   "chars": 1750
+  },
+  "Harith": {
+   "lines": 15,
+   "chars": 1888
+  },
+  "Ajithaam": {
+   "lines": 14,
+   "chars": 1450
   },
   "Fairaure": {
    "lines": 14,
@@ -282,21 +308,17 @@
    "lines": 14,
    "chars": 834
   },
-  "Chamama": {
+  "Guttrix": {
    "lines": 13,
-   "chars": 1012
-  },
-  "Harith": {
-   "lines": 13,
-   "chars": 1525
-  },
-  "Ajithaam": {
-   "lines": 12,
-   "chars": 1113
+   "chars": 874
   },
   "Chocobo": {
    "lines": 11,
    "chars": 261
+  },
+  "Derrick": {
+   "lines": 11,
+   "chars": 1040
   },
   "Magian Moogle": {
    "lines": 11,
@@ -314,29 +336,29 @@
    "lines": 11,
    "chars": 796
   },
+  "Audia": {
+   "lines": 10,
+   "chars": 465
+  },
+  "Collet": {
+   "lines": 10,
+   "chars": 615
+  },
   "Neraf-Najiruf": {
    "lines": 10,
    "chars": 1013
+  },
+  "Radeivepart": {
+   "lines": 10,
+   "chars": 929
   },
   "Zeid": {
    "lines": 10,
    "chars": 930
   },
-  "Audia": {
+  "Karl": {
    "lines": 9,
-   "chars": 390
-  },
-  "Collet": {
-   "lines": 9,
-   "chars": 454
-  },
-  "Derrick": {
-   "lines": 9,
-   "chars": 765
-  },
-  "Guttrix": {
-   "lines": 9,
-   "chars": 556
+   "chars": 745
   },
   "Runga-Kopunga": {
    "lines": 9,
@@ -358,21 +380,13 @@
    "lines": 8,
    "chars": 616
   },
+  "Mashira": {
+   "lines": 8,
+   "chars": 612
+  },
   "Valderotaux": {
    "lines": 8,
    "chars": 574
-  },
-  "Ghebi Damomohe": {
-   "lines": 7,
-   "chars": 447
-  },
-  "Mashira": {
-   "lines": 7,
-   "chars": 521
-  },
-  "Radeivepart": {
-   "lines": 7,
-   "chars": 663
   },
   "Shalott": {
    "lines": 7,
@@ -385,6 +399,14 @@
   "Wyatt": {
    "lines": 7,
    "chars": 709
+  },
+  "Yin Pocanakhu": {
+   "lines": 7,
+   "chars": 625
+  },
+  "Balpah": {
+   "lines": 6,
+   "chars": 630
   },
   "Hani": {
    "lines": 6,
@@ -406,21 +428,17 @@
    "lines": 6,
    "chars": 472
   },
-  "Yin Pocanakhu": {
-   "lines": 6,
-   "chars": 549
-  },
   "Adolie": {
    "lines": 5,
    "chars": 637
   },
-  "Balpah": {
-   "lines": 5,
-   "chars": 441
-  },
   "Deadly Minnow": {
    "lines": 5,
    "chars": 432
+  },
+  "Garnev": {
+   "lines": 5,
+   "chars": 499
   },
   "Harmodios": {
    "lines": 5,
@@ -446,6 +464,10 @@
    "lines": 4,
    "chars": 229
   },
+  "Jaha Amariyo": {
+   "lines": 4,
+   "chars": 193
+  },
   "Matoaka": {
    "lines": 4,
    "chars": 343
@@ -458,13 +480,17 @@
    "lines": 4,
    "chars": 321
   },
-  "Jaha Amariyo": {
-   "lines": 3,
-   "chars": 143
+  "Sattal-Mansal": {
+   "lines": 4,
+   "chars": 416
   },
-  "Karl": {
+  "Borghertz": {
    "lines": 3,
-   "chars": 166
+   "chars": 196
+  },
+  "Jabbar": {
+   "lines": 3,
+   "chars": 308
   },
   "Morefie": {
    "lines": 3,
@@ -473,6 +499,14 @@
   "Ren": {
    "lines": 3,
    "chars": 212
+  },
+  "Rouliette": {
+   "lines": 3,
+   "chars": 328
+  },
+  "Silver Owl": {
+   "lines": 3,
+   "chars": 308
   },
   "Warlord Rojgnoj": {
    "lines": 3,
@@ -486,10 +520,6 @@
    "lines": 2,
    "chars": 205
   },
-  "Borghertz": {
-   "lines": 2,
-   "chars": 57
-  },
   "Constance": {
    "lines": 2,
    "chars": 265
@@ -501,10 +531,6 @@
   "Daggao": {
    "lines": 2,
    "chars": 111
-  },
-  "Garnev": {
-   "lines": 2,
-   "chars": 151
   },
   "Gurdern": {
    "lines": 2,
@@ -518,6 +544,10 @@
    "lines": 2,
    "chars": 239
   },
+  "Naruru": {
+   "lines": 2,
+   "chars": 206
+  },
   "Pieuje": {
    "lines": 2,
    "chars": 200
@@ -529,10 +559,6 @@
   "Rinzei": {
    "lines": 2,
    "chars": 346
-  },
-  "Rouliette": {
-   "lines": 2,
-   "chars": 235
   },
   "Saprut": {
    "lines": 2,
@@ -610,10 +636,6 @@
    "lines": 1,
    "chars": 119
   },
-  "Jabbar": {
-   "lines": 1,
-   "chars": 67
-  },
   "Jabbos": {
    "lines": 1,
    "chars": 62
@@ -650,10 +672,6 @@
    "lines": 1,
    "chars": 42
   },
-  "Naruru": {
-   "lines": 1,
-   "chars": 143
-  },
   "Nonterene": {
    "lines": 1,
    "chars": 126
@@ -661,10 +679,6 @@
   "Pitantimand": {
    "lines": 1,
    "chars": 39
-  },
-  "Sattal-Mansal": {
-   "lines": 1,
-   "chars": 24
   },
   "Seed Quadav": {
    "lines": 1,
@@ -685,10 +699,6 @@
   "Shikaree Z": {
    "lines": 1,
    "chars": 95
-  },
-  "Silver Owl": {
-   "lines": 1,
-   "chars": 67
   },
   "Teigero-Bangero": {
    "lines": 1,

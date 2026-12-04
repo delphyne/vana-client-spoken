@@ -6,10 +6,20 @@
   "with_lines": 39,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 39,
+  "runs": 262,
+  "shown": 441,
+  "unreached": 218,
+  "unfinished": 1,
+  "renamed": 1,
+  "filled": 32,
+  "stand_in": 1
+ },
  "classes": {
   "dialogue": {
-   "lines": 435,
-   "chars": 42894
+   "lines": 459,
+   "chars": 46505
   },
   "narration": {
    "lines": 19,
@@ -32,7 +42,7 @@
    "chars": 755
   },
   "unvoiceable": {
-   "lines": 140,
+   "lines": 96,
    "chars": 38
   },
   "silent": {
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 454,
-  "chars": 44273
+  "lines": 478,
+  "chars": 47884
  },
  "reasons": {
   "unattributed": {
@@ -56,46 +66,44 @@
    "menu": 18
   },
   "unvoiceable": {
-   "empty text": 11,
-   "live-only: 7f80, item": 1,
-   "live-only: item": 68,
-   "live-only: number": 25,
-   "live-only: too many variants": 34,
+   "live-only: item": 43,
+   "live-only: number": 20,
+   "live-only: too many variants": 32,
    "punctuation only": 1
   }
  },
  "speakers": {
   "Moogle": {
-   "lines": 175,
-   "chars": 15829
+   "lines": 181,
+   "chars": 16766
   },
   "Stooge Moogle": {
-   "lines": 81,
-   "chars": 10265
+   "lines": 91,
+   "chars": 11605
   },
   "Riko Kupenreich": {
    "lines": 40,
    "chars": 3907
   },
+  "Goblin Grenadier": {
+   "lines": 28,
+   "chars": 3323
+  },
+  "Shantotto": {
+   "lines": 28,
+   "chars": 1932
+  },
   "Toto Kupeliaure": {
    "lines": 28,
    "chars": 2618
-  },
-  "Goblin Grenadier": {
-   "lines": 25,
-   "chars": 2676
-  },
-  "Shantotto": {
-   "lines": 25,
-   "chars": 1645
   },
   "Goblin Repossessor": {
    "lines": 24,
    "chars": 1909
   },
   "Goblin Geologist": {
-   "lines": 9,
-   "chars": 1289
+   "lines": 11,
+   "chars": 1689
   },
   "Henchman Moogle": {
    "lines": 4,

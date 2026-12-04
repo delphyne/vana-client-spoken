@@ -6,10 +6,20 @@
   "with_lines": 60,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 60,
+  "runs": 470,
+  "shown": 920,
+  "unreached": 3,
+  "unfinished": 0,
+  "renamed": 38,
+  "filled": 30,
+  "stand_in": 8
+ },
  "classes": {
   "dialogue": {
-   "lines": 863,
-   "chars": 100962
+   "lines": 896,
+   "chars": 103763
   },
   "narration": {
    "lines": 2,
@@ -32,8 +42,8 @@
    "chars": 1576
   },
   "unvoiceable": {
-   "lines": 60,
-   "chars": 31
+   "lines": 13,
+   "chars": 42
   },
   "silent": {
    "lines": 0,
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 865,
-  "chars": 101063
+  "lines": 898,
+  "chars": 103864
  },
  "reasons": {
   "unattributed": {
@@ -56,18 +66,15 @@
    "menu": 28
   },
   "unvoiceable": {
-   "empty text": 7,
-   "live-only: 7f80, item": 5,
-   "live-only: item": 31,
-   "live-only: item, number": 6,
+   "live-only: item": 1,
    "live-only: number": 3,
-   "punctuation only": 8
+   "punctuation only": 9
   }
  },
  "speakers": {
   "Joachim": {
-   "lines": 203,
-   "chars": 22527
+   "lines": 206,
+   "chars": 22791
   },
   "Gilgamesh": {
    "lines": 136,
@@ -78,64 +85,64 @@
    "chars": 13353
   },
   "Prishe": {
-   "lines": 73,
-   "chars": 6995
+   "lines": 74,
+   "chars": 7068
   },
   "Kuchi Eyjhann": {
-   "lines": 41,
-   "chars": 5144
+   "lines": 43,
+   "chars": 5280
   },
   "Rurukaka": {
-   "lines": 39,
-   "chars": 4953
+   "lines": 41,
+   "chars": 5044
   },
   "Moniquaurie": {
    "lines": 38,
    "chars": 4792
   },
-  "Ragemont": {
-   "lines": 33,
-   "chars": 3753
-  },
   "Norrah": {
-   "lines": 32,
-   "chars": 3124
+   "lines": 34,
+   "chars": 3233
+  },
+  "Ragemont": {
+   "lines": 34,
+   "chars": 3800
   },
   "Reinhard": {
-   "lines": 30,
-   "chars": 3647
+   "lines": 32,
+   "chars": 3742
   },
   "Alberic": {
-   "lines": 29,
-   "chars": 3549
+   "lines": 31,
+   "chars": 3681
   },
   "Orgis": {
-   "lines": 26,
-   "chars": 3095
+   "lines": 28,
+   "chars": 3259
   },
   "Kocchi-Arocchi": {
-   "lines": 23,
-   "chars": 3211
+   "lines": 25,
+   "chars": 3387
   },
   "Curilla": {
-   "lines": 15,
-   "chars": 1356
+   "lines": 17,
+   "chars": 1590
   },
   "Halver": {
-   "lines": 11,
-   "chars": 1818
+   "lines": 17,
+   "chars": 2681
   },
   "Knotty Oak": {
-   "lines": 10,
-   "chars": 690
-  },
-  "Amaura": {
-   "lines": 6,
-   "chars": 516
+   "lines": 11,
+   "chars": 760
   },
   "Secodiand": {
-   "lines": 6,
-   "chars": 529
+   "lines": 10,
+   "chars": 797
+  },
+  "Amaura": {
+   "lines": 7,
+   "chars": 595
   }
  },
  "unattributed": [

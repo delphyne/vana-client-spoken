@@ -6,22 +6,32 @@
   "with_lines": 205,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 205,
+  "runs": 8604,
+  "shown": 5146,
+  "unreached": 251,
+  "unfinished": 18,
+  "renamed": 72,
+  "filled": 91,
+  "stand_in": 2
+ },
  "classes": {
   "dialogue": {
-   "lines": 4867,
-   "chars": 379503
+   "lines": 4967,
+   "chars": 388228
   },
   "narration": {
-   "lines": 163,
-   "chars": 20505
+   "lines": 168,
+   "chars": 21005
   },
   "unattributed": {
-   "lines": 57,
-   "chars": 3234
+   "lines": 28,
+   "chars": 1149
   },
   "system": {
-   "lines": 32,
-   "chars": 1894
+   "lines": 44,
+   "chars": 2590
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 12440
   },
   "unvoiceable": {
-   "lines": 284,
+   "lines": 60,
    "chars": 213
   },
   "silent": {
@@ -41,106 +51,108 @@
   }
  },
  "voiced": {
-  "lines": 5030,
-  "chars": 400008
+  "lines": 5135,
+  "chars": 409233
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 57
+   "no speaker": 28
   },
   "system": {
    "a labelled readout": 1,
    "an instruction or prompt": 7,
    "battle message": 2,
    "item, key item, or gil changing hands": 1,
-   "told to the player about the player": 21
+   "told to the player about the player": 33
   },
   "menu": {
    "menu": 190
   },
   "unvoiceable": {
-   "empty text": 133,
-   "live-only: 7f80, item": 1,
-   "live-only: item": 91,
-   "live-only: item, number": 2,
-   "live-only: number": 19,
-   "live-only: too many variants": 3,
+   "empty text": 2,
+   "live-only: item": 10,
+   "live-only: item, number": 1,
+   "live-only: number": 12,
    "punctuation only": 23,
    "stage direction only": 12
   }
  },
  "speakers": {
   "Arciela": {
-   "lines": 1139,
-   "chars": 72102
+   "lines": 1150,
+   "chars": 73104
   },
   "Teodor": {
-   "lines": 347,
-   "chars": 28435
+   "lines": 351,
+   "chars": 28601
   },
   "Morimar": {
-   "lines": 312,
-   "chars": 21734
+   "lines": 314,
+   "chars": 21894
   },
   "Levil": {
-   "lines": 294,
-   "chars": 30788
+   "lines": 295,
+   "chars": 30874
   },
   "Sajj'aka": {
    "lines": 248,
    "chars": 20487
   },
   "Ingrid": {
-   "lines": 214,
-   "chars": 19451
+   "lines": 227,
+   "chars": 20358
   },
   "Fremilla": {
-   "lines": 190,
-   "chars": 13946
+   "lines": 193,
+   "chars": 14195
   },
   "Hildebert": {
-   "lines": 142,
-   "chars": 13057
+   "lines": 138,
+   "chars": 12601
   },
   "Hades": {
    "lines": 129,
    "chars": 7351
   },
   "Balamor": {
-   "lines": 108,
-   "chars": 7446
-  },
-  "Melvien": {
-   "lines": 99,
-   "chars": 9035
+   "lines": 110,
+   "chars": 7656
   },
   "Rosulatia": {
-   "lines": 97,
-   "chars": 8041
+   "lines": 100,
+   "chars": 8320
   },
-  "Svenja": {
-   "lines": 93,
-   "chars": 6879
+  "Melvien": {
+   "lines": 97,
+   "chars": 8828
   },
   "Chero-Machero": {
-   "lines": 92,
-   "chars": 8020
+   "lines": 93,
+   "chars": 8143
+  },
+  "Svenja": {
+   "lines": 91,
+   "chars": 6614
+  },
+  "Darcia": {
+   "lines": 76,
+   "chars": 8122
+  },
+  "Brenton": {
+   "lines": 72,
+   "chars": 10130
   },
   "Darrcuiln": {
    "lines": 72,
    "chars": 3460
-  },
-  "Brenton": {
-   "lines": 67,
-   "chars": 9302
   },
   "Lhe Lhangavo": {
    "lines": 64,
    "chars": 5173
   },
   "Ploh Trishbahk": {
-   "lines": 58,
-   "chars": 4968
+   "lines": 62,
+   "chars": 5292
   },
   "Gratzigg": {
    "lines": 55,
@@ -154,33 +166,29 @@
    "lines": 52,
    "chars": 2975
   },
+  "Ygnas": {
+   "lines": 51,
+   "chars": 2780
+  },
+  "Mufeh Hajrrha": {
+   "lines": 49,
+   "chars": 3035
+  },
   "Vortimere": {
    "lines": 49,
    "chars": 4447
   },
-  "Ygnas": {
-   "lines": 49,
-   "chars": 2677
-  },
-  "Mufeh Hajrrha": {
-   "lines": 47,
-   "chars": 2914
-  },
   "Chalvava": {
-   "lines": 46,
-   "chars": 4488
+   "lines": 47,
+   "chars": 4581
   },
   "Ikhi Askamot": {
    "lines": 44,
    "chars": 3725
   },
-  "Darcia": {
-   "lines": 43,
-   "chars": 4785
-  },
   "Estienneux": {
    "lines": 43,
-   "chars": 4382
+   "chars": 4385
   },
   "Andreine": {
    "lines": 42,
@@ -191,16 +199,16 @@
    "chars": 1256
   },
   "Amchuchu": {
-   "lines": 38,
-   "chars": 2802
+   "lines": 39,
+   "chars": 2884
   },
   "Margret": {
-   "lines": 38,
-   "chars": 3848
+   "lines": 39,
+   "chars": 4064
   },
   "Pollimio": {
-   "lines": 35,
-   "chars": 3464
+   "lines": 36,
+   "chars": 3517
   },
   "Kipligg": {
    "lines": 32,
@@ -215,8 +223,12 @@
    "chars": 1708
   },
   "Swordmaiden": {
-   "lines": 21,
-   "chars": 1125
+   "lines": 23,
+   "chars": 1219
+  },
+  "Vhim Puralghi": {
+   "lines": 20,
+   "chars": 1905
   },
   "Guilberien": {
    "lines": 19,
@@ -258,6 +270,10 @@
    "lines": 10,
    "chars": 1131
   },
+  "Rigobertine": {
+   "lines": 10,
+   "chars": 877
+  },
   "Wegellion": {
    "lines": 10,
    "chars": 627
@@ -269,14 +285,6 @@
   "Noble Warrior": {
    "lines": 9,
    "chars": 518
-  },
-  "Rigobertine": {
-   "lines": 9,
-   "chars": 852
-  },
-  "Vhim Puralghi": {
-   "lines": 9,
-   "chars": 958
   },
   "Erminold": {
    "lines": 8,
@@ -306,6 +314,10 @@
    "lines": 6,
    "chars": 556
   },
+  "Winged Scourge": {
+   "lines": 6,
+   "chars": 478
+  },
   "Audibert": {
    "lines": 5,
    "chars": 306
@@ -326,17 +338,17 @@
    "lines": 5,
    "chars": 477
   },
-  "Winged Scourge": {
+  "The Briars": {
    "lines": 5,
-   "chars": 432
+   "chars": 439
+  },
+  "Sainene": {
+   "lines": 4,
+   "chars": 591
   },
   "Stout Weir": {
    "lines": 4,
    "chars": 459
-  },
-  "The Briars": {
-   "lines": 4,
-   "chars": 432
   },
   "Yeggha Dolashi": {
    "lines": 4,
@@ -353,10 +365,6 @@
   "Grennith": {
    "lines": 3,
    "chars": 215
-  },
-  "Sainene": {
-   "lines": 3,
-   "chars": 445
   },
   "Weeping Girl": {
    "lines": 3,
@@ -410,6 +418,10 @@
    "lines": 1,
    "chars": 121
   },
+  "Masad": {
+   "lines": 1,
+   "chars": 46
+  },
   "Nikkhail": {
    "lines": 1,
    "chars": 228
@@ -437,11 +449,6 @@
   },
   {
    "zone": 257,
-   "event": 1538,
-   "lines": 2
-  },
-  {
-   "zone": 257,
    "event": 1549,
    "lines": 1
   },
@@ -453,7 +460,7 @@
   {
    "zone": 258,
    "event": 343,
-   "lines": 16
+   "lines": 2
   },
   {
    "zone": 258,
@@ -499,16 +506,6 @@
    "zone": 267,
    "event": 58,
    "lines": 1
-  },
-  {
-   "zone": 270,
-   "event": 29,
-   "lines": 2
-  },
-  {
-   "zone": 270,
-   "event": 30,
-   "lines": 11
   },
   {
    "zone": 277,

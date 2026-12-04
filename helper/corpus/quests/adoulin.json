@@ -6,10 +6,20 @@
   "with_lines": 80,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 80,
+  "runs": 278,
+  "shown": 515,
+  "unreached": 15,
+  "unfinished": 0,
+  "renamed": 0,
+  "filled": 42,
+  "stand_in": 2
+ },
  "classes": {
   "dialogue": {
-   "lines": 445,
-   "chars": 45028
+   "lines": 481,
+   "chars": 49084
   },
   "narration": {
    "lines": 5,
@@ -20,8 +30,8 @@
    "chars": 0
   },
   "system": {
-   "lines": 0,
-   "chars": 0
+   "lines": 1,
+   "chars": 92
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 1048
   },
   "unvoiceable": {
-   "lines": 52,
+   "lines": 6,
    "chars": 38
   },
   "silent": {
@@ -41,63 +51,74 @@
   }
  },
  "voiced": {
-  "lines": 450,
-  "chars": 45492
+  "lines": 486,
+  "chars": 49548
  },
  "reasons": {
+  "system": {
+   "told to the player about the player": 1
+  },
   "menu": {
    "menu": 17
   },
   "unvoiceable": {
-   "empty text": 2,
-   "live-only: 7f80, item": 2,
-   "live-only: item": 39,
-   "live-only: item, number": 4,
-   "live-only: number": 1,
+   "live-only: item": 2,
    "punctuation only": 2,
    "stage direction only": 2
   }
  },
  "speakers": {
   "Sylvie": {
-   "lines": 96,
-   "chars": 8840
+   "lines": 101,
+   "chars": 9332
+  },
+  "Lerene": {
+   "lines": 40,
+   "chars": 3532
   },
   "Berghent": {
    "lines": 39,
    "chars": 4418
   },
   "Toppled Tree": {
-   "lines": 38,
-   "chars": 3973
-  },
-  "Lerene": {
-   "lines": 35,
-   "chars": 3126
+   "lines": 39,
+   "chars": 4055
   },
   "Traiffeaux": {
-   "lines": 31,
-   "chars": 2632
+   "lines": 34,
+   "chars": 2916
   },
   "Teodor": {
    "lines": 18,
    "chars": 2374
   },
-  "Vastran": {
-   "lines": 15,
-   "chars": 1357
-  },
   "Pudith": {
-   "lines": 14,
-   "chars": 1235
+   "lines": 16,
+   "chars": 1502
   },
-  "Choubollet": {
-   "lines": 12,
-   "chars": 1498
+  "Vastran": {
+   "lines": 16,
+   "chars": 1444
   },
   "Dewalt": {
+   "lines": 14,
+   "chars": 1502
+  },
+  "Choubollet": {
+   "lines": 13,
+   "chars": 1604
+  },
+  "Felmsy": {
+   "lines": 13,
+   "chars": 1559
+  },
+  "Saldinor": {
+   "lines": 13,
+   "chars": 1149
+  },
+  "Apolliane": {
    "lines": 12,
-   "chars": 1319
+   "chars": 1805
   },
   "Kongramm": {
    "lines": 11,
@@ -107,37 +128,25 @@
    "lines": 11,
    "chars": 1253
   },
-  "Felmsy": {
-   "lines": 10,
-   "chars": 1121
-  },
   "Vaulois": {
    "lines": 10,
    "chars": 1175
   },
-  "Saldinor": {
-   "lines": 9,
-   "chars": 743
+  "Westerly Breeze": {
+   "lines": 10,
+   "chars": 872
+  },
+  "Chalvava": {
+   "lines": 8,
+   "chars": 1134
   },
   "Irate Destrier": {
    "lines": 8,
    "chars": 662
   },
-  "Westerly Breeze": {
-   "lines": 8,
-   "chars": 727
-  },
-  "Apolliane": {
-   "lines": 7,
-   "chars": 1009
-  },
   "Nhili Uvolep": {
    "lines": 7,
    "chars": 526
-  },
-  "Chalvava": {
-   "lines": 6,
-   "chars": 770
   },
   "Dangueubert": {
    "lines": 5,

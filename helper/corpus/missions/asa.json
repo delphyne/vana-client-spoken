@@ -6,18 +6,28 @@
   "with_lines": 15,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 15,
+  "runs": 84,
+  "shown": 182,
+  "unreached": 3,
+  "unfinished": 0,
+  "renamed": 55,
+  "filled": 5,
+  "stand_in": 16
+ },
  "classes": {
   "dialogue": {
-   "lines": 108,
-   "chars": 9226
+   "lines": 124,
+   "chars": 11502
   },
   "narration": {
    "lines": 4,
    "chars": 186
   },
   "unattributed": {
-   "lines": 0,
-   "chars": 0
+   "lines": 1,
+   "chars": 11
   },
   "system": {
    "lines": 2,
@@ -32,7 +42,7 @@
    "chars": 238
   },
   "unvoiceable": {
-   "lines": 38,
+   "lines": 6,
    "chars": 6
   },
   "silent": {
@@ -41,10 +51,13 @@
   }
  },
  "voiced": {
-  "lines": 112,
-  "chars": 9412
+  "lines": 128,
+  "chars": 11688
  },
  "reasons": {
+  "unattributed": {
+   "no speaker": 1
+  },
   "system": {
    "an instruction or prompt": 1,
    "told to the player about the player": 1
@@ -53,28 +66,26 @@
    "menu": 6
   },
   "unvoiceable": {
-   "empty text": 11,
-   "live-only: 7f80, item": 1,
-   "live-only: item": 25,
+   "live-only: item": 5,
    "punctuation only": 1
   }
  },
  "speakers": {
   "D. Shantotto": {
-   "lines": 39,
-   "chars": 3303
+   "lines": 40,
+   "chars": 3375
   },
   "Moogle": {
-   "lines": 22,
-   "chars": 1604
+   "lines": 23,
+   "chars": 1789
   },
   "Shantotto": {
-   "lines": 15,
-   "chars": 1073
+   "lines": 20,
+   "chars": 1514
   },
   "Andrause": {
-   "lines": 12,
-   "chars": 1097
+   "lines": 16,
+   "chars": 1581
   },
   "Koru-Moru": {
    "lines": 6,
@@ -84,14 +95,28 @@
    "lines": 6,
    "chars": 865
   },
-  "PrevName": {
-   "lines": 5,
-   "chars": 333
+  "Kuroido-Moido": {
+   "lines": 4,
+   "chars": 593
   },
   "9": {
    "lines": 3,
    "chars": 244
+  },
+  "Abd-al-Raziq": {
+   "lines": 3,
+   "chars": 475
+  },
+  "Faulpie": {
+   "lines": 3,
+   "chars": 359
   }
  },
- "unattributed": []
+ "unattributed": [
+  {
+   "zone": 126,
+   "event": 45,
+   "lines": 1
+  }
+ ]
 }

@@ -6,22 +6,32 @@
   "with_lines": 446,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 446,
+  "runs": 1456,
+  "shown": 6614,
+  "unreached": 37,
+  "unfinished": 3,
+  "renamed": 27,
+  "filled": 184,
+  "stand_in": 0
+ },
  "classes": {
   "dialogue": {
-   "lines": 5974,
-   "chars": 480689
+   "lines": 6103,
+   "chars": 490747
   },
   "narration": {
-   "lines": 43,
-   "chars": 2329
+   "lines": 47,
+   "chars": 2741
   },
   "unattributed": {
    "lines": 76,
    "chars": 3633
   },
   "system": {
-   "lines": 19,
-   "chars": 947
+   "lines": 25,
+   "chars": 1301
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 3189
   },
   "unvoiceable": {
-   "lines": 334,
+   "lines": 115,
    "chars": 461
   },
   "silent": {
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 6017,
-  "chars": 483018
+  "lines": 6150,
+  "chars": 493488
  },
  "reasons": {
   "unattributed": {
@@ -51,81 +61,83 @@
   "system": {
    "a labelled readout": 1,
    "an instruction or prompt": 1,
-   "told to the player about the player": 17
+   "emote or a sentence missing its subject": 1,
+   "told to the player about the player": 22
   },
   "menu": {
    "menu": 47
   },
   "unvoiceable": {
-   "empty text": 36,
-   "live-only: 7f80, item": 17,
-   "live-only: item": 163,
-   "live-only: item, number": 3,
-   "live-only: number": 3,
+   "empty text": 1,
+   "live-only: number": 2,
    "punctuation only": 110,
    "stage direction only": 2
   }
  },
  "speakers": {
   "Excenmille": {
-   "lines": 439,
-   "chars": 26270
+   "lines": 448,
+   "chars": 27216
   },
   "Nicolaus": {
-   "lines": 277,
-   "chars": 28317
+   "lines": 282,
+   "chars": 28774
   },
   "Klara": {
    "lines": 256,
    "chars": 20648
   },
   "Rahal": {
-   "lines": 251,
-   "chars": 15366
+   "lines": 253,
+   "chars": 15555
   },
   "Zogbog": {
    "lines": 251,
    "chars": 18228
   },
   "Volker": {
-   "lines": 224,
-   "chars": 14632
+   "lines": 225,
+   "chars": 14695
+  },
+  "Rholont": {
+   "lines": 172,
+   "chars": 11769
   },
   "Altennia": {
    "lines": 169,
    "chars": 10701
   },
-  "Rholont": {
-   "lines": 161,
-   "chars": 11139
-  },
   "Five Moons": {
-   "lines": 144,
-   "chars": 11010
+   "lines": 146,
+   "chars": 11284
   },
   "Erlene": {
-   "lines": 137,
-   "chars": 15031
+   "lines": 142,
+   "chars": 15639
   },
   "Zeid": {
    "lines": 132,
    "chars": 9585
   },
   "Gentle Tiger": {
+   "lines": 109,
+   "chars": 12800
+  },
+  "Bistillot": {
    "lines": 105,
-   "chars": 12335
+   "chars": 8381
   },
   "Cyranuce": {
    "lines": 104,
    "chars": 5395
   },
-  "Bistillot": {
-   "lines": 103,
-   "chars": 8242
-  },
   "Prien": {
    "lines": 96,
    "chars": 9323
+  },
+  "Ulbrecht": {
+   "lines": 91,
+   "chars": 9869
   },
   "Lilisette": {
    "lines": 90,
@@ -134,10 +146,6 @@
   "Jayramus": {
    "lines": 89,
    "chars": 7166
-  },
-  "Ulbrecht": {
-   "lines": 88,
-   "chars": 9854
   },
   "Vailanice": {
    "lines": 88,
@@ -148,8 +156,8 @@
    "chars": 7088
   },
   "Rongelouts N Distaud": {
-   "lines": 83,
-   "chars": 7440
+   "lines": 81,
+   "chars": 7034
   },
   "Phillieulais": {
    "lines": 80,
@@ -159,37 +167,41 @@
    "lines": 61,
    "chars": 2694
   },
-  "Mainchelite": {
+  "Engelhart": {
    "lines": 61,
-   "chars": 5828
+   "chars": 5040
   },
   "Kingslayer Doggvdegg": {
    "lines": 60,
    "chars": 2975
   },
-  "Engelhart": {
+  "Mainchelite": {
    "lines": 58,
-   "chars": 4878
+   "chars": 5431
   },
   "Bostillette": {
    "lines": 57,
    "chars": 5162
   },
+  "Ranpi-Monpi": {
+   "lines": 56,
+   "chars": 5091
+  },
   "Romaa Mihgo": {
    "lines": 54,
    "chars": 4025
-  },
-  "Bartholomaus": {
-   "lines": 53,
-   "chars": 5191
   },
   "Marquis Amon": {
    "lines": 52,
    "chars": 4606
   },
-  "Ranpi-Monpi": {
-   "lines": 52,
-   "chars": 4656
+  "Bartholomaus": {
+   "lines": 51,
+   "chars": 4858
+  },
+  "Blatherix": {
+   "lines": 49,
+   "chars": 4842
   },
   "Machegue": {
    "lines": 49,
@@ -207,29 +219,25 @@
    "lines": 47,
    "chars": 3376
   },
+  "Miah Riyuh": {
+   "lines": 43,
+   "chars": 5154
+  },
+  "Adelbrecht": {
+   "lines": 41,
+   "chars": 4352
+  },
   "Allenberge": {
    "lines": 41,
    "chars": 3104
   },
-  "Miah Riyuh": {
+  "Leadavox": {
    "lines": 40,
-   "chars": 4888
-  },
-  "Adelbrecht": {
-   "lines": 38,
-   "chars": 3929
-  },
-  "Blatherix": {
-   "lines": 38,
-   "chars": 3652
+   "chars": 2701
   },
   "Schultz": {
    "lines": 38,
    "chars": 3900
-  },
-  "Zazarg": {
-   "lines": 37,
-   "chars": 6131
   },
   "Bertenont": {
    "lines": 36,
@@ -239,9 +247,9 @@
    "lines": 36,
    "chars": 2716
   },
-  "Leadavox": {
-   "lines": 34,
-   "chars": 2324
+  "Yoran-Oran": {
+   "lines": 36,
+   "chars": 3245
   },
   "Naiko-Paneiko": {
    "lines": 34,
@@ -255,41 +263,45 @@
    "lines": 33,
    "chars": 3372
   },
-  "Yoran-Oran": {
+  "Chimene": {
    "lines": 32,
-   "chars": 2806
+   "chars": 2731
+  },
+  "Tihl Midurhi": {
+   "lines": 32,
+   "chars": 2129
   },
   "Childerich": {
    "lines": 31,
    "chars": 2603
   },
+  "Diordinne": {
+   "lines": 31,
+   "chars": 2774
+  },
   "Robel-Akbel": {
    "lines": 31,
    "chars": 2512
   },
-  "Diordinne": {
-   "lines": 30,
-   "chars": 2722
-  },
-  "Tihl Midurhi": {
-   "lines": 30,
-   "chars": 1924
-  },
-  "Chimene": {
+  "Zazarg": {
    "lines": 29,
-   "chars": 2417
+   "chars": 3846
+  },
+  "Werner": {
+   "lines": 27,
+   "chars": 2354
   },
   "Amaura": {
    "lines": 26,
    "chars": 2639
   },
+  "Ghemp": {
+   "lines": 25,
+   "chars": 2632
+  },
   "Romualdo": {
    "lines": 25,
    "chars": 2218
-  },
-  "Werner": {
-   "lines": 25,
-   "chars": 2123
   },
   "Derek Karst": {
    "lines": 24,
@@ -299,17 +311,25 @@
    "lines": 24,
    "chars": 2929
   },
-  "Ghemp": {
-   "lines": 23,
-   "chars": 2413
-  },
   "Scarred Shark": {
+   "lines": 24,
+   "chars": 2485
+  },
+  "Tucker": {
    "lines": 23,
-   "chars": 2405
+   "chars": 2108
   },
   "Werei": {
    "lines": 23,
    "chars": 1765
+  },
+  "Rachemace": {
+   "lines": 22,
+   "chars": 2280
+  },
+  "Rarcasmeault": {
+   "lines": 22,
+   "chars": 1431
   },
   "Rivetpounder Mekglok": {
    "lines": 22,
@@ -318,10 +338,6 @@
   "Orcish Captive": {
    "lines": 21,
    "chars": 1370
-  },
-  "Rachemace": {
-   "lines": 20,
-   "chars": 2044
   },
   "Driftlix": {
    "lines": 19,
@@ -344,20 +360,24 @@
    "chars": 1614
   },
   "Louxiard": {
+   "lines": 18,
+   "chars": 1751
+  },
+  "Ernestine": {
    "lines": 17,
-   "chars": 1633
+   "chars": 1275
   },
   "Roderich": {
    "lines": 17,
    "chars": 1850
   },
+  "Turbulent Storm": {
+   "lines": 17,
+   "chars": 1915
+  },
   "Alainasion": {
    "lines": 16,
    "chars": 1787
-  },
-  "Ernestine": {
-   "lines": 16,
-   "chars": 1139
   },
   "Perih Vashai": {
    "lines": 16,
@@ -367,13 +387,9 @@
    "lines": 16,
    "chars": 1771
   },
-  "Rarcasmeault": {
+  "Wyatt": {
    "lines": 16,
-   "chars": 867
-  },
-  "Turbulent Storm": {
-   "lines": 16,
-   "chars": 1766
+   "chars": 1934
   },
   "Klythios": {
    "lines": 15,
@@ -383,21 +399,33 @@
    "lines": 15,
    "chars": 979
   },
+  "Irwyn": {
+   "lines": 14,
+   "chars": 1198
+  },
+  "Joseaneaut": {
+   "lines": 14,
+   "chars": 1040
+  },
+  "Lharant": {
+   "lines": 14,
+   "chars": 1554
+  },
   "Raustigne": {
    "lines": 14,
    "chars": 886
   },
-  "Joseaneaut": {
+  "Thorben": {
+   "lines": 14,
+   "chars": 967
+  },
+  "Herbert": {
    "lines": 13,
-   "chars": 912
+   "chars": 1901
   },
   "Lena": {
    "lines": 13,
    "chars": 873
-  },
-  "Lharant": {
-   "lines": 13,
-   "chars": 1394
   },
   "Monberaux": {
    "lines": 13,
@@ -411,49 +439,49 @@
    "lines": 13,
    "chars": 1387
   },
-  "Tucker": {
+  "Tosuka-Porika": {
    "lines": 13,
-   "chars": 1026
+   "chars": 1366
   },
   "Bhoratz": {
    "lines": 12,
    "chars": 816
   },
+  "Randecque": {
+   "lines": 12,
+   "chars": 1055
+  },
   "Flap": {
    "lines": 11,
    "chars": 1216
-  },
-  "Herbert": {
-   "lines": 11,
-   "chars": 1737
   },
   "Iron Eater": {
    "lines": 11,
    "chars": 873
   },
-  "Irwyn": {
-   "lines": 11,
-   "chars": 874
-  },
   "Leuonard": {
    "lines": 11,
    "chars": 372
   },
-  "Randecque": {
+  "Red Axe": {
    "lines": 11,
-   "chars": 954
+   "chars": 1088
   },
-  "Thorben": {
+  "Vinairy": {
    "lines": 11,
-   "chars": 692
+   "chars": 767
   },
-  "Tosuka-Porika": {
-   "lines": 11,
-   "chars": 1125
+  "Bernhard": {
+   "lines": 10,
+   "chars": 1191
   },
   "Darvylle": {
    "lines": 10,
    "chars": 856
+  },
+  "Fondactiont": {
+   "lines": 10,
+   "chars": 1606
   },
   "Halver M Borel": {
    "lines": 10,
@@ -462,14 +490,6 @@
   "Pale Eagle": {
    "lines": 10,
    "chars": 503
-  },
-  "Bernhard": {
-   "lines": 9,
-   "chars": 1128
-  },
-  "Fondactiont": {
-   "lines": 9,
-   "chars": 1519
   },
   "Ghyo Molkot": {
    "lines": 9,
@@ -487,9 +507,9 @@
    "lines": 9,
    "chars": 531
   },
-  "Wyatt": {
+  "Rokke": {
    "lines": 9,
-   "chars": 1204
+   "chars": 675
   },
   "Bumblix": {
    "lines": 8,
@@ -503,10 +523,6 @@
    "lines": 8,
    "chars": 506
   },
-  "Naji": {
-   "lines": 8,
-   "chars": 1416
-  },
   "Nalkuku": {
    "lines": 8,
    "chars": 690
@@ -515,13 +531,13 @@
    "lines": 8,
    "chars": 565
   },
-  "Red Axe": {
+  "Rakke": {
    "lines": 8,
-   "chars": 715
+   "chars": 535
   },
-  "Rokke": {
+  "Rikke": {
    "lines": 8,
-   "chars": 618
+   "chars": 762
   },
   "Shadow Lord": {
    "lines": 8,
@@ -555,17 +571,13 @@
    "lines": 7,
    "chars": 667
   },
-  "Rakke": {
-   "lines": 7,
-   "chars": 507
-  },
   "Rongelouts": {
    "lines": 7,
    "chars": 741
   },
-  "Vinairy": {
+  "Solitary Ant": {
    "lines": 7,
-   "chars": 461
+   "chars": 499
   },
   "Yrvaulair S Cousseraux": {
    "lines": 7,
@@ -586,10 +598,6 @@
   "Rasusu": {
    "lines": 6,
    "chars": 487
-  },
-  "Rikke": {
-   "lines": 6,
-   "chars": 579
   },
   "Garlbrei": {
    "lines": 5,
@@ -618,10 +626,6 @@
   "Slumbering Savage": {
    "lines": 5,
    "chars": 138
-  },
-  "Solitary Ant": {
-   "lines": 5,
-   "chars": 213
   },
   "Vestillet": {
    "lines": 5,
@@ -667,6 +671,10 @@
    "lines": 4,
    "chars": 377
   },
+  "Naji": {
+   "lines": 4,
+   "chars": 708
+  },
   "Norbert": {
    "lines": 4,
    "chars": 138
@@ -678,6 +686,10 @@
   "Orcish Fodder": {
    "lines": 4,
    "chars": 98
+  },
+  "Quu Bokye": {
+   "lines": 4,
+   "chars": 266
   },
   "Rakula-Motakula": {
    "lines": 4,
@@ -894,10 +906,6 @@
   "Premas-Lamas": {
    "lines": 1,
    "chars": 52
-  },
-  "Quu Bokye": {
-   "lines": 1,
-   "chars": 49
   },
   "Raphaillance": {
    "lines": 1,

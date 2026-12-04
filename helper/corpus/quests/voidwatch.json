@@ -6,6 +6,16 @@
   "with_lines": 2,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 2,
+  "runs": 6,
+  "shown": 22,
+  "unreached": 0,
+  "unfinished": 0,
+  "renamed": 0,
+  "filled": 0,
+  "stand_in": 0
+ },
  "classes": {
   "dialogue": {
    "lines": 20,
@@ -32,7 +42,7 @@
    "chars": 0
   },
   "unvoiceable": {
-   "lines": 1,
+   "lines": 0,
    "chars": 0
   },
   "silent": {
@@ -44,11 +54,7 @@
   "lines": 20,
   "chars": 2999
  },
- "reasons": {
-  "unvoiceable": {
-   "empty text": 1
-  }
- },
+ "reasons": {},
  "speakers": {
   "Cait Sith": {
    "lines": 12,

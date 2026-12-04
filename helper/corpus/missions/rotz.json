@@ -6,14 +6,24 @@
   "with_lines": 66,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 66,
+  "runs": 816,
+  "shown": 641,
+  "unreached": 31,
+  "unfinished": 0,
+  "renamed": 0,
+  "filled": 21,
+  "stand_in": 12
+ },
  "classes": {
   "dialogue": {
-   "lines": 509,
-   "chars": 42394
+   "lines": 524,
+   "chars": 43792
   },
   "narration": {
-   "lines": 50,
-   "chars": 4965
+   "lines": 57,
+   "chars": 5828
   },
   "unattributed": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 414
   },
   "unvoiceable": {
-   "lines": 79,
+   "lines": 26,
    "chars": 15
   },
   "silent": {
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 559,
-  "chars": 47359
+  "lines": 581,
+  "chars": 49620
  },
  "reasons": {
   "system": {
@@ -53,53 +63,51 @@
    "menu": 28
   },
   "unvoiceable": {
-   "empty text": 21,
-   "live-only: 7f80, item": 19,
-   "live-only: item": 14,
+   "empty text": 1,
    "live-only: number": 20,
    "punctuation only": 5
   }
  },
  "speakers": {
   "Gilgamesh": {
-   "lines": 86,
-   "chars": 9146
+   "lines": 89,
+   "chars": 9423
   },
   "Aldo": {
    "lines": 79,
    "chars": 5232
   },
   "Lion": {
-   "lines": 63,
-   "chars": 3987
+   "lines": 65,
+   "chars": 4131
   },
   "Eald'narche": {
    "lines": 48,
    "chars": 4010
   },
   "Yve'noile": {
-   "lines": 41,
-   "chars": 4651
+   "lines": 45,
+   "chars": 5150
   },
   "Zeid": {
-   "lines": 34,
-   "chars": 1820
+   "lines": 36,
+   "chars": 2079
   },
   "Kam'lanaut": {
-   "lines": 33,
-   "chars": 2378
+   "lines": 34,
+   "chars": 2419
   },
   "Grav'iton": {
    "lines": 24,
    "chars": 2567
   },
   "Maryoh Comyujah": {
-   "lines": 20,
-   "chars": 2635
+   "lines": 21,
+   "chars": 2790
   },
   "Verena": {
-   "lines": 20,
-   "chars": 1058
+   "lines": 21,
+   "chars": 1069
   },
   "Raogrimm": {
    "lines": 14,
@@ -133,6 +141,10 @@
    "lines": 2,
    "chars": 153
   },
+  "Sattal-Mansal": {
+   "lines": 2,
+   "chars": 17
+  },
   "Shadow Lord": {
    "lines": 2,
    "chars": 116
@@ -164,10 +176,6 @@
   "Rughadjeen": {
    "lines": 1,
    "chars": 136
-  },
-  "Sattal-Mansal": {
-   "lines": 1,
-   "chars": 5
   },
   "Zazarg": {
    "lines": 1,

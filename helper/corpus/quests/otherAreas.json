@@ -6,10 +6,20 @@
   "with_lines": 267,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 267,
+  "runs": 5022,
+  "shown": 1958,
+  "unreached": 286,
+  "unfinished": 2,
+  "renamed": 0,
+  "filled": 82,
+  "stand_in": 17
+ },
  "classes": {
   "dialogue": {
-   "lines": 1756,
-   "chars": 158287
+   "lines": 1835,
+   "chars": 165358
   },
   "narration": {
    "lines": 23,
@@ -20,8 +30,8 @@
    "chars": 2345
   },
   "system": {
-   "lines": 50,
-   "chars": 3067
+   "lines": 51,
+   "chars": 3115
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 4319
   },
   "unvoiceable": {
-   "lines": 190,
+   "lines": 79,
    "chars": 103
   },
   "silent": {
@@ -41,25 +51,23 @@
   }
  },
  "voiced": {
-  "lines": 1779,
-  "chars": 159854
+  "lines": 1858,
+  "chars": 166925
  },
  "reasons": {
   "unattributed": {
    "no speaker": 36
   },
   "system": {
-   "told to the player about the player": 50
+   "told to the player about the player": 51
   },
   "menu": {
    "menu": 67
   },
   "unvoiceable": {
-   "empty text": 12,
-   "live-only: 7f80, item": 10,
-   "live-only: item": 92,
+   "live-only: item": 10,
    "live-only: item, number": 2,
-   "live-only: number": 48,
+   "live-only: number": 41,
    "live-only: number, too many variants": 1,
    "punctuation only": 24,
    "stage direction only": 1
@@ -67,28 +75,32 @@
  },
  "speakers": {
   "Enaremand": {
-   "lines": 99,
-   "chars": 9924
+   "lines": 94,
+   "chars": 9101
   },
   "Koblakiq": {
-   "lines": 84,
-   "chars": 6949
+   "lines": 90,
+   "chars": 7414
   },
   "Chemioue": {
-   "lines": 82,
-   "chars": 6698
+   "lines": 83,
+   "chars": 6768
   },
   "Maccus": {
    "lines": 70,
    "chars": 8258
   },
   "Rycharde": {
-   "lines": 54,
-   "chars": 4841
+   "lines": 66,
+   "chars": 5920
   },
   "Tressia": {
-   "lines": 53,
-   "chars": 4372
+   "lines": 57,
+   "chars": 4758
+  },
+  "Fyi Chalmwoh": {
+   "lines": 54,
+   "chars": 6083
   },
   "Parelbriaux": {
    "lines": 52,
@@ -107,24 +119,20 @@
    "chars": 3862
   },
   "Fardimant": {
-   "lines": 45,
-   "chars": 3868
-  },
-  "Frescheque": {
-   "lines": 44,
-   "chars": 3815
+   "lines": 46,
+   "chars": 3913
   },
   "Despachiaire": {
-   "lines": 43,
-   "chars": 3878
-  },
-  "Fyi Chalmwoh": {
-   "lines": 43,
-   "chars": 4867
+   "lines": 45,
+   "chars": 4069
   },
   "Ondieulix": {
    "lines": 43,
    "chars": 4135
+  },
+  "Frescheque": {
+   "lines": 42,
+   "chars": 3504
   },
   "Anteurephiaux": {
    "lines": 41,
@@ -134,6 +142,10 @@
    "lines": 39,
    "chars": 2391
   },
+  "Oswald": {
+   "lines": 39,
+   "chars": 3531
+  },
   "Pradiulot": {
    "lines": 38,
    "chars": 2948
@@ -142,25 +154,25 @@
    "lines": 36,
    "chars": 4080
   },
-  "Oswald": {
-   "lines": 34,
-   "chars": 3049
+  "Vera": {
+   "lines": 33,
+   "chars": 3760
   },
   "Valgeir": {
-   "lines": 29,
-   "chars": 2460
+   "lines": 32,
+   "chars": 2728
+  },
+  "Odeya": {
+   "lines": 30,
+   "chars": 2647
   },
   "Mevreauche": {
    "lines": 28,
    "chars": 3226
   },
-  "Odeya": {
-   "lines": 28,
-   "chars": 2451
-  },
-  "Vera": {
-   "lines": 28,
-   "chars": 3323
+  "Isacio": {
+   "lines": 27,
+   "chars": 2714
   },
   "Uran-Mafran": {
    "lines": 26,
@@ -170,13 +182,25 @@
    "lines": 25,
    "chars": 1692
   },
-  "Isacio": {
+  "Celestina": {
    "lines": 22,
-   "chars": 2429
+   "chars": 1561
+  },
+  "Quelveuiat": {
+   "lines": 22,
+   "chars": 1735
   },
   "Raminey": {
    "lines": 21,
    "chars": 1835
+  },
+  "Rouva": {
+   "lines": 21,
+   "chars": 2236
+  },
+  "Zaldon": {
+   "lines": 21,
+   "chars": 1892
   },
   "Keshab-Menjab": {
    "lines": 20,
@@ -190,37 +214,37 @@
    "lines": 19,
    "chars": 1327
   },
-  "Celestina": {
-   "lines": 19,
-   "chars": 1289
-  },
   "Epinolle": {
    "lines": 19,
    "chars": 2198
+  },
+  "Nivorajean": {
+   "lines": 19,
+   "chars": 1983
   },
   "Numi Adaligo": {
    "lines": 19,
    "chars": 1938
   },
-  "Quelveuiat": {
-   "lines": 19,
-   "chars": 1531
-  },
-  "Rouva": {
-   "lines": 19,
-   "chars": 2082
+  "Devean": {
+   "lines": 18,
+   "chars": 2009
   },
   "Ildy-Goldy": {
    "lines": 18,
    "chars": 1572
   },
+  "Justinius": {
+   "lines": 18,
+   "chars": 2362
+  },
   "Reinberta": {
    "lines": 18,
    "chars": 1745
   },
-  "Nivorajean": {
+  "Cheupirudaux": {
    "lines": 17,
-   "chars": 1893
+   "chars": 3262
   },
   "Shikaree Y": {
    "lines": 17,
@@ -230,29 +254,13 @@
    "lines": 17,
    "chars": 1221
   },
-  "Zaldon": {
+  "Wazozo": {
    "lines": 17,
-   "chars": 1493
-  },
-  "Cheupirudaux": {
-   "lines": 16,
-   "chars": 3035
+   "chars": 1116
   },
   "Take": {
    "lines": 16,
    "chars": 1689
-  },
-  "Wazozo": {
-   "lines": 16,
-   "chars": 1053
-  },
-  "Devean": {
-   "lines": 15,
-   "chars": 1648
-  },
-  "Justinius": {
-   "lines": 15,
-   "chars": 1948
   },
   "Sunny-Pabonny": {
    "lines": 15,
@@ -267,12 +275,16 @@
    "chars": 1108
   },
   "Jonette": {
-   "lines": 10,
-   "chars": 1055
+   "lines": 11,
+   "chars": 1135
   },
   "Shemmie": {
    "lines": 9,
    "chars": 259
+  },
+  "Suspicious Hume": {
+   "lines": 9,
+   "chars": 1075
   },
   "Swikastoq": {
    "lines": 9,
@@ -290,6 +302,10 @@
    "lines": 8,
    "chars": 736
   },
+  "Daa Bola the Seer": {
+   "lines": 7,
+   "chars": 467
+  },
   "Mengrenaux": {
    "lines": 7,
    "chars": 296
@@ -297,14 +313,6 @@
   "Ramona": {
    "lines": 7,
    "chars": 1122
-  },
-  "Suspicious Hume": {
-   "lines": 7,
-   "chars": 824
-  },
-  "Daa Bola the Seer": {
-   "lines": 6,
-   "chars": 374
   },
   "Noam": {
    "lines": 4,
@@ -330,6 +338,18 @@
    "lines": 3,
    "chars": 271
   },
+  "Suspicious Elvaan": {
+   "lines": 3,
+   "chars": 208
+  },
+  "Suspicious Galka": {
+   "lines": 3,
+   "chars": 208
+  },
+  "Suspicious Tarutaru": {
+   "lines": 3,
+   "chars": 208
+  },
   "Ulmia": {
    "lines": 3,
    "chars": 106
@@ -353,18 +373,6 @@
   "Miledo-Shiraddo": {
    "lines": 2,
    "chars": 61
-  },
-  "Suspicious Elvaan": {
-   "lines": 2,
-   "chars": 49
-  },
-  "Suspicious Galka": {
-   "lines": 2,
-   "chars": 49
-  },
-  "Suspicious Tarutaru": {
-   "lines": 2,
-   "chars": 49
   },
   "Teyrnon": {
    "lines": 2,

@@ -6,22 +6,32 @@
   "with_lines": 272,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 272,
+  "runs": 2062,
+  "shown": 1768,
+  "unreached": 526,
+  "unfinished": 0,
+  "renamed": 0,
+  "filled": 67,
+  "stand_in": 17
+ },
  "classes": {
   "dialogue": {
-   "lines": 1918,
-   "chars": 173117
+   "lines": 1987,
+   "chars": 180150
   },
   "narration": {
-   "lines": 20,
-   "chars": 1458
+   "lines": 21,
+   "chars": 1462
   },
   "unattributed": {
    "lines": 95,
    "chars": 7071
   },
   "system": {
-   "lines": 124,
-   "chars": 7663
+   "lines": 125,
+   "chars": 7735
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 1718
   },
   "unvoiceable": {
-   "lines": 137,
+   "lines": 52,
    "chars": 18
   },
   "silent": {
@@ -41,54 +51,54 @@
   }
  },
  "voiced": {
-  "lines": 1938,
-  "chars": 174575
+  "lines": 2008,
+  "chars": 181612
  },
  "reasons": {
   "unattributed": {
    "no speaker": 95
   },
   "system": {
-   "told to the player about the player": 124
+   "told to the player about the player": 125
   },
   "menu": {
    "menu": 20
   },
   "unvoiceable": {
-   "empty text": 2,
-   "live-only: item": 104,
+   "empty text": 1,
+   "live-only: item": 20,
    "live-only: number": 25,
    "punctuation only": 6
   }
  },
  "speakers": {
   "Endracion": {
-   "lines": 134,
-   "chars": 14447
+   "lines": 145,
+   "chars": 15587
   },
   "Ambrotien": {
-   "lines": 133,
-   "chars": 14226
+   "lines": 144,
+   "chars": 15366
   },
   "Grilau": {
-   "lines": 133,
-   "chars": 14192
+   "lines": 144,
+   "chars": 15332
   },
   "Trion": {
-   "lines": 125,
-   "chars": 11299
+   "lines": 126,
+   "chars": 11319
   },
   "Destin": {
-   "lines": 107,
-   "chars": 11332
-  },
-  "Rochefogne": {
-   "lines": 84,
-   "chars": 7904
+   "lines": 110,
+   "chars": 11786
   },
   "Halver": {
-   "lines": 81,
-   "chars": 10081
+   "lines": 87,
+   "chars": 10692
+  },
+  "Rochefogne": {
+   "lines": 85,
+   "chars": 7914
   },
   "Palometa": {
    "lines": 69,
@@ -103,12 +113,12 @@
    "chars": 5597
   },
   "Claidie": {
-   "lines": 51,
-   "chars": 3936
+   "lines": 52,
+   "chars": 4019
   },
   "Lion": {
-   "lines": 50,
-   "chars": 3931
+   "lines": 51,
+   "chars": 4104
   },
   "Zeid": {
    "lines": 44,
@@ -122,21 +132,25 @@
    "lines": 37,
    "chars": 4737
   },
+  "Rahal": {
+   "lines": 33,
+   "chars": 3094
+  },
   "Verena": {
    "lines": 33,
    "chars": 1771
-  },
-  "Rahal": {
-   "lines": 31,
-   "chars": 2865
   },
   "Fickblix": {
    "lines": 26,
    "chars": 1012
   },
   "Eideialc": {
-   "lines": 23,
-   "chars": 1521
+   "lines": 24,
+   "chars": 1531
+  },
+  "Nelcabrit": {
+   "lines": 24,
+   "chars": 2199
   },
   "Shadow Lord": {
    "lines": 23,
@@ -146,61 +160,61 @@
    "lines": 22,
    "chars": 1815
   },
-  "Nelcabrit": {
-   "lines": 22,
-   "chars": 2063
+  "Muckvix": {
+   "lines": 21,
+   "chars": 1754
+  },
+  "Grohm": {
+   "lines": 20,
+   "chars": 2105
+  },
+  "Kam'lanaut": {
+   "lines": 20,
+   "chars": 1528
   },
   "Raogrimm": {
    "lines": 20,
    "chars": 1010
   },
-  "Muckvix": {
-   "lines": 19,
-   "chars": 1552
-  },
   "Savae E Paleade": {
-   "lines": 18,
-   "chars": 1922
+   "lines": 19,
+   "chars": 1976
+  },
+  "Aldo": {
+   "lines": 17,
+   "chars": 1584
   },
   "Jima": {
    "lines": 17,
    "chars": 1559
   },
-  "Kam'lanaut": {
-   "lines": 17,
-   "chars": 1165
-  },
-  "Aldo": {
-   "lines": 16,
-   "chars": 1581
-  },
   "Dazbog": {
    "lines": 16,
    "chars": 585
   },
-  "Grohm": {
+  "Zantaviat": {
    "lines": 16,
-   "chars": 1562
+   "chars": 1912
   },
   "Coteaulepoint": {
    "lines": 15,
    "chars": 1527
   },
+  "Chalvatot": {
+   "lines": 14,
+   "chars": 1082
+  },
   "Francmage": {
    "lines": 14,
    "chars": 1229
-  },
-  "Zantaviat": {
-   "lines": 14,
-   "chars": 1643
   },
   "Eald'narche": {
    "lines": 13,
    "chars": 908
   },
-  "Chalvatot": {
+  "Riault": {
    "lines": 12,
-   "chars": 903
+   "chars": 1327
   },
   "Ulrich": {
    "lines": 12,
@@ -209,10 +223,6 @@
   "Magh Bihu": {
    "lines": 11,
    "chars": 462
-  },
-  "Riault": {
-   "lines": 11,
-   "chars": 1263
   },
   "Wolfgang": {
    "lines": 11,
@@ -258,6 +268,10 @@
    "lines": 7,
    "chars": 613
   },
+  "Vicorpasse": {
+   "lines": 7,
+   "chars": 878
+  },
   "Ayame": {
    "lines": 6,
    "chars": 570
@@ -297,10 +311,6 @@
   "Spotter": {
    "lines": 6,
    "chars": 472
-  },
-  "Vicorpasse": {
-   "lines": 6,
-   "chars": 744
   },
   "Aramaviont": {
    "lines": 5,
@@ -354,6 +364,10 @@
    "lines": 4,
    "chars": 287
   },
+  "Semih Lafihna": {
+   "lines": 4,
+   "chars": 561
+  },
   "Shadow of Darkness": {
    "lines": 4,
    "chars": 293
@@ -389,10 +403,6 @@
   "Ren": {
    "lines": 3,
    "chars": 212
-  },
-  "Semih Lafihna": {
-   "lines": 3,
-   "chars": 485
   },
   "Arnau": {
    "lines": 2,

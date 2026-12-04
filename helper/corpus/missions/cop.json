@@ -6,22 +6,32 @@
   "with_lines": 308,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 308,
+  "runs": 2052,
+  "shown": 4851,
+  "unreached": 346,
+  "unfinished": 0,
+  "renamed": 2,
+  "filled": 25,
+  "stand_in": 17
+ },
  "classes": {
   "dialogue": {
-   "lines": 4651,
-   "chars": 363882
+   "lines": 4647,
+   "chars": 362634
   },
   "narration": {
-   "lines": 72,
-   "chars": 4280
+   "lines": 79,
+   "chars": 4934
   },
   "unattributed": {
    "lines": 70,
    "chars": 4070
   },
   "system": {
-   "lines": 73,
-   "chars": 4408
+   "lines": 77,
+   "chars": 4505
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 3098
   },
   "unvoiceable": {
-   "lines": 199,
+   "lines": 137,
    "chars": 213
   },
   "silent": {
@@ -41,8 +51,8 @@
   }
  },
  "voiced": {
-  "lines": 4723,
-  "chars": 368162
+  "lines": 4726,
+  "chars": 367568
  },
  "reasons": {
   "unattributed": {
@@ -50,16 +60,16 @@
   },
   "system": {
    "an instruction or prompt": 9,
-   "told to the player about the player": 64
+   "item, key item, or gil changing hands": 3,
+   "told to the player about the player": 65
   },
   "menu": {
    "menu": 83
   },
   "unvoiceable": {
-   "empty text": 21,
-   "live-only: 7f80, item": 8,
-   "live-only: item": 37,
-   "live-only: number": 73,
+   "empty text": 1,
+   "live-only: item": 4,
+   "live-only: number": 72,
    "live-only: too many variants": 9,
    "punctuation only": 50,
    "stage direction only": 1
@@ -67,28 +77,28 @@
  },
  "speakers": {
   "Prishe": {
-   "lines": 535,
-   "chars": 36266
+   "lines": 534,
+   "chars": 36200
   },
   "Tenzen": {
-   "lines": 475,
-   "chars": 36050
+   "lines": 476,
+   "chars": 36121
   },
   "Ulmia": {
    "lines": 394,
    "chars": 26736
   },
   "Nag'molada": {
-   "lines": 323,
-   "chars": 27900
+   "lines": 317,
+   "chars": 27084
   },
   "Louverance": {
    "lines": 302,
    "chars": 26299
   },
   "Cid": {
-   "lines": 301,
-   "chars": 29809
+   "lines": 299,
+   "chars": 29670
   },
   "Esha'ntarl": {
    "lines": 175,
@@ -99,28 +109,28 @@
    "chars": 9673
   },
   "Makki-Chebukki": {
-   "lines": 132,
-   "chars": 5108
+   "lines": 131,
+   "chars": 4986
   },
   "Kukki-Chebukki": {
-   "lines": 105,
-   "chars": 3673
+   "lines": 107,
+   "chars": 3749
   },
   "Despachiaire": {
    "lines": 104,
    "chars": 10497
   },
-  "Wolfgang": {
-   "lines": 100,
-   "chars": 9072
+  "Cherukiki": {
+   "lines": 99,
+   "chars": 2977
   },
   "Shikaree Z": {
    "lines": 99,
    "chars": 8441
   },
-  "Cherukiki": {
-   "lines": 97,
-   "chars": 2860
+  "Wolfgang": {
+   "lines": 95,
+   "chars": 8183
   },
   "Monberaux": {
    "lines": 79,
@@ -134,13 +144,13 @@
    "lines": 73,
    "chars": 7137
   },
+  "Yoran-Oran": {
+   "lines": 72,
+   "chars": 6590
+  },
   "Chasalvige": {
    "lines": 71,
    "chars": 7273
-  },
-  "Yoran-Oran": {
-   "lines": 70,
-   "chars": 6357
   },
   "Hinaree": {
    "lines": 62,
@@ -166,13 +176,13 @@
    "lines": 34,
    "chars": 3282
   },
+  "Honoi-Gomoi": {
+   "lines": 31,
+   "chars": 2466
+  },
   "Fenrir": {
    "lines": 30,
    "chars": 2559
-  },
-  "Honoi-Gomoi": {
-   "lines": 30,
-   "chars": 2392
   },
   "Shikaree Y": {
    "lines": 30,
@@ -206,25 +216,25 @@
    "lines": 24,
    "chars": 2192
   },
+  "Zuber": {
+   "lines": 22,
+   "chars": 1608
+  },
   "Chekochuk": {
    "lines": 21,
    "chars": 1049
-  },
-  "Zuber": {
-   "lines": 21,
-   "chars": 1568
   },
   "Movamuq": {
    "lines": 19,
    "chars": 933
   },
+  "Gilgamesh": {
+   "lines": 16,
+   "chars": 1706
+  },
   "Ghebi Damomohe": {
    "lines": 15,
    "chars": 1715
-  },
-  "Gilgamesh": {
-   "lines": 15,
-   "chars": 1678
   },
   "Sueleen": {
    "lines": 15,
@@ -302,6 +312,10 @@
    "lines": 6,
    "chars": 349
   },
+  "Tarnotik": {
+   "lines": 6,
+   "chars": 544
+  },
   "Ayame": {
    "lines": 5,
    "chars": 239
@@ -321,10 +335,6 @@
   "Rosaline": {
    "lines": 5,
    "chars": 535
-  },
-  "Tarnotik": {
-   "lines": 5,
-   "chars": 399
   },
   "Yujuju": {
    "lines": 5,

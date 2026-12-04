@@ -6,6 +6,16 @@
   "with_lines": 1,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 1,
+  "runs": 16,
+  "shown": 62,
+  "unreached": 15,
+  "unfinished": 0,
+  "renamed": 22,
+  "filled": 1,
+  "stand_in": 0
+ },
  "classes": {
   "dialogue": {
    "lines": 45,
@@ -13,11 +23,11 @@
   },
   "narration": {
    "lines": 10,
-   "chars": 392
+   "chars": 385
   },
   "unattributed": {
-   "lines": 19,
-   "chars": 1434
+   "lines": 20,
+   "chars": 1611
   },
   "system": {
    "lines": 2,
@@ -32,7 +42,7 @@
    "chars": 63
   },
   "unvoiceable": {
-   "lines": 6,
+   "lines": 0,
    "chars": 0
   },
   "silent": {
@@ -42,11 +52,11 @@
  },
  "voiced": {
   "lines": 55,
-  "chars": 3133
+  "chars": 3126
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 19
+   "no speaker": 20
   },
   "system": {
    "an instruction or prompt": 1,
@@ -54,10 +64,6 @@
   },
   "menu": {
    "menu": 1
-  },
-  "unvoiceable": {
-   "empty text": 5,
-   "live-only: item": 1
   }
  },
  "speakers": {
@@ -134,7 +140,7 @@
   {
    "zone": 245,
    "event": 10094,
-   "lines": 19
+   "lines": 20
   }
  ]
 }

@@ -6,22 +6,32 @@
   "with_lines": 175,
   "undecoded": 0
  },
+ "runner": {
+  "scenes": 175,
+  "runs": 7932,
+  "shown": 4585,
+  "unreached": 89,
+  "unfinished": 4,
+  "renamed": 71,
+  "filled": 68,
+  "stand_in": 0
+ },
  "classes": {
   "dialogue": {
-   "lines": 3570,
-   "chars": 268832
+   "lines": 3647,
+   "chars": 274850
   },
   "narration": {
-   "lines": 15,
-   "chars": 657
+   "lines": 17,
+   "chars": 759
   },
   "unattributed": {
-   "lines": 16,
-   "chars": 559
+   "lines": 14,
+   "chars": 410
   },
   "system": {
-   "lines": 18,
-   "chars": 1091
+   "lines": 21,
+   "chars": 1283
   },
   "boilerplate": {
    "lines": 0,
@@ -32,7 +42,7 @@
    "chars": 5133
   },
   "unvoiceable": {
-   "lines": 256,
+   "lines": 97,
    "chars": 460
   },
   "silent": {
@@ -41,40 +51,38 @@
   }
  },
  "voiced": {
-  "lines": 3585,
-  "chars": 269489
+  "lines": 3664,
+  "chars": 275609
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 16
+   "no speaker": 14
   },
   "system": {
-   "told to the player about the player": 18
+   "item, key item, or gil changing hands": 1,
+   "told to the player about the player": 20
   },
   "menu": {
    "menu": 77
   },
   "unvoiceable": {
-   "empty text": 91,
-   "live-only: 7f80": 1,
-   "live-only: 7f80, item": 8,
-   "live-only: item": 59,
-   "live-only: number": 14,
+   "live-only: item": 6,
+   "live-only: number": 8,
    "punctuation only": 83
   }
  },
  "speakers": {
   "Lilisette": {
-   "lines": 700,
-   "chars": 43133
+   "lines": 712,
+   "chars": 43711
   },
   "Cait Sith": {
-   "lines": 499,
-   "chars": 36706
+   "lines": 519,
+   "chars": 38795
   },
   "Ragelise": {
-   "lines": 354,
-   "chars": 28799
+   "lines": 355,
+   "chars": 28883
   },
   "Mayakov": {
    "lines": 195,
@@ -97,16 +105,20 @@
    "chars": 6133
   },
   "Vestillet": {
-   "lines": 74,
-   "chars": 5231
+   "lines": 78,
+   "chars": 5530
   },
   "Aquila": {
    "lines": 61,
    "chars": 3696
   },
+  "Rongelouts N Distaud": {
+   "lines": 60,
+   "chars": 4790
+  },
   "Cait Sith Naoi": {
-   "lines": 55,
-   "chars": 3735
+   "lines": 56,
+   "chars": 3938
   },
   "Regal Feline": {
    "lines": 48,
@@ -124,10 +136,6 @@
    "lines": 43,
    "chars": 2972
   },
-  "Rongelouts N Distaud": {
-   "lines": 42,
-   "chars": 3915
-  },
   "Nag'molada": {
    "lines": 41,
    "chars": 3207
@@ -135,6 +143,10 @@
   "Portentous Woman": {
    "lines": 40,
    "chars": 2994
+  },
+  "Amaura": {
+   "lines": 34,
+   "chars": 3169
   },
   "Brandolf": {
    "lines": 34,
@@ -148,10 +160,6 @@
    "lines": 31,
    "chars": 3011
   },
-  "Amaura": {
-   "lines": 30,
-   "chars": 2898
-  },
   "Zazarg": {
    "lines": 27,
    "chars": 2951
@@ -160,6 +168,10 @@
    "lines": 24,
    "chars": 1336
   },
+  "Lysithea": {
+   "lines": 22,
+   "chars": 2251
+  },
   "Tanja": {
    "lines": 22,
    "chars": 1389
@@ -167,10 +179,6 @@
   "Flit": {
    "lines": 20,
    "chars": 1514
-  },
-  "Lysithea": {
-   "lines": 18,
-   "chars": 1882
   },
   "Cait Sith Coig": {
    "lines": 17,
@@ -188,33 +196,41 @@
    "lines": 17,
    "chars": 1254
   },
+  "Barnabas": {
+   "lines": 16,
+   "chars": 1198
+  },
   "Turlough": {
    "lines": 16,
    "chars": 1599
-  },
-  "Barnabas": {
-   "lines": 15,
-   "chars": 1110
   },
   "Remiotte": {
    "lines": 15,
    "chars": 1788
   },
+  "Irwyn": {
+   "lines": 14,
+   "chars": 1099
+  },
+  "Kayeel-Payeel": {
+   "lines": 14,
+   "chars": 1300
+  },
   "Raina": {
    "lines": 14,
    "chars": 1060
+  },
+  "Adelheid": {
+   "lines": 13,
+   "chars": 1069
   },
   "Count Bifrons": {
    "lines": 13,
    "chars": 631
   },
-  "Kayeel-Payeel": {
+  "Judith": {
    "lines": 13,
-   "chars": 1199
-  },
-  "Adelheid": {
-   "lines": 12,
-   "chars": 904
+   "chars": 1439
   },
   "Cloud Walker": {
    "lines": 12,
@@ -224,21 +240,17 @@
    "lines": 12,
    "chars": 1670
   },
-  "Irwyn": {
-   "lines": 12,
-   "chars": 970
-  },
   "One-eyed Gwajboj": {
    "lines": 12,
    "chars": 576
   },
+  "Coucheutand": {
+   "lines": 11,
+   "chars": 1333
+  },
   "Daigraffeaux": {
    "lines": 11,
    "chars": 1357
-  },
-  "Judith": {
-   "lines": 11,
-   "chars": 1294
   },
   "Vichauxdat": {
    "lines": 11,
@@ -247,10 +259,6 @@
   "Cait Sith Tri": {
    "lines": 10,
    "chars": 581
-  },
-  "Coucheutand": {
-   "lines": 10,
-   "chars": 1300
   },
   "Farouel": {
    "lines": 10,
@@ -308,6 +316,10 @@
    "lines": 7,
    "chars": 292
   },
+  "Eumielle": {
+   "lines": 7,
+   "chars": 627
+  },
   "Haja Zhwan": {
    "lines": 7,
    "chars": 799
@@ -320,9 +332,9 @@
    "lines": 6,
    "chars": 574
   },
-  "Eumielle": {
+  "Hauberliond": {
    "lines": 6,
-   "chars": 475
+   "chars": 486
   },
   "Illeuse": {
    "lines": 6,
@@ -331,6 +343,10 @@
   "Melderphaux": {
    "lines": 6,
    "chars": 621
+  },
+  "Sabiliont": {
+   "lines": 6,
+   "chars": 688
   },
   "Allaipre": {
    "lines": 5,
@@ -376,10 +392,6 @@
    "lines": 4,
    "chars": 439
   },
-  "Hauberliond": {
-   "lines": 4,
-   "chars": 303
-  },
   "Invincible Shield": {
    "lines": 4,
    "chars": 660
@@ -395,10 +407,6 @@
   "Nicolaus": {
    "lines": 4,
    "chars": 174
-  },
-  "Sabiliont": {
-   "lines": 4,
-   "chars": 434
   },
   "Zeid": {
    "lines": 4,
@@ -558,11 +566,6 @@
    "zone": 85,
    "event": 6,
    "lines": 4
-  },
-  {
-   "zone": 89,
-   "event": 39,
-   "lines": 2
   },
   {
    "zone": 136,
