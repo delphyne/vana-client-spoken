@@ -8,6 +8,7 @@ local MANIFEST = { pack = "test", version = "0.1", lines = {
   { speaker = "Balamor", text = "Hm? Her?", file = "Balamor/hm-her.opus" },
   { speaker = "Balamor", text = "Oho! Look who we have here, <player>!", file = "Balamor/oho.opus" },
   { speaker = "", text = "The wind howls.", file = "_/wind.opus" },
+  { speaker = "Balamor", text = "Bring <player> three <item>.", file = "Balamor/bring.opus" },
 } }
 
 -- The same pack from another generator, which lacks the narration line.
@@ -183,6 +184,16 @@ return {
     c.fire("message", { serial = 1, id = 9, zone = 261, speaker = "Balamor", text = "Hm? Her?", waiting = false, kind = "npc" })
     T.equal(c.played, { "audio/test/kokoro/Balamor/hm-her.opus" })
     T.equal(c.ducks, {})
+  end,
+  ["a line no pack has by its text is found by the client's template"] = function()
+    local c = client()
+    c.fire("message", { serial = 1, id = 9, zone = 261, event = 34, speaker = "Balamor", waiting = true, kind = "event",
+      text = "Bring Lion three\nbee pollen.", template = "Bring <player> three\n<item>." })
+    T.equal(c.played, { "audio/test/kokoro/Balamor/bring.opus" })
+    -- a template that finds nothing is a miss like any other
+    c.fire("message", { serial = 2, id = 11, zone = 261, event = 34, speaker = "Iroha", waiting = true, kind = "event",
+      text = "Take the dew.", template = "Take <item>." })
+    T.equal(#c.played, 1)
   end,
   ["narration is spoken unless switched off"] = function()
     local c = client()

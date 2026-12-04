@@ -9,7 +9,9 @@
 -- commands work, but it hears no line and plays nothing:
 --   branch mod-message-event: events "message" (info) and "message_end" (info, how): info = { serial, id, zone,
 --     event, speaker, speaker_id, text, waiting, kind }; kind is "event", "npc" or "system"; how is "confirm",
---     "cancel", "timed", "replaced" or "event_end".
+--     "cancel", "timed", "replaced" or "event_end". info.template is the text with what the game filled in
+--     replaced by <player>, <number>, <item> and <key item> (nil when nothing was); a line no pack has by its
+--     text is looked for by its template.
 --   branch mod-audio-handles: audio.play(path, volume) -> handle; audio.stop(handle); audio.playing(handle);
 --     audio.volume(handle, level); Ogg Opus files; several handles at once; event "sound_end" (handle, how):
 --     how is "finished", "stopped", "taken" or "failed".
@@ -141,8 +143,12 @@ end
 local function keyed(info)
   local me = game.player()
   local speaker, line = text.player_token(info.speaker or "", text.squeeze(info.text or ""), me and me.name)
+  -- The client's template of the line (branch mod-message-event): the text with <item> and the like where the
+  -- game filled something in, which is how a pack keys a line whose item only the server knows.
+  local template = info.template and text.squeeze(info.template) or nil
   return {
-    speaker = speaker, text = line, id = info.id, zone = info.zone or game.zone(), event = info.event,
+    speaker = speaker, text = line, template = template ~= line and template or nil, id = info.id,
+    zone = info.zone or game.zone(), event = info.event,
     kind = info.kind, waiting = info.waiting and true or false,
   }
 end
@@ -180,6 +186,7 @@ local function speak(info)
     return true
   end
   local entry = packs.lookup(index, line.speaker, line.text)
+  if not entry and line.template then entry = packs.lookup(index, line.speaker, line.template) end
   local ok, err = voice:open(info.serial, entry and entry.path, level(), line.waiting, line.speaker)
   if not entry then
     last.miss = "unknown"

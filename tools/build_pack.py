@@ -47,13 +47,16 @@ opusenc (opus-tools) or ffmpeg.
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import time
 import wave
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -73,6 +76,10 @@ BITRATE = 48
 # most a line is raised (a whisper stays quieter than a shout), and PEAK the highest a sample may then reach: a
 # line whose peaks the gain would carry past it goes through a limiter, which holds them there. (Gain alone,
 # stopped at the peak, moved the median 1.4 dB: ElevenLabs' takes already peak near -3.5 dBFS.)
+# MAX_GAIN is counted from what the voice's usual line needs (the median of its lines in the pack), not from
+# nothing: a voice can be quiet in every take (Aldo's were all near -34 LUFS, 18 below the level aimed at, and
+# with the most counted from nothing every one of them stopped 6 dB short of the other actors; the user,
+# 2026-12-04), and what is to stay quieter is a speaker's whisper beside their own voice.
 LOUDNESS, PEAK, MAX_GAIN = -16.0, -1.0, 12.0
 UNSAFE = re.compile(r'[<>:"/\\|?*\x00-\x1f]')  # not allowed in a Windows file name
 
@@ -169,15 +176,23 @@ def wav_duration(path):
         return round(w.getnframes() / w.getframerate(), 3)
 
 
-def gain_for(loudness, peak, target=LOUDNESS, ceiling=PEAK, most=MAX_GAIN):
+def gain_for(loudness, peak, target=LOUDNESS, ceiling=PEAK, most=MAX_GAIN, usual=None):
     """(gain, limited): the decibels to add to a line measured at `loudness` LUFS with its highest sample at
-    `peak` dBFS to bring it to `target`, never more than `most`; and whether its peaks would then pass
+    `peak` dBFS to bring it to `target`, never more than `most` beyond what a line at `usual` (the loudness
+    usual for its voice; None: one already at `target`) is raised; and whether its peaks would then pass
     `ceiling`, so that a limiter must hold them. A line too short to have a loudness (None) is raised by its
-    peak alone, to the ceiling, by at most `most`, and needs no limiter."""
+    peak alone, to the ceiling, by at most the same, and needs no limiter."""
+    most += max(0.0, target - usual) if usual is not None else 0.0
     if loudness is None:
         return round(min(ceiling - peak, most), 1), False
     gain = round(min(target - loudness, most), 1)
     return gain, peak + gain > ceiling
+
+
+def usual_of(loudnesses):
+    """The loudness usual for a voice: the median of its lines that have one, or None."""
+    known = [x for x in loudnesses if x is not None]
+    return round(statistics.median(known), 1) if known else None
 
 
 def measure(wav):
@@ -195,10 +210,13 @@ def measure(wav):
 class Encoder:
     """WAV to Opus, mono at `bitrate` kbit/s, through opusenc or ffmpeg. With `loudness` (LUFS; None for the
     audio as it is) each file is measured and raised or lowered to it first (gain_for), its peaks held by a
-    limiter where the gain would carry them past PEAK; that needs ffmpeg. A call returns the gain it gave."""
+    limiter where the gain would carry them past PEAK; that needs ffmpeg. A call returns the gain it gave.
+    `level` is called first with every voice's WAVs, so that a line's gain is limited from its voice's usual
+    loudness; a WAV it was not told of is limited from the loudness aimed at."""
 
     def __init__(self, bitrate=BITRATE, loudness=None):
         self.bitrate, self.loudness = bitrate, loudness
+        self.measured, self.usual = {}, {}   # by WAV path: (loudness, peak); its voice's usual loudness
         if shutil.which("opusenc") and loudness is None:
             self.tool = "opusenc"
         elif shutil.which("ffmpeg"):
@@ -216,7 +234,9 @@ class Encoder:
         else:
             chain = []
             if self.loudness is not None:
-                gain, limited = gain_for(*measure(wav), target=self.loudness)
+                wav = Path(wav)
+                gain, limited = gain_for(*(self.measured.get(wav) or measure(wav)), target=self.loudness,
+                                         usual=self.usual.get(wav))
                 chain = [f"volume={gain}dB"] if gain else []
                 if limited:   # level=false: the limiter holds the peaks and makes nothing up
                     chain.append(f"alimiter=limit={10 ** (PEAK / 20):.4f}:level=false:attack=5:release=50")
@@ -225,6 +245,19 @@ class Encoder:
                    "-b:a", f"{self.bitrate}k", str(opus)]
         subprocess.run(cmd, check=True)
         return gain
+
+    def level(self, voices):
+        """Measure each voice's WAVs (`voices`: voice to paths) and keep what is usual for it. Returns voice to
+        usual loudness, for the log."""
+        if self.loudness is None:
+            return {}
+        todo = sorted({Path(w) for wavs in voices.values() for w in wavs} - set(self.measured))
+        with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
+            self.measured.update(zip(todo, pool.map(measure, todo)))
+        usual = {voice: usual_of(self.measured[Path(w)][0] for w in wavs) for voice, wavs in voices.items()}
+        for voice, wavs in voices.items():
+            self.usual.update((Path(w), usual[voice]) for w in wavs)
+        return usual
 
 
 class Builder:
@@ -261,7 +294,7 @@ class Builder:
     def spoken(self, text):
         """What the engine is given: the player's slot filled, the stage
         directions dropped, then the lexicon."""
-        plain = sh.strip_directions(text.replace(ffxitext.PLAYER, self.player_word))
+        plain = sh.strip_directions(ffxitext.stand_in(text, self.player_word))
         return self.lexicon.apply(plain, phonemes=self.phonemes)
 
     def plan(self, lines):
@@ -319,11 +352,16 @@ class Builder:
             if n % 25 == 0 or n == len(todo):
                 self.log(f"  audio {n}/{len(todo)}, {time.time() - started:.0f}s")
 
-    def render(self, row):
+    def wav(self, row):
+        """The line's WAV, made now if the cache lacks it."""
         wav = self.wav_path(row)
         if not wav.exists():
             wav.parent.mkdir(parents=True, exist_ok=True)
             self.synth(row["spoken"], row["voice"], wav)
+        return wav
+
+    def render(self, row):
+        wav = self.wav(row)
         opus = self.part / row["file"]
         gain = self.encode(wav, opus)
         if gain is not None:
@@ -343,6 +381,14 @@ class Builder:
         if self.two_pass:
             self.passes(rows)
         started = time.time()
+        if hasattr(self.encode, "level"):   # every WAV first: a line's gain is limited from its voice's usual level
+            voices = {}
+            for row in rows:
+                voices.setdefault(row["voice"], []).append(self.wav(row))
+            usual = self.encode.level(voices)
+            for voice, level in sorted(usual.items()):
+                if level is not None and self.loudness is not None and self.loudness - level > MAX_GAIN:
+                    self.log(f"  {voice} is a quiet voice: its usual line is at {level} LUFS")
         for n, row in enumerate(rows, 1):
             self.render(row)
             if n % 25 == 0 or n == len(rows):

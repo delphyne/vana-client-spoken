@@ -238,6 +238,38 @@ class Build(unittest.TestCase):
         self.assertEqual(bp.gain_for(None, -9.0), (8.0, False), "too short to have a loudness: by its peak")
         self.assertEqual(bp.gain_for(None, -30.0), (12.0, False))
 
+    def test_a_quiet_voice_is_raised_whole_and_only_its_whisper_stays_quieter(self):
+        self.assertEqual(bp.gain_for(-34.6, -15.7, usual=-34.0), (18.6, True), "Aldo's usual line, all the way")
+        self.assertEqual(bp.gain_for(-50.0, -30.0, usual=-34.0), (30.0, True), "12 more than his usual line gets")
+        self.assertEqual(bp.gain_for(-34.6, -20.0, usual=-19.0), (15.0, False), "a whisper from a voice of usual level")
+        self.assertEqual(bp.gain_for(-30.0, -20.0, usual=-12.0), (12.0, False), "a loud voice's most is not cut")
+        self.assertEqual(bp.gain_for(None, -30.0, usual=-34.0), (29.0, False), "no loudness: by its peak, same most")
+        self.assertEqual(bp.usual_of([-34.0, None, -30.0, -36.0]), -34.0)
+        self.assertIsNone(bp.usual_of([None]))
+
+    def test_the_encoder_is_told_every_voices_wavs_before_the_first_line(self):
+        lines, skipped = self.lines()
+        b = self.builder()
+        calls, encode = [], b.encode
+
+        class Levelled:
+            def level(self, voices):
+                calls.append(("level", {v: len(w) for v, w in voices.items()}, all(p.exists() for w in voices.values() for p in w)))
+                return {v: -30.0 for v in voices}
+
+            def __call__(self, wav, opus):
+                calls.append("encode")
+                return encode(wav, opus)
+
+        b.encode, b.loudness, said = Levelled(), -16.0, []
+        b.log = said.append
+        m = b.build(lines, skipped)
+        self.assertEqual(calls[0][0], "level")
+        self.assertTrue(calls[0][2], "the WAVs are made before they are measured")
+        self.assertEqual(sum(calls[0][1].values()), len(m["lines"]))
+        self.assertEqual(calls[1:], ["encode"] * len(m["lines"]))
+        self.assertTrue(any("quiet voice" in line for line in said))
+
     def test_the_manifest_says_what_loudness_and_each_lines_gain(self):
         lines, skipped = self.lines()
         b = self.builder()
@@ -250,6 +282,11 @@ class Build(unittest.TestCase):
         plain = self.builder().build(lines, skipped, force=True)
         self.assertNotIn("loudness_lufs", plain["format"])
         self.assertNotIn("gain_db", plain["lines"][0])
+
+    def test_a_template_line_is_said_with_stand_in_words(self):
+        b = self.builder()
+        self.assertEqual(b.spoken("Bring <player> three <item>, and <key item>. <Sigh>"),
+                         "Bring adventurer three items, and the key item.", "before a token is taken for a direction")
 
     def test_the_manifest_names_the_sources_a_pack_covers(self):
         lines, skipped = self.lines()

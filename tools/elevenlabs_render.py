@@ -52,6 +52,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "helper"))
 import elevenlabs as el  # noqa: E402
 import elevenlabs_masters  # noqa: E402
+import ffxitext  # noqa: E402
 
 LOCK = HERE.parent / "helper" / "elevenlabs_voices.json"
 
@@ -81,7 +82,7 @@ def tidy(text):
 def spoken(text, lexicon=None, player_word=PLAYER_WORD, tags=TAGS):
     """What is sent for a line: the player's slot filled, each stage direction as its audio tag or dropped,
     and the lexicon's pronunciations as /ipa/ (stress marks kept: taking them out was for MOSS)."""
-    text = text.replace(PLAYER, player_word)
+    text = ffxitext.stand_in(text, player_word)
     text = tidy(DIRECTION.sub(lambda m: " " + tags.get(m.group(1).strip().lower(), "") + " ", text))
     if lexicon is not None:
         text = IPA_BLOCK.sub(lambda m: "/" + m.group(1) + "/", lexicon.apply(text, phonemes=True))
@@ -90,7 +91,7 @@ def spoken(text, lexicon=None, player_word=PLAYER_WORD, tags=TAGS):
 
 def plain(text, player_word=PLAYER_WORD):
     """A line as script for another line's context: nothing in it is spoken, so no tags and no IPA."""
-    return tidy(DIRECTION.sub(" ", text.replace(PLAYER, player_word)))
+    return tidy(DIRECTION.sub(" ", ffxitext.stand_in(text, player_word)))
 
 
 def voice_name(line):

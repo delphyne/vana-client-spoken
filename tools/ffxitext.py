@@ -27,6 +27,21 @@ import re
 from itertools import product
 
 PLAYER = "<player>"
+# What vana-client's `message` event calls the parts of a line the game fills in at play time (its `template`:
+# dat/dialog.rs `Fill::token`). A line whose item only the server knows is kept in a pack under its template
+# ("procure some <item> from..."), and these are the words said in the token's place, as "adventurer" is for the
+# player (the user, 2026-12-04). The words are a first choice, to be heard and changed: "items" reads after
+# "some" and after "three", which is how the scripts mostly ask for one.
+STAND_INS = {"<item>": "items", "<key item>": "the key item"}
+
+
+def stand_in(text, player_word):
+    """A line's key as it is to be said: the player's word and the stand-ins in their tokens' places. Before
+    anything that takes `<...>` for a stage direction."""
+    text = text.replace(PLAYER, player_word)
+    for token, word in STAND_INS.items():
+        text = text.replace(token, word)
+    return text
 
 # 0x7F 0x31..0x33, 0x37: the game waits for the player; 0x7F 0x34..0x36 s: continues after s seconds
 PROMPT = re.compile(rb"\x7f[\x31-\x33\x37]")
