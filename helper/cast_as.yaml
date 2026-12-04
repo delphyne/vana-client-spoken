@@ -230,8 +230,8 @@
 - zone: 126
   entity: 0x107e205
   lines: {12719: "...At last. There she is..."}
-  as:
-  note: after Iroha's five lines; Lion is listed beside her
+  as: Volto Oscuro
+  note: after Iroha's five lines, before the vortex takes them; the user saw the scene in game (2026-12-04)
 
 # Norg
 - zone: 252
@@ -242,10 +242,13 @@
 - zone: 252
   entity: 0x10fc087
   events: [277]
-  as:
-  note: "...Holla...Dem...Mea... Seek...the crystal..."
+  as: Altana
+  note: >-
+    "...Holla...Dem...Mea... Seek...the crystal..." Said only when the event's eighth parameter is 1, 2 or 3
+    (LandSandBoat sends 1 to a player of rank 3 or more); with 0 the scene has no such line. Altana for now
+    (the user, 2026-12-04); the game's files do not say who speaks
 - zone: 252
   entity: 0x10fc085
   events: [278]
-  as:
-  note: the Warrior of the Crystal speech, ten lines; the Crystal or the Goddess
+  as: Mothercrystal
+  note: the Warrior of the Crystal speech, ten lines; the mothercrystal (the user, in game, 2026-12-04)

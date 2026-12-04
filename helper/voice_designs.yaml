@@ -84,6 +84,12 @@ cast:
     persona: a masked figure
     description: >-
       A low, cold, hollow voice from behind a mask; slow, weary, implacable.
+  Mothercrystal:
+    race: deity
+    persona: the mothercrystal
+    description: >-
+      A placeholder to be rewritten: a calm, vast, resonant voice, neither young
+      nor old; unhurried, grave and kind.
   Tenzen:
     gender: male
     age: late-thirties

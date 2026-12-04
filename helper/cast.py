@@ -112,7 +112,7 @@ CAST = {
     "zilart_f": ["Esha'ntarl", "Yve'noile"],
     "deity_m": ["Alexander", "Bahamut", "Diabolos", "Fenrir", "Hades", "Ifrit", "Leviathan", "Odin", "Ramuh", "Titan",
         "Gessho", "Mnejing", "Promathia"],
-    "deity_f": ["Altana", "Garuda", "Phoenix", "Shiva", "Siren", "Ovjang"],
+    "deity_f": ["Altana", "Garuda", "Phoenix", "Shiva", "Siren", "Ovjang", "Mothercrystal"],
     "small": ["Moogle", "Nomad Moogle", "Kupofried", "Carbuncle", "Chacharoon", "Susuroon", "King of Hearts",
         "Stooge Moogle", "Talking Doll", "Megomak", "Riko Kupenreich", "Kupatete", "Kupert", "Kupignol", "Kupuckl",
         "Toto Kupeliaure", "Wawaroon", "Pyopyoroon", "Vavaroon", "Gogoroon", "Joker"],
