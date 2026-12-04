@@ -2,11 +2,14 @@
  "pack": "rhapsodies-ch1",
  "generator": "elevenlabs",
  "version": "0.1",
- "built": "2026-12-04T19:20:15Z",
+ "built": "2026-12-04T20:10:45Z",
  "format": {
   "codec": "opus",
   "bitrate_kbps": 48,
-  "channels": 1
+  "channels": 1,
+  "loudness_lufs": -16.0,
+  "peak_dbfs": -1.0,
+  "max_gain_db": 12.0
  },
  "engine": {
   "name": "elevenlabs",
@@ -43,7 +46,7 @@
   }
  },
  "source": {
-  "commit": "0a661eb6aea39ac359475ab3974f5b7a83e477a3",
+  "commit": "1bf9c114e8f4f227e764dc907e04864bb4e7754f",
   "dirty": false,
   "builder": "tools/build_pack.py"
  },
@@ -79,9 +82,10 @@
      "game_text": "b447c12402ddacc5"
     }
    ],
+   "gain_db": 1.0,
    "duration": 3.44,
-   "sha256": "cbdf1edc6df89e405a6fdca6c6ea10f18271a3738c099b59d4423678496cc018",
-   "bytes": 20964
+   "sha256": "27865788f1c5e980f86246d6d06840decee5559562afac97cb37076d370e3395",
+   "bytes": 20981
   },
   {
    "speaker": "Lion",
@@ -109,9 +113,10 @@
      "game_text": "71226c9d6bfaf96d"
     }
    ],
+   "gain_db": 10.5,
    "duration": 4.48,
-   "sha256": "a3fbf2223846a35477710784f91922c082517aff0be160505f3893e3ea03868c",
-   "bytes": 26847
+   "sha256": "5936f8031bab43d08df6d4639df9e6fd06623cd604f2faf983dbc99347e39df8",
+   "bytes": 27289
   },
   {
    "speaker": "Lion",
@@ -139,9 +144,10 @@
      "game_text": "e9c839ec902fc748"
     }
    ],
+   "gain_db": 8.0,
    "duration": 3.52,
-   "sha256": "cdd8ff4d2a3d2b6d910e9a166b2d39ed47a2c9bc1c4b4cff8346660586422fef",
-   "bytes": 21321
+   "sha256": "abffd86358652bf2d2634fcef56659aa75d54927a57507fcb00b1b14c867b575",
+   "bytes": 21572
   },
   {
    "speaker": "Lion",
@@ -169,9 +175,10 @@
      "game_text": "f40123fa0fd3cec1"
     }
    ],
+   "gain_db": 8.1,
    "duration": 3.2,
-   "sha256": "eb887dd62aa896a081e563a0ef59ba2907a6f04fe3e353b0b5bea1b7faf6a691",
-   "bytes": 19462
+   "sha256": "903d87c7cd21ca5443a87b8669d0bf059b9aca392cb751233fbc8d967c25bd2e",
+   "bytes": 19594
   },
   {
    "speaker": "Lion",
@@ -199,9 +206,10 @@
      "game_text": "a482f0dfa869cab8"
     }
    ],
+   "gain_db": 7.2,
    "duration": 6.24,
-   "sha256": "027f77342a44fe39f5cd7443027c91acb2549fd79f2c397b16b58cf87bffdb62",
-   "bytes": 37957
+   "sha256": "db4431531604af7a0c4ec6897adff033e2ed431e985a1f0a5dce2308f078ce74",
+   "bytes": 38279
   },
   {
    "speaker": "Lion",
@@ -229,9 +237,10 @@
      "game_text": "f445d2541e36c4bd"
     }
    ],
+   "gain_db": 5.9,
    "duration": 1.76,
-   "sha256": "b24f24702484e8b21e714b817b8ca08b4b0f9a3d2360bd4b15eaa52050a91965",
-   "bytes": 10851
+   "sha256": "30b39d7b912549cc8238a91b996fa8a5080b973cba46b396cf70a5b0bf454609",
+   "bytes": 10937
   },
   {
    "speaker": "Lion",
@@ -259,9 +268,10 @@
      "game_text": "6ffc95b47526f1c7"
     }
    ],
+   "gain_db": 7.5,
    "duration": 6.8,
-   "sha256": "805879fc17ed3e799e7d558c3ec2a07d64b34c39eeff75236736981326d5d743",
-   "bytes": 41874
+   "sha256": "4b75078227795867cc4f39a60a67d767d8bd8044e14a9143330b00f6718bab85",
+   "bytes": 42021
   },
   {
    "speaker": "Lion",
@@ -289,9 +299,10 @@
      "game_text": "713e0c588c0a10d3"
     }
    ],
+   "gain_db": 6.8,
    "duration": 5.6,
-   "sha256": "7c89ef1843028ffc1fcfde8c5be729e666af55918c952ea7958686f778430aab",
-   "bytes": 34511
+   "sha256": "5fde40f18d6242befa846bb6b1ebcf9d55dd1a1a56cda3f6a5a1c60013c22a55",
+   "bytes": 35366
   },
   {
    "speaker": "Lion",
@@ -319,9 +330,10 @@
      "game_text": "cf831ac55b5057b9"
     }
    ],
+   "gain_db": 6.4,
    "duration": 3.52,
-   "sha256": "57c122c61b9d01c85cd32d38293912652d05961866082580418548a8deee59c0",
-   "bytes": 20991
+   "sha256": "f5db8d60918a82936f81b5df38184a1528c279ca17395310d614389d333af606",
+   "bytes": 21191
   },
   {
    "speaker": "Lion",
@@ -349,9 +361,10 @@
      "game_text": "b4dd172ebcceb571"
     }
    ],
+   "gain_db": 6.7,
    "duration": 7.2,
-   "sha256": "790dea1f540965fb8bdf2ab844854b2889be7b5e35bda013d2082c973747175d",
-   "bytes": 44359
+   "sha256": "57d4e78ba211d3897bc632a78033e17c13dfdf91f26c6c56a802e37047ed45aa",
+   "bytes": 44569
   },
   {
    "speaker": "Lion",
@@ -379,9 +392,10 @@
      "game_text": "0371b8a185ae20f3"
     }
    ],
+   "gain_db": 6.1,
    "duration": 3.84,
-   "sha256": "1d47130eda71e745048adc19920191e3fe8746115da6d8313213c9a71201e5e4",
-   "bytes": 23568
+   "sha256": "f80de199e06cb1f3201a08111b35f3029f9b1e6a634bf4f211ef15a01fd8da60",
+   "bytes": 23763
   },
   {
    "speaker": "Lion",
@@ -409,9 +423,10 @@
      "game_text": "f4abca3ae304d3c5"
     }
    ],
+   "gain_db": 6.4,
    "duration": 4.8,
-   "sha256": "70ba2dc3fa3cbd6075d980a3ab16c5320774d6928490d4f5a7e7d87bd1ffa497",
-   "bytes": 29672
+   "sha256": "68baeb517955f9665e0079a2946ff731670097cd0c3e33fafbf054e9029b1dff",
+   "bytes": 29778
   },
   {
    "speaker": "Lion",
@@ -439,9 +454,10 @@
      "game_text": "94243107f283cb7b"
     }
    ],
+   "gain_db": 6.9,
    "duration": 5.52,
-   "sha256": "314e76b90e57bfd346a86a554a2526e649a3688ca4b3467949880a923f47d3ab",
-   "bytes": 34152
+   "sha256": "8698a8967f29af73712a51c0730557cb5cd42adf0f92c62e63eceb3e47a84296",
+   "bytes": 34278
   },
   {
    "speaker": "Lion",
@@ -469,9 +485,10 @@
      "game_text": "64833c812b66fdf9"
     }
    ],
+   "gain_db": 9.4,
    "duration": 1.28,
-   "sha256": "cdbacbd2265f395aa98a6ad02a1f24a80b49ef9a920b381a9562738a10308382",
-   "bytes": 7871
+   "sha256": "42f1f335d61c81f85b97aa810115d44b0ab5190eec435a5f2771c31b255a20a7",
+   "bytes": 8065
   },
   {
    "speaker": "Lion",
@@ -499,9 +516,10 @@
      "game_text": "cf458a8c9a456397"
     }
    ],
+   "gain_db": 5.7,
    "duration": 4.4,
-   "sha256": "710e706dda3e095f5b6e8fe013fc3a89eca4367104c1c13a9a49bf28eee6460e",
-   "bytes": 27176
+   "sha256": "5883847496a79ea252bae90830630cc5c234627a6579c821e78457da41043a18",
+   "bytes": 27319
   },
   {
    "speaker": "Lion",
@@ -529,9 +547,10 @@
      "game_text": "8259ae0d27683c7a"
     }
    ],
+   "gain_db": 7.6,
    "duration": 2.8,
-   "sha256": "347ab20d00d2d5b7722f89ca039e65aa293d67bea0bb5e690b9bb95059f7064a",
-   "bytes": 17135
+   "sha256": "3555f2ea859c18806c623b3ef4f08e9761dd5e91da642ed82cfc337fee8344d3",
+   "bytes": 17299
   },
   {
    "speaker": "Lion",
@@ -559,9 +578,10 @@
      "game_text": "81ec53ff4db0c5e3"
     }
    ],
+   "gain_db": 6.8,
    "duration": 4.8,
-   "sha256": "b1d7602f2fe4012e5476922a6018da6d605645f685765c61713dabe803f5403e",
-   "bytes": 28577
+   "sha256": "fd7a17b4a7da3561fd8328c31fc79540e43924f66f089d09f04d2265ced7fa90",
+   "bytes": 28861
   },
   {
    "speaker": "Lion",
@@ -589,9 +609,10 @@
      "game_text": "52baf2b4d8e2302b"
     }
    ],
+   "gain_db": 5.4,
    "duration": 2.56,
-   "sha256": "bad1e6998c97fd9b1dfa94c01824e886804ba13aee64c53212f2129b4407c643",
-   "bytes": 15642
+   "sha256": "15c2d453d67e46698f462aa8f235543aea11dae1f4832d82e4f1f597d0adb9c4",
+   "bytes": 15748
   },
   {
    "speaker": "Lion",
@@ -619,9 +640,10 @@
      "game_text": "b09ed07deac3c9c0"
     }
    ],
+   "gain_db": 5.9,
    "duration": 4.64,
-   "sha256": "7bc37e230735b69e8b7d4e495ae1b49068129ba0c78da52f1d153d2b2c7840e9",
-   "bytes": 28507
+   "sha256": "134dbc1b39e0029ec26ff4bda5169bd4446c2c18544d1ace9cc412ee5666e2c6",
+   "bytes": 28652
   },
   {
    "speaker": "Lion",
@@ -649,9 +671,10 @@
      "game_text": "9a89a260613ae3de"
     }
    ],
+   "gain_db": 6.7,
    "duration": 6.08,
-   "sha256": "02a6ab9fc2b53ed54131270e0ea5e115b80fa6e2e561526b6ae4b768f7d92c29",
-   "bytes": 37294
+   "sha256": "dd08fdeb5f978b54933150f1e1140682a58665abf43bfa35d23298a832423598",
+   "bytes": 37538
   },
   {
    "speaker": "Lion",
@@ -679,9 +702,10 @@
      "game_text": "464c4b34a83800f4"
     }
    ],
+   "gain_db": 5.7,
    "duration": 3.12,
-   "sha256": "9309b4975b9d0bfa0d53ed4f1317bba6215eb7407624738c05ce276ae8d15609",
-   "bytes": 17933
+   "sha256": "32cc380ef945de5ce69e644ff792537b781cecba1afda8d27373f7a0f2931292",
+   "bytes": 18252
   },
   {
    "speaker": "Lion",
@@ -709,9 +733,10 @@
      "game_text": "4cb666fd333c6959"
     }
    ],
+   "gain_db": 6.2,
    "duration": 5.76,
-   "sha256": "7b49134c4527bf36ab721872ee8d50a22476980feb9c3e6bbe3466d29205dcf2",
-   "bytes": 35199
+   "sha256": "730d370bd250c77eb840402c73602e7fc6f31302886ee2cee8b306a94503b35d",
+   "bytes": 35368
   },
   {
    "speaker": "Lion",
@@ -739,9 +764,10 @@
      "game_text": "ef575f1bf091cd08"
     }
    ],
+   "gain_db": 5.0,
    "duration": 3.28,
-   "sha256": "3532de57a62e6fedae28445b194a08c85af55cd88a3ea5f44d675531f7b18b1e",
-   "bytes": 20124
+   "sha256": "470914178f0dd0af3eceeee5bb6f659911c7d44934cd690796a4073fa3c51202",
+   "bytes": 20248
   },
   {
    "speaker": "Lion",
@@ -769,9 +795,10 @@
      "game_text": "25b05c26246e3d27"
     }
    ],
+   "gain_db": 7.9,
    "duration": 1.84,
-   "sha256": "a9d1d6ec2cbc851b9b0d1ec49154d3fb34cb5421f7a0ac8c05524ab16e9ad0f7",
-   "bytes": 11542
+   "sha256": "338c833979557cac8836854167d7987f225abdd2a2f4c43f16b3f6c9da3c9fc9",
+   "bytes": 11597
   },
   {
    "speaker": "Lion",
@@ -799,9 +826,10 @@
      "game_text": "acd1d0e5b8a5fd0b"
     }
    ],
+   "gain_db": 6.9,
    "duration": 5.52,
-   "sha256": "8a4a42b64968bbd46f507073864f2ef987a97549e418143dc17f2a9f0f5bd2c6",
-   "bytes": 34020
+   "sha256": "9820ec94fd71721745c94507c62f27573a2112a7b9218abf449ce52155d832ad",
+   "bytes": 34803
   },
   {
    "speaker": "Lion",
@@ -829,9 +857,10 @@
      "game_text": "847b15439965e786"
     }
    ],
+   "gain_db": 7.0,
    "duration": 6.08,
-   "sha256": "6d26b95fe322c34a419387331f473faa34055e14d3526b92075c09cf620abce7",
-   "bytes": 36913
+   "sha256": "ea1da2728f8547c654650c1eb715ab27db70497b66f0d1fd81bf082234879162",
+   "bytes": 37197
   },
   {
    "speaker": "Lion",
@@ -859,9 +888,10 @@
      "game_text": "c84d284680a471dd"
     }
    ],
+   "gain_db": 6.6,
    "duration": 3.92,
-   "sha256": "81f800c402c6a3974f06d95fa995c0af712613a769bb571baddf227cfc6664fa",
-   "bytes": 23806
+   "sha256": "de59aafca5c71217e7a3f1e2265dd9fbe7ce01df2f2468c27eee9bd4e2d351e2",
+   "bytes": 24035
   },
   {
    "speaker": "Lion",
@@ -889,9 +919,10 @@
      "game_text": "589120cc6c0ea9f5"
     }
    ],
+   "gain_db": 6.5,
    "duration": 4.48,
-   "sha256": "d106bf2ae6781f30f69a8a43f59e8bdf8f7e9669d575ba33fef6ff5f5c11265b",
-   "bytes": 27086
+   "sha256": "71f5348bc8a2db255db58b85d322e4622fe38b83853c71a29ef55e6e90d12eb2",
+   "bytes": 27370
   },
   {
    "speaker": "Lion",
@@ -919,9 +950,10 @@
      "game_text": "58e3c0cf23cd0046"
     }
    ],
+   "gain_db": 7.2,
    "duration": 4.56,
-   "sha256": "6f4346d8aee7ff22e12cbdc80f3325203f240464034ec02c1f1766eeeaccf68a",
-   "bytes": 27837
+   "sha256": "cd94fb364fc932b21a3355d827050f7f169c2c540910c8a2c34a4015a34dcf7a",
+   "bytes": 28105
   },
   {
    "speaker": "Lion",
@@ -949,9 +981,10 @@
      "game_text": "6e9783abc2232214"
     }
    ],
+   "gain_db": 6.7,
    "duration": 3.68,
-   "sha256": "650ca8c4afde18093c078e0fb0ead4ca4ee691f0cfec16771fc744c6f5d31ae6",
-   "bytes": 22470
+   "sha256": "82dc261513346b2efdb9c2551c534883532f8492af63f89cd02fbba8881302d4",
+   "bytes": 22665
   },
   {
    "speaker": "Lion",
@@ -979,9 +1012,10 @@
      "game_text": "13576407c210ceca"
     }
    ],
+   "gain_db": 8.2,
    "duration": 2.96,
-   "sha256": "84fb9783b2b481520ae772234ea6b3cee4dc769a02936ac826e4de4fb74d92b0",
-   "bytes": 17441
+   "sha256": "48363c1b4a844585b679f2271c3cf46e312dc47c5ec93a68e1fdbf035adbd809",
+   "bytes": 17794
   },
   {
    "speaker": "Lion",
@@ -1009,9 +1043,10 @@
      "game_text": "3a212a3706eb385b"
     }
    ],
+   "gain_db": 5.6,
    "duration": 2.96,
-   "sha256": "c3e834ee15d4c468a09ba858c8ada1775e84664b984a67159516dbdbafb07854",
-   "bytes": 17868
+   "sha256": "e0b56b7309d456e5d9248dc87ec4886b7ac11b86808b812b6ca2827d9280d5e2",
+   "bytes": 17984
   },
   {
    "speaker": "Lion",
@@ -1039,9 +1074,10 @@
      "game_text": "4a1a64131999b671"
     }
    ],
+   "gain_db": 5.6,
    "duration": 4.16,
-   "sha256": "a44872e7402eecb055d59151ff23257b74433ea6f97199f0f3802d1db70318c7",
-   "bytes": 24689
+   "sha256": "16b41d3c2520d0fb2ec970103cc71f0ba3441e96a3fbd5830b78469a1d5af33f",
+   "bytes": 25155
   },
   {
    "speaker": "Lion",
@@ -1069,9 +1105,10 @@
      "game_text": "4c72dc0c20af6116"
     }
    ],
+   "gain_db": 5.6,
    "duration": 5.04,
-   "sha256": "43cdaa46df2170950a39a807d016b3a612e1766d0a0a40cad782dd724bc2d8d0",
-   "bytes": 30368
+   "sha256": "f643e71ea1cb39659a59455ff8e6ae528af92da2e3bb0cc2dd1329ff188e68cf",
+   "bytes": 30559
   },
   {
    "speaker": "Lion",
@@ -1099,9 +1136,10 @@
      "game_text": "f53f62a5abe51ca4"
     }
    ],
+   "gain_db": 4.5,
    "duration": 1.92,
-   "sha256": "6adce80a82fe98def631a3c50b0e549b3f9e6191be485eebe4ffcebd59b15cde",
-   "bytes": 11865
+   "sha256": "6ba96d6aa8d8676ae81c17e0adcf41cde24249cc06886e279ade25dde78158cc",
+   "bytes": 11931
   },
   {
    "speaker": "Iroha",
@@ -1129,9 +1167,10 @@
      "game_text": "120fbf11d54739dd"
     }
    ],
+   "gain_db": -0.7,
    "duration": 2.72,
-   "sha256": "02aad1bd1bd89c17febcd2de0a9dc34b4f435dcc2248ac2e50fa9bb494ca498c",
-   "bytes": 16058
+   "sha256": "96aa6b75e16b4b24de72d352ed65b234c814ee844991ba75c88f6938d992a135",
+   "bytes": 16047
   },
   {
    "speaker": "Iroha",
@@ -1159,9 +1198,10 @@
      "game_text": "e534fe692837fe8c"
     }
    ],
+   "gain_db": 0.7,
    "duration": 0.96,
-   "sha256": "0de4b4d0c19281cef4a146dc64cf7647769a43c97aaed917fc93c45cee185ba6",
-   "bytes": 5502
+   "sha256": "fe28c1796ce563c5779be2d25da82c0122a3e32c28e0b28b298ea33b8396b79e",
+   "bytes": 5569
   },
   {
    "speaker": "Zeid",
@@ -1189,9 +1229,10 @@
      "game_text": "a970da207b824809"
     }
    ],
+   "gain_db": -0.7,
    "duration": 1.84,
-   "sha256": "eb3314df26648efc2df1f60daaa22cbdcd12c6f33be641d695094a3515842eb7",
-   "bytes": 11019
+   "sha256": "7fa8c36dcf5149e952ee96db3c094654ea2c983c5e21bde5f04276f6478080d9",
+   "bytes": 10995
   },
   {
    "speaker": "Lion",
@@ -1219,9 +1260,10 @@
      "game_text": "42d27462201cccf1"
     }
    ],
+   "gain_db": 3.9,
    "duration": 2.24,
-   "sha256": "f6f1164fc6059be712f843530ee3c63efca068dd1ae1dd44ef5c0000491d92ae",
-   "bytes": 12371
+   "sha256": "14b997c50d3116455a9ab163dee7d50292fec8a8707783dad2fd45e8c68e7bd0",
+   "bytes": 12586
   },
   {
    "speaker": "Lion",
@@ -1249,9 +1291,10 @@
      "game_text": "639f2c1276e7c7c4"
     }
    ],
+   "gain_db": 5.8,
    "duration": 4.8,
-   "sha256": "c4718ffc58d5aa96c0686ba0837cb659a071747f8aef0719d79bde874983af09",
-   "bytes": 29370
+   "sha256": "a0b68c0b406d31ceff16008ad1d31bde4048a0ff9a6bbb4e5b1db42cdd7f7c27",
+   "bytes": 29581
   },
   {
    "speaker": "Lion",
@@ -1279,9 +1322,10 @@
      "game_text": "aa4d6b04116ccf95"
     }
    ],
+   "gain_db": 6.6,
    "duration": 2.96,
-   "sha256": "6136bbe7abc1a4a80af2ff5d09fd56f3066279a59b4ac24d93c280fcb46b8d3b",
-   "bytes": 18071
+   "sha256": "1b44c067a6133876c98d00e85bb10a8a28310633630eebb01f7763c6b383894f",
+   "bytes": 18189
   },
   {
    "speaker": "Lion",
@@ -1309,9 +1353,10 @@
      "game_text": "220c37769918e593"
     }
    ],
+   "gain_db": 5.6,
    "duration": 5.92,
-   "sha256": "75fd583a50113b5f917bc4effac17f4d44bebb3cfa076bf4e465a1029913d40e",
-   "bytes": 35018
+   "sha256": "a21cb57c56f9580436e44265fd03fcf6f437e0f32fd323b2ce1ee0c7e4d385f7",
+   "bytes": 35288
   },
   {
    "speaker": "Lion",
@@ -1339,9 +1384,10 @@
      "game_text": "ce879176d45f924d"
     }
    ],
+   "gain_db": 6.6,
    "duration": 4.88,
-   "sha256": "60570dc5a5a73ec257ba51c3acff1b6b5ffa1b54af718e6ab0735f1b3397f932",
-   "bytes": 28877
+   "sha256": "523f3346d0692f35f4e3848f54e28426172f69262833eaaa5bb0f99a736a0ebd",
+   "bytes": 29260
   },
   {
    "speaker": "Lion",
@@ -1369,9 +1415,10 @@
      "game_text": "6c66395c1bcb7491"
     }
    ],
+   "gain_db": 6.5,
    "duration": 5.68,
-   "sha256": "10ec7e179823c9899daac3bb30e7fd1c3157b0c4485ca7890dcccaf7ecdf92ff",
-   "bytes": 32943
+   "sha256": "909bcbd41bde753c908fd871fdb64c27b7e18c9d3da84de4af8e50f4f9ba50ff",
+   "bytes": 33499
   },
   {
    "speaker": "Iroha",
@@ -1399,9 +1446,10 @@
      "game_text": "a56597d519e100f4"
     }
    ],
+   "gain_db": 2.9,
    "duration": 4.72,
-   "sha256": "f28bbe0bb46d7cc9ede81c4d4dde37f765c7a3bb282ab4778635f3117bfe9f46",
-   "bytes": 27073
+   "sha256": "cf090d0f85869c1449d6a34a6c5d379a155f13079d5bdf6b2e3e4474c376282b",
+   "bytes": 27269
   },
   {
    "speaker": "Lion",
@@ -1429,9 +1477,10 @@
      "game_text": "47724162cf28d55f"
     }
    ],
+   "gain_db": 6.7,
    "duration": 8.48,
-   "sha256": "6094da7be2f75637619d390d6db4d825213a399dd9f72f8c51345c88bcefd6c7",
-   "bytes": 50817
+   "sha256": "aa6da942852b78cea4ca781a7a196b9495675f8345a4b374a63dfc21cf2cc8d6",
+   "bytes": 51447
   },
   {
    "speaker": "Zeid",
@@ -1459,9 +1508,10 @@
      "game_text": "22181163785b0ba2"
     }
    ],
+   "gain_db": 5.0,
    "duration": 7.92,
-   "sha256": "74f0a508ad7b48fb4c69a6b1eb0e2912f594a0c5ddc7286a98feaf7546e42da0",
-   "bytes": 46508
+   "sha256": "7a3d11a258ad58d6e9408c4f2ff8b553e57e59306f02060a1ca738032b7ea7ae",
+   "bytes": 48747
   },
   {
    "speaker": "Lion",
@@ -1489,9 +1539,10 @@
      "game_text": "123415daa735744d"
     }
    ],
+   "gain_db": 6.0,
    "duration": 4.88,
-   "sha256": "32603511dab2ae79b7cbcb41e3d912eaaed2587983faae05c025c24e745fc99f",
-   "bytes": 28894
+   "sha256": "83d3b8ae46fe6de05390d71a7a953518f9748583d564e145f15c34ab0fdbcf28",
+   "bytes": 29214
   },
   {
    "speaker": "Lion",
@@ -1519,9 +1570,10 @@
      "game_text": "69ad9de1c43c16bc"
     }
    ],
+   "gain_db": 6.8,
    "duration": 4.72,
-   "sha256": "de0748fca58b96769a87da935950be3067003a9367ae23b84298af7eaa5cbc2c",
-   "bytes": 27571
+   "sha256": "060c3d05ee395fcb9a187af2bd95e8be4cc16d440727003a6aeeb67d839d1673",
+   "bytes": 28062
   },
   {
    "speaker": "Iroha",
@@ -1585,9 +1637,10 @@
      "game_text": "a978286eff97d325"
     }
    ],
+   "gain_db": 4.4,
    "duration": 2.56,
-   "sha256": "8fe4b6fd393c8e5c1bf5aaefb63dbcd43d739f838e9b3c7cb8474193b06d4403",
-   "bytes": 14529
+   "sha256": "19e8562c5131b7b2dc97711ef89bd4c4499ee146ed64fdcc5c4a64fc23068def",
+   "bytes": 14702
   },
   {
    "speaker": "Iroha",
@@ -1615,9 +1668,10 @@
      "game_text": "cf77129f42ade5b8"
     }
    ],
+   "gain_db": 2.3,
    "duration": 8.48,
-   "sha256": "3a5bbead969c1c036552d2f30fe602f77e8844d1d4e0909afe958ba87285efe1",
-   "bytes": 50813
+   "sha256": "33dfd3ccd87e342dc58877acb68d9b0cbd87708f857f48f7c93cad708d1a0d83",
+   "bytes": 50991
   },
   {
    "speaker": "Iroha",
@@ -1645,9 +1699,10 @@
      "game_text": "d680c3702d5b2914"
     }
    ],
+   "gain_db": 3.2,
    "duration": 3.04,
-   "sha256": "c71bb24e897917746554b4abfef63a13362e3b47889a13204353e27e91967611",
-   "bytes": 18620
+   "sha256": "8a5c6a2483e122e9284f1ff42ac27e20aa9b4de397a428d7b41729d357b8ffee",
+   "bytes": 18854
   },
   {
    "speaker": "Iroha",
@@ -1675,9 +1730,10 @@
      "game_text": "d680c3702d5b2914"
     }
    ],
+   "gain_db": 2.5,
    "duration": 2.96,
-   "sha256": "37a588d23bd9d814d82ec48b1abe1aa1962550ca213a7d0216130564641c83fa",
-   "bytes": 17615
+   "sha256": "a58c8624b550ae690d63464a21792f163456e24653d0fc3bbf8258b46fe1a854",
+   "bytes": 17600
   },
   {
    "speaker": "Zeid",
@@ -1705,9 +1761,10 @@
      "game_text": "f0987d4c0201caf1"
     }
    ],
+   "gain_db": 6.2,
    "duration": 2.32,
-   "sha256": "3abad3ed057e1ddcc6651cefcde10fb83edbfde5195ef11a804a847d05a4324f",
-   "bytes": 14338
+   "sha256": "61dfdf26aa4a12587a00a641cfed26ba48b980c0aeece5b098b173f94cbb0a62",
+   "bytes": 14489
   },
   {
    "speaker": "Lion",
@@ -1735,9 +1792,10 @@
      "game_text": "0776d17bab7dce33"
     }
    ],
+   "gain_db": 6.2,
    "duration": 3.6,
-   "sha256": "5a80b18f4d5e1a45d86508e85a5b4ae40cb0e940c44cfc1ccfe5c121560a0b2f",
-   "bytes": 22176
+   "sha256": "cc94c8f9f13df4fcff3ec04f8a0d91c7cb496d7dc321c334338ce3810fe5177d",
+   "bytes": 22315
   },
   {
    "speaker": "Lion",
@@ -1765,9 +1823,10 @@
      "game_text": "659461b47f1d71cb"
     }
    ],
+   "gain_db": 6.0,
    "duration": 3.84,
-   "sha256": "b7d0594e96cc9117ed361fcd47d32b6153ce07b50f5b5561e4349ec01ce4a8e3",
-   "bytes": 23193
+   "sha256": "3f991b955a82430262ca884b4de0fcc82ba7780b5418842313ec4ee7887c7dad",
+   "bytes": 23334
   },
   {
    "speaker": "Lion",
@@ -1795,9 +1854,10 @@
      "game_text": "52a91b0dbf6b9aec"
     }
    ],
+   "gain_db": 6.3,
    "duration": 8.56,
-   "sha256": "6a999a5d169c29b09aa61497960a29c1edb175f519d86376703b474aea2988ed",
-   "bytes": 51024
+   "sha256": "1a7eb1aecd32ff25ab40b191b95af2c99034784a73c2a9e736b24fdebb5ebc02",
+   "bytes": 51619
   },
   {
    "speaker": "Iroha",
@@ -1825,9 +1885,10 @@
      "game_text": "64dc1486daa62108"
     }
    ],
+   "gain_db": 2.9,
    "duration": 10.16,
-   "sha256": "1c77a13e1928430a771d2e0c98b32864138fb5103729fdd22c86b4bcbe7dd9d3",
-   "bytes": 59369
+   "sha256": "99abda1864ab4e60a07e27321574ebe94df58af183033cd970b4c23b1319f67b",
+   "bytes": 59565
   },
   {
    "speaker": "Iroha",
@@ -1855,9 +1916,10 @@
      "game_text": "a68850e700fb4318"
     }
    ],
+   "gain_db": 2.9,
    "duration": 4.64,
-   "sha256": "54ebc5b5e8386484b0de0c03cc249ecaefe670e08bba890929c0a22a034a60f6",
-   "bytes": 25719
+   "sha256": "db23103aed6fb56ed7713ec78a329f46f5e807b2e3ea3d68ece760f80d3c1c2c",
+   "bytes": 25892
   },
   {
    "speaker": "Zeid",
@@ -1885,9 +1947,10 @@
      "game_text": "eccb7f64a009ccb8"
     }
    ],
+   "gain_db": 8.0,
    "duration": 3.2,
-   "sha256": "6dce9c9c1ed4f51301a7fad008608b806dfe58e923ed16f622818d4f37125b64",
-   "bytes": 19884
+   "sha256": "c90b42430dfbdb95ab8e3b87b50b0c724ec22591c3fff710980f4ac2820bebd1",
+   "bytes": 20130
   },
   {
    "speaker": "Lion",
@@ -1915,9 +1978,10 @@
      "game_text": "b174780b821d1d94"
     }
    ],
+   "gain_db": 6.8,
    "duration": 6.48,
-   "sha256": "fe49a77fea3a61a3014e7a0c1b80baff37fb4e706a807ef74b914d61a2ea0ff3",
-   "bytes": 37696
+   "sha256": "96b92c5bf942562d5842a74d8693bf5fd96328815d2168f8132ea4701ada192c",
+   "bytes": 38346
   },
   {
    "speaker": "Zeid",
@@ -1945,9 +2009,10 @@
      "game_text": "15acd05e4eae1ec5"
     }
    ],
+   "gain_db": 3.0,
    "duration": 1.76,
-   "sha256": "df6df8d7a16c65065e520724d3e852cd57b24993bc977c8da9e922cebb4883cd",
-   "bytes": 10222
+   "sha256": "08cd390d816069358dd792c60c17fe5697fa61ab57a1aa6ee697bf9cf0e04291",
+   "bytes": 10394
   },
   {
    "speaker": "Lion",
@@ -1975,9 +2040,10 @@
      "game_text": "1e1861d6f2b402dc"
     }
    ],
+   "gain_db": 4.9,
    "duration": 2.56,
-   "sha256": "704e3a0fbdce036a61f13231a7db2a42385e5c1f6e4f9baecc6d87efdb7d5e5e",
-   "bytes": 15392
+   "sha256": "a5842ec1860d8109b0b23e72d2156ce4f2109c859ebc4ee24e44b944215968e2",
+   "bytes": 15550
   },
   {
    "speaker": "Iroha",
@@ -2005,9 +2071,10 @@
      "game_text": "75213e1468a08ae0"
     }
    ],
+   "gain_db": 3.2,
    "duration": 6.64,
-   "sha256": "2aa83fe311526fc72669b1f5b2cc74a8807a56398b966b8d61011b7a4d83cbfd",
-   "bytes": 39349
+   "sha256": "e8b168cb84b32f3240f59f1b4f726b8031979cc70437b22ee511bbdb642f0f0e",
+   "bytes": 40460
   },
   {
    "speaker": "Iroha",
@@ -2035,9 +2102,10 @@
      "game_text": "e2053f05e7ffefc3"
     }
    ],
+   "gain_db": 2.7,
    "duration": 10.0,
-   "sha256": "bd04d55ae265d0d44f4e56b427f86f7de97bc0e6e2a10bedc9a67abecdcfe9ab",
-   "bytes": 57312
+   "sha256": "8322508d65ddef37daad5a9c034090d3b27ad1f2f523ae715d414776e2992101",
+   "bytes": 57840
   },
   {
    "speaker": "Iroha",
@@ -2065,9 +2133,10 @@
      "game_text": "750e38bd48fe1693"
     }
    ],
+   "gain_db": 3.8,
    "duration": 4.48,
-   "sha256": "622a8d1dcfe1f16d38b20b3a8053024ff944ea0c371f01b5b88cfe4775675868",
-   "bytes": 24703
+   "sha256": "6fd4d1bc4ac1f02be10238b72ca2231423b83a5011f78951e33458d71a1ea8da",
+   "bytes": 25066
   },
   {
    "speaker": "Zeid",
@@ -2095,9 +2164,10 @@
      "game_text": "1982d8893e1f9d86"
     }
    ],
+   "gain_db": 6.3,
    "duration": 1.92,
-   "sha256": "47d0b06fa012c17878095d8f97abcc24d891a3dd7e6b4b23bc2e0422596f71aa",
-   "bytes": 11849
+   "sha256": "5b5fb403c2b8c0835a785c74d2b25d157a1080be612c30b985cfede9a848c259",
+   "bytes": 13125
   },
   {
    "speaker": "Lion",
@@ -2125,9 +2195,10 @@
      "game_text": "48511ffc015fb24e"
     }
    ],
+   "gain_db": 5.9,
    "duration": 2.4,
-   "sha256": "b3a4aab403696a3ee3615753a7ebcdd4efdc85e10b1348c42bb6cf668c667899",
-   "bytes": 14417
+   "sha256": "b57ba33c4dbcbcf7fa5f65d6700b60c32b0351e0c13775efa1509d5ca008857e",
+   "bytes": 14565
   },
   {
    "speaker": "Lion",
@@ -2155,9 +2226,10 @@
      "game_text": "0666794996532cd3"
     }
    ],
+   "gain_db": 6.2,
    "duration": 4.16,
-   "sha256": "ff160236b1454e50e2bf4a52fd585a188db259f46a01a85e9df2674d7418e687",
-   "bytes": 25379
+   "sha256": "3b57fd78f924178d2b0c57bc2e449775e2884a12a64d133fd3719b7953f89954",
+   "bytes": 25538
   },
   {
    "speaker": "Lion",
@@ -2185,9 +2257,10 @@
      "game_text": "50acfbc405ad0db1"
     }
    ],
+   "gain_db": 6.7,
    "duration": 2.8,
-   "sha256": "b6709bed4cc20c263770f8a333cd457c59015145100936b73b94ec12d7979249",
-   "bytes": 16814
+   "sha256": "b4ad63f7255e960653dc1bd8127ae66b7c5a356d6365b9b9e75b2d8f9437bc32",
+   "bytes": 17037
   },
   {
    "speaker": "Lion",
@@ -2215,9 +2288,10 @@
      "game_text": "8ba789b142ca6259"
     }
    ],
+   "gain_db": 12.0,
    "duration": 0.96,
-   "sha256": "754c868ffdbfc4913f9bd76434aa5401363d1fe45f2eed267999693101d012a0",
-   "bytes": 5965
+   "sha256": "f1fbc2ad6b4c9cd50d11806ec8741292f06e0d332c2fa24b59a62237a635691f",
+   "bytes": 6274
   },
   {
    "speaker": "Iroha",
@@ -2245,9 +2319,10 @@
      "game_text": "394201f5936a9723"
     }
    ],
+   "gain_db": 2.0,
    "duration": 3.92,
-   "sha256": "a045acd5ee8eda2cb284cc99c10d90e81fca55f5249323e05ba5f357653af692",
-   "bytes": 21691
+   "sha256": "18ecb829eb8017222779ae28779842910062e31669c9653b07cde43ee79c910b",
+   "bytes": 22872
   },
   {
    "speaker": "Iroha",
@@ -2275,9 +2350,10 @@
      "game_text": "74846f01f3e34a08"
     }
    ],
+   "gain_db": 3.1,
    "duration": 4.4,
-   "sha256": "3a85781fe8c19c657a65b95e6736d577d4f24cde0b9cea5e6b45acbf4a0a7100",
-   "bytes": 25676
+   "sha256": "2c1878114dcbe21056e6bf9758f5d0fe22bfab2ba4f7a8cd6ace1bbcd24e1ab2",
+   "bytes": 25692
   },
   {
    "speaker": "Lion",
@@ -2305,9 +2381,10 @@
      "game_text": "18746b055d3e0495"
     }
    ],
+   "gain_db": 7.0,
    "duration": 2.08,
-   "sha256": "66866459717365c70bccc7cf44875fca3c3b30613e53312bf6876828a3fc25c0",
-   "bytes": 12573
+   "sha256": "a6dcba9cfdab9edf2768f44399dc9554d2b4f2de7d2c4f407de291546f40520a",
+   "bytes": 12774
   },
   {
    "speaker": "Lion",
@@ -2335,9 +2412,10 @@
      "game_text": "4ee2f76730ef51ab"
     }
    ],
+   "gain_db": 5.8,
    "duration": 1.6,
-   "sha256": "9d154893e3184157658eb43b7259dbca2b90c85d4cd8d69c853bd44e79eaf1f7",
-   "bytes": 9824
+   "sha256": "55a2badc2634bde0abe85340220f63779147310e42170629dfacc024a34ab737",
+   "bytes": 9885
   },
   {
    "speaker": "Lion",
@@ -2365,9 +2443,10 @@
      "game_text": "ee631c0d65e5644b"
     }
    ],
+   "gain_db": 6.9,
    "duration": 4.48,
-   "sha256": "7174c9cee8480b6947fa2d4907af34458d6e792582a05ec8fa691cdb679df8ca",
-   "bytes": 28208
+   "sha256": "7e046a8dcdc705a0b28ee0afdad3d0875191ef69f15219cc25692ce4ece75efa",
+   "bytes": 28596
   },
   {
    "speaker": "Lion",
@@ -2395,9 +2474,10 @@
      "game_text": "5a28d0e720cfc7ca"
     }
    ],
+   "gain_db": 7.4,
    "duration": 4.0,
-   "sha256": "25010ea3966ee55735e83e300290ea3727720becf6682832e7a258c505380e2e",
-   "bytes": 25197
+   "sha256": "0b261c9c5cf40f48acbf7014af3042a864e42082b8b82ff79e31118291655630",
+   "bytes": 25482
   },
   {
    "speaker": "Lion",
@@ -2425,9 +2505,10 @@
      "game_text": "422fd83ec12dc594"
     }
    ],
+   "gain_db": 7.6,
    "duration": 2.4,
-   "sha256": "c78598573f0a2d09000f243df76de5b17476f23391d37f31634cf4aeeb4772be",
-   "bytes": 14679
+   "sha256": "0a6d0ef8f6c13cdc613e4966f543f6b7bf6ad3fa50b579c99846d688b1502107",
+   "bytes": 14938
   },
   {
    "speaker": "Zeid",
@@ -2455,9 +2536,10 @@
      "game_text": "b67d05b3bd1ab918"
     }
    ],
+   "gain_db": 4.7,
    "duration": 8.64,
-   "sha256": "6b74743f312ff42e220af8b2c28d3a96d98749d5a1bc34212e0ca1a46b6acd92",
-   "bytes": 51582
+   "sha256": "fb0b736ac1d4f3dfbf7d65030be38664ef2589b9573373c5d4aa53d33a5befc7",
+   "bytes": 52459
   },
   {
    "speaker": "Iroha",
@@ -2485,9 +2567,10 @@
      "game_text": "ad2811618a4108c3"
     }
    ],
+   "gain_db": 2.3,
    "duration": 4.4,
-   "sha256": "f9e1fb96b0880fc826608a8e9991b03e082b7cccb264a07d9254f1826ae6c941",
-   "bytes": 25088
+   "sha256": "6bba62aac410c33ae820732d5d59cbd07ce33f389ea120e3bbf77d183594f4fb",
+   "bytes": 25259
   },
   {
    "speaker": "Iroha",
@@ -2515,9 +2598,10 @@
      "game_text": "82a981a429849ca4"
     }
    ],
+   "gain_db": 2.0,
    "duration": 4.32,
-   "sha256": "a8ca13e5cc3ae5aea6bf3ba5c74f5100f53cfb4b859e8aefa69dbcf5c3b2d8ba",
-   "bytes": 23512
+   "sha256": "6df590b4c844ddbfeeef6d02feaa2b0eef400db0e40f4451b7e484f0bc61d43a",
+   "bytes": 23700
   },
   {
    "speaker": "Iroha",
@@ -2545,9 +2629,10 @@
      "game_text": "cf17d9b8282e92e3"
     }
    ],
+   "gain_db": 1.5,
    "duration": 3.28,
-   "sha256": "ee125ea0cb858f0f5d73beb9106527946b3475b5e3b6b9031b787ddbdcfc07a3",
-   "bytes": 19584
+   "sha256": "5c89360d9140c968bd04957958f3f52c434e556dd16123f13e022261e4f5fbf1",
+   "bytes": 20844
   },
   {
    "speaker": "Iroha",
@@ -2575,9 +2660,10 @@
      "game_text": "d7f8882d0078108c"
     }
    ],
+   "gain_db": 3.4,
    "duration": 2.48,
-   "sha256": "bbaf0b81018c3a266f4b5383f9fbe1bf1e5d9eb1247e14fba5264c1f276cc402",
-   "bytes": 15101
+   "sha256": "1b4531550d8f206994333d30257791aee147514b4221c246586b80abfb4a07d0",
+   "bytes": 15205
   },
   {
    "speaker": "Iroha",
@@ -2605,9 +2691,10 @@
      "game_text": "dc41ca5b7683ca9b"
     }
    ],
+   "gain_db": 2.2,
    "duration": 0.96,
-   "sha256": "deb9de2f78412c7882f99bb9df0e1113529dabdf3c807cbc28645ad680f3c2e6",
-   "bytes": 5850
+   "sha256": "e880b0ac1c1802f1bfad0dfee5f31adad0e0e0e8fcec3ec2f5ed37482f92579c",
+   "bytes": 5900
   },
   {
    "speaker": "Zeid",
@@ -2623,9 +2710,10 @@
      "game_text": "953c5072bdc14bee"
     }
    ],
+   "gain_db": 1.4,
    "duration": 5.12,
-   "sha256": "4458c9d2c132c3e0285e5c24e77dab56116196b87c42a81fce29d19006b5ad2d",
-   "bytes": 31239
+   "sha256": "905925a0d568b3406015a8a0f468738be5037f07c070b401913683bf336f9ff3",
+   "bytes": 31366
   },
   {
    "speaker": "Zeid",
@@ -2641,9 +2729,10 @@
      "game_text": "c030e395b8265c1b"
     }
    ],
+   "gain_db": -0.9,
    "duration": 3.44,
-   "sha256": "f97cd30ba59fcc8213daec6bb0b1fa0814c6f2f842e6d2e004f3f594aacde113",
-   "bytes": 21559
+   "sha256": "7c952c6bad1f9ba79220ff15794a359060eb895d0d66fb1123cdfe240b581c40",
+   "bytes": 21554
   },
   {
    "speaker": "Siren",
@@ -2659,9 +2748,10 @@
      "game_text": "46111526a0cb6efd"
     }
    ],
+   "gain_db": 2.8,
    "duration": 6.72,
-   "sha256": "c9f374e51c2f9c4f3ec488dda01641b8bc1f5e96d1191b0f2a0d545f15ae11cf",
-   "bytes": 40008
+   "sha256": "fcdbf06d73a785a6a94476f3ece824ac26b07712e7564e2eaafebfa5e54e4658",
+   "bytes": 41556
   },
   {
    "speaker": "Siren",
@@ -2677,9 +2767,10 @@
      "game_text": "d7b7d22eed97e682"
     }
    ],
+   "gain_db": 3.9,
    "duration": 10.56,
-   "sha256": "198ca9fccad61a72b37a467d6900dee681cb530ccb98d356627c0714d0021bf5",
-   "bytes": 65216
+   "sha256": "ba0c7138bdc1507cba91081e31521e1d883bd7caa920b8b8d661af23ab6e931d",
+   "bytes": 65823
   },
   {
    "speaker": "Siren",
@@ -2695,9 +2786,10 @@
      "game_text": "47cd7cca09e8cbe7"
     }
    ],
+   "gain_db": 3.6,
    "duration": 7.36,
-   "sha256": "8d930a16ca0ca3f7ac1d5d87be0ef0c78fde33d213ad52724ceadc4a23751437",
-   "bytes": 43323
+   "sha256": "caf275cb2656ce96be2db36777afb15e4ef1f4297c14537c860ccd967c4af6f3",
+   "bytes": 43939
   },
   {
    "speaker": "Zeid",
@@ -2713,9 +2805,10 @@
      "game_text": "754d2a82e36bc9a6"
     }
    ],
+   "gain_db": 5.4,
    "duration": 2.4,
-   "sha256": "459c490f34f0c9b8162da17c63a6609cd1674b4ab9dbd6dce79958bfaa756828",
-   "bytes": 14025
+   "sha256": "87cd1a52729d9ce6323dccaf8cdd693e85f01aaafecd9b1d508cc9575063b3ad",
+   "bytes": 14529
   },
   {
    "speaker": "Zeid",
@@ -2731,9 +2824,10 @@
      "game_text": "825ab9c45c056043"
     }
    ],
+   "gain_db": 6.0,
    "duration": 2.08,
-   "sha256": "70135cbf6e2ab1448ba920c52b066ce60c5372a8e66ee2acbeec57bd1399a899",
-   "bytes": 12519
+   "sha256": "b3598e24ccfb23455b837c12b6a9b98aa504cd94b2db917cfba7bc7bd20a6e14",
+   "bytes": 12763
   },
   {
    "speaker": "Zeid",
@@ -2749,9 +2843,10 @@
      "game_text": "03447ecd79b08131"
     }
    ],
+   "gain_db": 6.2,
    "duration": 4.88,
-   "sha256": "43ec3fc0253650b60df0871f6b0e7fd1774436eba08cb9df7696dd4ce567e264",
-   "bytes": 28655
+   "sha256": "c255d63d2f64f33f1943796c9a82a5d702a88dbe2d9d166a789e8672223b4434",
+   "bytes": 29383
   },
   {
    "speaker": "Zeid",
@@ -2767,9 +2862,10 @@
      "game_text": "fb38dad5c3b03750"
     }
    ],
+   "gain_db": -0.7,
    "duration": 6.72,
-   "sha256": "8a09dd20eb08581d1fdf068f9f9c15572a47102f0c40280705f611785903204e",
-   "bytes": 42681
+   "sha256": "acf893764a10202e316d14ab71b1c60f27d52bd8b2e554da1f73fb79ac7d5b0b",
+   "bytes": 42626
   },
   {
    "speaker": "Siren",
@@ -2785,9 +2881,10 @@
      "game_text": "017b0e4e79e5898e"
     }
    ],
+   "gain_db": 3.0,
    "duration": 2.08,
-   "sha256": "ad3d6b0ccb4aff756566b4dcfad99e1c32325cb8c99f4aef7d351d17e575fef6",
-   "bytes": 12296
+   "sha256": "e37c26acc966ea5758e57e49d6c30603a0e4d82c911d114e39efc052a45b74b8",
+   "bytes": 12410
   },
   {
    "speaker": "Zeid",
@@ -2803,9 +2900,10 @@
      "game_text": "1ed4273552c0da04"
     }
    ],
+   "gain_db": 1.8,
    "duration": 3.04,
-   "sha256": "19df97c4281b99ab00972bf9a203bf314ddac39e6fc61c5e166adff05443e077",
-   "bytes": 17075
+   "sha256": "a8c6621627ede65f014185265a98629a75a65ffc07ed1159af675e67457bd6ad",
+   "bytes": 17353
   },
   {
    "speaker": "Siren",
@@ -2821,9 +2919,10 @@
      "game_text": "db6c0d9022b3caad"
     }
    ],
+   "gain_db": 3.0,
    "duration": 5.6,
-   "sha256": "3f9f1dcfa2696c9c6a0f488e0b03d231eac02282213b22dec50be34fc1be8a68",
-   "bytes": 33778
+   "sha256": "b7e73875b1b6c76b9378a4edcd6fbd789f70a70fa5418c6fcc6d4e8e40bbde1b",
+   "bytes": 33978
   },
   {
    "speaker": "Volto Oscuro",
@@ -2839,9 +2938,10 @@
      "game_text": "137d8bfcd031d411"
     }
    ],
+   "gain_db": 3.3,
    "duration": 1.6,
-   "sha256": "29b382f719249c51ec29f8611bea152be4202aa35741815d1fe4b5d8ccf5f0d9",
-   "bytes": 9910
+   "sha256": "83a8b95378f76c8c391364d43cda9488372354a3aad01edbafa6313aa655faad",
+   "bytes": 9986
   },
   {
    "speaker": "Zeid",
@@ -2857,9 +2957,10 @@
      "game_text": "5f0852c1ead594f5"
     }
    ],
+   "gain_db": 1.1,
    "duration": 1.28,
-   "sha256": "e4ac806ed25b9f8156b315350a5e078c0e6c2831cfb99fb60e90b84081a212fb",
-   "bytes": 7195
+   "sha256": "9c1a8d5744368fc17830217c52b5056300d4e796083e632f2485fef554efd072",
+   "bytes": 7282
   },
   {
    "speaker": "Zeid",
@@ -2875,9 +2976,10 @@
      "game_text": "f04b5a7cc56b7a3e"
     }
    ],
+   "gain_db": 4.8,
    "duration": 4.48,
-   "sha256": "905c965fb4563e5cb89a8feb33879084da31aa6cc858196a6cc675c0d7eb88bf",
-   "bytes": 26577
+   "sha256": "7d2be5c8ce9ef90647af254655d090ef6cc1844b922db9bff43b68d1827df377",
+   "bytes": 27022
   },
   {
    "speaker": "Siren",
@@ -2893,9 +2995,10 @@
      "game_text": "42c42c6f00084cc1"
     }
    ],
+   "gain_db": 4.0,
    "duration": 6.16,
-   "sha256": "5add91dc0bfe2d46522dc93ba1807c17fef5689d55f12606fdb0de4da8227b03",
-   "bytes": 35137
+   "sha256": "5e626c22494e2ce4853e84ab181f203c818ee5fc0f3db7a6e2863bfb04ff9c2e",
+   "bytes": 35385
   },
   {
    "speaker": "Siren",
@@ -2911,9 +3014,10 @@
      "game_text": "f4adb54527e2cfab"
     }
    ],
+   "gain_db": 3.6,
    "duration": 5.76,
-   "sha256": "50598592707cfe6108cb995bd0f6ca2fef9a3a72330dcefd244d0d486baa42b6",
-   "bytes": 33309
+   "sha256": "9431af5200033294faab7f95041a6414f4b4491d69c4c6558f6f7b1227de71e4",
+   "bytes": 33426
   },
   {
    "speaker": "Siren",
@@ -2929,9 +3033,10 @@
      "game_text": "e80e7488766a861d"
     }
    ],
+   "gain_db": 3.7,
    "duration": 10.88,
-   "sha256": "6ebe7a17e9ecda6313b6a9f449f238f1b559a7cba7281fa0b647fd219b5157f3",
-   "bytes": 69776
+   "sha256": "3243268e68fa3789f341e927af967d32fece91dfe79f3ee07b2d22a53db19cda",
+   "bytes": 70623
   },
   {
    "speaker": "Siren",
@@ -2947,9 +3052,10 @@
      "game_text": "ab61440674b72473"
     }
    ],
+   "gain_db": 3.3,
    "duration": 6.4,
-   "sha256": "6b82b9ce770e79b05ac7b5a2fb7469bb90b4e51fa25984e64e7450587792addb",
-   "bytes": 39314
+   "sha256": "14d72c8444070ebf948d855e14bb172e8f49480b28fad03ad098fb995e2bb67d",
+   "bytes": 39529
   },
   {
    "speaker": "Zeid",
@@ -2965,9 +3071,10 @@
      "game_text": "0929e38fb0d50d70"
     }
    ],
+   "gain_db": 6.4,
    "duration": 7.28,
-   "sha256": "c4beec8cb0c554cee264df19110c5d55222e9e36ec0790333675de31fee4fdc4",
-   "bytes": 43016
+   "sha256": "92d6b59c67a0afb4b3699f379a266caa07a1e8fd6562dacf7b9647e13366d9ed",
+   "bytes": 44061
   },
   {
    "speaker": "Siren",
@@ -2983,9 +3090,10 @@
      "game_text": "9be3d8f1444491cf"
     }
    ],
+   "gain_db": 3.7,
    "duration": 3.36,
-   "sha256": "c9da105d5e6f75bf1ffe7aefd36d29a79a8f252f305e4e35d022ad54cf76bd6a",
-   "bytes": 19539
+   "sha256": "cba8f85b86a0fe9c6d9dbcd183d8e949904d0e6e20c3c801886ec2b5daf20ad0",
+   "bytes": 19634
   },
   {
    "speaker": "Siren",
@@ -3001,9 +3109,10 @@
      "game_text": "7dc54e8acaac7ed4"
     }
    ],
+   "gain_db": 3.9,
    "duration": 9.84,
-   "sha256": "54491a3bd59f79eb4ed01b6dc3f3566b67fdcb736f6ba4fb261a148cd091de7f",
-   "bytes": 59948
+   "sha256": "7145c9dc51959c6570f9a459d2c64c241c769406f000d9335029a3b23e562773",
+   "bytes": 61358
   },
   {
    "speaker": "Siren",
@@ -3019,9 +3128,10 @@
      "game_text": "02b660f649620589"
     }
    ],
+   "gain_db": 3.5,
    "duration": 10.0,
-   "sha256": "cd749e1cf92a4ff260ac51973e2ef5653d88a99362dbd234f60ba07c25e5d724",
-   "bytes": 59728
+   "sha256": "71fec0c64b0bbcb21d9e5c9377f6fd3f1ad253862a01d0a677ee0930171f4c30",
+   "bytes": 59792
   },
   {
    "speaker": "Siren",
@@ -3037,9 +3147,10 @@
      "game_text": "0bc298d21b4e0f48"
     }
    ],
+   "gain_db": 2.7,
    "duration": 4.88,
-   "sha256": "08287e287d3e6e1e3820d9dcc51022ece41e8b7c4e6a17dd5c59fe90aba8edce",
-   "bytes": 29117
+   "sha256": "798068b5d254864f1eeb8f6071e1067064293ff635fd291e689f1c6ea169009b",
+   "bytes": 29208
   },
   {
    "speaker": "Zeid",
@@ -3055,9 +3166,10 @@
      "game_text": "f2c239befce94df3"
     }
    ],
+   "gain_db": 7.8,
    "duration": 5.28,
-   "sha256": "98062cc621c61b1490400592e3016ab62010522a04f4cac0ce5726ee39702eee",
-   "bytes": 32427
+   "sha256": "3ef01995bb07aac5a64576193c17173c7337298f0c43e4a9b543c2c9c3a566e8",
+   "bytes": 33027
   },
   {
    "speaker": "Zeid",
@@ -3073,9 +3185,10 @@
      "game_text": "89ac1162a9702aa9"
     }
    ],
+   "gain_db": 6.0,
    "duration": 8.64,
-   "sha256": "16acd66ffa2da99c753f3928a7afc74b7dc61d429e13b4d7385a51002a2ed0d0",
-   "bytes": 50370
+   "sha256": "9f2e90d15d3759efa7e1244d7bb47c82d9d83b4330161df773facbf417ffa7be",
+   "bytes": 51794
   },
   {
    "speaker": "Siren",
@@ -3091,9 +3204,10 @@
      "game_text": "aacd8b7907830f5d"
     }
    ],
+   "gain_db": 3.3,
    "duration": 7.84,
-   "sha256": "0f49767a581c7bac85c646eedbf0600130beb8cde1d5ccfeddec0a1af6dfc85e",
-   "bytes": 47568
+   "sha256": "be4ea49fb1cd8aa174e14ebc30a5ec072b90a41143ec0e171449b59f5863aacc",
+   "bytes": 48443
   },
   {
    "speaker": "Siren",
@@ -3109,9 +3223,10 @@
      "game_text": "bef25dea38611b44"
     }
    ],
+   "gain_db": 3.1,
    "duration": 2.48,
-   "sha256": "226cafbde9e68f6f9ef804dac9a6c6bf2cd34f6f2135ae942d403b1730908dab",
-   "bytes": 14859
+   "sha256": "c3609b7998b62e3c790a32d46143f709712657def40ce77bdba45e47bb3f0ff6",
+   "bytes": 15123
   },
   {
    "speaker": "Zeid",
@@ -3127,9 +3242,10 @@
      "game_text": "178b95a761dfa9c9"
     }
    ],
+   "gain_db": 4.9,
    "duration": 1.76,
-   "sha256": "9c32aa2dc3cf390c4113cf1b7e934ac99f443c314d23d67678031e40a83f516a",
-   "bytes": 10201
+   "sha256": "9c28fadf421e21539764920d2497017d948717ca9fbac6cd21893a5c5f690c4a",
+   "bytes": 10442
   },
   {
    "speaker": "Siren",
@@ -3145,9 +3261,10 @@
      "game_text": "da743b857a35204f"
     }
    ],
+   "gain_db": 3.8,
    "duration": 11.76,
-   "sha256": "76443b5f5edc1feac375a3dcb0cc31d22729fbccc00844fc2c5748463bee3954",
-   "bytes": 69467
+   "sha256": "6ad4154a48d7854a8b5f207d3cd913791bf8c3256e278ea4c79c4f411adf4dbf",
+   "bytes": 70997
   },
   {
    "speaker": "Siren",
@@ -3163,9 +3280,10 @@
      "game_text": "7ed38d8b382e3c21"
     }
    ],
+   "gain_db": 3.4,
    "duration": 5.28,
-   "sha256": "94adf085b9847bcf19590be6e07a5491a2fa4e9116f2a12b883ad825d0057e4d",
-   "bytes": 32947
+   "sha256": "65972bb52f8a3fd364c534ffd2620eed20c4782b53c8b17ae199c6ea65318b6e",
+   "bytes": 34267
   },
   {
    "speaker": "Siren",
@@ -3181,9 +3299,10 @@
      "game_text": "656854eec24fe887"
     }
    ],
+   "gain_db": 3.5,
    "duration": 4.88,
-   "sha256": "8c1805b2adbaaec84817b7b1737e22cc1a7655ac2ab46a230bc7ec12071dca5b",
-   "bytes": 29680
+   "sha256": "7f90e4b1cd49f5a5c9525f84ec11d1745d347d4e072b1cb7fb824b14cdc81e81",
+   "bytes": 30148
   },
   {
    "speaker": "Siren",
@@ -3199,9 +3318,10 @@
      "game_text": "88ff24fa72bfa352"
     }
    ],
+   "gain_db": 1.5,
    "duration": 5.68,
-   "sha256": "2228fbc625fbdd5270d8c3feecf5c0ae24e2854b6dafd28b4df51fec59043088",
-   "bytes": 34327
+   "sha256": "c25110e0c561a150e24fae3d7bedd4791a1a6fa4258417b694f5c2dcf0a04dea",
+   "bytes": 34377
   },
   {
    "speaker": "Siren",
@@ -3217,9 +3337,10 @@
      "game_text": "f9c929c66f576459"
     }
    ],
+   "gain_db": 3.2,
    "duration": 4.56,
-   "sha256": "fdd70e14bca32a2b28bda08b4a3c1bdc5c1232f4cf94447f60d0d438546397ca",
-   "bytes": 26943
+   "sha256": "8d802dab7580df94bea6d6773b703afcd6cf8393e982dfa157bf4f3b5d731eba",
+   "bytes": 26633
   },
   {
    "speaker": "Zeid",
@@ -3235,9 +3356,10 @@
      "game_text": "317c9397a2b4c4b9"
     }
    ],
+   "gain_db": 6.7,
    "duration": 4.32,
-   "sha256": "009de592e5f68fea7086856e4cc8c89a1e811aa4f3d7efb40ff962d546939197",
-   "bytes": 26096
+   "sha256": "842a63d9cf6904d6406a429157e88427fcf2cdee4de40b5e9895488ff1eafcb3",
+   "bytes": 26582
   },
   {
    "speaker": "Zeid",
@@ -3253,9 +3375,10 @@
      "game_text": "b77924c5ec96cedf"
     }
    ],
+   "gain_db": 5.0,
    "duration": 6.08,
-   "sha256": "58ed3f4f58b350936766ee13ca4d2a01cd235b413e45ca5155b9f6d821db6c92",
-   "bytes": 36974
+   "sha256": "663161f891a55a2fffe69461211bdbd21c7210f11bda08219900242cb9a37133",
+   "bytes": 37436
   },
   {
    "speaker": "Zeid",
@@ -3271,9 +3394,10 @@
      "game_text": "e48f60afd88d629a"
     }
    ],
+   "gain_db": 5.1,
    "duration": 6.48,
-   "sha256": "ba00d3c538fea599239421b96c60b71ca8ff333e4a9924e3406a5f3f2b16ea0f",
-   "bytes": 38985
+   "sha256": "a8e36bf20223c9650dcd77f30686b3cb79ba568387da68b7f0b7a682c62b4922",
+   "bytes": 39592
   },
   {
    "speaker": "Lion",
@@ -3289,9 +3413,10 @@
      "game_text": "0918a7d98ff822b8"
     }
    ],
+   "gain_db": 5.2,
    "duration": 1.68,
-   "sha256": "bf74cc731e852e14ae757e0b3e54cc0db20881254347bb4adba527324ae854cb",
-   "bytes": 10421
+   "sha256": "8c6a0173230bd0ad868d235f47edf95d3f9123f14c9343562c5a3e8f00699646",
+   "bytes": 10491
   },
   {
    "speaker": "Lion",
@@ -3307,9 +3432,10 @@
      "game_text": "a8ec60ad5b39050e"
     }
    ],
+   "gain_db": 6.1,
    "duration": 4.48,
-   "sha256": "d625fe1c48739fcf1787977a41b6ccdd85d13401d9b1b59f2f055d04d53b9798",
-   "bytes": 27549
+   "sha256": "188c08ac2de6974f29197053c6218243ef8e975fb4804b0f59b77d2f3961422c",
+   "bytes": 27719
   },
   {
    "speaker": "Lion",
@@ -3325,9 +3451,10 @@
      "game_text": "8570dd5fa602b796"
     }
    ],
+   "gain_db": 8.2,
    "duration": 3.12,
-   "sha256": "0b8e4f1ed3b917a61a993110836e97690449c985b87c24a5b8acb78c54ac0b10",
-   "bytes": 18368
+   "sha256": "6beaa6dfc1473e26afd2add4cdfb36d4aa80735bcd8e42183e3d30f95de2bd80",
+   "bytes": 18661
   },
   {
    "speaker": "Iroha",
@@ -3343,9 +3470,10 @@
      "game_text": "a68e95b745d32a5c"
     }
    ],
+   "gain_db": -0.7,
    "duration": 3.2,
-   "sha256": "63199d2665d209a741f98704868d4fc791d788083f6b27db69392cbc9c8eaa75",
-   "bytes": 18393
+   "sha256": "e180ab3359c82951d0475f1a5c6d6a12762e2c44f9bb977cee509839c010dfff",
+   "bytes": 18376
   },
   {
    "speaker": "Iroha",
@@ -3361,9 +3489,10 @@
      "game_text": "74f3896894adfe59"
     }
    ],
+   "gain_db": 2.5,
    "duration": 2.96,
-   "sha256": "e2e8488d574c9e8ef90d51d672db4677f961b59bc8407675cff79194f004cbea",
-   "bytes": 17177
+   "sha256": "5e0c5ede4aa2b4eb1232729abda35c688629fb4640f1e2bb42e630101b8193b3",
+   "bytes": 17882
   },
   {
    "speaker": "Iroha",
@@ -3379,9 +3508,10 @@
      "game_text": "ecfe32c97c79d43b"
     }
    ],
+   "gain_db": 0.5,
    "duration": 2.64,
-   "sha256": "0c1aff773cf715c858a444be0b83b566fe0fd7f02d42c868a122fe7194514235",
-   "bytes": 16559
+   "sha256": "94e833bb3aff8bd9745d2f3d83323888d7672bea3c036263189d39c81ddcccfb",
+   "bytes": 16911
   },
   {
    "speaker": "Iroha",
@@ -3397,9 +3527,10 @@
      "game_text": "b8089b3c4f8621d2"
     }
    ],
+   "gain_db": 0.7,
    "duration": 5.44,
-   "sha256": "246f1835520a9e22fa34744745a9cbcc66472bf6bb9f9c279a1a803157736a69",
-   "bytes": 32816
+   "sha256": "dfa9a536ed1aea5dd3732ab3bc8e59cda91ad7d95dffdb2207ed16e61646cbfb",
+   "bytes": 32841
   },
   {
    "speaker": "Iroha",
@@ -3415,9 +3546,10 @@
      "game_text": "8882851f1cb5cbd5"
     }
    ],
+   "gain_db": 0.9,
    "duration": 2.96,
-   "sha256": "14ba630d5a274388590a620e8036022c8a6e65fd39ab25cdbbdf3b2905da1ed8",
-   "bytes": 17719
+   "sha256": "116ca75e450370c491f2a25919887cf5cddd6f5d06859a1f27905a5cd936edd3",
+   "bytes": 17991
   },
   {
    "speaker": "Iroha",
@@ -3433,9 +3565,10 @@
      "game_text": "77b0013423ce2d99"
     }
    ],
+   "gain_db": -0.5,
    "duration": 2.32,
-   "sha256": "d54c32ce05202d8ca441a8448c5cf30b158f8e48c01dde3d3e21eb6cda5d69ff",
-   "bytes": 15639
+   "sha256": "7bf17aa3981e86b04134fc7dce7b6c4689fdcba60cf55be6e539ca8f88b1fb74",
+   "bytes": 15606
   },
   {
    "speaker": "Iroha",
@@ -3451,9 +3584,10 @@
      "game_text": "86e8b95ede563f09"
     }
    ],
+   "gain_db": 3.6,
    "duration": 5.92,
-   "sha256": "b24ad740085deb22307956ef9ab7f4f95391239eed9531cf325624e12e184a09",
-   "bytes": 34724
+   "sha256": "fea5dd262e917725efcdad39bb9abc0bf72366cf8cca5d0ea5ce08af38d3603d",
+   "bytes": 34936
   },
   {
    "speaker": "Iroha",
@@ -3469,9 +3603,10 @@
      "game_text": "ee725bd187ea1059"
     }
    ],
+   "gain_db": 0.8,
    "duration": 5.36,
-   "sha256": "74f50dd414e11d8b430af202402c4a5e4267a768c07bbc3103b25e5104cba86e",
-   "bytes": 30151
+   "sha256": "49deb503f0ee83d96cdac6b8536b6a802e41acc47ae5d0d5db39e4420f101293",
+   "bytes": 30211
   },
   {
    "speaker": "Iroha",
@@ -3487,9 +3622,10 @@
      "game_text": "f7b7aba64981fbc8"
     }
    ],
+   "gain_db": 2.2,
    "duration": 3.52,
-   "sha256": "a1536ad5e8f611d10a7c9de18d3193b2ac4abcab78911c81cea3e30b536ccb41",
-   "bytes": 19929
+   "sha256": "cca100ae1368b17ab36d89ea8ff2f288b3556005342e83bf4d1a398bda6c439f",
+   "bytes": 20100
   },
   {
    "speaker": "Iroha",
@@ -3505,9 +3641,10 @@
      "game_text": "8b6e1c3c204ed9c8"
     }
    ],
+   "gain_db": 0.5,
    "duration": 2.32,
-   "sha256": "d971ef2346b04d43d87ca04729c4a546b6cb412f381621e9b2a701c56b7f9c19",
-   "bytes": 13960
+   "sha256": "f4675869f5007fed4fe2acbd88e272766546fe761af1492d6cf6a7e8991a0465",
+   "bytes": 13982
   },
   {
    "speaker": "???",
@@ -3524,9 +3661,10 @@
     }
    ],
    "as": "Volto Oscuro",
+   "gain_db": 3.7,
    "duration": 3.04,
-   "sha256": "4282a4a427e8467c20a2e988f1fae1429788ffbe429ae7bce143c3d1fb47b959",
-   "bytes": 19012
+   "sha256": "3a7c76d6cf42930842918d0bb861b2fcfc639671d16226ba2408c4b8fd67f452",
+   "bytes": 19093
   },
   {
    "speaker": "Zeid",
@@ -3542,9 +3680,10 @@
      "game_text": "493e9fb5b0dcac04"
     }
    ],
+   "gain_db": 0.4,
    "duration": 2.08,
-   "sha256": "1f5763c4cf25c8188bbe874913ace26da355e9f4e5e81014267f7aaf42c1c051",
-   "bytes": 12660
+   "sha256": "ea17d8210b4c41c9e9ffcacc5f443bd67d665322712205a09cc77192e611c511",
+   "bytes": 12671
   },
   {
    "speaker": "Zeid",
@@ -3560,9 +3699,10 @@
      "game_text": "3b87ab406af81aa7"
     }
    ],
+   "gain_db": 1.9,
    "duration": 3.28,
-   "sha256": "9161d934d1d194af5212cafea271f6d32f7277d389a4430640b652901098eeaf",
-   "bytes": 18705
+   "sha256": "e7d67a38766d2a7987a8442a6ecc2f64d8f06826007f9f72b2c16cd1cf80538b",
+   "bytes": 19027
   },
   {
    "speaker": "Siren",
@@ -3578,9 +3718,10 @@
      "game_text": "2fcafbe56c17121b"
     }
    ],
+   "gain_db": 3.4,
    "duration": 7.28,
-   "sha256": "84edcc2113e9dda594f48e9f4b74d91d197b705fb10371ebb8ac5b661f0a3264",
-   "bytes": 41590
+   "sha256": "7ea16718c653f882e3316f08750ec90d742b9dfd020ac942ba31d5b5c7e7b2db",
+   "bytes": 42243
   },
   {
    "speaker": "Siren",
@@ -3596,9 +3737,10 @@
      "game_text": "8391d0c799247b73"
     }
    ],
+   "gain_db": 3.2,
    "duration": 4.48,
-   "sha256": "e7232eb9ee75882e66c6a780842ba8da657dc1ae2da5a2c874b81932f129d298",
-   "bytes": 28457
+   "sha256": "831f129346430c217287aad8fdbf86d419676506911cc1fb27d28487a5cda769",
+   "bytes": 29999
   },
   {
    "speaker": "Iroha",
@@ -3614,9 +3756,10 @@
      "game_text": "df3003ecd9df8082"
     }
    ],
+   "gain_db": 1.7,
    "duration": 5.44,
-   "sha256": "421b1f18f5fa45558a03fbda426b6610f1062482db180307bff73f62701bac74",
-   "bytes": 29187
+   "sha256": "276078b8623e08db0cf1efcdf593962e8ae5cb150cc9a5720e3fb4c189c1cc23",
+   "bytes": 29813
   },
   {
    "speaker": "Siren",
@@ -3632,9 +3775,10 @@
      "game_text": "dbfb85418e5f3ea5"
     }
    ],
+   "gain_db": 3.6,
    "duration": 6.16,
-   "sha256": "d0b53f79e2a893de3520cc51c4f5fb03d37ea758e603c9984d20ad93247b743e",
-   "bytes": 35435
+   "sha256": "f1d5e8cf75e3b4ce851bce91562b58605f52668eebc188f49e9dada188cbc204",
+   "bytes": 36118
   },
   {
    "speaker": "Siren",
@@ -3650,9 +3794,10 @@
      "game_text": "fa32eb33c0390517"
     }
    ],
+   "gain_db": 3.7,
    "duration": 5.04,
-   "sha256": "9698a07beeb4bc19ebf6117f7c6f22de9c8ff612bc7e352d7231de46e27bb722",
-   "bytes": 29598
+   "sha256": "cf869a672acc75ffadd182776aab9ceff72dd98f656acd6ce391756a7079a807",
+   "bytes": 30141
   },
   {
    "speaker": "Iroha",
@@ -3668,9 +3813,10 @@
      "game_text": "2650f8893458632a"
     }
    ],
+   "gain_db": 3.8,
    "duration": 2.16,
-   "sha256": "0860dba906d2be3dbf65cc50b634912abacb82d3ba216d5319c6f0bdac3e2ee4",
-   "bytes": 12063
+   "sha256": "53ce7e8cb6843c71978fb9efb7c525af10ea0982dcf43e0d3a9d744f9d5b1ee2",
+   "bytes": 12233
   },
   {
    "speaker": "Iroha",
@@ -3686,9 +3832,10 @@
      "game_text": "e06adca4cac1d526"
     }
    ],
+   "gain_db": 3.2,
    "duration": 3.76,
-   "sha256": "7a1f3b419592d30b8c96f54cda43a3db842361e2e18507ebbc67c5283de77b1d",
-   "bytes": 22767
+   "sha256": "c143b5faa235aa0f55cef14bbc35fe6e754060b3d8419a4ca2cbe920c82cf1fe",
+   "bytes": 22196
   },
   {
    "speaker": "Siren",
@@ -3704,9 +3851,10 @@
      "game_text": "f87db16728f0fcf1"
     }
    ],
+   "gain_db": 3.4,
    "duration": 7.76,
-   "sha256": "e35b901b491274a1c68c93051c576943a52b449ad44f4b19713a1a1332a0e9cd",
-   "bytes": 44608
+   "sha256": "4313cf41a2239b30568049e216adb8c362170c3a6c8bec34e5287df35d60ab1a",
+   "bytes": 46909
   },
   {
    "speaker": "Siren",
@@ -3722,9 +3870,10 @@
      "game_text": "3f0c8af875752aa6"
     }
    ],
+   "gain_db": 3.2,
    "duration": 11.52,
-   "sha256": "7af7c5034a43e89f8106c502ee3e891d1580c0d23781be939e520a662a78b77e",
-   "bytes": 70270
+   "sha256": "746a800dd19e3530e96be29ee3b0a8cf6403e0b78af4cbd2d8270ed48a920614",
+   "bytes": 71284
   },
   {
    "speaker": "Zeid",
@@ -3740,9 +3889,10 @@
      "game_text": "46f58041df01a292"
     }
    ],
+   "gain_db": -2.9,
    "duration": 1.28,
-   "sha256": "db9591dd8301adfcecb2285bd507aafdc284822367356be2fe2f1d7075969d4e",
-   "bytes": 7866
+   "sha256": "72c432d364878d39d2f26555a40f9306a2283f0eee2b041d696fe73f711790ec",
+   "bytes": 7789
   },
   {
    "speaker": "Iroha",
@@ -3758,9 +3908,10 @@
      "game_text": "d2e2509f36a5b7ca"
     }
    ],
+   "gain_db": -0.4,
    "duration": 2.96,
-   "sha256": "ef857108221205b390d565aa2f6d398c13b7a61d0c63fd1418ab23b308c274d6",
-   "bytes": 18626
+   "sha256": "e2ce61722ada1a033dbc292d8326e77cf8ec566e6e87f2a9726e2aa54135e9eb",
+   "bytes": 18614
   },
   {
    "speaker": "Zeid",
@@ -3776,9 +3927,10 @@
      "game_text": "bd49eb67accb1cbf"
     }
    ],
+   "gain_db": 1.1,
    "duration": 1.52,
-   "sha256": "849c65b5deec20be9dd9566c680bd7f246ba48805907d0f2feba18f8dee45802",
-   "bytes": 10258
+   "sha256": "3b15d8d44ba56092aca3d3916651ff67c3fd34cf6a89c87d28509e733d176de1",
+   "bytes": 9525
   },
   {
    "speaker": "Zeid",
@@ -3794,16 +3946,17 @@
      "game_text": "0f9e32bcf9bf53e1"
     }
    ],
+   "gain_db": 0.9,
    "duration": 1.76,
-   "sha256": "53f779dddba1a52b994436534e55c1768920ad1af0a3df557a9da8158f6748b5",
-   "bytes": 10904
+   "sha256": "0851c108d1b4178fac89250a990f1955ac2b275a4ba9ea62b962a6840643c2fe",
+   "bytes": 10919
   },
   {
    "speaker": "",
-   "text": "The crystal resonates deep within your soul!8ﾈ",
-   "file": "narration/the-crystal-resonates-deep-within-your.587e.opus",
+   "text": "The crystal resonates deep within your soul!",
+   "file": "narration/the-crystal-resonates-deep-within-your.a2dc.opus",
    "voice": "narrator-0",
-   "spoken": "The crystal resonates deep within your soul!8ﾈ",
+   "spoken": "The crystal resonates deep within your soul!",
    "sources": [
     {
      "zone": 230,
@@ -3866,9 +4019,10 @@
      "game_text": "0ad728bc17841538"
     }
    ],
-   "duration": 4.32,
-   "sha256": "42402fac0223ba7c9c16e28e6c82e84c2157fb4232bdfaddd69f13a98c72f22b",
-   "bytes": 25118
+   "gain_db": -1.8,
+   "duration": 3.12,
+   "sha256": "8f21bb85cf2fa29ffe96b185cc7d7c51773529099454106ca505e7996349fe81",
+   "bytes": 19953
   },
   {
    "speaker": "Iroha",
@@ -3938,9 +4092,10 @@
      "game_text": "5b694d1888514878"
     }
    ],
+   "gain_db": 3.3,
    "duration": 3.28,
-   "sha256": "196d0533a0cbb4fbc5373feb764a6f21bd23e12972b39fb2f05a9b0d9a44e8c5",
-   "bytes": 17954
+   "sha256": "0a7c18f982e7d630127b50082284678317364a91fc26fb9da00c5f393ba1acde",
+   "bytes": 18749
   },
   {
    "speaker": "Iroha",
@@ -4010,9 +4165,10 @@
      "game_text": "f2d2d8337cfab36b"
     }
    ],
+   "gain_db": 1.8,
    "duration": 3.76,
-   "sha256": "c3b3a5c7de02532005cd9e626e66f38aac156a90ad4a99a2314aad27c660d28f",
-   "bytes": 22996
+   "sha256": "030d882f4f1580814bdf2dbf5ca454196703cf5492405b4955ef2ab5fa9ffadc",
+   "bytes": 23017
   },
   {
    "speaker": "Iroha",
@@ -4082,9 +4238,10 @@
      "game_text": "6f0e36092075bf67"
     }
    ],
+   "gain_db": 4.2,
    "duration": 2.08,
-   "sha256": "aef66b3b2d9491aa1d634b8a34e65412379330986bc140a31dd0cf7cb8977512",
-   "bytes": 11652
+   "sha256": "6c01c85f32d3ad4781d9737f3019cc3375e9b0df508cd6f33fa1ebc65d79d6ee",
+   "bytes": 11941
   },
   {
    "speaker": "Iroha",
@@ -4154,9 +4311,10 @@
      "game_text": "58507ca99ac0796b"
     }
    ],
+   "gain_db": 4.0,
    "duration": 5.28,
-   "sha256": "218a5c88ff382eda96c820e1d7928f78a91ac814d98923db6cdd9c1ecc2a3b3c",
-   "bytes": 30983
+   "sha256": "f667223370add03dd27510876b44c4f99e5474e49e9b6e58dcff3789884dc850",
+   "bytes": 31236
   },
   {
    "speaker": "Iroha",
@@ -4226,9 +4384,10 @@
      "game_text": "bab8bcdb72a9ed3c"
     }
    ],
+   "gain_db": 3.3,
    "duration": 5.84,
-   "sha256": "3ac08596271d8da2eb042b11ae9d598a5a975f59b735c7649bdc969081896bf7",
-   "bytes": 34467
+   "sha256": "f467f2a9fbee5ecbc214882e63f5dff93e98f5c1c602ff2d71d8a0d643e6ac68",
+   "bytes": 34631
   },
   {
    "speaker": "Iroha",
@@ -4298,9 +4457,10 @@
      "game_text": "6a3e50889f1a012f"
     }
    ],
+   "gain_db": 3.9,
    "duration": 5.36,
-   "sha256": "495d5daa7552c9c557fabba57eaf0b363cc697342adfd3264f59f305836c417e",
-   "bytes": 31494
+   "sha256": "4961e9d2cdafb3744b5f504dbb126d9a09c068f09d9c1a3f65b3fa54889a56ce",
+   "bytes": 32314
   },
   {
    "speaker": "Iroha",
@@ -4370,9 +4530,10 @@
      "game_text": "a57f47553b1d3a32"
     }
    ],
+   "gain_db": 3.1,
    "duration": 8.8,
-   "sha256": "8c081928d72defe2e6819c688573953e4fe2877256f7a3222b35253f875f9693",
-   "bytes": 50114
+   "sha256": "53396973daa9f747ed1e15d980b64c302faa8814f80da9f7777c17f46878de3c",
+   "bytes": 50552
   },
   {
    "speaker": "Iroha",
@@ -4442,9 +4603,10 @@
      "game_text": "825f03bb5b6cdd52"
     }
    ],
+   "gain_db": 1.4,
    "duration": 3.76,
-   "sha256": "bb60575817d4a8aac78bda029467f2567c18f0634314579513cfabc487c50239",
-   "bytes": 20360
+   "sha256": "cde1ef3352fde81b3838e40ac4e12d3e3d3b176e929abf8f91bed56deca13d3d",
+   "bytes": 20418
   },
   {
    "speaker": "Iroha",
@@ -4514,9 +4676,10 @@
      "game_text": "6f42977565428177"
     }
    ],
+   "gain_db": 2.5,
    "duration": 6.88,
-   "sha256": "51d57de71595597e074098ddea212af4c560c37b886df6ca2109ee4cfef25199",
-   "bytes": 38283
+   "sha256": "7bf088ed5aad9081501eff492a0d953ae3d7b5ec48ae6af76990f5e0abc3b169",
+   "bytes": 38433
   },
   {
    "speaker": "Iroha",
@@ -4586,9 +4749,10 @@
      "game_text": "42b1dbdd66bdc3b1"
     }
    ],
+   "gain_db": 3.0,
    "duration": 2.56,
-   "sha256": "9882e822cf5278262f2926e4e9fe1c88cf63c94fdfd5195ee4207a9ac399cdb6",
-   "bytes": 15731
+   "sha256": "571f95fe516c487f33d791d6446b949ab83f8f536dff7b96b84f8d5a7049cbbf",
+   "bytes": 15823
   },
   {
    "speaker": "Naillina",
@@ -4604,9 +4768,10 @@
      "game_text": "38e9420b2234ee30"
     }
    ],
+   "gain_db": 12.0,
    "duration": 3.04,
-   "sha256": "d4975b74157dba5a9ce9c7bc3e80e7f9561fe63cd4a22505d41f3a57b268c098",
-   "bytes": 18536
+   "sha256": "9a36526a5a6a8095e4cc5d7709285c8e426a3aac74205cd89124f1fe79643505",
+   "bytes": 18593
   },
   {
    "speaker": "Naillina",
@@ -4622,9 +4787,10 @@
      "game_text": "7089949ed0c982cf"
     }
    ],
+   "gain_db": 11.9,
    "duration": 2.4,
-   "sha256": "5ae636d5af0fc2ede280d8a2bec86d664f07a374de298e3df1715010877dcf75",
-   "bytes": 14320
+   "sha256": "1745d1a68c397fd1af00cfeaee2bbe8c6e5eace33ccd8a857ab578df3144c537",
+   "bytes": 14665
   },
   {
    "speaker": "Naillina",
@@ -4640,9 +4806,10 @@
      "game_text": "81dfcfe030b938a7"
     }
    ],
+   "gain_db": 12.0,
    "duration": 9.76,
-   "sha256": "82c6e4a07c7ec7fe9a110188afc204dec6673e507d359f240363e12f76d43a64",
-   "bytes": 57590
+   "sha256": "c1def8d1eebbe5854bd85d6dbdfcc85d0e7494130819393ad0bc17ce11321b61",
+   "bytes": 58816
   },
   {
    "speaker": "Naillina",
@@ -4658,9 +4825,10 @@
      "game_text": "27859a9a67f1c961"
     }
    ],
+   "gain_db": 12.0,
    "duration": 6.56,
-   "sha256": "5fe6a8babe91b244873e3adfde3dbb3b4fdf2736aa73ec3d87beabc65c20b404",
-   "bytes": 39417
+   "sha256": "73c0733422297c7d0acff01cd4af94e2117fe948233e57919e97553353b9aa4b",
+   "bytes": 40327
   },
   {
    "speaker": "Naillina",
@@ -4676,9 +4844,10 @@
      "game_text": "5484cc092a836a75"
     }
    ],
+   "gain_db": 12.0,
    "duration": 6.16,
-   "sha256": "7a751283fe068f7df3cadb3c8a64566e8c4ba42208dd1dc544958f423fac12ff",
-   "bytes": 37656
+   "sha256": "92400db9ed8781300914b56011a9ec7cb40ec8a395830f45f83850c0ea018208",
+   "bytes": 38368
   },
   {
    "speaker": "Naillina",
@@ -4694,9 +4863,10 @@
      "game_text": "a8008ecb79a57b3d"
     }
    ],
+   "gain_db": 12.0,
    "duration": 7.12,
-   "sha256": "d6d18e63b4275d012ca86e8a179c0915b0d30d54a0da3476273ccbcd9dfaddda",
-   "bytes": 42116
+   "sha256": "29e4b857fb132cedbb139205e41d0c19876e3f94a440390e7f5c17e0fab67218",
+   "bytes": 43242
   },
   {
    "speaker": "Naillina",
@@ -4712,9 +4882,10 @@
      "game_text": "f7850d42925a6695"
     }
    ],
+   "gain_db": 12.0,
    "duration": 6.16,
-   "sha256": "7f4abb382ca0bcee54f21d2db52a623fce5860dd8256d9f1b410366dfbc4ecc2",
-   "bytes": 37357
+   "sha256": "ab4c088aaa9588f1a6d2e3c7cf6b4f0e7dcf56835e70ece448a752bbc45e3cb4",
+   "bytes": 38581
   },
   {
    "speaker": "Naillina",
@@ -4730,9 +4901,10 @@
      "game_text": "9f2d1ed3aebc7ea7"
     }
    ],
+   "gain_db": 12.0,
    "duration": 7.52,
-   "sha256": "1612671bd6ae84a86b6b80fbda052eba8f5abfefbcf76c7fd7a104a2b21a4fec",
-   "bytes": 46321
+   "sha256": "ffc97c58fa8fa6d00327e79a8170b582d4bc7e59c992c5f0c5f73c4beeade6e0",
+   "bytes": 47569
   },
   {
    "speaker": "Naillina",
@@ -4748,9 +4920,10 @@
      "game_text": "e23586460a50219f"
     }
    ],
+   "gain_db": 12.0,
    "duration": 3.52,
-   "sha256": "c5f7ab468112299805744801cf21a91d9556f1480fb06c6c7470a0c6d02afce2",
-   "bytes": 20114
+   "sha256": "ff73e912cb7fcf0eb6bbe5fab42cb8014a358ff52d266315e325ea6c45283333",
+   "bytes": 20964
   },
   {
    "speaker": "Naillina",
@@ -4766,9 +4939,10 @@
      "game_text": "d993f09b4aaf3980"
     }
    ],
+   "gain_db": 12.0,
    "duration": 8.48,
-   "sha256": "557a587f11b774ca095a0c47dd0546c6e4492511c4e7776697524549b0c3bcad",
-   "bytes": 49981
+   "sha256": "286457ff77b4c018981759de232a6a2d30d4c5986ce3637a30a50e6d3938e92a",
+   "bytes": 52337
   },
   {
    "speaker": "Naillina",
@@ -4784,9 +4958,10 @@
      "game_text": "95eeee5e8af1c53e"
     }
    ],
+   "gain_db": 12.0,
    "duration": 6.96,
-   "sha256": "1084f84cb6aeb64a4c9f1dee1d5d6ed78ecae252ba609cf89fc9b3193a9f848c",
-   "bytes": 41956
+   "sha256": "b1fe063c82f27bcf822d06cdabdb04883ad04bfd860ae65f9d8347761f9cac41",
+   "bytes": 42718
   },
   {
    "speaker": "Naillina",
@@ -4802,9 +4977,10 @@
      "game_text": "3109182e1ddf4d69"
     }
    ],
+   "gain_db": 11.6,
    "duration": 2.56,
-   "sha256": "c5a8cdbac26503f28dc60ed4a1faf74e090db785dab8de4ad5f7bb03d47c430f",
-   "bytes": 15168
+   "sha256": "415acfad266320dbdf5be423d910b3d2d2825650a62d8aab528e5f238dc82a43",
+   "bytes": 15272
   },
   {
    "speaker": "Naillina",
@@ -4820,9 +4996,10 @@
      "game_text": "29922e154afac775"
     }
    ],
+   "gain_db": 11.8,
    "duration": 5.44,
-   "sha256": "6619d29f67d72e2a0cc859ba54ce2ed04e953d7c6aa10e33b51200e39e9ba400",
-   "bytes": 31445
+   "sha256": "9fdc8b1bd90af78fa1df5c95c26e924fb75368fa5bae208ddcecca3e31a8ed0e",
+   "bytes": 32502
   },
   {
    "speaker": "Abelard",
@@ -4838,9 +5015,10 @@
      "game_text": "c9bbdd97aa23acb1"
     }
    ],
+   "gain_db": 3.8,
    "duration": 8.24,
-   "sha256": "96431bc56940f73de05f946b391a0ca6c035025b947dd6da646e2336ea092620",
-   "bytes": 53301
+   "sha256": "b3905ac21e7256e370a618208b728883470d00d38cb054b3977fc89b5cf6642f",
+   "bytes": 53276
   },
   {
    "speaker": "Abelard",
@@ -4856,9 +5034,10 @@
      "game_text": "8433ddeb8e2113ae"
     }
    ],
+   "gain_db": 4.6,
    "duration": 8.32,
-   "sha256": "659d6509016057de3eff256141bc3f9b2110deb01653035bb123b832855e661a",
-   "bytes": 52811
+   "sha256": "6f280d1dda4291534fdc55caa49619325edc45819acbd2699bc83c42dec1fd90",
+   "bytes": 53191
   },
   {
    "speaker": "Abelard",
@@ -4874,9 +5053,10 @@
      "game_text": "757e1d23832d954d"
     }
    ],
+   "gain_db": 4.3,
    "duration": 6.0,
-   "sha256": "20fa0070943e4d78638327bdb206bc009b1477022c88c8f49bc7502cb60cf48a",
-   "bytes": 36654
+   "sha256": "3c59fab048bd44bdb3f3aeed3f133d467ce70b2338d9cd551241dc643f231d6f",
+   "bytes": 36858
   },
   {
    "speaker": "Abelard",
@@ -4892,9 +5072,10 @@
      "game_text": "e7eb382a14a087c2"
     }
    ],
+   "gain_db": 6.2,
    "duration": 5.92,
-   "sha256": "4c3574c5104cbf3502c7ba408e3c9ad38a472f0eb0c7a69848fdc140cb9ae3c7",
-   "bytes": 35733
+   "sha256": "a37ee43ddcfb55bd31abec8bf5e23a40cdac2b18b7e8c0f08ff0e9c2f91ebeb6",
+   "bytes": 36323
   },
   {
    "speaker": "Abelard",
@@ -4910,9 +5091,10 @@
      "game_text": "2797dc883b4271c1"
     }
    ],
+   "gain_db": 6.3,
    "duration": 3.6,
-   "sha256": "a12275b4cfe4b8f7a8b2bdc8b323335493ef544537ebc2a0afac6fb275637122",
-   "bytes": 21469
+   "sha256": "b0ae13b5f9284c4e845c5e2b0723b5bf9429683ca05c1ca907e28ff696fc45b6",
+   "bytes": 22975
   },
   {
    "speaker": "Naillina",
@@ -4928,9 +5110,10 @@
      "game_text": "b9b29559ec070386"
     }
    ],
+   "gain_db": 12.0,
    "duration": 7.84,
-   "sha256": "2527dd69b481caaea4e92ae35fc4a2c9148c07b2fa4f2e26aece7de02257ca9c",
-   "bytes": 46967
+   "sha256": "3ea6a23fc31db9bfe4dab90b0709de9c0835584e40da3de460588b2de2f7fd15",
+   "bytes": 48969
   },
   {
    "speaker": "Abelard",
@@ -4946,9 +5129,10 @@
      "game_text": "04a9dfba57899b49"
     }
    ],
+   "gain_db": 5.5,
    "duration": 2.96,
-   "sha256": "30f7e448aa7f0f57829ff2ec12eaa8fd2d42f3545ce9683f09fa02497789d518",
-   "bytes": 17684
+   "sha256": "df6c5ad3e5514be150ed3901c731515cac627583765ef99f09a669df6be00e22",
+   "bytes": 17948
   },
   {
    "speaker": "Abelard",
@@ -4970,9 +5154,10 @@
      "game_text": "e590a22f549f034c"
     }
    ],
+   "gain_db": 3.2,
    "duration": 3.6,
-   "sha256": "439840aea41189b37d0a0e3c0b32d3c81292a6431aaacc46e0e99844d9d656cf",
-   "bytes": 22199
+   "sha256": "22f32aa3b36a451d07fcc29ac8911a78757ca8d960dfa0f4aaa8388315e0454e",
+   "bytes": 22281
   },
   {
    "speaker": "Naillina",
@@ -4988,9 +5173,10 @@
      "game_text": "f3f1194c9f873c53"
     }
    ],
+   "gain_db": 10.8,
    "duration": 1.04,
-   "sha256": "b2b895820c8da058bfcd34afbea682b8c015fa913cbd50d04604d956f9198cb6",
-   "bytes": 6308
+   "sha256": "cdbc11b4f4446eac3e03292a06f23f24df4ec58aa07883a5ca23d830edea5213",
+   "bytes": 7448
   },
   {
    "speaker": "Esteban",
@@ -5006,9 +5192,10 @@
      "game_text": "3b10bd2ac48f1dca"
     }
    ],
+   "gain_db": 9.3,
    "duration": 7.44,
-   "sha256": "1bbd3b1ff5b59466b03f9c944b1f41b89c5b7fa7c0708b8d84644206d0d8f1ae",
-   "bytes": 45944
+   "sha256": "20281706c9170f92d028c44f8db14b8f329627e363fa82123ac78a58287f027e",
+   "bytes": 46492
   },
   {
    "speaker": "Esteban",
@@ -5024,9 +5211,10 @@
      "game_text": "6436eaebf2c736c6"
     }
    ],
+   "gain_db": 7.1,
    "duration": 3.76,
-   "sha256": "4c6de15295d8da0522bfca60e5d9ad16373e96b2deb12f9cba0d41990c541b41",
-   "bytes": 22751
+   "sha256": "2f6ef173e679224633be85e82dbbba2b2bdcab0385f6c048096f8dc76e6c1831",
+   "bytes": 23166
   },
   {
    "speaker": "Esteban",
@@ -5042,9 +5230,10 @@
      "game_text": "3dce631f98f5f8bf"
     }
    ],
+   "gain_db": 9.7,
    "duration": 7.04,
-   "sha256": "0a13e525cb77f1d40ea9bdb8750e87a8992a64ec58c0edd98fe13a2a7d672180",
-   "bytes": 42924
+   "sha256": "b1a0a5c0d4083b9e84c4a54b8ef738f9a6a4a13a420e63e8edf5fb29024ed75a",
+   "bytes": 47829
   },
   {
    "speaker": "Esteban",
@@ -5060,9 +5249,10 @@
      "game_text": "47c51eeb354e0c17"
     }
    ],
+   "gain_db": 8.7,
    "duration": 3.44,
-   "sha256": "ac2780255e0148f2556ff414a456cc385de1b923445b4f46c5c7643d526ff9b3",
-   "bytes": 21406
+   "sha256": "efa82d4058e7eb3306c926c7be0f540ef6f1645749279d06efbd29dea9765a72",
+   "bytes": 21600
   },
   {
    "speaker": "Abelard",
@@ -5078,9 +5268,10 @@
      "game_text": "fbfb66c0042f77f1"
     }
    ],
+   "gain_db": 1.2,
    "duration": 2.96,
-   "sha256": "79dc885998d45d24b6d4120e14003b2fcf4299af64bb72092e077b1be62a0357",
-   "bytes": 19384
+   "sha256": "9fe744631a8fa208d1c05d9b43e3357b435c9be562cc61551ddd873db503a2f0",
+   "bytes": 18761
   },
   {
    "speaker": "Abelard",
@@ -5096,9 +5287,10 @@
      "game_text": "92b1723b97ef804b"
     }
    ],
+   "gain_db": 3.2,
    "duration": 3.84,
-   "sha256": "1d08659dc34e6d427f02cd82dee07583980dd6193e72a3796e90c0f3d96f0d33",
-   "bytes": 25133
+   "sha256": "400dc7f48affba55690bd7d07bb48e14bc1d60ee311c1e9113ef49ba87a7f53b",
+   "bytes": 28008
   },
   {
    "speaker": "Gilgamesh",
@@ -5120,9 +5312,10 @@
      "game_text": "6b153bb42f3eb632"
     }
    ],
+   "gain_db": 2.7,
    "duration": 3.12,
-   "sha256": "4cb675f79df91a0a608c0f735ba0de6fe3dab8528c9d1ecf631b128b8ac0a112",
-   "bytes": 19059
+   "sha256": "169e2c3915c41920ea1a9353be731d7bbacb3a4bb6dc697c7f2c04effe32fc3e",
+   "bytes": 19129
   },
   {
    "speaker": "Gilgamesh",
@@ -5138,9 +5331,10 @@
      "game_text": "cfb23422666fe3f5"
     }
    ],
+   "gain_db": 3.3,
    "duration": 3.92,
-   "sha256": "f26a141b5943e3ea09005fbed66439b5e8365ae78c3a20b89dcfe6cf2b16a920",
-   "bytes": 23880
+   "sha256": "f07c3946fcab6b330a618143cb99d8ca300c498cfe059251c90deccee1497e4b",
+   "bytes": 24041
   },
   {
    "speaker": "Gilgamesh",
@@ -5162,9 +5356,10 @@
      "game_text": "30b91f618cc969b7"
     }
    ],
+   "gain_db": 3.8,
    "duration": 5.36,
-   "sha256": "88403e97c2c683c7105cd9badffa45a10e9c22dcc407b840a18cab0cf4860cf7",
-   "bytes": 33968
+   "sha256": "96d1e0d5e87b3e5a097ea41efe1bc168f090060a8df47cb756c47fbcf83ef01c",
+   "bytes": 34303
   },
   {
    "speaker": "Abelard",
@@ -5180,9 +5375,10 @@
      "game_text": "d40d3f1d1866de1c"
     }
    ],
+   "gain_db": 4.1,
    "duration": 4.08,
-   "sha256": "b63f3acec72cb7a2b58ae14ec32f47fe702f5912ca7403ebd0b75659f2d12b29",
-   "bytes": 24775
+   "sha256": "a44dbe2e1e00e55834ef2acbb8e481800d7a09e9fa267832867b5526e8d0daab",
+   "bytes": 24837
   },
   {
    "speaker": "Abelard",
@@ -5198,9 +5394,10 @@
      "game_text": "4c37abdb128a97d9"
     }
    ],
+   "gain_db": 2.1,
    "duration": 2.64,
-   "sha256": "f763ce1148c22c0454e1a6a9de4e5f899d6ec67e7652444212d378f1c9ee9f1e",
-   "bytes": 16050
+   "sha256": "f2dbb28d91876d2e2ebcc9910d6ee4f9e59ddf7591fd5799499c1300cc20c862",
+   "bytes": 16109
   },
   {
    "speaker": "Gilgamesh",
@@ -5222,9 +5419,10 @@
      "game_text": "6fc5d0467095626c"
     }
    ],
+   "gain_db": 4.7,
    "duration": 2.72,
-   "sha256": "8a381e629a63f439275af57227fa179bfbde50bcedb51ca7a93930af7b842d5a",
-   "bytes": 16452
+   "sha256": "2552e8fccde4bdb1c3b75f679cabdd8e939e6ad879fb95260de7dff21025967a",
+   "bytes": 16617
   },
   {
    "speaker": "Gilgamesh",
@@ -5246,9 +5444,10 @@
      "game_text": "96471bbf4832f523"
     }
    ],
+   "gain_db": 3.8,
    "duration": 6.32,
-   "sha256": "b41f26014c8ee35407b2993bee07fb6b1e8fa2cc6b4959cbeb88bfb78973700c",
-   "bytes": 43565
+   "sha256": "b75fde7a5a5a90f705c940b0fc3706d4c418fc02fb0855437e5830424f77f5ac",
+   "bytes": 44381
   },
   {
    "speaker": "Gilgamesh",
@@ -5270,9 +5469,10 @@
      "game_text": "34271a2738f9c326"
     }
    ],
+   "gain_db": 3.8,
    "duration": 8.16,
-   "sha256": "09e279914b47221ad230ca484de5ac46da689cce68b61f7ca756edefd08ec77e",
-   "bytes": 49376
+   "sha256": "0f0cd8916dc0d07556aae8f84f06685a14028a707d3480e689da800924d4d760",
+   "bytes": 49695
   },
   {
    "speaker": "Gilgamesh",
@@ -5294,9 +5494,10 @@
      "game_text": "e6ef2a1cf4ee003d"
     }
    ],
+   "gain_db": 3.9,
    "duration": 8.48,
-   "sha256": "3b005de28976c25fda0a252d47413da3a172eb9b3eba64c459867e1125fa0fa5",
-   "bytes": 52280
+   "sha256": "26bc9c58e69e65ab3b07e8615e036784dfe29e4f4ab7a6e1b768be0c91c0eb62",
+   "bytes": 53952
   },
   {
    "speaker": "Gilgamesh",
@@ -5318,9 +5519,10 @@
      "game_text": "c419e220464c5b29"
     }
    ],
+   "gain_db": 4.1,
    "duration": 11.84,
-   "sha256": "2ca7f3da550940d7c198e27c3557f95fd2c6c9f08a54f8c32066bb7c79f4f880",
-   "bytes": 71179
+   "sha256": "2c6d93b073786e3aa3d0c4859cd197f15e1ea3a15de8d0e9876c268a01b5497b",
+   "bytes": 73715
   },
   {
    "speaker": "Gilgamesh",
@@ -5342,9 +5544,10 @@
      "game_text": "6dd58374252c8672"
     }
    ],
+   "gain_db": 3.0,
    "duration": 9.68,
-   "sha256": "91e22efba9d28e663fc5a67d0fb8c1af7d194deca11223cb9b9d0b1bd96b395d",
-   "bytes": 60032
+   "sha256": "fafde30e2d50fb9affc0a1f58d1cba2568c2551ac542a99d1d84cbafac61046f",
+   "bytes": 60376
   },
   {
    "speaker": "Gilgamesh",
@@ -5366,9 +5569,10 @@
      "game_text": "e7b0b02855ba96a3"
     }
    ],
+   "gain_db": 3.6,
    "duration": 10.72,
-   "sha256": "7e327f22cf88d3549e2888a24db4943a5174af59922db2a8e1e6069bcba389b6",
-   "bytes": 65153
+   "sha256": "e48064af10094075213b42976c5c88b33fd4a4655c7919658c32aa22872da294",
+   "bytes": 65847
   },
   {
    "speaker": "Gilgamesh",
@@ -5390,9 +5594,10 @@
      "game_text": "b2e460cc208fea74"
     }
    ],
+   "gain_db": 5.1,
    "duration": 6.0,
-   "sha256": "36c66bf5f1c04997c32cc76f3c3b424fb9cd8a294df75d96a044059e8be25bb8",
-   "bytes": 37488
+   "sha256": "35ff242274985b6a374896cafcd6f898533c97211dc21364c85329a014984ffd",
+   "bytes": 37958
   },
   {
    "speaker": "Gilgamesh",
@@ -5414,9 +5619,10 @@
      "game_text": "a765de1899f01314"
     }
    ],
+   "gain_db": 4.1,
    "duration": 5.44,
-   "sha256": "56ae6be06ca8e9b4c1167c7c09e28016ee34f57eaa8f3c2b1cce8fca51639f85",
-   "bytes": 32582
+   "sha256": "bf7fa3e9f9004492b4a9fc141a4571b6d1ce2d8cb73f241b61c5de92f16fc1b8",
+   "bytes": 32826
   },
   {
    "speaker": "Gilgamesh",
@@ -5438,9 +5644,10 @@
      "game_text": "a9f4f0600c644276"
     }
    ],
+   "gain_db": 4.9,
    "duration": 4.32,
-   "sha256": "79f41282a7b856d159b1560c2452dbb8439367cde69eb82fc4e145e86bea4ddb",
-   "bytes": 26875
+   "sha256": "40969d064b4a737e5f684830d8628c8ebe387f2e8d22ef5a61a09bb0bf02f6f1",
+   "bytes": 27040
   },
   {
    "speaker": "Gilgamesh",
@@ -5462,9 +5669,10 @@
      "game_text": "ab07c35f7f2b1feb"
     }
    ],
+   "gain_db": 3.7,
    "duration": 5.12,
-   "sha256": "42df7022818dd7c0f28c367a2f342165fb6070c9fcf560b817b3093b5dedc7d8",
-   "bytes": 31053
+   "sha256": "c6f10dce18b79a5bbe2eb39f751673dd119e4b025a4ee48ab5fcf1dbca8b36e5",
+   "bytes": 31309
   },
   {
    "speaker": "Gilgamesh",
@@ -5486,9 +5694,10 @@
      "game_text": "90c587e4658d2829"
     }
    ],
+   "gain_db": 4.0,
    "duration": 6.0,
-   "sha256": "8911c381ade70fdeee07eb6bf3e03b82cfa278134075a79bbe457fb7cd918af1",
-   "bytes": 36195
+   "sha256": "d6021d11f95ce4497fad1ef422dcb29258d9e8fc12a7138270cbb84e77155f8c",
+   "bytes": 37353
   },
   {
    "speaker": "Abelard",
@@ -5504,9 +5713,10 @@
      "game_text": "c9888576e8bef9af"
     }
    ],
+   "gain_db": 7.4,
    "duration": 7.04,
-   "sha256": "f9d4fe1d743a5aba0fab1eb2d32285beedd98277d6809979fa354722ebd25c37",
-   "bytes": 41655
+   "sha256": "6881027a12a2ceaee2fec11428eb87355a16930dd0c178dc68a8f069c6d175c1",
+   "bytes": 43285
   },
   {
    "speaker": "Abelard",
@@ -5522,9 +5732,10 @@
      "game_text": "08d0bd8f6e2ad596"
     }
    ],
+   "gain_db": 5.5,
    "duration": 6.88,
-   "sha256": "2d8f23a9be0fc437b03952735d2b4af233de9fe8853eb82a16cedc531e2c78c3",
-   "bytes": 41543
+   "sha256": "0b3aa1bbdd4987d897674fdb040d5746404aa782784f13aec1a9f418771dbcdf",
+   "bytes": 41933
   },
   {
    "speaker": "Abelard",
@@ -5540,9 +5751,10 @@
      "game_text": "5b818bb237595e22"
     }
    ],
+   "gain_db": 5.0,
    "duration": 4.32,
-   "sha256": "a2f75c48d7a08d0788b548662e65af8a8754a3aa58647734563e03cbcd751346",
-   "bytes": 28002
+   "sha256": "560cbd296a635ec247741abb4add6af150f551d5525d1f038675e7817aef6e89",
+   "bytes": 26558
   },
   {
    "speaker": "Abelard",
@@ -5558,9 +5770,10 @@
      "game_text": "79167cd897e8c916"
     }
    ],
+   "gain_db": 3.7,
    "duration": 2.96,
-   "sha256": "c0a4be486034de19ba09ffaadf1492118a8e0e36e6844153d625c41284907828",
-   "bytes": 18374
+   "sha256": "0a2d7f7a89860c2e1e4274716fc751cae212dad6813404a567f4593cb7634cd0",
+   "bytes": 18436
   },
   {
    "speaker": "Abelard",
@@ -5576,9 +5789,10 @@
      "game_text": "362762716e0de081"
     }
    ],
+   "gain_db": 4.1,
    "duration": 2.56,
-   "sha256": "bcbdd191360572d228946ae5f6189bdfabb40e5e347a6a326367ba94b5cba036",
-   "bytes": 15916
+   "sha256": "240d68ae0064fb0879d93ac0d0f7a769e028bf50f70bd1a11f36329cd1e4becb",
+   "bytes": 19610
   },
   {
    "speaker": "Pacomart",
@@ -5594,9 +5808,10 @@
      "game_text": "64267a652057845d"
     }
    ],
+   "gain_db": 2.1,
    "duration": 4.88,
-   "sha256": "45b24ec02a9ceea906947ce787e4656d8e3cff8813eefbd1757f094ffbd6814a",
-   "bytes": 29824
+   "sha256": "883448e0dcca00f1429863f896771c801846a326f003c72dc850c88a28c42a2d",
+   "bytes": 29867
   },
   {
    "speaker": "Pacomart",
@@ -5612,9 +5827,10 @@
      "game_text": "8a287a5edee592e4"
     }
    ],
+   "gain_db": 0.8,
    "duration": 2.72,
-   "sha256": "91461c92d835977e125674331da8634a62c4a652700a95e08c93d0abe0c296ef",
-   "bytes": 16917
+   "sha256": "aa72d5fb1eb4657cdcfd07f4d2e2c892dff5f4186f903b3dde1109d94b3fae28",
+   "bytes": 16900
   },
   {
    "speaker": "Pacomart",
@@ -5630,9 +5846,10 @@
      "game_text": "c5847809e337a96d"
     }
    ],
+   "gain_db": 2.8,
    "duration": 3.2,
-   "sha256": "01d6a67de3a16be859ec84cd647d1abe5c0b177d634392da26701e47112139e3",
-   "bytes": 21283
+   "sha256": "a4369f3390884dfdd95768ed20f5b3a1b8ca33dd5d6a6dd311d260279f513cfe",
+   "bytes": 21373
   },
   {
    "speaker": "Numi Adaligo",
@@ -5648,9 +5865,10 @@
      "game_text": "c50960770ebf122f"
     }
    ],
+   "gain_db": 2.2,
    "duration": 3.76,
-   "sha256": "750258e7cd3f60a579cb57726e439cced79c61d1b25f1e48cc1d7e35f44c6233",
-   "bytes": 23987
+   "sha256": "f365fca12e1bc439d04dd3f47ea23b28f867129b718c7b6112f9b05505694a56",
+   "bytes": 24127
   },
   {
    "speaker": "Numi Adaligo",
@@ -5666,9 +5884,10 @@
      "game_text": "a084c90f13e662a3"
     }
    ],
+   "gain_db": 2.7,
    "duration": 6.72,
-   "sha256": "94df3788150d0a718fe28ae7636133b4eb9e37c8cb229eb9da4c873af478b842",
-   "bytes": 39218
+   "sha256": "0a8b45f7c175c2758af306ad23d3feb6622f1cecac7e04ee8f0add23d9f60db6",
+   "bytes": 40123
   },
   {
    "speaker": "Numi Adaligo",
@@ -5684,9 +5903,10 @@
      "game_text": "15d08dbc58c010ab"
     }
    ],
+   "gain_db": 2.8,
    "duration": 10.24,
-   "sha256": "51e8df67e450673bb27551dcaa5ee1ac550a7083cda706bf96242185947302a9",
-   "bytes": 63067
+   "sha256": "498e1784cc9938a589e584a8193e6b9bda54052cefd8d4393e1723a8c1ed53e6",
+   "bytes": 59100
   },
   {
    "speaker": "Numi Adaligo",
@@ -5702,9 +5922,10 @@
      "game_text": "ab4c8a340f58cc6e"
     }
    ],
+   "gain_db": 2.7,
    "duration": 10.8,
-   "sha256": "a52be078b19cd62d13dacca03a9f1b42b9f2083b6cda87bdf49b5680d620d049",
-   "bytes": 65683
+   "sha256": "dfe5dc97c66312edbb90d51219ff854269922edea254a908c05d50c8840bcda7",
+   "bytes": 66296
   },
   {
    "speaker": "Numi Adaligo",
@@ -5720,9 +5941,10 @@
      "game_text": "650de067c4f5ffd7"
     }
    ],
+   "gain_db": 2.6,
    "duration": 6.08,
-   "sha256": "bdc0bdb123e65a106f25d2e1175f6894ab5d1e153240b297d1718439fd0054c0",
-   "bytes": 35556
+   "sha256": "416b7143085aba54f70f84585cb7360c84d01b36dbf0b9c613383b32e6985d10",
+   "bytes": 35660
   },
   {
    "speaker": "Numi Adaligo",
@@ -5738,9 +5960,10 @@
      "game_text": "412727b2ae1c5221"
     }
    ],
+   "gain_db": 2.5,
    "duration": 6.88,
-   "sha256": "f3806e53caa3fc69f83aeb6229059c03d8c97963b577be32c4196c142b283d08",
-   "bytes": 49010
+   "sha256": "672a0df71b8bf004fccf77bd583026e20d64075bc565a5a1992003516df54b80",
+   "bytes": 46450
   },
   {
    "speaker": "Numi Adaligo",
@@ -5756,9 +5979,10 @@
      "game_text": "29e9bddacd242c6c"
     }
    ],
+   "gain_db": 3.1,
    "duration": 6.64,
-   "sha256": "349999020f0213c1689b5a328a6ee92e222c3bf0208786b051d64618eba14baf",
-   "bytes": 38637
+   "sha256": "d11be212310af0ca1340b7b9c7b7d01ce3d388c02ff6e72d4e7a1a700c73232d",
+   "bytes": 38786
   },
   {
    "speaker": "Numi Adaligo",
@@ -5774,9 +5998,10 @@
      "game_text": "e9777a7cd92d86a5"
     }
    ],
+   "gain_db": 3.0,
    "duration": 11.04,
-   "sha256": "17dad516602ba71fe11061d4b5e14d297b859cfcc7d7a33d45838164a71da8d4",
-   "bytes": 67243
+   "sha256": "69d2cabc98a615ced5856cc41f67f8ffa464ecda367b5358e081df99c48e2b02",
+   "bytes": 69861
   },
   {
    "speaker": "Numi Adaligo",
@@ -5792,9 +6017,10 @@
      "game_text": "6d5fdfc72a43a716"
     }
    ],
+   "gain_db": 3.0,
    "duration": 8.56,
-   "sha256": "cbe3a4762bd786b20b56922231824f6424dc584096a046164b416fc7a156b5e6",
-   "bytes": 52464
+   "sha256": "b1f0976192efeb47b7cc79839372ffe9e4731b5318cc73a60864e0e85c91cced",
+   "bytes": 53013
   },
   {
    "speaker": "Numi Adaligo",
@@ -5810,9 +6036,10 @@
      "game_text": "6ed2a4e56ce1c855"
     }
    ],
+   "gain_db": 3.4,
    "duration": 9.6,
-   "sha256": "0afb4304bc5e6d039ed19ae72bd099b0bfce5dde868ccd3f59fe96b3c38bceed",
-   "bytes": 58501
+   "sha256": "bec4e60908bb426a5d8230ded86e04fefcece3a6a412744adc960c12a9b2f075",
+   "bytes": 59751
   },
   {
    "speaker": "Numi Adaligo",
@@ -5828,9 +6055,10 @@
      "game_text": "fec5b84d5ea81d88"
     }
    ],
+   "gain_db": 3.2,
    "duration": 4.0,
-   "sha256": "548cd2cb31589302006003c395b5944256430b31e0439c25e479db2f91565c77",
-   "bytes": 23157
+   "sha256": "2af0985f53c8b9513f63d3456198cd17295bf15c773f1c7a86007a5c45a82534",
+   "bytes": 25742
   },
   {
    "speaker": "Numi Adaligo",
@@ -5846,9 +6074,10 @@
      "game_text": "24fb94ae31810e12"
     }
    ],
+   "gain_db": 2.6,
    "duration": 8.0,
-   "sha256": "d8ce74a04f53fa3e866fdaf469794e384665e4ee623bd5cffac62909c7e1de68",
-   "bytes": 51466
+   "sha256": "48a9d93e95c789921f709d315d6ce3d8c891df6d9ef74d05bcc3e09f872da67f",
+   "bytes": 52815
   },
   {
    "speaker": "Numi Adaligo",
@@ -5864,9 +6093,10 @@
      "game_text": "0a6d1ff5f0863e41"
     }
    ],
+   "gain_db": 2.7,
    "duration": 4.8,
-   "sha256": "5944ec3c72bd51fc0e9d66a3bffdccc7dea0e8df003d1e55925813be5346bff7",
-   "bytes": 28019
+   "sha256": "065b0e9d4a55f9929770c324df3a796cf9617499b875ae5cc1fafc26cfa7d446",
+   "bytes": 28184
   },
   {
    "speaker": "Numi Adaligo",
@@ -5882,9 +6112,10 @@
      "game_text": "8df746e6bbc6f2c8"
     }
    ],
+   "gain_db": 3.5,
    "duration": 8.0,
-   "sha256": "d452509da87cf9ea47931640eda710baf069c4a8887f6595612b0199c081e9d7",
-   "bytes": 45950
+   "sha256": "5ed4e59a6ac66b342eaffe28195f0e765b9a362e640b57a2d595a3b1df087d7c",
+   "bytes": 47429
   },
   {
    "speaker": "Numi Adaligo",
@@ -5900,9 +6131,10 @@
      "game_text": "5d96a72fed3ebbd5"
     }
    ],
+   "gain_db": 2.4,
    "duration": 5.6,
-   "sha256": "59656fc767e1318323b0c927618029659acd43cac4db6b3f1606e49d586a9d54",
-   "bytes": 32626
+   "sha256": "e56942eb96a851f03ec04a4b15c6547dc2757f0895f95faad66e29aebba594bc",
+   "bytes": 32802
   },
   {
    "speaker": "Numi Adaligo",
@@ -5918,9 +6150,10 @@
      "game_text": "0de78accf780b36d"
     }
    ],
+   "gain_db": 3.5,
    "duration": 5.28,
-   "sha256": "894f7ecec7e4f635893b3c656ddd1632918f26d512b63bb8137458959a0ccbb2",
-   "bytes": 29442
+   "sha256": "4145e45ea6402fee82e9246ef99540bcb1bc923e26071ed79367115ab370dbc0",
+   "bytes": 31374
   },
   {
    "speaker": "Numi Adaligo",
@@ -5936,9 +6169,10 @@
      "game_text": "fd9675a613334401"
     }
    ],
+   "gain_db": 2.1,
    "duration": 8.16,
-   "sha256": "05fb86c74cc7f316f31e8df15c57b3b298b3c8f29eb3bcc86cf81bde2ecffb05",
-   "bytes": 48312
+   "sha256": "1c1a2f138917ed1119a17d5be660e8590d50ab2e55edc5d223ba624df9e39354",
+   "bytes": 49777
   },
   {
    "speaker": "Ekokoko",
@@ -5954,9 +6188,10 @@
      "game_text": "289fcff5ae1d0b8a"
     }
    ],
+   "gain_db": 2.9,
    "duration": 7.2,
-   "sha256": "348ad0603cf6f4617fdc649a280cfc58f2bd4b71193561799c5b08a5ea82c6d4",
-   "bytes": 44146
+   "sha256": "37ece74f2d49f8bf258c740ba513ae7ce50d35a183d21110e5e082859864db13",
+   "bytes": 44982
   },
   {
    "speaker": "Ekokoko",
@@ -5972,9 +6207,10 @@
      "game_text": "d10fa7cc566ecf27"
     }
    ],
+   "gain_db": 3.4,
    "duration": 4.72,
-   "sha256": "4f0146c5fa3b280fe0731243e35312ea53d0922f8dc4777b232ba6f7868fab70",
-   "bytes": 29435
+   "sha256": "35878a06c8e827c464f9ec3f54e639e724fa87788740387016ac8a14d0011785",
+   "bytes": 29531
   },
   {
    "speaker": "Ekokoko",
@@ -5990,9 +6226,10 @@
      "game_text": "5425a74e21db87b8"
     }
    ],
+   "gain_db": 4.1,
    "duration": 11.2,
-   "sha256": "2ba0cf86e64d75e14d4727383787606d0e5d3192f513cb3288d56c7e6dededab",
-   "bytes": 65477
+   "sha256": "153c8044373f66ed44b4a371e7a700f84762109b3fb17c9f8d95d7912d5aacfe",
+   "bytes": 68273
   },
   {
    "speaker": "Ekokoko",
@@ -6008,9 +6245,10 @@
      "game_text": "007fe39429f7f5d1"
     }
    ],
+   "gain_db": 5.3,
    "duration": 7.68,
-   "sha256": "7f56bf409cfb5f31368e0255ddfe561d7b4f30e8b916d160594f6dea46961273",
-   "bytes": 46507
+   "sha256": "8fa3eb0678327e2d9f7ad3e5edfb5d23924a65610c5de0327c10c2d5f1739a28",
+   "bytes": 46879
   },
   {
    "speaker": "Ekokoko",
@@ -6026,9 +6264,10 @@
      "game_text": "1390a00421a08009"
     }
    ],
+   "gain_db": 4.3,
    "duration": 4.56,
-   "sha256": "b36c52ada78a11f25e9b6d1e9d991881de682bf50995c577e3cd63b2a3967ec8",
-   "bytes": 27132
+   "sha256": "3649c2a3812e6ae7348f345ad02fcb07b3b09b564c9562be4f24cbf57ef64973",
+   "bytes": 27379
   },
   {
    "speaker": "Ekokoko",
@@ -6044,9 +6283,10 @@
      "game_text": "98760eefc84a8e5b"
     }
    ],
+   "gain_db": 6.2,
    "duration": 6.32,
-   "sha256": "4445293ea03636a0155741cdcf498189757c2fcda543a04136a3f834fb1a7e89",
-   "bytes": 38048
+   "sha256": "e1816392f526cf80af2907d2302e5031e6b931d6bfba7258f824d244f91c00a1",
+   "bytes": 38530
   },
   {
    "speaker": "Numi Adaligo",
@@ -6062,9 +6302,10 @@
      "game_text": "e9bd22c271bc0840"
     }
    ],
+   "gain_db": 3.1,
    "duration": 8.48,
-   "sha256": "f671bc92e7ea258ccc13a0713a462dcbac338f9af7ad1f0b481733e0c80eacec",
-   "bytes": 49217
+   "sha256": "3f0fa75023eefbcbd8bc30fe60fc276a6c45b0ea226a26a32bbb8a6879c7984d",
+   "bytes": 49492
   },
   {
    "speaker": "Ekokoko",
@@ -6080,9 +6321,10 @@
      "game_text": "89b90be9eb5d2d09"
     }
    ],
+   "gain_db": 2.8,
    "duration": 2.96,
-   "sha256": "311bde8a64efb089a669ac8c902ce03caedab249f165cdf6aeaf664747be570e",
-   "bytes": 20628
+   "sha256": "279563f16dfe4f172b6da5cafb05a55d62a6a49832171f76595d0e3648a53acd",
+   "bytes": 20795
   },
   {
    "speaker": "Ekokoko",
@@ -6104,9 +6346,10 @@
      "game_text": "67074baf2a26ef53"
     }
    ],
+   "gain_db": 5.4,
    "duration": 10.0,
-   "sha256": "483ed6a4cc40dc986fd54654ae7190e45d6bdfc580074467abecedd6f7806e28",
-   "bytes": 62042
+   "sha256": "cafca97e1f948d34801dc64a97362a9169c925af02f1a216acdc15ebf28e1e25",
+   "bytes": 61581
   },
   {
    "speaker": "Numi Adaligo",
@@ -6122,9 +6365,10 @@
      "game_text": "54d1209fa75bce86"
     }
    ],
+   "gain_db": -0.8,
    "duration": 1.36,
-   "sha256": "2b2a3ecb7ac7cd4e010d35909f78b610cd1b0307da1754d85e8995e3a415210d",
-   "bytes": 7678
+   "sha256": "7bb2714d6dac012bb595d0ecada30edcf326ebad0d81c96fd6c858671ae35529",
+   "bytes": 7653
   },
   {
    "speaker": "Marilionne",
@@ -6140,9 +6384,10 @@
      "game_text": "8278c7602f2a3c31"
     }
    ],
+   "gain_db": 8.7,
    "duration": 5.52,
-   "sha256": "db9baccae855f4d890a9273f2a16fdffbbb592db307f361155c24088162359dc",
-   "bytes": 34047
+   "sha256": "2d386505e2e03f423770c98720240383c8a66e929ed6a6481c63ceabcf68e2fb",
+   "bytes": 34366
   },
   {
    "speaker": "Marilionne",
@@ -6158,9 +6403,10 @@
      "game_text": "390b847ab16427eb"
     }
    ],
+   "gain_db": 7.8,
    "duration": 6.88,
-   "sha256": "f03e4558426c94566090bb5c893cd30ede7d97cbcf57a78d988e31486ab7cd9a",
-   "bytes": 42459
+   "sha256": "234697434c3bbe61ca0975b66bf5b03a310768a900dbebc5680c1e1e1d2c570b",
+   "bytes": 42707
   },
   {
    "speaker": "Marilionne",
@@ -6176,9 +6422,10 @@
      "game_text": "aca9f44bd945f50f"
     }
    ],
+   "gain_db": 7.2,
    "duration": 3.68,
-   "sha256": "70becb40eab9f56aa4d5a597652fa2bbd6d119b7747601b80ddd34aff62a47b2",
-   "bytes": 24923
+   "sha256": "868853ce8ddab5827a6a0a80cf7aaae5e091ba67715c456131f2d6769093e488",
+   "bytes": 25513
   },
   {
    "speaker": "Marilionne",
@@ -6194,9 +6441,10 @@
      "game_text": "e0bc32e8ec47a103"
     }
    ],
+   "gain_db": 8.2,
    "duration": 4.8,
-   "sha256": "58c3aea4a715e9a51fb0d06e2db19ed2496b6d8ba1cf5e026360cdcb7726d2a8",
-   "bytes": 29325
+   "sha256": "fa24b2fe94ae114cad60276690cdcca58b887fb76445638fb8d7f1787c2d4f66",
+   "bytes": 29628
   },
   {
    "speaker": "Ekokoko",
@@ -6212,9 +6460,10 @@
      "game_text": "86a04948fff4348a"
     }
    ],
+   "gain_db": 3.7,
    "duration": 3.36,
-   "sha256": "8dd46d7cb72fbbed1b37476533219b0d08e5a8ede53006253082d486bb11a5f0",
-   "bytes": 23101
+   "sha256": "643c9b8ed855e00ff1d6f1265de987c26831f168884631018e98dda83116631c",
+   "bytes": 23655
   },
   {
    "speaker": "Ekokoko",
@@ -6230,9 +6479,10 @@
      "game_text": "9eef42152f354e34"
     }
    ],
+   "gain_db": 3.0,
    "duration": 5.52,
-   "sha256": "1bc933c3baf54d00a97537fea2ae4e6cb337213683c49143f1cc5b6898bd4442",
-   "bytes": 33613
+   "sha256": "276aac5f745d00ce6b02661df0cb55502d951d185fcf52bac5534e8467ec157d",
+   "bytes": 33985
   },
   {
    "speaker": "Gilgamesh",
@@ -6248,9 +6498,10 @@
      "game_text": "ceeb0150b9202fa3"
     }
    ],
+   "gain_db": 2.4,
    "duration": 3.84,
-   "sha256": "9fff3e520de3628882c214a21459930f54127da7e87ad4f8381c622532229ff9",
-   "bytes": 22841
+   "sha256": "52235321ba2b9e00f249d3cc10bd284579e1b2ab96948b2a92c697314d11c5ee",
+   "bytes": 22891
   },
   {
    "speaker": "Ekokoko",
@@ -6266,9 +6517,10 @@
      "game_text": "953f0112f4281f20"
     }
    ],
+   "gain_db": 4.0,
    "duration": 5.6,
-   "sha256": "47134e8d16af223df3efccf3ec8ae589563350ad24f7060dece039ea37c03382",
-   "bytes": 33177
+   "sha256": "3a76d7ecd8637ec7d4105e119e1ce9e7f2a953bcd87e566d1fe30e6553da40d4",
+   "bytes": 32811
   },
   {
    "speaker": "Ekokoko",
@@ -6284,9 +6536,10 @@
      "game_text": "002fb8337a652ccd"
     }
    ],
+   "gain_db": 5.0,
    "duration": 10.0,
-   "sha256": "7fcd37d7e2011c91732acce3ce0deefa7f4e02a68c87bfde90482907e8a9db5d",
-   "bytes": 60306
+   "sha256": "a3cff6bbb9115873b488de9365fb6d48e9ceeba4003fec26bb3a0c6420bd8dc5",
+   "bytes": 61138
   },
   {
    "speaker": "Ekokoko",
@@ -6302,9 +6555,10 @@
      "game_text": "d43a254847f185f1"
     }
    ],
+   "gain_db": 6.2,
    "duration": 14.32,
-   "sha256": "ffd5bb52c4dfc6a3b090f837bfe962721a0d45f63b2ff480656a5fb6b3d08829",
-   "bytes": 88558
+   "sha256": "76a55c5a5c915efa233a0bc8ef283a360a61f8a1637a225454d9062f79f0586b",
+   "bytes": 90884
   },
   {
    "speaker": "Ekokoko",
@@ -6320,9 +6574,10 @@
      "game_text": "0e53c531aff1de4b"
     }
    ],
+   "gain_db": 5.7,
    "duration": 8.48,
-   "sha256": "b249b80efbd34541ed660daa3c475c7816df2c55b1d843bfa84a96afb55f3f2b",
-   "bytes": 51995
+   "sha256": "a1fe4994f8dbc52bd1ae9f00b088ab810ee1bebeaaf56c3ad98e51c412b2dd55",
+   "bytes": 54523
   },
   {
    "speaker": "Ekokoko",
@@ -6338,9 +6593,10 @@
      "game_text": "626dc8b506196ae2"
     }
    ],
+   "gain_db": 5.6,
    "duration": 4.24,
-   "sha256": "307e7368ba715582c285a4b1620bfa03fe85d04549b67ec7ca7d1e02982dbed6",
-   "bytes": 25636
+   "sha256": "f3e4c5221b12404dc29533a2b36410db43d4cce9f946e10b1cacb33a891042cf",
+   "bytes": 25925
   },
   {
    "speaker": "Ekokoko",
@@ -6356,9 +6612,10 @@
      "game_text": "640221b6496960f6"
     }
    ],
+   "gain_db": 6.0,
    "duration": 3.12,
-   "sha256": "3f3c332b74a5d2d3b3d2331d986c176f83163eeed44a0e20a90990942811c188",
-   "bytes": 19377
+   "sha256": "2ba9ac1c6c472742d1c012ee7eaf86db33610b57da7a325c79d719e8c706e1cd",
+   "bytes": 19595
   },
   {
    "speaker": "Tonasav",
@@ -6374,9 +6631,10 @@
      "game_text": "64267a652057845d"
     }
    ],
+   "gain_db": 6.0,
    "duration": 4.96,
-   "sha256": "be732f55c10d0e4ea5c179ec53499788915679d88507ff3921c4934d1f223088",
-   "bytes": 29272
+   "sha256": "6f7d142c3509c078f3a3047c108e1fd34aaf0169847c8f211193e648c89390c8",
+   "bytes": 29661
   },
   {
    "speaker": "Tonasav",
@@ -6392,9 +6650,10 @@
      "game_text": "8a287a5edee592e4"
     }
    ],
+   "gain_db": 5.5,
    "duration": 2.64,
-   "sha256": "559d7b92e06d250df5648a83dad81402e0f70ac1f6519e80fd01f8d2f93f4b36",
-   "bytes": 15710
+   "sha256": "cb3214acfb6c7228f9cde3dd1cb3abc708b99a9f4c57a75afb96dc8b7d45fe1e",
+   "bytes": 15892
   },
   {
    "speaker": "Tonasav",
@@ -6410,9 +6669,10 @@
      "game_text": "c5847809e337a96d"
     }
    ],
+   "gain_db": 7.7,
    "duration": 3.36,
-   "sha256": "8edf080487228776ef8e47daaa51db8848f411a4b8b27edb0e50717951cd20fc",
-   "bytes": 23734
+   "sha256": "57e9a30a5b0e7f948b53feee2fe6da793251892046783dabb4132744bbca6279",
+   "bytes": 20554
   },
   {
    "speaker": "Comitiolus",
@@ -6428,9 +6688,10 @@
      "game_text": "d70a07b099598255"
     }
    ],
+   "gain_db": 12.0,
    "duration": 10.4,
-   "sha256": "1931a37d1f5364077e6fa988fc3ee7b3d5f963529757ee452de41941df8ca55e",
-   "bytes": 59642
+   "sha256": "bf2d40811041e5c9e972ccf271fc40d7bd76398339aeab29ccd8f177f8656ebe",
+   "bytes": 62605
   },
   {
    "speaker": "Comitiolus",
@@ -6446,9 +6707,10 @@
      "game_text": "b9c033d27cf7e989"
     }
    ],
+   "gain_db": 9.6,
    "duration": 6.48,
-   "sha256": "f7920b469d8f4209445a5385ef5fd20744eb33f99024260787f3df652aa889d2",
-   "bytes": 38183
+   "sha256": "266ae3b5f0f5032e9fcb32fcfb4f5dd2c8f1fda2f995b5137370a3757a27d7e3",
+   "bytes": 39252
   },
   {
    "speaker": "Gilgamesh",
@@ -6464,9 +6726,10 @@
      "game_text": "90d92587ce8f831c"
     }
    ],
+   "gain_db": 2.8,
    "duration": 3.92,
-   "sha256": "1e68f929e004a8e0121cebb7a1fa66d30a498353e1537f7dd5ae09796544b3d2",
-   "bytes": 23696
+   "sha256": "acd932b8fb12a4bf9e505cc552918987ec233fa75c7c0aeff3dd6b8fad8037d7",
+   "bytes": 26536
   },
   {
    "speaker": "???",
@@ -6483,9 +6746,10 @@
     }
    ],
    "as": "Iroha",
+   "gain_db": 1.3,
    "duration": 1.12,
-   "sha256": "c14b635349d9f53263e4e94d1f3c354a8b554369f44056fa332c89a67888ee09",
-   "bytes": 5708
+   "sha256": "ac4beb404d1dcb97e0631112befff318dd19f97130bb91430ec716632a0e95d8",
+   "bytes": 5743
   },
   {
    "speaker": "???",
@@ -6502,9 +6766,10 @@
     }
    ],
    "as": "Iroha",
+   "gain_db": 3.2,
    "duration": 4.96,
-   "sha256": "60d7aa02b7a19e38062b2bd5ab2048992c3e7735b52a5ee8232058ac6eaa7705",
-   "bytes": 30618
+   "sha256": "15c99bfc2b05e9fa9e72193f47b9b19d20b5c6884a3c2a6f654ca67cfede43c5",
+   "bytes": 31054
   },
   {
    "speaker": "???",
@@ -6521,9 +6786,10 @@
     }
    ],
    "as": "Iroha",
+   "gain_db": 2.2,
    "duration": 11.92,
-   "sha256": "99ad105b16dd4e2fb5eba9f906f49b42320c1b8d65f72b9d18bbeda0cc087846",
-   "bytes": 70394
+   "sha256": "d09036e4ca9b0b642c694ba7faf5f1f3f31ce4c46a3144dc1ace0cfae177cba6",
+   "bytes": 71028
   },
   {
    "speaker": "???",
@@ -6540,9 +6806,10 @@
     }
    ],
    "as": "Iroha",
+   "gain_db": 3.0,
    "duration": 3.68,
-   "sha256": "980ca4b84834c2384400dac209bac2015ff8d94526cb2b28d3513cf5e2b58a57",
-   "bytes": 21134
+   "sha256": "5df3a1858e7829b929bcb24625a4709a807748ed3b259e26657d5f3b07a2eadb",
+   "bytes": 21170
   },
   {
    "speaker": "Iroha",
@@ -6558,9 +6825,10 @@
      "game_text": "0c5e8ba351621a1c"
     }
    ],
+   "gain_db": 3.1,
    "duration": 5.92,
-   "sha256": "f71590e430092a16e2262c59b986d7d1e43cfc17aa10124e0d6cbd525d049988",
-   "bytes": 33788
+   "sha256": "e52d62674e788e630f7f071dcf90e5deac21b97d0b09c51aba24c02de4889de2",
+   "bytes": 34708
   },
   {
    "speaker": "Gilgamesh",
@@ -6576,9 +6844,10 @@
      "game_text": "8d23d44e17acedf3"
     }
    ],
+   "gain_db": 1.4,
    "duration": 4.32,
-   "sha256": "842025f63ea996ed38f7a42e6c44e72b3667f82f78fe83fdf020d4339c24aa0c",
-   "bytes": 25877
+   "sha256": "ad061722674511a6507ce514e9179d872bc4d9faa7f2817fb3729755629119c3",
+   "bytes": 25933
   },
   {
    "speaker": "Gilgamesh",
@@ -6594,9 +6863,10 @@
      "game_text": "8d23d44e17acedf3"
     }
    ],
+   "gain_db": 1.1,
    "duration": 4.08,
-   "sha256": "4bf659f91ba990c9bd6b8aa08b2fa2c44b43b577d3aa5f36019c1daac08f70d4",
-   "bytes": 24297
+   "sha256": "8b64585cf18fbc8a42513114749bbc7677c891c696eb4765e9fbc296d5625062",
+   "bytes": 24438
   },
   {
    "speaker": "Gilgamesh",
@@ -6612,9 +6882,10 @@
      "game_text": "5b7e929785cecfc5"
     }
    ],
+   "gain_db": 2.7,
    "duration": 1.84,
-   "sha256": "1114e27a9fc39f63b73607007a7e5f900055e182ce546ae15ea5fdd782ab7fea",
-   "bytes": 11271
+   "sha256": "eae8493c585123aa7d8bea98eb4b21671445ae0d91c1a58673f997be9b5ff64d",
+   "bytes": 11352
   },
   {
    "speaker": "Iroha",
@@ -6630,9 +6901,10 @@
      "game_text": "2317e8c5c3d1b8ff"
     }
    ],
+   "gain_db": 2.2,
    "duration": 4.64,
-   "sha256": "ea6c6bd97137daaa44582121f729ab24deb70811f5b7d4b09fb0e41c1a44d8ec",
-   "bytes": 26796
+   "sha256": "684c5b3e7e2ef7324570f35ed8bada2f071044e822c2ee58e6a194069a0b32b6",
+   "bytes": 26942
   },
   {
    "speaker": "Iroha",
@@ -6648,9 +6920,10 @@
      "game_text": "2317e8c5c3d1b8ff"
     }
    ],
+   "gain_db": 2.9,
    "duration": 4.88,
-   "sha256": "91212bbac05c99745e1eae077506b1e065278bbf2cd0367a47b9425e454ce3e8",
-   "bytes": 28060
+   "sha256": "dfb440c3598c570375855b2b8ed9ccb89905ea1ebb6949d7c5cce1fd3dbdf010",
+   "bytes": 29757
   },
   {
    "speaker": "Iroha",
@@ -6666,9 +6939,10 @@
      "game_text": "2317e8c5c3d1b8ff"
     }
    ],
+   "gain_db": 2.2,
    "duration": 4.72,
-   "sha256": "b51ccc7ac7d18774fc61a38f39781ee1016dd64db9bb2f8b13cdcf5d19529cc9",
-   "bytes": 27028
+   "sha256": "21328921ac64c72c2a87e2ae13909e028ec499fcc2a589ad68cc1928d94df9e4",
+   "bytes": 27196
   },
   {
    "speaker": "Iroha",
@@ -6684,9 +6958,10 @@
      "game_text": "2317e8c5c3d1b8ff"
     }
    ],
+   "gain_db": 2.1,
    "duration": 4.72,
-   "sha256": "7ed683ad1080857517c4bc5b1904406d43031cca10f27110456a4174a06adf21",
-   "bytes": 27350
+   "sha256": "4fa1f326afd373d36812f90fc4dde4010568de55ca43b062c2ec88e03e7a640e",
+   "bytes": 27438
   },
   {
    "speaker": "Iroha",
@@ -6702,9 +6977,10 @@
      "game_text": "124cfb3cbd6cca82"
     }
    ],
+   "gain_db": 5.2,
    "duration": 5.52,
-   "sha256": "825c8d964eb9ba79af5ea7968142d79ace6a7545ba3b2bf39328e28659425074",
-   "bytes": 32496
+   "sha256": "c231f3341c22176584a539c5414de0d786203c9648ea53556f2915232f406459",
+   "bytes": 33226
   },
   {
    "speaker": "Iroha",
@@ -6720,9 +6996,10 @@
      "game_text": "ef0701f4ce02e31c"
     }
    ],
+   "gain_db": 3.6,
    "duration": 7.2,
-   "sha256": "513353b73504ae7c77ca870290a0b979c34162f135bf4145e46987facc78255f",
-   "bytes": 41270
+   "sha256": "0b1a1b6c5e4f9a3796eee9fbb2710d34a459445543bc02197c237620bec13646",
+   "bytes": 41635
   },
   {
    "speaker": "Gilgamesh",
@@ -6738,9 +7015,10 @@
      "game_text": "9d5fd93fbe5b3886"
     }
    ],
+   "gain_db": 3.4,
    "duration": 3.92,
-   "sha256": "f4232cb45983d846f740b460324075f0153d5c389ffd3a4c33010e5f96c1cc71",
-   "bytes": 23555
+   "sha256": "8a6e66a6670138e4b925cf8a468622ddd6b7b8d50ea6f94a92f6b80a2a27f68f",
+   "bytes": 23630
   },
   {
    "speaker": "Aldo",
@@ -6756,9 +7034,10 @@
      "game_text": "ec27cd3f3ccbad44"
     }
    ],
+   "gain_db": 12.0,
    "duration": 3.2,
-   "sha256": "04f2d718b19aebc21fd8adac10dd1071c3354db33356e043a4a369934f22cf72",
-   "bytes": 17489
+   "sha256": "ba6fe094cf8338b093a548f428da7500677a58e22abbf1485caf228e15921122",
+   "bytes": 18807
   },
   {
    "speaker": "Gilgamesh",
@@ -6774,9 +7053,10 @@
      "game_text": "a8d0edfd68e36a4a"
     }
    ],
+   "gain_db": 2.1,
    "duration": 1.84,
-   "sha256": "153a5c70f37892968fad24013ee946dab4c108f6cd5772e72557df4d2246a9a7",
-   "bytes": 11762
+   "sha256": "c2c1eb02e3bca7f3532239f9c200a92f1352210ded0b225fa1829332f1693337",
+   "bytes": 11792
   },
   {
    "speaker": "Iroha",
@@ -6792,9 +7072,10 @@
      "game_text": "c0381efcbaa96455"
     }
    ],
+   "gain_db": 2.2,
    "duration": 8.64,
-   "sha256": "6405171c7cc5429bd762884470ff5c8b195e95ed76d56552ea91f9137bf9dd65",
-   "bytes": 48919
+   "sha256": "ce67f9c4fefc70310676d05e3772f3cf59d8cbc5e97f0be10a744656742d52df",
+   "bytes": 49135
   },
   {
    "speaker": "Aldo",
@@ -6810,9 +7091,10 @@
      "game_text": "f438417526fe7ed2"
     }
    ],
+   "gain_db": 12.0,
    "duration": 4.64,
-   "sha256": "80cc074130349ddf59052dd11edc064c232e960d17527ec5849fc75fb4432a3b",
-   "bytes": 25687
+   "sha256": "292bd79661acbac7a7affe4a51b78355bac06260e0e53d73c20a3f5a9379dbb2",
+   "bytes": 27314
   },
   {
    "speaker": "Gilgamesh",
@@ -6828,9 +7110,10 @@
      "game_text": "0eb5e168c384f107"
     }
    ],
+   "gain_db": 2.9,
    "duration": 4.96,
-   "sha256": "33ec63b0ba80591d94b32b5494f53ded247c09a197b453efb3f409988b276a31",
-   "bytes": 29811
+   "sha256": "a7b67e632ccc10597d8b180010d39b9cad153c959e5765649fc854da6b00f2a3",
+   "bytes": 29962
   },
   {
    "speaker": "Iroha",
@@ -6846,9 +7129,10 @@
      "game_text": "46cb372f313c4599"
     }
    ],
+   "gain_db": 3.1,
    "duration": 8.24,
-   "sha256": "158a17d175a2fa6169fb359f0d653b91c98ea9b99484e308ad197f71732f9798",
-   "bytes": 46804
+   "sha256": "e5ab78f87738117e40d22de2e6219386143588684641ffe4a9e169f9b6001e06",
+   "bytes": 47165
   },
   {
    "speaker": "Gilgamesh",
@@ -6864,9 +7148,10 @@
      "game_text": "06ba1211c685f589"
     }
    ],
+   "gain_db": 3.9,
    "duration": 9.28,
-   "sha256": "1ac1cfbf50fc4e0d74e4bce9fdab4cc932fc0a417894326e0137e3294dacedb9",
-   "bytes": 56519
+   "sha256": "e3805e011e6ec6f0edc186a37adf71aeb833631ba83f39b93d2e15542cfdd1c1",
+   "bytes": 56699
   },
   {
    "speaker": "Gilgamesh",
@@ -6882,9 +7167,10 @@
      "game_text": "904dd36ad7297a5a"
     }
    ],
+   "gain_db": 3.2,
    "duration": 3.04,
-   "sha256": "e7c6631a3aeabc749144ce1b8fe599f1abc070743bcec77712000f7f95a7435e",
-   "bytes": 18544
+   "sha256": "da5a754a660a95c4096ce040db9ec3c59531f44a1ea42ac3ab2e723e86035b41",
+   "bytes": 18679
   },
   {
    "speaker": "Gilgamesh",
@@ -6900,9 +7186,10 @@
      "game_text": "229b72d39c7507e4"
     }
    ],
+   "gain_db": 3.0,
    "duration": 4.64,
-   "sha256": "f094b45187f6cfc147273c9a51c88ff6ca9c52194ab1592e396b6b4eef348d3e",
-   "bytes": 30899
+   "sha256": "91a0cdf6f46c38675e662c9b75da579875204e0a7a5f6a01c1fa925f28559b4a",
+   "bytes": 31137
   },
   {
    "speaker": "Iroha",
@@ -6918,9 +7205,10 @@
      "game_text": "acca148b140ac7bf"
     }
    ],
+   "gain_db": 3.8,
    "duration": 5.04,
-   "sha256": "3629e1db508f4d3a2a6feebb8300682f6b0b6fdc73a806ebd05a266ab5a60ee0",
-   "bytes": 29418
+   "sha256": "c923c0b588388c680f07a9e1f2fd2b3fb10f9611980e887b41b7937b5dd22909",
+   "bytes": 29668
   },
   {
    "speaker": "Aldo",
@@ -6936,9 +7224,10 @@
      "game_text": "4836a5bf68ebad7f"
     }
    ],
+   "gain_db": 12.0,
    "duration": 3.92,
-   "sha256": "395113907afa6927809082a54a0588b45b5a207119e33c89a90e0affcb351214",
-   "bytes": 21521
+   "sha256": "c7559f2e67d04c1df1379b94cf0d16b5ea1958982db21815b574b42ec0914ab8",
+   "bytes": 23187
   },
   {
    "speaker": "Aldo",
@@ -6954,9 +7243,10 @@
      "game_text": "f97e044d10f51f01"
     }
    ],
+   "gain_db": 12.0,
    "duration": 6.64,
-   "sha256": "52d699ebe1cc3a9d42b9802aa973df2cb2cde00ae8041e59333a4e9505d1fbd5",
-   "bytes": 37366
+   "sha256": "735f9054e5cb276580f32aea2686de109d8d96a5970203818b0d8b206a1a7cf1",
+   "bytes": 39298
   },
   {
    "speaker": "Iroha",
@@ -6972,9 +7262,10 @@
      "game_text": "d648e04f66f469ac"
     }
    ],
+   "gain_db": 3.6,
    "duration": 3.6,
-   "sha256": "fbf9ed47d99802b99501424eba0ea0862877fdaec9ae28e9d96084ea8ee65c89",
-   "bytes": 20996
+   "sha256": "8c092cf04dd3bea4637cc3f3eb9d31fa15245177c0023aa42a7195ac9277bfa8",
+   "bytes": 21228
   },
   {
    "speaker": "Gilgamesh",
@@ -6990,9 +7281,10 @@
      "game_text": "dd1f5f565cb9c4a8"
     }
    ],
+   "gain_db": 1.9,
    "duration": 6.88,
-   "sha256": "79959d008ac77593f8f2799c724b62b8535ea10b5be7e4dd3cd412f9817e923b",
-   "bytes": 42978
+   "sha256": "b7f4f4f247cb2ca671d3bef9f462437cff842f470bb8780157203f4c8c030737",
+   "bytes": 43001
   },
   {
    "speaker": "Iroha",
@@ -7008,9 +7300,10 @@
      "game_text": "b0527e60ca8c028e"
     }
    ],
+   "gain_db": 2.8,
    "duration": 1.28,
-   "sha256": "f34551c8e6b31d38a71c5f0eebf48e6d76eadc62dfb000c6832b8b5ed86650ec",
-   "bytes": 7626
+   "sha256": "9c06e6d605f21ccf562c6af811d6a5568fb89263fb1046d5e587a16ef7cfd5c4",
+   "bytes": 7688
   },
   {
    "speaker": "Iroha",
@@ -7026,9 +7319,10 @@
      "game_text": "68a625233123d593"
     }
    ],
+   "gain_db": 3.9,
    "duration": 5.68,
-   "sha256": "339c56aff5ec964b746f8945ce9be131bc3274ee237914ed8f4fcd04cc02b742",
-   "bytes": 32267
+   "sha256": "beb2684265654ac3dba1c47c038cf7a336ddcb801ede9038bb592fbea4617f7b",
+   "bytes": 32753
   },
   {
    "speaker": "Iroha",
@@ -7044,9 +7338,10 @@
      "game_text": "1da899a01de67e9a"
     }
    ],
+   "gain_db": 4.8,
    "duration": 7.84,
-   "sha256": "570fc828f54fbeea1f578bffbe21e6625fd82a5a9cb1a820add6ea7d1f55ab3f",
-   "bytes": 44644
+   "sha256": "0bfef7e7698a0e4b4e1606068127c412820ad9f8970578e3452bd05d35d6ecaf",
+   "bytes": 45598
   },
   {
    "speaker": "Iroha",
@@ -7062,9 +7357,10 @@
      "game_text": "886b89b1e29bdf5d"
     }
    ],
+   "gain_db": 2.5,
    "duration": 9.28,
-   "sha256": "bdc122b8cbe839b5fbf1df985e782a2b6de501c37afe5560e70e2363b88116de",
-   "bytes": 53616
+   "sha256": "56d8297acfe1517d99ed7ee5a67df027716fadc4fd906059b0d36db013816f37",
+   "bytes": 54077
   },
   {
    "speaker": "Iroha",
@@ -7080,9 +7376,10 @@
      "game_text": "886b89b1e29bdf5d"
     }
    ],
+   "gain_db": 2.8,
    "duration": 9.76,
-   "sha256": "8a72b4e539ce3b60291752e32c13863ae98be305003739c4675bb50e3b562503",
-   "bytes": 56409
+   "sha256": "5c0bc7aec0ef891521edf989d4a49ea4c1fdb40b80885eb393d0b4a1278b7864",
+   "bytes": 56769
   },
   {
    "speaker": "Iroha",
@@ -7098,9 +7395,10 @@
      "game_text": "886b89b1e29bdf5d"
     }
    ],
+   "gain_db": 3.0,
    "duration": 9.84,
-   "sha256": "288f72f65e11d6624faf7d76c040e3644a1815cd3a1d4d0b986f0cf6362cfbc5",
-   "bytes": 56700
+   "sha256": "b1d49134713b4e479a52db82b607ef58bd5f38a150aa8e1ea12407e467efd6b4",
+   "bytes": 57958
   },
   {
    "speaker": "Iroha",
@@ -7116,9 +7414,10 @@
      "game_text": "886b89b1e29bdf5d"
     }
    ],
+   "gain_db": 2.8,
    "duration": 9.52,
-   "sha256": "ddf191be2bab0ad8a597321e0d3ca6052e258bc28595dad3e42e002d16dcfb70",
-   "bytes": 54635
+   "sha256": "7b7eac8d441cfe97b187f6d3f7dd1d3efed0da8697621cf045973165eea5ee41",
+   "bytes": 55018
   },
   {
    "speaker": "Iroha",
@@ -7134,9 +7433,10 @@
      "game_text": "34186b0be50c82ea"
     }
    ],
+   "gain_db": 3.7,
    "duration": 7.52,
-   "sha256": "349ad1c3453612ff63ccd6b2b94925bd7c56a185c353d822fa591ef140510665",
-   "bytes": 44212
+   "sha256": "f94509b3c18f227a98ae2ac8b5ee10d59973f7e2178b317de95c942e2c61a2be",
+   "bytes": 44444
   },
   {
    "speaker": "Iroha",
@@ -7152,9 +7452,10 @@
      "game_text": "34186b0be50c82ea"
     }
    ],
+   "gain_db": 4.0,
    "duration": 7.52,
-   "sha256": "0ff7a6ec9ae9b131abadb699659c97bb23ed8d71359158252b8ac1dec3272bf4",
-   "bytes": 44298
+   "sha256": "ed1d225d7fedb03059bdcb151976ff192bcd0e9faa3e416075c518172c507b93",
+   "bytes": 44576
   },
   {
    "speaker": "Iroha",
@@ -7170,9 +7471,10 @@
      "game_text": "3bb8f14a1c12adbc"
     }
    ],
+   "gain_db": 5.8,
    "duration": 14.0,
-   "sha256": "961b61d5e633234ff7c5649a0ed22ef02a82e784d3da0eb19ee6f68bbd9843c7",
-   "bytes": 78756
+   "sha256": "8e2ecc2d74b04839faea7be923cf4a865838bb383dc1195e7166c68a95555b05",
+   "bytes": 80678
   },
   {
    "speaker": "Iroha",
@@ -7188,9 +7490,10 @@
      "game_text": "5f900825209537fb"
     }
    ],
+   "gain_db": 5.0,
    "duration": 6.16,
-   "sha256": "94b8f1cef0c3ea8fa56ec33b8b818b47295fe7afef6c1b530372c3e0e03839c3",
-   "bytes": 35503
+   "sha256": "75257b5f5cbeef4aeeaef6099111adcd8963e0aa2a2e025821edb08ebff54f43",
+   "bytes": 36436
   },
   {
    "speaker": "Iroha",
@@ -7206,9 +7509,10 @@
      "game_text": "e6c568d8cd924078"
     }
    ],
+   "gain_db": 4.0,
    "duration": 10.56,
-   "sha256": "ee9512c8c0cbe0e3e7935f3a0956b62487eeda382bf46b05a7faa507d5cd1878",
-   "bytes": 59315
+   "sha256": "dec113ca93a0ccedd2e7beca80a8ddffc2c56df1fa3ccce9f1d90f42304f4164",
+   "bytes": 58246
   },
   {
    "speaker": "Iroha",
@@ -7224,9 +7528,10 @@
      "game_text": "db787e1311aaa461"
     }
    ],
+   "gain_db": 3.0,
    "duration": 5.76,
-   "sha256": "5b171e4396088fc266125e0c5ab2dc68a1a87fabc0d3347563dfa5576d5894d9",
-   "bytes": 34339
+   "sha256": "467e84a16bbc18b9ca9377d241da9a690923fd57b23864a61d4265b907dbc259",
+   "bytes": 34321
   },
   {
    "speaker": "Gilgamesh",
@@ -7242,9 +7547,10 @@
      "game_text": "d9bdf502a505cc6b"
     }
    ],
+   "gain_db": 3.4,
    "duration": 2.8,
-   "sha256": "87d172d9af095e85f04c77b1263118d88431ab67faefd3295db2123029ba8cb4",
-   "bytes": 18119
+   "sha256": "11218352e43c9f16b473cb2c4f4ca6718069e337913bebf027363a248fa97516",
+   "bytes": 18361
   },
   {
    "speaker": "Iroha",
@@ -7260,9 +7566,10 @@
      "game_text": "d5338ef1088bdf0b"
     }
    ],
+   "gain_db": 5.1,
    "duration": 3.92,
-   "sha256": "8ee4931633f370f051fd47c034cf0f31dba69ae38f74caf59d9684b1cf3128a3",
-   "bytes": 21762
+   "sha256": "361c586680dbe8b9ce0d7da7838d082ad1a400fc28582b9487100f0aa2f63359",
+   "bytes": 22032
   },
   {
    "speaker": "Iroha",
@@ -7278,9 +7585,10 @@
      "game_text": "688bb2daf528345a"
     }
    ],
+   "gain_db": 3.0,
    "duration": 6.24,
-   "sha256": "fdab15634fcf5aed3d62088291425156ef5f1fd77cfb8ac74d3dc35676a35b3a",
-   "bytes": 36275
+   "sha256": "c06a6c667e95317e5931a4cd98e62eb321de24862b4d3d276bfa7c3d83c362d7",
+   "bytes": 37009
   },
   {
    "speaker": "Iroha",
@@ -7296,9 +7604,10 @@
      "game_text": "3c0d5a5d0e6517b0"
     }
    ],
+   "gain_db": 4.2,
    "duration": 7.36,
-   "sha256": "8a8a46e8265924321c5fddbb2726ecf49ba88ccd87893b69aa15ca691ee372a1",
-   "bytes": 42116
+   "sha256": "1b4f728f4a83dc9e7faf854ad3296f45a2663aa7acc1833c998b43703349313c",
+   "bytes": 42484
   },
   {
    "speaker": "Iroha",
@@ -7314,9 +7623,10 @@
      "game_text": "f9f5ea2bdf913573"
     }
    ],
+   "gain_db": 3.9,
    "duration": 9.44,
-   "sha256": "55ecfb07009f1156594048b07bdbfba98e5ce10776235cd5165a3988b482cd23",
-   "bytes": 54693
+   "sha256": "96763ebe49a97d3433d0db5a98f16a105b01343eb92896560def0909e556ad91",
+   "bytes": 55990
   },
   {
    "speaker": "Iroha",
@@ -7332,9 +7642,10 @@
      "game_text": "93507297344b659d"
     }
    ],
+   "gain_db": 5.1,
    "duration": 7.04,
-   "sha256": "4c2249d1528958258d831cccdc7005cf2a51b77db036453d4dc8ffdf164fcac6",
-   "bytes": 40359
+   "sha256": "b618daf6565e128bfd3f0404af9674b32abbe4fabc9b6c45c714c0fdd5d7f6a2",
+   "bytes": 41090
   },
   {
    "speaker": "Iroha",
@@ -7350,9 +7661,10 @@
      "game_text": "8f387fe5c5b446f4"
     }
    ],
+   "gain_db": 4.1,
    "duration": 4.4,
-   "sha256": "e952210aa1beb197c56470f66bdc3cb244cb24f4114c83aa8de5b4c5e7c7b47c",
-   "bytes": 26406
+   "sha256": "9b969b1659860b834dbee289fee386b48731eec205ccf39566670498e6747ce3",
+   "bytes": 26619
   },
   {
    "speaker": "Iroha",
@@ -7368,9 +7680,10 @@
      "game_text": "d0a6e683ed385272"
     }
    ],
+   "gain_db": 2.0,
    "duration": 5.28,
-   "sha256": "27dfb91f547f37b6abe0f929ace54d1ce2296bd831ca4fa873295eb54dbe457b",
-   "bytes": 29589
+   "sha256": "db24443bb9a76f57ac0c6e85b19e46605ba3edd22d0f63a304ded143c876fb31",
+   "bytes": 30261
   },
   {
    "speaker": "Iroha",
@@ -7386,9 +7699,10 @@
      "game_text": "d0a6e683ed385272"
     }
    ],
+   "gain_db": 2.8,
    "duration": 5.36,
-   "sha256": "1ed9b03d9d87f4dc391ce167f1a3f17a8db05064276efe41c7537154affea0e0",
-   "bytes": 30051
+   "sha256": "3ca8809d15d62533bc6796ce887881e52f4da8ef56d13711fe3d29d26fc32cf7",
+   "bytes": 30270
   },
   {
    "speaker": "Iroha",
@@ -7404,9 +7718,10 @@
      "game_text": "76b21578ed9fd3f1"
     }
    ],
+   "gain_db": 3.9,
    "duration": 6.4,
-   "sha256": "f0c105de892edf0a79434638245688fa4e24fafcdb7e1e115f5d6a11e7241a95",
-   "bytes": 36310
+   "sha256": "dfcc3b1fd719ff9829b298157355ced7ea7f3430002e105da666cb8b7c1a61c7",
+   "bytes": 36726
   },
   {
    "speaker": "Iroha",
@@ -7422,9 +7737,10 @@
      "game_text": "2b3416ceec18509c"
     }
    ],
+   "gain_db": 4.2,
    "duration": 5.84,
-   "sha256": "423d95f80ad181f466da1ad709abbbb587bb3517c876d46ac18cec1c02b7f58d",
-   "bytes": 32494
+   "sha256": "698979af25cab966608fd52c95bf0161498cbec1e8c14b0890c22fa0d8d31614",
+   "bytes": 32839
   },
   {
    "speaker": "Iroha",
@@ -7440,9 +7756,10 @@
      "game_text": "1971fed41b6a05d3"
     }
    ],
+   "gain_db": 3.8,
    "duration": 8.4,
-   "sha256": "ae74fa7f191a819992a10867ae374a4017968264a9c94f849ac5114c7b1286a3",
-   "bytes": 49130
+   "sha256": "488a8e0885bb0c3c93f54ea8737f39ca0767833fc92d66a0f6e361aef62834be",
+   "bytes": 49308
   },
   {
    "speaker": "Iroha",
@@ -7458,9 +7775,10 @@
      "game_text": "ea71038b944c8ecc"
     }
    ],
+   "gain_db": 3.1,
    "duration": 5.04,
-   "sha256": "53422403eb14de95bf8259383942774feaa894c45eb0a72ba95ca8d702bb6f69",
-   "bytes": 27899
+   "sha256": "bd0c51fdcb6cc44a053c8126738c327f1d2e3f83121ad96ce9b1ca05ee6f5e00",
+   "bytes": 28219
   },
   {
    "speaker": "Iroha",
@@ -7476,9 +7794,10 @@
      "game_text": "20afe3bb61080a56"
     }
    ],
+   "gain_db": 3.0,
    "duration": 6.24,
-   "sha256": "9c9056b1eceba97174e14f31f2b842c4e1a79d96512401c8ae6c250a51f78798",
-   "bytes": 33536
+   "sha256": "8e9b5bd8d205e27e3164845ae12f9377e2ae7130a80e8de75cb1cbdc4c9d4bb1",
+   "bytes": 33843
   },
   {
    "speaker": "Gilgamesh",
@@ -7494,9 +7813,10 @@
      "game_text": "e7bf4d48468f13f5"
     }
    ],
+   "gain_db": 2.9,
    "duration": 10.0,
-   "sha256": "3cd2c9ae37c38240650923f7e80c97128fa9b5776a0a5466021ef8660416fc21",
-   "bytes": 60641
+   "sha256": "935ef78fc4e486be000473584b7a8e07549f007bd6e03fe67f3cd65febc08ff2",
+   "bytes": 60995
   },
   {
    "speaker": "Iroha",
@@ -7512,9 +7832,10 @@
      "game_text": "210f5e92256bea16"
     }
    ],
+   "gain_db": 4.4,
    "duration": 10.4,
-   "sha256": "d8334e9016406e6191810102352cc64ee29fa0ede5ba4d5584bda91b05f71061",
-   "bytes": 58304
+   "sha256": "2621eb154586a076dc7e098df6248ce01501840874639d09908c69b05f8b57f4",
+   "bytes": 59518
   },
   {
    "speaker": "Iroha",
@@ -7530,9 +7851,10 @@
      "game_text": "87d0e8d6172ac34f"
     }
    ],
+   "gain_db": 3.7,
    "duration": 3.76,
-   "sha256": "3ed1517f8f94a4d786f4d94b6870d19b57fd138bba1ea0de3a4083172a813777",
-   "bytes": 19564
+   "sha256": "f510070b94ab58bade460ae1d2d9a670be35c2c50bcc18b05bd85ce94f7637f8",
+   "bytes": 19870
   },
   {
    "speaker": "Iroha",
@@ -7548,9 +7870,10 @@
      "game_text": "e71c70e3e1ae394f"
     }
    ],
+   "gain_db": 8.5,
    "duration": 3.76,
-   "sha256": "12c9f5e8ffc34890b00e4c5f0cc42f8458f513ac6a90c5e9116a83e5c10eb4c5",
-   "bytes": 19623
+   "sha256": "007c77dd3c3d6777f2f583da3a57d37df786b09614e553b10d089464ac84e86a",
+   "bytes": 21020
   },
   {
    "speaker": "Gilgamesh",
@@ -7566,9 +7889,10 @@
      "game_text": "0172e5338d57b427"
     }
    ],
+   "gain_db": 2.3,
    "duration": 1.68,
-   "sha256": "ddcb18952d3c3f77976561f76d25076072d6f36df01f3c81da390bde5e00eade",
-   "bytes": 9827
+   "sha256": "b8713ee25a89510e166c502ed9a556bb4122f3e2f7124412c38cc1eb3fcb2047",
+   "bytes": 9884
   },
   {
    "speaker": "Gilgamesh",
@@ -7584,9 +7908,10 @@
      "game_text": "e9916b21d28dba3c"
     }
    ],
+   "gain_db": 4.3,
    "duration": 5.84,
-   "sha256": "8b7980804dd460b7acf81fb7470331e60a287797e151e7a38b666e23eab7a565",
-   "bytes": 34027
+   "sha256": "110797d9ec4f60c0d62db6de5bf4c6f2e20394a854ea3771e59fac242cc85458",
+   "bytes": 34564
   },
   {
    "speaker": "Aldo",
@@ -7602,9 +7927,10 @@
      "game_text": "17bc1cb1eae608d7"
     }
    ],
+   "gain_db": 12.0,
    "duration": 4.96,
-   "sha256": "279b26e1bca3e52fa9bb697447234e5679c931d4436fb95b408528828d7e2b69",
-   "bytes": 27146
+   "sha256": "463615c9c43a260e0fce73bee89311079ce5c8ebd6ff4bdb5aa952b64827fc82",
+   "bytes": 28976
   },
   {
    "speaker": "Gilgamesh",
@@ -7620,9 +7946,10 @@
      "game_text": "720be8fb5879f6df"
     }
    ],
+   "gain_db": 4.7,
    "duration": 5.36,
-   "sha256": "c023620ee3de6bf9b98e883983e5b543265dae599fa9eb2e038f6bb7f18e89ae",
-   "bytes": 32420
+   "sha256": "57d11c91e4dff99356bf7d648a884a12d98ee204cbe042993bda98f1f1b224be",
+   "bytes": 32695
   },
   {
    "speaker": "Gilgamesh",
@@ -7638,9 +7965,10 @@
      "game_text": "1a1e7711bd20cd97"
     }
    ],
+   "gain_db": 4.4,
    "duration": 2.4,
-   "sha256": "118cf47fa699fdf05bbce8992e788d3d83f55a37a3c8dca245ab553e46c1bec8",
-   "bytes": 14972
+   "sha256": "6a8a5f571feb15c5a00d9254d1171fff008a8f320fc9d9e35b4e14971fac7d2d",
+   "bytes": 15002
   },
   {
    "speaker": "Gilgamesh",
@@ -7656,9 +7984,10 @@
      "game_text": "6da9edb0a9a73746"
     }
    ],
+   "gain_db": 4.3,
    "duration": 6.4,
-   "sha256": "25fca36c79d6104b79e08117ff58133382f4183b74ab9e01b1591bb2f552c3f5",
-   "bytes": 40791
+   "sha256": "f925539891eef5b3a43085270edfe43c0b6cc9570f91a27d5edc56444d7f6c2b",
+   "bytes": 41237
   },
   {
    "speaker": "Gilgamesh",
@@ -7674,9 +8003,10 @@
      "game_text": "c56649c31f658588"
     }
    ],
+   "gain_db": 5.2,
    "duration": 11.12,
-   "sha256": "0a88607f135566ee1d6ca9a89e3475fc4a2fbd97475d0f57997e84d8e1aa51d4",
-   "bytes": 65523
+   "sha256": "1dc879a3d7928eacc973713346ec1fc552e6ec6366bb01fd3bf867d2e27e580e",
+   "bytes": 66278
   },
   {
    "speaker": "Gilgamesh",
@@ -7692,9 +8022,10 @@
      "game_text": "5f3284aa1b854c23"
     }
    ],
+   "gain_db": 5.8,
    "duration": 5.68,
-   "sha256": "581642f7cc2972d34fbb3da120141474f65654c5b95d6cb289751f8e4d212c9c",
-   "bytes": 34042
+   "sha256": "ba16929b868d71b79230f3c08f1116d41bf1ab393583bb36ea2aea21ff895463",
+   "bytes": 34416
   },
   {
    "speaker": "Gilgamesh",
@@ -7710,9 +8041,10 @@
      "game_text": "ea61e94986db3f05"
     }
    ],
+   "gain_db": 4.5,
    "duration": 4.72,
-   "sha256": "fa864b8118c2bacd63953b499dbd0936ff183ae26f1e7d0d7635a7759d455310",
-   "bytes": 28603
+   "sha256": "d6a57b1c80c779e19686ffbe2e48232bb85a6ddfcd75c29cd89871fe99b16120",
+   "bytes": 28793
   },
   {
    "speaker": "Gilgamesh",
@@ -7728,9 +8060,10 @@
      "game_text": "5c8fb0be071a3af0"
     }
    ],
+   "gain_db": 3.0,
    "duration": 3.92,
-   "sha256": "49f5a30f0d419213d76087608dc00a92c7c8398f520ec7ea733a52cb55cae51c",
-   "bytes": 27678
+   "sha256": "25dd260677bea320deb716e5bd15c5cba32a28181097902f6504bbe20cfc2eb9",
+   "bytes": 27846
   },
   {
    "speaker": "Gilgamesh",
@@ -7746,9 +8079,10 @@
      "game_text": "933dc38028315ffb"
     }
    ],
+   "gain_db": 3.4,
    "duration": 6.48,
-   "sha256": "53c7b2058b404772915c14a952a379f2142106c2eadfbb211506c014c05e0550",
-   "bytes": 42603
+   "sha256": "3f73d07a1891e77c3894234cbca4fc7da49ccbed90dae104d6f47ebc4e3bb911",
+   "bytes": 43256
   },
   {
    "speaker": "Gilgamesh",
@@ -7764,9 +8098,10 @@
      "game_text": "4b23e939ed52a9e3"
     }
    ],
+   "gain_db": 3.2,
    "duration": 4.48,
-   "sha256": "114780e7eb9274e847bd47d62cebe2fec3d70631c6e8792976f53ffd907d389f",
-   "bytes": 26878
+   "sha256": "1225bc44ad51efb9f26ed5fbdff1e29a20789a72f68acf49daed583d6fcb7fe7",
+   "bytes": 27035
   },
   {
    "speaker": "Kamui",
@@ -7782,9 +8117,10 @@
      "game_text": "cfc9c17b69ba2baf"
     }
    ],
+   "gain_db": 0.6,
    "duration": 3.36,
-   "sha256": "7dd30a6ea7c1720b8e76527734909abab2704e46fa2c597a321fcde92cfa4df7",
-   "bytes": 20792
+   "sha256": "e6486a176cdf140b31fb73c51a98737bf7709aacbe8754adf99d51a2fdc5b552",
+   "bytes": 20778
   },
   {
    "speaker": "Kamui",
@@ -7800,9 +8136,10 @@
      "game_text": "7a3f5594b927df6e"
     }
    ],
+   "gain_db": 2.5,
    "duration": 10.24,
-   "sha256": "9399e612e6f5d5f0928657f2290938a941840c894cf9cff2126a68c6a98dce10",
-   "bytes": 63382
+   "sha256": "49934fec57fc7bb1bc4117681d4c237b8821e40723ccbf2cf8a340280db60193",
+   "bytes": 63434
   },
   {
    "speaker": "Kamui",
@@ -7818,9 +8155,10 @@
      "game_text": "e66ce86f65261561"
     }
    ],
+   "gain_db": 1.8,
    "duration": 5.44,
-   "sha256": "d230be21731fc18b70f4865a073b3d8e3e963624a6a5b34882d7f58e3c8e5f79",
-   "bytes": 32984
+   "sha256": "f61f81c522af0f5bf0933ee209f63607ec4fa99aa5665a1ff071e896017912ea",
+   "bytes": 33049
   },
   {
    "speaker": "Gilgamesh",
@@ -7836,9 +8174,10 @@
      "game_text": "45ce07c540049ef0"
     }
    ],
+   "gain_db": 3.4,
    "duration": 4.72,
-   "sha256": "145c0b0ff9ba604eac6a33762ed22a2a9d98afcd115487b0b11d56ebf0f377a6",
-   "bytes": 29013
+   "sha256": "b57ce099d841d1a47768d60e1532670b0202debf7536d3eee6f5533e121db21c",
+   "bytes": 29086
   },
   {
    "speaker": "Gilgamesh",
@@ -7854,9 +8193,10 @@
      "game_text": "5aa0f260f89aa692"
     }
    ],
+   "gain_db": 3.1,
    "duration": 4.16,
-   "sha256": "a2b9aa502181856de8c4b8a6a70f75b687a4e2f45e6dac8769686795803c50b2",
-   "bytes": 27051
+   "sha256": "49eb5fe30f1f7ffc7be31b03b22ea3ca6ef327e6e981f49b13dc37322034f9f7",
+   "bytes": 28396
   },
   {
    "speaker": "Gilgamesh",
@@ -7872,9 +8212,10 @@
      "game_text": "82b1c9b4b3d58b60"
     }
    ],
+   "gain_db": 3.1,
    "duration": 3.2,
-   "sha256": "72340fac0e1d640dd47dfd1be89a05f10298145d5772203408d8b9423d832e61",
-   "bytes": 19387
+   "sha256": "ac20904be8c25c35d27b8794dcf7fff05ea6ccbb983db5a9f35e5e3ee140e5e1",
+   "bytes": 19462
   },
   {
    "speaker": "Gilgamesh",
@@ -7890,9 +8231,10 @@
      "game_text": "8d55589f27fa97f9"
     }
    ],
+   "gain_db": 3.6,
    "duration": 5.12,
-   "sha256": "0a72a202c84f0434a2bed51873a0e94e5447c1cbdee57e718f8e6d36d589c5fb",
-   "bytes": 31320
+   "sha256": "32d089c5e2f5c14ed15678facefe4b17f2dce01fe3d935dcb5e3952183c6fa12",
+   "bytes": 31500
   },
   {
    "speaker": "Gilgamesh",
@@ -7908,9 +8250,10 @@
      "game_text": "36c4cab28fcb229f"
     }
    ],
+   "gain_db": 4.2,
    "duration": 6.72,
-   "sha256": "6e7ee023bca4cc800cdae524ab57b9c85f6f6440d0490e7f102874571d083aa0",
-   "bytes": 38224
+   "sha256": "a1da2a29d1cce27967f77632a246c6e5a24208976ae1dbd7411b6f2a99cf0964",
+   "bytes": 38722
   },
   {
    "speaker": "Gilgamesh",
@@ -7926,9 +8269,10 @@
      "game_text": "e058c37334dc5fc3"
     }
    ],
+   "gain_db": 1.6,
    "duration": 2.16,
-   "sha256": "4c23e01cd26f13285f7bbf3c82b5e73d5e6729c6dded8085856e21602e582409",
-   "bytes": 12774
+   "sha256": "ee1a1fbd763f5e2b6b59a34bc8a0f971d09c2ea6e71c5a66b5975557d07d07b1",
+   "bytes": 12878
   },
   {
    "speaker": "???",
@@ -7945,9 +8289,10 @@
     }
    ],
    "as": "Altana",
+   "gain_db": 3.9,
    "duration": 4.88,
-   "sha256": "74aa662021caab852fc25c1c27dc6d846bf38b055a94507a840c0aa57eaf6adc",
-   "bytes": 27882
+   "sha256": "dc5b629f112eab896132a8a24bef498e54450794538d0065bab990c371e9c9ee",
+   "bytes": 28910
   },
   {
    "speaker": "Gilgamesh",
@@ -7969,9 +8314,10 @@
      "game_text": "589e2c0239efee0d"
     }
    ],
+   "gain_db": 4.1,
    "duration": 2.08,
-   "sha256": "64fc63f8f73eb3f7711d2d2c8d4204b217f8cd10f9eb8b610d1ecdbb607506ec",
-   "bytes": 12178
+   "sha256": "f7f79171ec94f969861a47b4e0e97730638a1a90a849aaff3ef6eaf9cf3eca4b",
+   "bytes": 12280
   },
   {
    "speaker": "Gilgamesh",
@@ -7987,9 +8333,10 @@
      "game_text": "108b2700655c9cbd"
     }
    ],
+   "gain_db": 3.0,
    "duration": 3.76,
-   "sha256": "8386ebedc27369c8c41fbbdf32e566f7d32f785ff61ecf88200f4a0707417870",
-   "bytes": 22661
+   "sha256": "01f5f57a466f2d51fec081c48d2e859079a5ee1fcb618902fa7fe1cfabe5240f",
+   "bytes": 22737
   },
   {
    "speaker": "Gilgamesh",
@@ -8005,9 +8352,10 @@
      "game_text": "0d391b669b733890"
     }
    ],
+   "gain_db": 2.8,
    "duration": 9.28,
-   "sha256": "3914fdcc6b6f0f990edd65e267269e7d284587f6e648f9a41cbdeb9a74032601",
-   "bytes": 56873
+   "sha256": "5436bb3a21451cfd2bf76f51e503e9841904bfc5afae2aef8daa8301d427551c",
+   "bytes": 59754
   },
   {
    "speaker": "Gilgamesh",
@@ -8023,9 +8371,10 @@
      "game_text": "64538697082e6e63"
     }
    ],
+   "gain_db": 4.5,
    "duration": 3.52,
-   "sha256": "e960c50afbc0f2bfd13c7c59168a25f5da170f485c5763c470cc3ec901609658",
-   "bytes": 20983
+   "sha256": "5c4a3d077ab7fc24e37a497008f38f1319fa6bb96c12dc5a045e048019f0f71c",
+   "bytes": 21249
   },
   {
    "speaker": "Gilgamesh",
@@ -8041,9 +8390,10 @@
      "game_text": "16a6dc23b964b7c8"
     }
    ],
+   "gain_db": 3.7,
    "duration": 6.96,
-   "sha256": "b9e176416f9d04e231f63969136448d12ae24e9bc1ff73ca2e2393fcbff97165",
-   "bytes": 41811
+   "sha256": "91329dfe3e885fe63c5143413017e2207d69fc483047ca37734cc9fb454f23a3",
+   "bytes": 42083
   },
   {
    "speaker": "Gilgamesh",
@@ -8059,9 +8409,10 @@
      "game_text": "18746b84a45df90f"
     }
    ],
+   "gain_db": 1.1,
    "duration": 1.68,
-   "sha256": "1ba7953fe7d2fc1b039b97251eb01a2898d7c9be45856534543e50a86a7c9094",
-   "bytes": 10613
+   "sha256": "de34ac8fed31d73ce65efd3809568cdecc9e515355e94842a90069fdceecaf8f",
+   "bytes": 10667
   },
   {
    "speaker": "???",
@@ -8078,9 +8429,10 @@
     }
    ],
    "as": "Altana",
+   "gain_db": 4.7,
    "duration": 5.36,
-   "sha256": "c46f78b05fe7453b9ec929f6925085b13f858446b027e006e91edf5ecad793a6",
-   "bytes": 30701
+   "sha256": "fcbee7f12f9272bac9bc81dc221d403fa9e2ad62fa4db592db10ba3c010dea88",
+   "bytes": 32191
   },
   {
    "speaker": "Gilgamesh",
@@ -8096,9 +8448,10 @@
      "game_text": "403626c8c53a56c3"
     }
    ],
+   "gain_db": 0.8,
    "duration": 1.28,
-   "sha256": "28faeebf1eacf8816ad3f177b32647fbccf04d2382383473a9c3ac3383f5bd6b",
-   "bytes": 8377
+   "sha256": "9c9fbb10302b7ae4ea8e6d2015db9ba247ff4d59157fdf12cfe27c6d6a758a04",
+   "bytes": 8293
   },
   {
    "speaker": "Gilgamesh",
@@ -8114,9 +8467,10 @@
      "game_text": "58b4f70248b435d6"
     }
    ],
+   "gain_db": 3.3,
    "duration": 3.36,
-   "sha256": "b516e43cc92f28cd72fe8d6290cdb37e3a66c45a9c9994a716f3c839b461a0a4",
-   "bytes": 20591
+   "sha256": "de507af7c8a166e5d368863fed547955498029f75c27a9d86443b2116887f377",
+   "bytes": 20662
   },
   {
    "speaker": "Iroha",
@@ -8132,9 +8486,10 @@
      "game_text": "8090f3beb18dec33"
     }
    ],
+   "gain_db": 0.4,
    "duration": 4.88,
-   "sha256": "521a12e537f70cea20d5d088782a6467009be7f919da69a69396328a8ee329a1",
-   "bytes": 28489
+   "sha256": "cdf220c0e5e437ba25ff30c547a0cc28f9390c61d463555f0110a08a0ce56be5",
+   "bytes": 28521
   },
   {
    "speaker": "Iroha",
@@ -8150,9 +8505,10 @@
      "game_text": "eb643f3b3f65617f"
     }
    ],
+   "gain_db": 3.2,
    "duration": 4.32,
-   "sha256": "8b5ec07db29d703215ded8106c3dfa0db19d348d63d223b035a96060d94c3de3",
-   "bytes": 25827
+   "sha256": "eb521a51cfc20eddc4e414c96eb29d452f9415764061e575c882a66e5009bb0f",
+   "bytes": 26007
   },
   {
    "speaker": "Iroha",
@@ -8168,9 +8524,10 @@
      "game_text": "b5aaf2dbb25237bb"
     }
    ],
+   "gain_db": 4.2,
    "duration": 7.68,
-   "sha256": "aaddeb45d657dccea85ad6865c12e718be2ece93ddaa868e8c875fd94a48d5df",
-   "bytes": 44051
+   "sha256": "5f494e80bee97848422fc43d090eb571573086e9e1f28be274a5a35a80f9eccc",
+   "bytes": 44713
   },
   {
    "speaker": "Iroha",
@@ -8186,9 +8543,10 @@
      "game_text": "d0ab73ac4d75ff34"
     }
    ],
+   "gain_db": 4.4,
    "duration": 8.8,
-   "sha256": "6d3c1fddd215230441bfc6db3482717c2ea5acfa81e3424b57b9cee340250b6b",
-   "bytes": 54570
+   "sha256": "e26b06cea6b83c34b9a651b394b5bd765bc1bc4361802915838673d22f2eb298",
+   "bytes": 55262
   },
   {
    "speaker": "Gilgamesh",
@@ -8204,9 +8562,10 @@
      "game_text": "705d0aa9191483e2"
     }
    ],
+   "gain_db": 4.0,
    "duration": 3.28,
-   "sha256": "f213791d7187366d436fdbd46019bbb3377d28eb77e4e7d1f18d46dc2ec609a4",
-   "bytes": 20194
+   "sha256": "1dbb1acf848958deeb85e7f86042278678bb9418606c58d36e94c054d3197899",
+   "bytes": 20267
   },
   {
    "speaker": "Gilgamesh",
@@ -8222,9 +8581,10 @@
      "game_text": "ac540f8e12a0aa52"
     }
    ],
+   "gain_db": 3.6,
    "duration": 2.96,
-   "sha256": "eb8a726d1c05ad8b7dd8ae90d376f98d443363dfcf34e6e6aa2534b2f4f03fdf",
-   "bytes": 18220
+   "sha256": "1b88f300916da93809df709e276793efafba98ead75b8337d4c57058a7357585",
+   "bytes": 18339
   },
   {
    "speaker": "Iroha",
@@ -8240,9 +8600,10 @@
      "game_text": "a0f9fd6a5dc876dc"
     }
    ],
+   "gain_db": 3.7,
    "duration": 5.44,
-   "sha256": "368119734afc7c1716ac78278c1ad0c158665caa88eef8e6c9cb9aec0a61398b",
-   "bytes": 32987
+   "sha256": "36608fd8c67633c89f850625e2063ebdccca93a3fd79a13395a9ebc6c170f7b0",
+   "bytes": 33134
   },
   {
    "speaker": "Iroha",
@@ -8258,9 +8619,10 @@
      "game_text": "6f9bddc6d0bd0ad3"
     }
    ],
+   "gain_db": 2.7,
    "duration": 5.2,
-   "sha256": "d20fecc4e0f75bdc8384a62ae3e97a2652cba3669275d3cdec7a39b126d8e1da",
-   "bytes": 31370
+   "sha256": "1293fb5007842436d5200d48959b0f4aae63c6e6b5d9ed2d3f599e69f06d538f",
+   "bytes": 32262
   },
   {
    "speaker": "Gilgamesh",
@@ -8276,9 +8638,10 @@
      "game_text": "ff5c269e671b10d1"
     }
    ],
+   "gain_db": 4.1,
    "duration": 1.28,
-   "sha256": "e01726ba08619057d670e4f4bfd1dca2f897d4012627b3953666620cf0bb3292",
-   "bytes": 8141
+   "sha256": "c2e20e4460485591dddfb8a11ef4f783b12a66ee7d2ee7ca3cd9de42d0b3071e",
+   "bytes": 8185
   },
   {
    "speaker": "Gilgamesh",
@@ -8294,9 +8657,10 @@
      "game_text": "a3f39088066ef50f"
     }
    ],
+   "gain_db": 4.2,
    "duration": 2.0,
-   "sha256": "b2610795bdc120d3aa94a0f5f70dd298f88cbf8f33c3e9f21e08e53ff5255b9a",
-   "bytes": 14154
+   "sha256": "23b4490ca9674db2e5fa1929aed3fc3cb4931309d6261f84c028da4892d45d49",
+   "bytes": 14581
   },
   {
    "speaker": "Iroha",
@@ -8312,9 +8676,10 @@
      "game_text": "c23dda28887c9bb2"
     }
    ],
+   "gain_db": 5.8,
    "duration": 2.72,
-   "sha256": "a5e0d2ddef28e299c7ed32dc4c22b4fb47c2ddca2f328305dbb5b19dd02c3612",
-   "bytes": 16595
+   "sha256": "195977014bee6819a8bbf24cd2a9c460a998c0063e1ef846319314acb900124d",
+   "bytes": 16771
   },
   {
    "speaker": "Iroha",
@@ -8330,9 +8695,10 @@
      "game_text": "440794e01c3ce142"
     }
    ],
+   "gain_db": 3.3,
    "duration": 6.48,
-   "sha256": "0e1ff91d4395c651ffe68829d85f77915b34f55773d3eef6d8b7f3e80dd1e6e4",
-   "bytes": 35616
+   "sha256": "43e4599b8c0b38502dd62de2969ebfe75bd67e5a1a024bae162f3a696357d3cb",
+   "bytes": 35982
   },
   {
    "speaker": "Iroha",
@@ -8348,9 +8714,10 @@
      "game_text": "131b3c0fbcfefb0e"
     }
    ],
+   "gain_db": 5.5,
    "duration": 2.96,
-   "sha256": "8872edc2f9fc28d9c3729f2e691ee1e976f0c15330194a8ebdd9e04c7f91b9f3",
-   "bytes": 16716
+   "sha256": "2d3bd9d2b9e86ee86a2f418e4f66dd70e3411770759499c67825a25097fd5d31",
+   "bytes": 16982
   },
   {
    "speaker": "Iroha",
@@ -8366,9 +8733,10 @@
      "game_text": "02798259669f679a"
     }
    ],
+   "gain_db": 3.0,
    "duration": 2.24,
-   "sha256": "371d01bd1360d7128b81bfc7d65646e45fae6a51e98eb11d45d1fea42513c94b",
-   "bytes": 12843
+   "sha256": "91b45a5267e741e2cd1cccf160b2594d1677cd2b4d4986de6bfcba7a5bf9ac19",
+   "bytes": 13167
   },
   {
    "speaker": "???",
@@ -8385,9 +8753,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 2.7,
    "duration": 5.92,
-   "sha256": "f6e70a6feaf13871c42d5bedaf99b05eb90dff98d672927f78367759daec1d2c",
-   "bytes": 37191
+   "sha256": "afd03ecdb8b98d20f9d4b1db81089b49be2ef34797e3d5e31dc028cb75cc68bc",
+   "bytes": 37057
   },
   {
    "speaker": "???",
@@ -8404,9 +8773,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 3.1,
    "duration": 9.44,
-   "sha256": "ea02e4a29441eb7b2e5d606756c1e08a9b943069ecdc9cea96b1617e6d62ea44",
-   "bytes": 56503
+   "sha256": "5420891c455472bdbe2e0aae9b793f6529ebb8fa4abeac1543c8535a9028bbb8",
+   "bytes": 57905
   },
   {
    "speaker": "???",
@@ -8423,9 +8793,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 2.9,
    "duration": 9.44,
-   "sha256": "b7963001db9c6d7517176d507f4656c2cd5562220dbf836f565f245fcf7b4abb",
-   "bytes": 56130
+   "sha256": "905b81e4fcc129a3d84ae5cc662db1c8ca6dc5f73cdfc748b4504602c9e72d68",
+   "bytes": 56467
   },
   {
    "speaker": "???",
@@ -8442,9 +8813,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 2.7,
    "duration": 4.56,
-   "sha256": "33d649763dd879dabf51d23f1fdddd7b1d0c8661730367d7f75743b6c7d28575",
-   "bytes": 31182
+   "sha256": "2b1691d03748f28fe7a8ba33f9e13ad4cede594059dff516ee9df8dd49a7f428",
+   "bytes": 31397
   },
   {
    "speaker": "???",
@@ -8461,9 +8833,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 3.2,
    "duration": 5.36,
-   "sha256": "1e6c81c7a5ce38fdea10b3983588e50284f6b59c4eda6e7924de0b8a22648ee9",
-   "bytes": 35178
+   "sha256": "4888589c13a843b11d8f1b152346ea93c0edea44ea88e107e8aae3cf26e52f6d",
+   "bytes": 32366
   },
   {
    "speaker": "???",
@@ -8480,9 +8853,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 3.2,
    "duration": 7.44,
-   "sha256": "f9b536886afb5879dab4c778997cf739a7f86e9caa62be0f3bb04f7563bd37d1",
-   "bytes": 45133
+   "sha256": "884756d78ffd4995eefcbc4a8048a959e17a99db5cc87848cef81e5562696fe1",
+   "bytes": 45308
   },
   {
    "speaker": "???",
@@ -8499,9 +8873,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 3.1,
    "duration": 9.68,
-   "sha256": "39c286f265a60904e482ae3a3bf4fc2692e246698e03275da8e700cc008f882f",
-   "bytes": 60240
+   "sha256": "089b60f571827e896e1a1850d82f43dea562794124dcd8576f9499c60e497aca",
+   "bytes": 60349
   },
   {
    "speaker": "???",
@@ -8518,9 +8893,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 3.6,
    "duration": 8.64,
-   "sha256": "ca4809392d364158dc497781f3d01dcb94cf55e553027001294d004be8ab194d",
-   "bytes": 50014
+   "sha256": "e0040db17c9522c39c31001e2943e67c8e4ee6f8372c7bcdf59284b2f692a986",
+   "bytes": 52186
   },
   {
    "speaker": "???",
@@ -8537,9 +8913,10 @@
     }
    ],
    "as": "Mothercrystal",
+   "gain_db": 2.4,
    "duration": 4.88,
-   "sha256": "9139c47f5b32148908b2f5fd5047dbf1768ee2756515db3fbb8c380be980ce6c",
-   "bytes": 27922
+   "sha256": "8a4b2b10c1d3f935bb8aef4a83a132090fc712587026085b62be7c3fcf9f5d5f",
+   "bytes": 28008
   },
   {
    "speaker": "Iroha",
@@ -8555,9 +8932,10 @@
      "game_text": "44af8d850a8b97e5"
     }
    ],
+   "gain_db": 5.2,
    "duration": 2.0,
-   "sha256": "1a6fbd2ddda48eec8522e27233b4dcffe0d94433c2effc28549cad4fe2731e13",
-   "bytes": 11983
+   "sha256": "cf70d350de2139705fe05c0f74a23e3c52501b2276306d66a3b7f9966fb271b6",
+   "bytes": 12168
   },
   {
    "speaker": "Iroha",
@@ -8573,9 +8951,10 @@
      "game_text": "43d34c5e33b5ec4c"
     }
    ],
+   "gain_db": 3.7,
    "duration": 7.84,
-   "sha256": "7ad2092c3f6d62286ddfdc37c0dc0c76a5b61ab6d47b3fc752fd334870f05fe9",
-   "bytes": 44790
+   "sha256": "dc67184ddf8e44542a5229f362e8d8e91abf3fa5a72560d1bd7ceda513f19054",
+   "bytes": 45259
   },
   {
    "speaker": "Iroha",
@@ -8591,9 +8970,10 @@
      "game_text": "6230b4a2a1ea7d1a"
     }
    ],
+   "gain_db": 4.5,
    "duration": 8.56,
-   "sha256": "6877f699e8f6f745c70faa0c9af6e04df83f3209da60e34eda3fda1a7547b882",
-   "bytes": 50532
+   "sha256": "31403a037a280517786143e0deda1e77424a8d264432201608653f4ac27d898e",
+   "bytes": 51499
   },
   {
    "speaker": "Iroha",
@@ -8609,9 +8989,10 @@
      "game_text": "c79910a2a57f0d76"
     }
    ],
+   "gain_db": 3.0,
    "duration": 7.2,
-   "sha256": "a3c2e4e818d3b6eaa8e918200bb180bebd8d9c9ab18cf17f6b23647203d116f9",
-   "bytes": 43154
+   "sha256": "a886f88360ee5b3cff6e6765a9177bf78d5e87b99df8c59a12cfa1ada0e3b90a",
+   "bytes": 43359
   },
   {
    "speaker": "Iroha",
@@ -8627,9 +9008,10 @@
      "game_text": "f225426f8eda7240"
     }
    ],
+   "gain_db": 2.3,
    "duration": 5.6,
-   "sha256": "ae96b5bd8efd676212ebf54287a28d5416ed4921480649ea8548763f16e577fb",
-   "bytes": 32085
+   "sha256": "f39c67e4d1c660ed934a6783d451eddfdf91c48524d20a87c86ba4f1549924f9",
+   "bytes": 32336
   },
   {
    "speaker": "Iroha",
@@ -8645,9 +9027,10 @@
      "game_text": "3d0cdd78b5cafe0e"
     }
    ],
+   "gain_db": 2.8,
    "duration": 7.04,
-   "sha256": "ebbe9d74f822ebf7e94911694c7f6f0d430a5a67314c377d0f6c1e1fa251a4c6",
-   "bytes": 40968
+   "sha256": "ac7987482f5dfda19e61cf85b9f1dd29829b32f41f853c11676840ab0dd4951c",
+   "bytes": 41250
   },
   {
    "speaker": "Iroha",
@@ -8663,9 +9046,10 @@
      "game_text": "3d0cdd78b5cafe0e"
     }
    ],
+   "gain_db": 2.6,
    "duration": 6.88,
-   "sha256": "b36cf4db7ccde665522751e22b4ec82ce0cd067bda834d1487c06b9890e7b4f9",
-   "bytes": 40256
+   "sha256": "c8c26e10c8fdea70eb68c212875cdedc690d55830cfa8d41e01b62f81db436fe",
+   "bytes": 40525
   },
   {
    "speaker": "Iroha",
@@ -8681,9 +9065,10 @@
      "game_text": "474e241f18d3f8e0"
     }
    ],
+   "gain_db": 0.6,
    "duration": 5.04,
-   "sha256": "0ccd777542815ba04fdcd26c51b20190833f47be5e37fec521ce2ff70068d8e9",
-   "bytes": 29954
+   "sha256": "8d470d7a0c96efb9e928a0a558ac2614c229f7f8a26190b302387b0e414c197c",
+   "bytes": 29960
   },
   {
    "speaker": "Iroha",
@@ -8699,9 +9084,10 @@
      "game_text": "3f7c32d5176613f4"
     }
    ],
+   "gain_db": 2.7,
    "duration": 5.36,
-   "sha256": "12a435e73090bf889770d585c16999a5813ef42169ab536a03640478a4626b05",
-   "bytes": 34237
+   "sha256": "59bb712f007ebba77ae0a27690b44f702e09ae3a6984258e1ed644f865ea1835",
+   "bytes": 32030
   },
   {
    "speaker": "Gilgamesh",
@@ -8717,9 +9103,10 @@
      "game_text": "dacdd0ac18cf85d3"
     }
    ],
+   "gain_db": 6.2,
    "duration": 4.56,
-   "sha256": "767df6a52d495ef6b0eb21ba376e4a871d60041bdbe02d646e95578e77b5f20f",
-   "bytes": 29528
+   "sha256": "4ac81b6881016e5b4134b8ca08c9e3dea243ed5e7c792fffebdbd3216a72c541",
+   "bytes": 29957
   },
   {
    "speaker": "Iroha",
@@ -8735,9 +9122,10 @@
      "game_text": "2bac45a3e4774b6e"
     }
    ],
+   "gain_db": 6.0,
    "duration": 1.28,
-   "sha256": "5deec03f1d437bcd6da03a49747490572421600df85c68152f5873946c0b3ab7",
-   "bytes": 6443
+   "sha256": "76fc2b5368f6d5b1872e41cf5f1e02e1c8456f0841cef14bba8a79078ef84225",
+   "bytes": 6750
   },
   {
    "speaker": "Eunsoo",
@@ -8753,9 +9141,10 @@
      "game_text": "fdad3816464e9326"
     }
    ],
+   "gain_db": 6.1,
    "duration": 2.88,
-   "sha256": "72490238ec09af45b9c74cfaa51fcdef73b12361fbd2c80a09f61e580521af57",
-   "bytes": 16899
+   "sha256": "bff7b3f6765f95b096a70cb02a85a32da1d55be0d2b3eddaa993c84f7679b826",
+   "bytes": 17319
   },
   {
    "speaker": "Eunsoo",
@@ -8771,9 +9160,10 @@
      "game_text": "e172d78471c8eaa3"
     }
    ],
+   "gain_db": 6.9,
    "duration": 2.56,
-   "sha256": "d941290ef1e9aa92619e0829c76dd900c31ee9b4a81b24b113876ac1bd214273",
-   "bytes": 14823
+   "sha256": "008fbc5b4a33484bba85ee92e33b21c1f15acbd4ccedda1f129eeeef5099d1c9",
+   "bytes": 15149
   },
   {
    "speaker": "Eunsoo",
@@ -8789,9 +9179,10 @@
      "game_text": "07a93fa3305956bd"
     }
    ],
+   "gain_db": 8.3,
    "duration": 3.92,
-   "sha256": "664d13d7a64f0ce65f2edcee299405067fd8022f5a939beb4f70b80c7b7cab8b",
-   "bytes": 23047
+   "sha256": "507050125fbae68dca079be4c8c5cc4e03b5ad3c7a166c13b7921d3bc2393fb7",
+   "bytes": 23500
   },
   {
    "speaker": "Gottna",
@@ -8807,9 +9198,10 @@
      "game_text": "8e8b44295e90d0ac"
     }
    ],
+   "gain_db": 0.2,
    "duration": 3.12,
-   "sha256": "cc8c341b0f5e967f148f4b6a9b66abda9eea70f97851a1c7f6b691bc188dbfcf",
-   "bytes": 18817
+   "sha256": "acabbd4b7d1025e31aa0067642a15092b1a76211d381f5137c959ddbf06a95f2",
+   "bytes": 18851
   },
   {
    "speaker": "Gottna",
@@ -8825,9 +9217,10 @@
      "game_text": "72dc97dff336e0a3"
     }
    ],
+   "gain_db": 1.3,
    "duration": 5.2,
-   "sha256": "936e7b8449d054185f83a4c710877562fc2f6c9a4a1de0471f7d4d766ceb2ea3",
-   "bytes": 31411
+   "sha256": "1c93d3b383852eed2c08b1680bd46e10ce91d14546bc1eaa02e388604e53f024",
+   "bytes": 31503
   },
   {
    "speaker": "Gilgamesh",
@@ -8843,9 +9236,10 @@
      "game_text": "61562ceb80602c1a"
     }
    ],
+   "gain_db": 2.6,
    "duration": 3.76,
-   "sha256": "ba189877baa38266513c4c2b82f606d5b7a9fb1b177d269af050a2927858b9ed",
-   "bytes": 22272
+   "sha256": "5ede0ff0e0c61be2f93bf66f6e74d4e30d76410498d8729aeb88f728f108bdf4",
+   "bytes": 22399
   },
   {
    "speaker": "Gilgamesh",
@@ -8861,9 +9255,10 @@
      "game_text": "3d8c2f753884d435"
     }
    ],
+   "gain_db": 6.8,
    "duration": 4.8,
-   "sha256": "b3f1b8742c58bbc2e41d9d607a0c020380a54cba03edd5cae5ef7b3f8ab66b34",
-   "bytes": 27571
+   "sha256": "5bc67488971b32c197664434d432b595ff5246d18e4b9f39e7e37f192e78b902",
+   "bytes": 28196
   },
   {
    "speaker": "Gilgamesh",
@@ -8879,9 +9274,10 @@
      "game_text": "0b925d128923c953"
     }
    ],
+   "gain_db": 4.2,
    "duration": 2.96,
-   "sha256": "7ac9cd3152ff4e8e57846690b8a76faaf39047ac3b9372bf6460add14450b1a8",
-   "bytes": 18037
+   "sha256": "74552494829174ead8a9d11d8a03cbeffd4067ce5373ad983322dbb4b558bb8b",
+   "bytes": 19506
   },
   {
    "speaker": "Zeid",
@@ -8897,9 +9293,10 @@
      "game_text": "0bb5a95f6e1145f6"
     }
    ],
+   "gain_db": 7.1,
    "duration": 1.44,
-   "sha256": "0d8668a1115053d2748f738cdba99d420d54d505a458124145cbc818985fab2f",
-   "bytes": 7992
+   "sha256": "37ede256b21ac815ce07ea7cf3516d5157c3046d8d3180c08cabaf7f4a7fe912",
+   "bytes": 8555
   },
   {
    "speaker": "Gilgamesh",
@@ -8915,9 +9312,10 @@
      "game_text": "c29011d74bd47a92"
     }
    ],
+   "gain_db": 3.8,
    "duration": 3.76,
-   "sha256": "6abbf75702d76f5817450655861139db71f74db946f9dc40051c10255c749cfd",
-   "bytes": 21897
+   "sha256": "7a576475e0cd309cb3c0b41646e5280ef3b9f3f56a6a31c97bcd43834a87db63",
+   "bytes": 22118
   },
   {
    "speaker": "Zeid",
@@ -8933,9 +9331,10 @@
      "game_text": "d102438c6030ff9c"
     }
    ],
+   "gain_db": 6.2,
    "duration": 8.24,
-   "sha256": "da2e14565d81bc55f7663c775a188d3cacc6508e7426580fa31acac4dea2b95c",
-   "bytes": 49774
+   "sha256": "9fe15f4e09af13b4c764ddb85148408918e7cdac42c5bfc0ee751fe187e8eb30",
+   "bytes": 50208
   },
   {
    "speaker": "Zeid",
@@ -8951,9 +9350,10 @@
      "game_text": "66d8294d77d52e6a"
     }
    ],
+   "gain_db": 7.6,
    "duration": 2.72,
-   "sha256": "33367c8a0e45f46553b5d51d4ecf6991d88d179fbc18c6f497d048bd5bf6429f",
-   "bytes": 17063
+   "sha256": "cc909a8e318d693e2e1898980e27e5df4e6c90f8d2941df01c18798e6e230260",
+   "bytes": 17593
   },
   {
    "speaker": "Gilgamesh",
@@ -8969,9 +9369,10 @@
      "game_text": "2d65f76e7170ca8e"
     }
    ],
+   "gain_db": 3.4,
    "duration": 7.28,
-   "sha256": "f75a25d7fa3436205d1708a67256e5b109a0483fc6551e0109abce8653acac0e",
-   "bytes": 44079
+   "sha256": "3afdace458dcd8cc02b600b2cc1cdcdef1024360bcc746b216be59c0ae76b3d6",
+   "bytes": 44337
   },
   {
    "speaker": "Zeid",
@@ -8987,9 +9388,10 @@
      "game_text": "45390b60f711ef4d"
     }
    ],
+   "gain_db": 5.1,
    "duration": 7.52,
-   "sha256": "db4c621fafc85e3fec006f4d380fe5bd6f5669fa8e3409d548658fe8976d8431",
-   "bytes": 44684
+   "sha256": "9f1da35f8f4d739fda7784b484294d1896342315d0ce538ae6e23d603ada1d3b",
+   "bytes": 45637
   },
   {
    "speaker": "Iroha",
@@ -9005,9 +9407,10 @@
      "game_text": "5d8a0085e0917012"
     }
    ],
+   "gain_db": 1.3,
    "duration": 3.12,
-   "sha256": "ce4ebcc2324d60f9cca58c03b71489db734088257e792cc12a6d9fe8ce8f3fee",
-   "bytes": 17391
+   "sha256": "1650c34fedb46d1a3c7067e8cabdd319bafdd42d46f612c455c013d5083cc26b",
+   "bytes": 17571
   },
   {
    "speaker": "Gilgamesh",
@@ -9023,9 +9426,10 @@
      "game_text": "a4f34afe74d11eea"
     }
    ],
+   "gain_db": 4.6,
    "duration": 3.52,
-   "sha256": "1cfa6ac458350465bd2488af70b6f11d0ebe89327e95ae8d408971ad4af54235",
-   "bytes": 21956
+   "sha256": "09aa6212c17e3fa004acf27f77ae8ca24bf85001f18655399b1065f182dd50ae",
+   "bytes": 22086
   },
   {
    "speaker": "Aldo",
@@ -9041,9 +9445,10 @@
      "game_text": "b597e4d921dce5a0"
     }
    ],
+   "gain_db": 12.0,
    "duration": 4.48,
-   "sha256": "cd130eb6c924d55db89e242dce90b0ffa5c83274f73409e2d89f4e60a6436772",
-   "bytes": 25126
+   "sha256": "2591b80a0e596dc22e0eb47fbcfdd2dad0bc28fdb2474922a21fe6dd6ee16400",
+   "bytes": 26741
   },
   {
    "speaker": "Zeid",
@@ -9059,9 +9464,10 @@
      "game_text": "caa78699cdc3d629"
     }
    ],
+   "gain_db": 6.1,
    "duration": 3.52,
-   "sha256": "65ca5151a3d97b932ebd7f8975d2d16e0ffdd2bebe45f3ea6d12ade701967509",
-   "bytes": 21288
+   "sha256": "932a6409e8fb6606371075e3e403900f2306267502ec06b253315b83fa7a9226",
+   "bytes": 23040
   },
   {
    "speaker": "Aldo",
@@ -9077,9 +9483,10 @@
      "game_text": "7ba7893af430f4cc"
     }
    ],
+   "gain_db": 12.0,
    "duration": 1.68,
-   "sha256": "1e234995e44192b233693d5f368cc03a52638952b5b3b55102d8081af92d8bca",
-   "bytes": 9898
+   "sha256": "b98ed3415e6ad27335ed2a083bc53864cfb3d3a6619a43bfb9c85af31af783bc",
+   "bytes": 10462
   },
   {
    "speaker": "Gilgamesh",
@@ -9095,9 +9502,10 @@
      "game_text": "9054e5991f8ac129"
     }
    ],
+   "gain_db": 2.9,
    "duration": 4.4,
-   "sha256": "3bdb57d323604e130c3ae619caa59980d4d96df5c2b58de8fc48a95b2db51ad1",
-   "bytes": 26197
+   "sha256": "6bf9251924ff7c157184e9f3728dcd3a2df5f971576d10dd35b891d39313cdf4",
+   "bytes": 26419
   },
   {
    "speaker": "Aldo",
@@ -9113,9 +9521,10 @@
      "game_text": "f04697cc6969e163"
     }
    ],
+   "gain_db": 12.0,
    "duration": 3.92,
-   "sha256": "abe04d3f0ffb0035be44fcef7f358e87a2013d8919af1f376cbf4941f6e05831",
-   "bytes": 23116
+   "sha256": "1d8bf59d0cda2014201a2f722a817d4bb463fe80ce20006b1df295253e30ea58",
+   "bytes": 24068
   },
   {
    "speaker": "Aldo",
@@ -9131,9 +9540,10 @@
      "game_text": "863015bf4e9b42a8"
     }
    ],
+   "gain_db": 12.0,
    "duration": 4.24,
-   "sha256": "d764396a27c23679b7c85cb8e9b403a4f9a51db7a08e8d6224d19852d7699460",
-   "bytes": 24023
+   "sha256": "4f4a9ac5538e8476165a9620c02f22c8449b3c3525c00eebdfce4431ff11cee3",
+   "bytes": 25314
   },
   {
    "speaker": "Aldo",
@@ -9149,9 +9559,10 @@
      "game_text": "50e7fd296fff16ea"
     }
    ],
+   "gain_db": 12.0,
    "duration": 5.76,
-   "sha256": "509c5839e9bce06833a0ee6e6f50d659fe88544ed4b9cc2c7c4d7d2ffe5aa73e",
-   "bytes": 33706
+   "sha256": "07e5768afa078a620015c8bfec6b4890f3cd24143e7d99f17a48affce0d67c48",
+   "bytes": 35107
   },
   {
    "speaker": "Aldo",
@@ -9167,9 +9578,10 @@
      "game_text": "50e7fd296fff16ea"
     }
    ],
+   "gain_db": 12.0,
    "duration": 6.16,
-   "sha256": "611a3aadc7d713a28676a5e8b0b4e635d901ed12711fd83498087e443b5a4445",
-   "bytes": 34914
+   "sha256": "7e01e1ca01bc77c0c4f4affddac214d6003f2838195e1bcbd3b6024b2b14f96e",
+   "bytes": 36749
   },
   {
    "speaker": "Aldo",
@@ -9185,9 +9597,10 @@
      "game_text": "4f0dbc8c1e87f7c0"
     }
    ],
+   "gain_db": 12.0,
    "duration": 3.92,
-   "sha256": "f97760187ceb93ef446ad8088f1c5963f6b78c896b2207925a5702748238805a",
-   "bytes": 21931
+   "sha256": "6319a27389c815a282d694a424512defe6688339d68678d3315b96fe2f13eb2f",
+   "bytes": 23230
   },
   {
    "speaker": "Aldo",
@@ -9203,9 +9616,10 @@
      "game_text": "56345462d90a7169"
     }
    ],
+   "gain_db": 12.0,
    "duration": 9.44,
-   "sha256": "9929c27a161eaab7d1c51ea10ca7c29fb7db465b3a7c9de83fe8cf03e52835c6",
-   "bytes": 55114
+   "sha256": "adfaec933fa2683acd36469f5172ddd3a8a7ccfa4a6aae908e610bce646f03d8",
+   "bytes": 58448
   },
   {
    "speaker": "Gilgamesh",
@@ -9221,9 +9635,10 @@
      "game_text": "7717cbb2f53a5e30"
     }
    ],
+   "gain_db": 3.9,
    "duration": 6.24,
-   "sha256": "55f790717cc818471ee131f22557998e1a2bf8222bfbd14c425c48fcd7853870",
-   "bytes": 37826
+   "sha256": "ee1bd649c1e2170219609f1927877a08cbee848a6d4206e7ec0be2f465db6c99",
+   "bytes": 37987
   },
   {
    "speaker": "Zeid",
@@ -9239,9 +9654,10 @@
      "game_text": "eba57d2c0ea0c8e7"
     }
    ],
+   "gain_db": 5.2,
    "duration": 6.16,
-   "sha256": "bea58e7a79dac6fa1f1562fd7bfd39e9590af3094ba5d7b3def260cb343c4fc9",
-   "bytes": 38240
+   "sha256": "59ecb08f7024000bec47b9d0d326d3936bb11d197f39dff782f305c6912c382a",
+   "bytes": 39041
   },
   {
    "speaker": "Zeid",
@@ -9257,9 +9673,10 @@
      "game_text": "a7cc6edfc396315f"
     }
    ],
+   "gain_db": 5.9,
    "duration": 3.28,
-   "sha256": "a2d1335a9217efeaf56c392b01189fd4fc30125663f018eec5884ab01c7cd880",
-   "bytes": 20258
+   "sha256": "451ed97eeebae13392a050da31800c2b39c46ffaad6ce0fcddcb306ca4811b03",
+   "bytes": 20556
   },
   {
    "speaker": "Aldo",
@@ -9275,9 +9692,10 @@
      "game_text": "dfb870ad571aa935"
     }
    ],
+   "gain_db": 12.0,
    "duration": 4.24,
-   "sha256": "29448955c8f20f70e7111b41d8b136274629da6f9049e36dede2d945672e03c3",
-   "bytes": 25192
+   "sha256": "1755fd84b421dcf5ab9f76e87db3f85490e173a35cc1361604685a80b2a5663a",
+   "bytes": 26066
   },
   {
    "speaker": "Aldo",
@@ -9293,9 +9711,10 @@
      "game_text": "078d6f9531e8ec29"
     }
    ],
+   "gain_db": 12.0,
    "duration": 4.08,
-   "sha256": "9864f607964d322a25d12ee34904e606d6dad028fa62eb72e690b36d987ebf47",
-   "bytes": 23719
+   "sha256": "c4e17c50056e7a068b50f395980178af456ed303c28998c0e625ca8d4f855829",
+   "bytes": 24865
   },
   {
    "speaker": "Aldo",
@@ -9311,9 +9730,10 @@
      "game_text": "d1bffec345bd4dda"
     }
    ],
+   "gain_db": 12.0,
    "duration": 2.08,
-   "sha256": "9a6f176d55c51aa78f5700675c70ba8bfe358f1249972840b0b2c0b6827d181c",
-   "bytes": 12857
+   "sha256": "ab8187e31e764b3cee3c06648ef4c78191582bc31fdd4bf2f6f656325bb2f041",
+   "bytes": 13038
   },
   {
    "speaker": "Gilgamesh",
@@ -9329,9 +9749,10 @@
      "game_text": "76f1fd6e0f5577e8"
     }
    ],
+   "gain_db": 3.0,
    "duration": 3.2,
-   "sha256": "76c2543143fb4bc92d1a842f2f919383c9134060e6cf9ffbbe57ae9e4e9ac221",
-   "bytes": 18873
+   "sha256": "5103db87713d0a743c893d62fc37015330040f2c687c37e457287aa60b5f3a77",
+   "bytes": 20604
   },
   {
    "speaker": "Gilgamesh",
@@ -9347,9 +9768,10 @@
      "game_text": "d69c99795139f6be"
     }
    ],
+   "gain_db": 4.2,
    "duration": 5.68,
-   "sha256": "61a916c76483acf20fe7afbb3849dc8e6feaf501e0ba4d14a3cc856787a8a8d7",
-   "bytes": 34140
+   "sha256": "9f6217c73a1df2b9f290d17ddfacdb1aefad62bd9c3c298ce62044e0a1478f23",
+   "bytes": 34366
   },
   {
    "speaker": "Gilgamesh",
@@ -9365,9 +9787,10 @@
      "game_text": "568161e2208c05a2"
     }
    ],
+   "gain_db": 3.4,
    "duration": 2.64,
-   "sha256": "c51e3042239aa8442e5c1858a634d1fc6c7d40f760d79ee47e65601964a1a522",
-   "bytes": 15774
+   "sha256": "e448a272c4398e7848d0b8611af023ee8bd3b008495a833d2250d72d5953741c",
+   "bytes": 15871
   },
   {
    "speaker": "Zeid",
@@ -9383,9 +9806,10 @@
      "game_text": "0d6a19e1b858cb75"
     }
    ],
+   "gain_db": 4.4,
    "duration": 5.52,
-   "sha256": "d50c87fa04b91c122168d7ae49245943c297c2d4e9e564b27dbcc54947b02b0e",
-   "bytes": 33310
+   "sha256": "c4f4613d9ec502e19890048da62fd15fb5f3734be3368bdfd8a2babeb027acd7",
+   "bytes": 33740
   },
   {
    "speaker": "Zeid",
@@ -9401,9 +9825,10 @@
      "game_text": "b443d89c48019004"
     }
    ],
+   "gain_db": 7.3,
    "duration": 8.4,
-   "sha256": "c032ae9aa14cce42507b6360fb49c217506fadba865c33059264c9fd4f4bb05c",
-   "bytes": 50014
+   "sha256": "c19ab03030f5a8056341c444ee11e1b3857aa3daef1e03f76d24ec2ede219cd7",
+   "bytes": 51200
   },
   {
    "speaker": "Heillal",
@@ -9419,9 +9844,10 @@
      "game_text": "4570bc18b7bd3e64"
     }
    ],
+   "gain_db": 4.6,
    "duration": 2.64,
-   "sha256": "73cd3501d967532171f0462fa94d58961822d098aa108f7d6c02f3d9178f5d39",
-   "bytes": 16892
+   "sha256": "04e7587095402bb6f9c57d6e48311cf9eb72168088dd97223b51c70f29c752a4",
+   "bytes": 17565
   },
   {
    "speaker": "Comitiolus",
@@ -9437,9 +9863,10 @@
      "game_text": "98ae8f1a9c27cb3b"
     }
    ],
+   "gain_db": 10.2,
    "duration": 5.28,
-   "sha256": "a9342c7712565592b425c8a33f2c5edb60a2b3e8fa1915422bde808c1796d652",
-   "bytes": 32572
+   "sha256": "cb076ecaa56fa5094e26eaaa01c6e13001287c087b6a3bae57212459c08779cf",
+   "bytes": 33486
   },
   {
    "speaker": "Comitiolus",
@@ -9455,9 +9882,10 @@
      "game_text": "d4a1a66367d247ec"
     }
    ],
+   "gain_db": 10.8,
    "duration": 5.76,
-   "sha256": "2b84234570bf58398d17706c5f4958749bc6611209e0269af446a9f5c80a5367",
-   "bytes": 34990
+   "sha256": "4d8cea32b97e723d5da1418019a140733bc57a12b069c0bd043dbdbced61d0d4",
+   "bytes": 35879
   },
   {
    "speaker": "Aldo",
@@ -9473,9 +9901,10 @@
      "game_text": "31f63d9930844289"
     }
    ],
+   "gain_db": 12.0,
    "duration": 7.04,
-   "sha256": "294b59a201e137ed6ec7f24dd8e07f7553658cc8e74a55c1b7f3c98b0240c0e6",
-   "bytes": 40522
+   "sha256": "f9be8be0e5826b81e4c4e4660b30cc23f5342cb10d1cd4f39f318514b7a89f57",
+   "bytes": 42304
   },
   {
    "speaker": "Gilgamesh",
@@ -9491,9 +9920,10 @@
      "game_text": "bc9e5e5f895ddf00"
     }
    ],
+   "gain_db": 2.5,
    "duration": 6.4,
-   "sha256": "f69b9fc657de7a49b69df01553e0af2a5b9361bb1d7bc570f0de56d68cafc3ba",
-   "bytes": 39701
+   "sha256": "7fb84d88ff1378ae9c710c360f8090d98b67d3c6e01e93cb6110eb4beaf87280",
+   "bytes": 40419
   },
   {
    "speaker": "Gilgamesh",
@@ -9509,9 +9939,10 @@
      "game_text": "82e3a89cd1ed3ea0"
     }
    ],
+   "gain_db": 2.5,
    "duration": 8.72,
-   "sha256": "4a3fd1251cf01e62e272d46b9827bc5adb56995b69f7753e7f0695c151ec5123",
-   "bytes": 52361
+   "sha256": "444d3d98d5c82b3f4636cc338395eb13a46e75fc8cd5041d336d9746bced5de8",
+   "bytes": 52622
   },
   {
    "speaker": "Gilgamesh",
@@ -9527,9 +9958,10 @@
      "game_text": "336626afbd5dd385"
     }
    ],
+   "gain_db": 2.7,
    "duration": 6.64,
-   "sha256": "018c9d6018f5497108f37964ff765247d3801759c1f515b1212e9f9df33ac95f",
-   "bytes": 44908
+   "sha256": "8132d30abcecf298fa29b1347eed98ff525f6bb84d7d941777589450b352a4ed",
+   "bytes": 45632
   },
   {
    "speaker": "Tenzen",
@@ -9545,9 +9977,10 @@
      "game_text": "d6771695274f63a6"
     }
    ],
+   "gain_db": 2.2,
    "duration": 7.68,
-   "sha256": "c2d7ddccb607e1179798b1ad471ee1a1f7f7b76caf0915467c33e28b5c8176a8",
-   "bytes": 45155
+   "sha256": "25cc2355285795a4da16d6ec10b1b0172010fa6308e3323453f36e8852e279ec",
+   "bytes": 44374
   },
   {
    "speaker": "Tenzen",
@@ -9563,9 +9996,10 @@
      "game_text": "d2f28b2ef414b1ef"
     }
    ],
+   "gain_db": 4.8,
    "duration": 3.2,
-   "sha256": "623ddeb3db6e437a7220b24afbb1f3fb4811ddf5929b1e74f6b44ea01f7cce8f",
-   "bytes": 18190
+   "sha256": "68c2414da076fdbe5d89f6ee2c8023515fbb43c1a4e81c84abf5051a00d3361b",
+   "bytes": 20097
   },
   {
    "speaker": "Tenzen",
@@ -9581,9 +10015,10 @@
      "game_text": "676f4479a13a7329"
     }
    ],
+   "gain_db": 1.9,
    "duration": 4.88,
-   "sha256": "7f115a5bf4512600aef056a0051e54780d56877c85a572bbf933825335019968",
-   "bytes": 29460
+   "sha256": "59a551ded26ae4b954051bd2ec3087af1db124561d9f439d1b208b27ae96730d",
+   "bytes": 29729
   },
   {
    "speaker": "Tenzen",
@@ -9599,9 +10034,10 @@
      "game_text": "676f4479a13a7329"
     }
    ],
+   "gain_db": 1.8,
    "duration": 4.88,
-   "sha256": "6dc8e53a740d4c0d2854da3736e3d028f779f08c77c87de4593d5f14be7bac30",
-   "bytes": 28684
+   "sha256": "ac5e6e58d538f9d7f352101e87905272229e55ad99f8e08ac19673aab13119ca",
+   "bytes": 28782
   },
   {
    "speaker": "Tenzen",
@@ -9617,9 +10053,10 @@
      "game_text": "3f63cfcedfd8ab0b"
     }
    ],
+   "gain_db": 5.7,
    "duration": 5.12,
-   "sha256": "1c8f17652f43e27d518c6b237c93bd3fa2440cb00a705d614dfb9b47f5598cbf",
-   "bytes": 30255
+   "sha256": "4d906096e9e7cfbb25c117c3482cc6d0e6c2e095be354b07da30fff6937909dc",
+   "bytes": 31807
   },
   {
    "speaker": "Tenzen",
@@ -9635,9 +10072,10 @@
      "game_text": "3f63cfcedfd8ab0b"
     }
    ],
+   "gain_db": 5.9,
    "duration": 5.2,
-   "sha256": "c4462ec46a7dce4802c832868acfd9bb417eb6fda8a63f789320c913e662cb7d",
-   "bytes": 30505
+   "sha256": "6a9bbd480e64836ffa17a7b05aba37a04c4e5b088ebef26565282ec0896a8756",
+   "bytes": 31632
   },
   {
    "speaker": "Tenzen",
@@ -9653,9 +10091,10 @@
      "game_text": "1d71ef5e3bd6d0ac"
     }
    ],
+   "gain_db": 3.1,
    "duration": 9.36,
-   "sha256": "4c22ef3a68c6eb8be0d8085f3a6382ba437c0ec7380282c27e4821a8133f971c",
-   "bytes": 55136
+   "sha256": "f302bc177e1c06e89c92864e7939ec1b3c35ae8187e1d62c2278f84c3c3a3bbe",
+   "bytes": 55274
   },
   {
    "speaker": "Tenzen",
@@ -9671,9 +10110,10 @@
      "game_text": "5e2dffb581cae688"
     }
    ],
+   "gain_db": 2.4,
    "duration": 3.84,
-   "sha256": "42dc354220a97ead895ec8d5b914f1ee90b18349ea07cb0dc9e6cd09d8c48daf",
-   "bytes": 22120
+   "sha256": "79c73d8f65fd30f65fec9bab48647ad44e672163571ee122eb6e9be28f005ef1",
+   "bytes": 22188
   },
   {
    "speaker": "Gilgamesh",
@@ -9689,9 +10129,10 @@
      "game_text": "338ebfb6a569fcba"
     }
    ],
+   "gain_db": 3.5,
    "duration": 4.0,
-   "sha256": "68e4ec05b4e17e3db030cc00a5bdd96aa8c3e00dd13051eb6087a52dc7ac36f9",
-   "bytes": 23573
+   "sha256": "31483be2247b34f03415116147e59457e6c4e957127844c3990df0994389a526",
+   "bytes": 23957
   },
   {
    "speaker": "Tenzen",
@@ -9707,9 +10148,10 @@
      "game_text": "fe77ec06b7762fc4"
     }
    ],
+   "gain_db": 3.3,
    "duration": 6.08,
-   "sha256": "cdd6748f3546922a44581739f085970faa6f15462df8d834d7d8321ab168012c",
-   "bytes": 33602
+   "sha256": "2a2ebf8af1c3b0ab0bb465ff6e80361416bced63c2adb17f7f0d45e3bf05913c",
+   "bytes": 34929
   },
   {
    "speaker": "Gilgamesh",
@@ -9725,9 +10167,10 @@
      "game_text": "16cde0776a09ab09"
     }
    ],
+   "gain_db": 1.9,
    "duration": 5.52,
-   "sha256": "aad59310b3e4adbd5ce6d1d43c74d1648d002b3a172f3fc442b0e951a32f450d",
-   "bytes": 32420
+   "sha256": "bea403e4cc48b806f3e10f6ed55c4b3107edd01317192cc62bad713a486d3f48",
+   "bytes": 32627
   },
   {
    "speaker": "Tenzen",
@@ -9743,9 +10186,10 @@
      "game_text": "5d981cc4491ffb2c"
     }
    ],
+   "gain_db": 3.1,
    "duration": 7.68,
-   "sha256": "cc70ebfc4279c6339889260cfbf26a16988c5642e445502ef188580bf20670cf",
-   "bytes": 44454
+   "sha256": "57424e0b88af2615c53b2c3323473fd7e4261e528954faade76624b42400fb06",
+   "bytes": 44604
   },
   {
    "speaker": "Tenzen",
@@ -9761,9 +10205,10 @@
      "game_text": "ca67664631d6a07f"
     }
    ],
+   "gain_db": 3.1,
    "duration": 7.04,
-   "sha256": "ed66139b24706ec413ea8e0555725f565b054ee8222d4c3776202d4c34d7c855",
-   "bytes": 41889
+   "sha256": "cf82400f78de80a20578657e8956f55a57e5af9f1a8aa1f2aa58072e3183422a",
+   "bytes": 42678
   },
   {
    "speaker": "Tenzen",
@@ -9779,9 +10224,10 @@
      "game_text": "a844986a90fae8b4"
     }
    ],
+   "gain_db": 1.9,
    "duration": 4.56,
-   "sha256": "df9177f5c255f55ea67360acca7c8860e2923dde212a87092760e5528678678b",
-   "bytes": 26812
+   "sha256": "6a8c356939e6cbd3f0a5fd4a77a4c1fc75514385fdd058b2f3e075d7a75ef64a",
+   "bytes": 26904
   },
   {
    "speaker": "Tenzen",
@@ -9797,9 +10243,10 @@
      "game_text": "a844986a90fae8b4"
     }
    ],
+   "gain_db": 2.0,
    "duration": 4.72,
-   "sha256": "10bfce723e1a7e3edd5903756d1e918fdd8cae8a3364c095f4b394184c8e74fc",
-   "bytes": 27475
+   "sha256": "fa624b5defeddbb6a238ce31aae773222d05cd86872b963e4ff34198215d4afd",
+   "bytes": 27513
   },
   {
    "speaker": "Tenzen",
@@ -9815,9 +10262,10 @@
      "game_text": "0bbc7ab8b03d6160"
     }
    ],
+   "gain_db": 3.2,
    "duration": 5.04,
-   "sha256": "eff50ff0e684701b0ff0e229e872f2c474f449352d9acff6a1f0f20e85752c7c",
-   "bytes": 30306
+   "sha256": "d69253e8f680c863f95f59bbe25891e7d0237d458b0d096d3fdccd6735ff45a2",
+   "bytes": 30555
   },
   {
    "speaker": "Aldo",
@@ -9833,9 +10281,10 @@
      "game_text": "40c7d0c8437d854b"
     }
    ],
+   "gain_db": 12.0,
    "duration": 1.68,
-   "sha256": "fcddb10b6107999ec08b7f2a17582ec901e94b47e6927f8df001d1b211d347b0",
-   "bytes": 9175
+   "sha256": "d3f5328190e3e0c1b1c4c1f3924dd44b53e06dcb3b2943d7f66fa15d6d88602b",
+   "bytes": 9837
   },
   {
    "speaker": "Gilgamesh",
@@ -9851,9 +10300,10 @@
      "game_text": "b333e367158ffa4e"
     }
    ],
+   "gain_db": 4.1,
    "duration": 3.28,
-   "sha256": "63b1def6b2d2d88e00ebe153600f918b9f46210215252a285d39cbb13246b1f9",
-   "bytes": 19457
+   "sha256": "0a90093b62f1e95fefa294c94c592d686533fc13dbccfce4793a7daff89b7257",
+   "bytes": 19641
   },
   {
    "speaker": "Kagero",
@@ -9869,9 +10319,10 @@
      "game_text": "52c49d288d180c20"
     }
    ],
+   "gain_db": 8.2,
    "duration": 3.12,
-   "sha256": "0975fd0d3b960a7164f71994e8818e93630e2285503d9ae2234403f07ed500b8",
-   "bytes": 18374
+   "sha256": "c0c90abb85762a6ebad69f33f72dd0bb7ed8c24b3ff99b7c7a5ecec63cb7be50",
+   "bytes": 18932
   },
   {
    "speaker": "Kagero",
@@ -9887,9 +10338,10 @@
      "game_text": "52c49d288d180c20"
     }
    ],
+   "gain_db": 8.4,
    "duration": 3.2,
-   "sha256": "419b8ed022f35c7139002ec223d07817c955be30b4fe8e8d294e9e23a1ffc4c0",
-   "bytes": 19751
+   "sha256": "b369079f47bc8dca9ad399342b99c08c30971cdcd91f4a492f223a6ad119b5e1",
+   "bytes": 20339
   },
   {
    "speaker": "Kagero",
@@ -9905,9 +10357,10 @@
      "game_text": "d08a18478d4f651e"
     }
    ],
+   "gain_db": 9.0,
    "duration": 4.88,
-   "sha256": "8818e0c6e8c8707bd9d83d83513a28ba6f33bbee6f6cd0b9e2c3baff7610ed25",
-   "bytes": 29426
+   "sha256": "0a7f3cee870fcf5b9f8c43946127b17fe33e275b800567bce9f9fbd666ad1fd2",
+   "bytes": 31957
   },
   {
    "speaker": "Prishe",
@@ -9923,9 +10376,10 @@
      "game_text": "9ae03109941b401f"
     }
    ],
+   "gain_db": 7.2,
    "duration": 2.0,
-   "sha256": "e267c9f7ed1ecc8e37b425b8b10e4a3c71d2026c3ef8d9d27a17184aec7b056e",
-   "bytes": 10861
+   "sha256": "f8ba9c8fc5fbedf519faab8c80a44db23f73ea1a4e81319e1252ffad5be4f326",
+   "bytes": 12274
   },
   {
    "speaker": "Tenzen",
@@ -9941,9 +10395,10 @@
      "game_text": "8bddeda24393b117"
     }
    ],
+   "gain_db": 2.6,
    "duration": 9.12,
-   "sha256": "614755d8488a16c724c266ea5f298f481b85ace190c3330d730199676ba81a82",
-   "bytes": 52282
+   "sha256": "3134f73ec098010eca236ddb010b19384e0d46672cf91eebcf33165962aa9bca",
+   "bytes": 54850
   },
   {
    "speaker": "Tenzen",
@@ -9959,9 +10414,10 @@
      "game_text": "fad10dce55698427"
     }
    ],
+   "gain_db": 2.1,
    "duration": 3.68,
-   "sha256": "236c7afb2e703a216074c7f99b23e8e2bb91fcf953e6e15a442805f693a22170",
-   "bytes": 21369
+   "sha256": "49c5fe36ab3c9a4df90fb2712858086220e9587c9bb6d3e4bde2a8180f146185",
+   "bytes": 21383
   },
   {
    "speaker": "Tenzen",
@@ -9977,9 +10433,10 @@
      "game_text": "a19d8e877f25397f"
     }
    ],
+   "gain_db": 2.6,
    "duration": 5.92,
-   "sha256": "eb201204e1ec165ad340ea2d66cf12e347cb7bcdcd5800e2b329d7fbebd4ff62",
-   "bytes": 34678
+   "sha256": "8ad411d979dc9b942c692a0cb3d51cef0c3a1f2cc760f212407d9ecb431a966c",
+   "bytes": 34962
   },
   {
    "speaker": "Gilgamesh",
@@ -9995,9 +10452,10 @@
      "game_text": "987ab1029def8544"
     }
    ],
+   "gain_db": 3.1,
    "duration": 12.24,
-   "sha256": "6405265581c0750c537c3c88b861dc8ed14db5bef381d158ed738fb42cc8f3a6",
-   "bytes": 75500
+   "sha256": "149e176946b369d9613dcdb73621fa57473f927d58aaf89906cde99fe2feb121",
+   "bytes": 75718
   },
   {
    "speaker": "Tenzen",
@@ -10013,9 +10471,10 @@
      "game_text": "253de71647a26366"
     }
    ],
+   "gain_db": 3.7,
    "duration": 2.08,
-   "sha256": "44551a7f73b162fa974f1be31576e2014fa167079d6e34f5be108429b6736a80",
-   "bytes": 10651
+   "sha256": "93b40bbd31f82d6059cd8723329b85010753c629c4ea6f2229870e30149c1820",
+   "bytes": 11195
   },
   {
    "speaker": "Tenzen",
@@ -10031,9 +10490,10 @@
      "game_text": "69cce59689a0e663"
     }
    ],
+   "gain_db": 2.6,
    "duration": 5.44,
-   "sha256": "19cac00aee6d73b4b784d2a990b460cb3c3051200f7467bf6e29881b5cc6f8ea",
-   "bytes": 32494
+   "sha256": "20bd70ec07344f142901bb1191b2836e3fb9ac36a199ac27370b8e88388cedda",
+   "bytes": 33066
   },
   {
    "speaker": "Tenzen",
@@ -10049,9 +10509,10 @@
      "game_text": "bb0d3bb6542aaa5b"
     }
    ],
+   "gain_db": 2.8,
    "duration": 9.76,
-   "sha256": "7218f50994c3812c46ffec0c548f06c29a28b7ec2c77d8003747f3f0f64f5329",
-   "bytes": 60722
+   "sha256": "51f52de043ecca20ee432a651bea5643bf8315aae36f7dde32c8a6053acfb0b6",
+   "bytes": 60888
   },
   {
    "speaker": "Tenzen",
@@ -10067,9 +10528,10 @@
      "game_text": "392d1ba6ad939a73"
     }
    ],
+   "gain_db": 2.7,
    "duration": 5.92,
-   "sha256": "a0c1a37de0429183a82afe2b3686df273f125beecdc47711c9118d06aae018c6",
-   "bytes": 36726
+   "sha256": "d7a7798d7b367d6ac581e21a9e39c7f6893899c90e743c16d1a3ebd824bcae7a",
+   "bytes": 38376
   },
   {
    "speaker": "Zeid",
@@ -10085,9 +10547,10 @@
      "game_text": "30f62dcc70a07a05"
     }
    ],
+   "gain_db": 5.3,
    "duration": 5.04,
-   "sha256": "675a1d58ee4db2f1a1cfe254853fc57a747d2630ca19ba9efa245a031b06d6e9",
-   "bytes": 30799
+   "sha256": "5ed11be908c21c3750982b577013a8fe0f82d7db2d10bf8c2d163577737ce4d5",
+   "bytes": 31189
   },
   {
    "speaker": "Zeid",
@@ -10103,9 +10566,10 @@
      "game_text": "ec59b43be040fa4d"
     }
    ],
+   "gain_db": 7.3,
    "duration": 6.96,
-   "sha256": "df88fac4a80f214afaf6c7761473748d528129e78d1733b3ce259cd021657c9c",
-   "bytes": 42333
+   "sha256": "2434ee48c5737b3e91e097e352ef9e2ae9f0d0b0c01cf127adcd09bd5d6dbb75",
+   "bytes": 43091
   },
   {
    "speaker": "Tenzen",
@@ -10121,9 +10585,10 @@
      "game_text": "be1d9f03d9565048"
     }
    ],
+   "gain_db": 6.2,
    "duration": 1.6,
-   "sha256": "40276d26a1235661f180d94d48b4223d50ddab31e29b3ddc7c405c9df6daa71f",
-   "bytes": 7814
+   "sha256": "5a2478292d3cb0fd6e7549a43f0122384e8be00e73dfb4f16eb17b7dca899815",
+   "bytes": 8062
   },
   {
    "speaker": "Tenzen",
@@ -10139,9 +10604,10 @@
      "game_text": "02b53e54118f6e33"
     }
    ],
+   "gain_db": 2.0,
    "duration": 5.6,
-   "sha256": "10bf216eae1f86d066696d141f7867b91965f44d3e14217ecf70f7e4fd4989b6",
-   "bytes": 32699
+   "sha256": "5ac3c89073523f4da36359b9dc8ded3417f39eaa85318e9251061b959d240cf8",
+   "bytes": 32695
   },
   {
    "speaker": "Gilgamesh",
@@ -10157,9 +10623,10 @@
      "game_text": "f1e4e79be0c2db7d"
     }
    ],
+   "gain_db": 3.8,
    "duration": 2.24,
-   "sha256": "e3b20b633ac0530bf3602bf50e3802302392df59bb443ca73e919245aa7afa6f",
-   "bytes": 13983
+   "sha256": "dc7efa9a2232ec153cf97b46b44730ce3bc73bc025030377635d139ed22697a5",
+   "bytes": 13909
   },
   {
    "speaker": "Gilgamesh",
@@ -10175,9 +10642,10 @@
      "game_text": "c0eef6464405a314"
     }
    ],
+   "gain_db": 3.4,
    "duration": 3.28,
-   "sha256": "3c211d2396dff5c98cdfe4923993964e435ca3ec51d2a3de0ec283c40e985a03",
-   "bytes": 19645
+   "sha256": "a180a027010f67f695675b8c5efd1998d56b0b2dbbcceb81e9ff8a7d463764a4",
+   "bytes": 19828
   },
   {
    "speaker": "Tenzen",
@@ -10193,9 +10661,10 @@
      "game_text": "d0410da23bf03a28"
     }
    ],
+   "gain_db": 2.5,
    "duration": 3.2,
-   "sha256": "470c0a6efc4b1bdf0677fbf0053c576afc648a4870b3dad9245fcbea385c14b4",
-   "bytes": 22460
+   "sha256": "a0db975fc7aa421b11b33a2931f8f1c49b1b19d03c0b7f540c88af1304cf9ba1",
+   "bytes": 22598
   },
   {
    "speaker": "Tenzen",
@@ -10211,9 +10680,10 @@
      "game_text": "2f8d6b89c9b22ecd"
     }
    ],
+   "gain_db": 3.5,
    "duration": 6.0,
-   "sha256": "92e095ccaa6efd20bdd06419c8bd6ca95ae6c219d70c7933ea9075d0cf28a05c",
-   "bytes": 36939
+   "sha256": "e40a34bf1fa79eca0e2af7264a605ecea76dbf039fee2c644eadd634635db151",
+   "bytes": 36943
   },
   {
    "speaker": "Tenzen",
@@ -10229,9 +10699,10 @@
      "game_text": "2f8d6b89c9b22ecd"
     }
    ],
+   "gain_db": 3.3,
    "duration": 5.92,
-   "sha256": "ca016885ade9f13e4435c0adb95e905cc96c57360ed8f4427209726013c6aca6",
-   "bytes": 34127
+   "sha256": "3c8254aff2f9a0d18b077e769e808b435ce867062952a320815ce31f74ab7079",
+   "bytes": 34283
   },
   {
    "speaker": "Tenzen",
@@ -10247,9 +10718,10 @@
      "game_text": "2e866af7d9353981"
     }
    ],
+   "gain_db": 3.6,
    "duration": 6.24,
-   "sha256": "4797240b0546fa7a061f1d8c695944f969e836abe3891070d1a13ebbf60c4410",
-   "bytes": 37600
+   "sha256": "cabe83de4fae7d81391e37f94b8e66e78e1e78287fc315697f0b97e3faf41acb",
+   "bytes": 37870
   },
   {
    "speaker": "Gilgamesh",
@@ -10265,9 +10737,10 @@
      "game_text": "6b075d2d0cc16628"
     }
    ],
+   "gain_db": 3.0,
    "duration": 2.32,
-   "sha256": "900d6c82f634081e8f34672b238fdfe1385a8995e61203a0817934f71b19bd8e",
-   "bytes": 14299
+   "sha256": "99e7f082ddd4bb00c1b6a3199eaad80378757c6921284e11a65739872642d5f5",
+   "bytes": 14369
   },
   {
    "speaker": "Tenzen",
@@ -10283,9 +10756,10 @@
      "game_text": "a0fa6d4b54338854"
     }
    ],
+   "gain_db": 1.7,
    "duration": 3.2,
-   "sha256": "9c62fef6a002ea37a554ca037b64f059b5c32d6624e6ae2d279c7c786f9b529d",
-   "bytes": 18627
+   "sha256": "75fc21cc00f195d7b0cca52f8e908cd4b9d35a23f54d72e3a6c6484f4141506b",
+   "bytes": 19222
   },
   {
    "speaker": "Gilgamesh",
@@ -10301,9 +10775,10 @@
      "game_text": "e7bb376b669207ea"
     }
    ],
+   "gain_db": 4.4,
    "duration": 4.56,
-   "sha256": "587cfa1e492a69430e608899abf2062a9f2e166bf55fdf3c017b7cd02cae446b",
-   "bytes": 28521
+   "sha256": "736b68cf9ee435c07181ad57872e5112fbe782eaa6bd70d8013c932a12da4b5e",
+   "bytes": 31464
   },
   {
    "speaker": "Gilgamesh",
@@ -10319,9 +10794,10 @@
      "game_text": "4d8a16187069a55c"
     }
    ],
+   "gain_db": 4.0,
    "duration": 5.04,
-   "sha256": "9ba9e423290377a457e54b1b9fcbcdf89e8d2ada96560d469a0f580e249e2f3f",
-   "bytes": 34225
+   "sha256": "c105cf517dea7502252be58c43999bb4e431d703fb5005835857ab4bbff10646",
+   "bytes": 34498
   },
   {
    "speaker": "Gilgamesh",
@@ -10337,9 +10813,10 @@
      "game_text": "33d28d8837149a69"
     }
    ],
+   "gain_db": 3.5,
    "duration": 5.68,
-   "sha256": "a93f9403f9eff93fb47f40b2514854fbf8075e79fe69b2d3a914dd5409916625",
-   "bytes": 34511
+   "sha256": "e3eaf9d011417eb472731263f1f83271ca035c181478b78fb81d5a4bdd172b06",
+   "bytes": 34722
   },
   {
    "speaker": "Zeid",
@@ -10355,9 +10832,10 @@
      "game_text": "2cf2cb75968c28fd"
     }
    ],
+   "gain_db": 5.7,
    "duration": 3.36,
-   "sha256": "f688202290dd24c3cd5f594e00ed7233c1041d53b98b8e070c651d8aa8da08f6",
-   "bytes": 20551
+   "sha256": "e0c40262e2f10a5e5900bdeb192ec8e2651c8e813f61facea9d2fcc5f47e3611",
+   "bytes": 20815
   },
   {
    "speaker": "Iroha",
@@ -10373,9 +10851,10 @@
      "game_text": "f29bacda6ce867c0"
     }
    ],
+   "gain_db": 4.7,
    "duration": 4.24,
-   "sha256": "b5d87809718f11f21c25e9deff72d32dde67bf399ab40e2393ea607972db81d7",
-   "bytes": 24595
+   "sha256": "e0bd493e5412341294f6073916f369adb54bd83b0467fb489480014a9e2dce7a",
+   "bytes": 24848
   },
   {
    "speaker": "Zeid",
@@ -10391,9 +10870,10 @@
      "game_text": "b2377f7b89d027ec"
     }
    ],
+   "gain_db": 6.1,
    "duration": 9.2,
-   "sha256": "a73a884f308946b44471bdcc44f5dde384a4be7ed076a6226b1e34520d656e2f",
-   "bytes": 55597
+   "sha256": "63fc892c1391fed99316a03f7d3db48aa449a6eb91fa4eee670263734d7d6197",
+   "bytes": 56238
   },
   {
    "speaker": "Iroha",
@@ -10409,9 +10889,10 @@
      "game_text": "58e51d6156473aec"
     }
    ],
+   "gain_db": 3.6,
    "duration": 5.44,
-   "sha256": "f7548375d55670a0b49f5743935b81268f62abdfa07984a219bc119f4accc8f6",
-   "bytes": 29596
+   "sha256": "cdcbe8e4ae4454dbfbb5c611c9845288a07cd83d85b0f5ef5ca187f475de7f4c",
+   "bytes": 29921
   },
   {
    "speaker": "Iroha",
@@ -10427,9 +10908,10 @@
      "game_text": "c6ba90d4d700ecef"
     }
    ],
+   "gain_db": 2.4,
    "duration": 3.84,
-   "sha256": "e62ba0806e0ab28f943b4c0447c2483c8b2b83c8bb83dee2a2981f8ff72558f9",
-   "bytes": 22172
+   "sha256": "fb7c4a4fe068cd41c9743eeab1d4b1df778d11dd570f4ad1bd1e69f549cff7a9",
+   "bytes": 22336
   },
   {
    "speaker": "Iroha",
@@ -10445,9 +10927,10 @@
      "game_text": "4e117915f711b77d"
     }
    ],
+   "gain_db": 2.7,
    "duration": 3.92,
-   "sha256": "d61893465278480f91a6fbbfd3000a52b92714ab979472b9481dfb57aa49765c",
-   "bytes": 23219
+   "sha256": "023f5b49df9353700bed2422bc9b5f521a4576c06dae53d84344d69fb07227a0",
+   "bytes": 23382
   },
   {
    "speaker": "Iroha",
@@ -10463,9 +10946,10 @@
      "game_text": "4e117915f711b77d"
     }
    ],
+   "gain_db": 2.7,
    "duration": 4.24,
-   "sha256": "d079c535b86f54b24dd3c51a3c01631c8b8c2210bcca4cf91c729774ca8fc1c5",
-   "bytes": 24499
+   "sha256": "f7254866039891c8e05d53dbe8aa8fa40dce139a2549bb33488894c44b530c8c",
+   "bytes": 24780
   },
   {
    "speaker": "Iroha",
@@ -10481,9 +10965,10 @@
      "game_text": "576a22c4591fc735"
     }
    ],
+   "gain_db": 4.6,
    "duration": 8.24,
-   "sha256": "ca2389ed68c4ec9edf7fa67787b075b2e2ddcebf5632af4435fe90ab4bf54b92",
-   "bytes": 49806
+   "sha256": "d1c3be41d0270500c7cdedcee9dc3a9e6202004d6c7c743104e25c8535368288",
+   "bytes": 50185
   },
   {
    "speaker": "Iroha",
@@ -10499,9 +10984,10 @@
      "game_text": "d53c5ba0a3a46afe"
     }
    ],
+   "gain_db": 4.6,
    "duration": 3.52,
-   "sha256": "487007392d6a45f02564b3be59585fcec00bb265c5a0e3174d54989b81ec2d4c",
-   "bytes": 20909
+   "sha256": "017c001a07e0b8d2a299530f4beecbc496e78a029d93dba9389cd9e3682fc951",
+   "bytes": 21131
   },
   {
    "speaker": "Zeid",
@@ -10517,9 +11003,10 @@
      "game_text": "4f0f8d3c1a379626"
     }
    ],
+   "gain_db": 7.4,
    "duration": 10.88,
-   "sha256": "afb1e632c1735275ef99191894d3dcb102986712564bf155a228974b6a198b0c",
-   "bytes": 65268
+   "sha256": "ac3444af24bea9a8e6b78ee204ec02f054e4b8d396ca1b379d051cf670abd56e",
+   "bytes": 66413
   },
   {
    "speaker": "Zeid",
@@ -10535,9 +11022,10 @@
      "game_text": "3b820f6c57c7fc77"
     }
    ],
+   "gain_db": 9.3,
    "duration": 2.32,
-   "sha256": "e0035a49bf8b1eadda1354412ce5598ed55644f5e09bb9e98d4ad605a6ae7b81",
-   "bytes": 13573
+   "sha256": "f671c7f2367aa52bd994ebf1d5f38cf75c724b59407b69e6c80cb6550b2d670c",
+   "bytes": 14186
   },
   {
    "speaker": "Iroha",
@@ -10553,9 +11041,10 @@
      "game_text": "6537feaf1746db6b"
     }
    ],
+   "gain_db": 2.4,
    "duration": 1.84,
-   "sha256": "09fd85bb121d95a0582615734a0d36563bfb3f9e43ec8cc9cc16c4ee499d0cc9",
-   "bytes": 9644
+   "sha256": "a0e11ed2d94dd7223b865871876cc5c5657a3c3415b6dd6784c308e66e67b51b",
+   "bytes": 9679
   },
   {
    "speaker": "Iroha",
@@ -10571,9 +11060,10 @@
      "game_text": "1f2c05b659b2b7e8"
     }
    ],
+   "gain_db": 3.9,
    "duration": 9.44,
-   "sha256": "8e7d5ee904489586bf5fc50d692c349a61ba22c70c28cb53dc1063fd33d034b8",
-   "bytes": 54607
+   "sha256": "19f6ae6cf50426b66c4191052b87e74f8b0c9eef875439befd7c84d2e5919cd9",
+   "bytes": 54763
   },
   {
    "speaker": "Zeid",
@@ -10589,9 +11079,10 @@
      "game_text": "7e4db37f3f1629f4"
     }
    ],
+   "gain_db": 5.5,
    "duration": 1.36,
-   "sha256": "36505e731845c0431423990bc067df50ca21b79dc2712d347588fd3b72de31ee",
-   "bytes": 7825
+   "sha256": "ff6a42c15c47e9ac61bd402ed33457ffa2573b2197386ed76a3986faf4389252",
+   "bytes": 8118
   },
   {
    "speaker": "Iroha",
@@ -10607,9 +11098,10 @@
      "game_text": "04f2b035b55ab350"
     }
    ],
+   "gain_db": 7.7,
    "duration": 3.68,
-   "sha256": "b641771cbd58be9adc55cdc278c81cec0b219145676b4a75c64d7af01c7c63c0",
-   "bytes": 19450
+   "sha256": "0d9b325304dfd75506665aaa238037a58f67a43d12f11ef6d6b81776fa2a5917",
+   "bytes": 20960
   },
   {
    "speaker": "Lion",
@@ -10625,9 +11117,10 @@
      "game_text": "c408d197eb476147"
     }
    ],
+   "gain_db": 9.2,
    "duration": 1.04,
-   "sha256": "a37f9a4fd4337a8579934b64807fee038c10572424fcfddd9a081a91acf244c3",
-   "bytes": 6085
+   "sha256": "12db1509decba1354732aa005b081e8a079cd203fc14060902fccb25cec8315f",
+   "bytes": 6356
   },
   {
    "speaker": "Zeid",
@@ -10643,9 +11136,10 @@
      "game_text": "8e17db91e633ee68"
     }
    ],
+   "gain_db": 0.2,
    "duration": 1.28,
-   "sha256": "9e5a3043b3959a2805ab3f7263a15000d1bc4781ccec2e0f7feeabe31c9848db",
-   "bytes": 7524
+   "sha256": "793a570572252f33f6216b63f512606d2b3ea2fa7a34c7f240d086eab788c479",
+   "bytes": 7484
   },
   {
    "speaker": "Iroha",
@@ -10661,9 +11155,10 @@
      "game_text": "1295b0a1e8c980a3"
     }
    ],
+   "gain_db": 1.4,
    "duration": 2.72,
-   "sha256": "09232d80a305deba2622d998687d1e3fd3fda120ca781c2e67243463739cfb04",
-   "bytes": 15013
+   "sha256": "abdbccb28eedc7502e5caaa0a23889e3cbd1532c4b56e2db367e465a92990d8c",
+   "bytes": 15094
   },
   {
    "speaker": "Iroha",
@@ -10679,8 +11174,9 @@
      "game_text": "1295b0a1e8c980a3"
     }
    ],
+   "gain_db": 0.0,
    "duration": 3.36,
-   "sha256": "4e1fe743591fa4b7ed0aa2b0d88e920d1d04ad2510341af54dd89b3f594ae77a",
+   "sha256": "f3395d2385acf47d75eb167fc48c308882cccf688acf9a4e316d0a3d3656749a",
    "bytes": 19276
   },
   {
@@ -10697,9 +11193,10 @@
      "game_text": "77f21a3c4714d42e"
     }
    ],
+   "gain_db": 6.4,
    "duration": 5.76,
-   "sha256": "136cf4d67b5949d607cab859435fa173d84cd0fc80b16df3fa0751b837cdf03f",
-   "bytes": 34422
+   "sha256": "df500af1ed473046b5f2fcccfe49df862ae362788092da4fa7ce8161babe8bc0",
+   "bytes": 34939
   },
   {
    "speaker": "Iroha",
@@ -10715,9 +11212,10 @@
      "game_text": "9c000ade1773f72c"
     }
    ],
+   "gain_db": 3.7,
    "duration": 1.92,
-   "sha256": "3a3d86f36e903d83df5662c10533d5fe145d5669bbcae3af757e8af919d6e61c",
-   "bytes": 11227
+   "sha256": "1ae65f6760010746b9959a8245c082ebca53fafff14d2b67a657c97a13408956",
+   "bytes": 11409
   },
   {
    "speaker": "Lion",
@@ -10733,9 +11231,10 @@
      "game_text": "786607d15355c3cf"
     }
    ],
+   "gain_db": 6.3,
    "duration": 2.64,
-   "sha256": "87ab34bac4f5972856ed193b35ab1175789bb8d4c36e3b99cc693dfa765500ea",
-   "bytes": 16326
+   "sha256": "2371c69d3c0aaf9f68a0e960710a572bbb8f9160d147561c18c821b6c100a37f",
+   "bytes": 16452
   },
   {
    "speaker": "Iroha",
@@ -10751,9 +11250,10 @@
      "game_text": "8912d58ea4863311"
     }
    ],
+   "gain_db": 3.2,
    "duration": 3.76,
-   "sha256": "f019790774422fb57c92308cd4925b7c1255b4855d84937d86717d9c9aeb6eef",
-   "bytes": 22185
+   "sha256": "d2c3ce80edbeda027829bd235bd7ff8df8f7ae547d7e17cd738f38ea9cfdcdb3",
+   "bytes": 22441
   },
   {
    "speaker": "Iroha",
@@ -10769,9 +11269,10 @@
      "game_text": "2487424a8f21201f"
     }
    ],
+   "gain_db": 4.8,
    "duration": 4.96,
-   "sha256": "5e0659e2dc6e7c50e8aed271c133c647ccda1cd3c6616b76ac40a6357bdb1817",
-   "bytes": 25941
+   "sha256": "b6b6d73e3e4854fa5c99a8f69e44b297f2cf6063b8f209fc8371514e04ff5480",
+   "bytes": 26368
   },
   {
    "speaker": "Iroha",
@@ -10787,9 +11288,10 @@
      "game_text": "f8d25cbba5972e80"
     }
    ],
+   "gain_db": 4.2,
    "duration": 6.0,
-   "sha256": "c985907b55618511cea49e9bec7c813d13f382924402e7ba1ddbd14e40e19760",
-   "bytes": 32537
+   "sha256": "bec9bf652cde5b9ce887b0245378ee0ce42ab24ca7747097e2a56e8fafc96876",
+   "bytes": 33021
   },
   {
    "speaker": "Iroha",
@@ -10805,9 +11307,10 @@
      "game_text": "85a2a64a4c4ec0d3"
     }
    ],
+   "gain_db": 4.1,
    "duration": 10.96,
-   "sha256": "ece61c38c4f86bbcf9e9b7b7e39adaef0bae9d6ede4bc39e9fd52ccd38b8a82f",
-   "bytes": 62831
+   "sha256": "c693cd3c71891fa77edf65a9d9f95661b62e5c70a19d950d93777b05ef566854",
+   "bytes": 63408
   },
   {
    "speaker": "Iroha",
@@ -10823,9 +11326,10 @@
      "game_text": "2b10ce5fbeb2c3fd"
     }
    ],
+   "gain_db": 4.7,
    "duration": 2.56,
-   "sha256": "466284c0466348aa2eabae26db43ab40831b3e73aab35a594e5fe7b3e1286329",
-   "bytes": 14321
+   "sha256": "b3efed6946257fd793bc20c203ec63856c4c6def8fcc9e9c4c1db5887698c73c",
+   "bytes": 14495
   },
   {
    "speaker": "Iroha",
@@ -10841,9 +11345,10 @@
      "game_text": "0ab550e8b153b59a"
     }
    ],
+   "gain_db": 3.5,
    "duration": 3.92,
-   "sha256": "9e6ae3d7de8bee034210aebb94bdc8959dfcceb043eeec368cb38c90ee89bc09",
-   "bytes": 21318
+   "sha256": "5b14e13160bc78054d2917878328594d689dc110d15c5546dcaab4287ec27318",
+   "bytes": 21900
   },
   {
    "speaker": "Iroha",
@@ -10859,9 +11364,10 @@
      "game_text": "17dc288308533315"
     }
    ],
+   "gain_db": 3.7,
    "duration": 4.72,
-   "sha256": "dfda0a269b3110afa04cc6bf8c9d940c2fe731faea2c427aa5d0c9a1f870dcca",
-   "bytes": 28539
+   "sha256": "29c850fb7354ab177b4ad555ccef49259e90cf8712096cf61c5cae400f4adc02",
+   "bytes": 28697
   },
   {
    "speaker": "Iroha",
@@ -10877,9 +11383,10 @@
      "game_text": "5df2d56bd8302fa4"
     }
    ],
+   "gain_db": 2.4,
    "duration": 2.96,
-   "sha256": "725c1722e995555ced11b057f6f9d340c683ad4a90df27dd112c7f11161d6266",
-   "bytes": 15757
+   "sha256": "aee080ce7e1cbbd8cd5692eff031c69802caf94c9c78a757238f84bfec08f87d",
+   "bytes": 15868
   },
   {
    "speaker": "Zeid",
@@ -10895,9 +11402,10 @@
      "game_text": "b12685a7e8418cc5"
     }
    ],
+   "gain_db": 7.1,
    "duration": 3.52,
-   "sha256": "ed2574ba1b8f14612b8607630082ab44d9a31da8e145d03341c4806a11a5307a",
-   "bytes": 20425
+   "sha256": "641740147d0702eea794fbd4af0d92d45a3e7d743931b763ae97731f2ec65223",
+   "bytes": 21295
   },
   {
    "speaker": "Iroha",
@@ -10913,9 +11421,10 @@
      "game_text": "f22af1ab5911c208"
     }
    ],
+   "gain_db": 4.7,
    "duration": 5.04,
-   "sha256": "b69b7bd995be335864e388537a228a0c456fc3a5342fd04fae7152872832eeee",
-   "bytes": 30559
+   "sha256": "ad4b7457ab9bd06c729a2eea1c2503e49ee53d009a167a4a2510c7beb3501c25",
+   "bytes": 30863
   },
   {
    "speaker": "Iroha",
@@ -10931,9 +11440,10 @@
      "game_text": "8bcfcceb845fa3c1"
     }
    ],
+   "gain_db": 6.8,
    "duration": 2.24,
-   "sha256": "8f218d238fcc52d6c8198dbae55c2a08da36ab0c0fb10c13d2338eb1027bf15a",
-   "bytes": 12378
+   "sha256": "fa495877c01930ee52809cbbe09a1c83b155fb5c6d2559172c67ed49c88860ad",
+   "bytes": 12676
   },
   {
    "speaker": "Iroha",
@@ -10949,9 +11459,10 @@
      "game_text": "729269eab5b0914d"
     }
    ],
+   "gain_db": 3.5,
    "duration": 6.96,
-   "sha256": "2711cca9da7393ffe21af73e972a41f2b1afe89ca1f0cf18e4e3a1f7d5823ab3",
-   "bytes": 40279
+   "sha256": "474054371e8c906d242277872fc2d95d8c3391c962df60c8365dd4e35166960a",
+   "bytes": 40424
   },
   {
    "speaker": "Zeid",
@@ -10967,9 +11478,10 @@
      "game_text": "8f8fb48d1a1026b8"
     }
    ],
+   "gain_db": 9.1,
    "duration": 4.8,
-   "sha256": "2fe8e42be068b4b0e78f0ac2d76ca7a7e3661600316c1b985fd045e0b4675df8",
-   "bytes": 28024
+   "sha256": "bbf54bc6ea4166ac2e5000d4b3cc72c53c7db2e01f8c16af13b5d234d34e1ba5",
+   "bytes": 29150
   },
   {
    "speaker": "Zeid",
@@ -10985,9 +11497,10 @@
      "game_text": "e89c151868f8bce5"
     }
    ],
+   "gain_db": 5.2,
    "duration": 4.88,
-   "sha256": "57380e191758491d0303d850f8119fd19904d7f85c64e6f371b99c38e51d8dc5",
-   "bytes": 28630
+   "sha256": "a8479b11f137e61638e89cd6e98fcf589623f426c9d77eb2ed895810dd15075a",
+   "bytes": 29153
   },
   {
    "speaker": "Iroha",
@@ -11003,9 +11516,10 @@
      "game_text": "3d2a4a2cb37ea9b5"
     }
    ],
+   "gain_db": 5.3,
    "duration": 2.72,
-   "sha256": "b93369517f45b406d8f94c2cce649575e1c73c2879d089cbaea7a908024c19fc",
-   "bytes": 15329
+   "sha256": "82c087c041ee6505c21d8fbcd592ff80c9262581ff51fce2217942875b9ebd92",
+   "bytes": 16505
   },
   {
    "speaker": "Zeid",
@@ -11021,9 +11535,10 @@
      "game_text": "0911865dcd0ffb6d"
     }
    ],
+   "gain_db": 4.9,
    "duration": 6.48,
-   "sha256": "5ac1dbb41fd326b7cce4ddb61b7ef95fc32706546d8d6f5bdd84f561f85fce62",
-   "bytes": 38558
+   "sha256": "b0453469fc6d3332b9e61e8316ef785000365a07b6a253740a4a0f007cf4461a",
+   "bytes": 39216
   },
   {
    "speaker": "Zeid",
@@ -11039,9 +11554,10 @@
      "game_text": "b76524a483ee47fb"
     }
    ],
+   "gain_db": 6.1,
    "duration": 6.64,
-   "sha256": "8d57823012025c61c077cce4851056493c9a116046dbe80632c1ee180263a52c",
-   "bytes": 40118
+   "sha256": "15f3967f4ed7be542989c41eb0b15e5920d980a0c0c42a2ca8ed05b61372b402",
+   "bytes": 40709
   },
   {
    "speaker": "Iroha",
@@ -11057,9 +11573,10 @@
      "game_text": "dbc959a62c5f94a4"
     }
    ],
+   "gain_db": 5.4,
    "duration": 2.48,
-   "sha256": "63d35b67775e5e451c4e253de7c29c3a3406c331b815a11edce43c64d9932096",
-   "bytes": 15439
+   "sha256": "8397e91227906663dbacc7caf384e46e7ef34cfc481c3bd09a78d69903de20c9",
+   "bytes": 15880
   },
   {
    "speaker": "Iroha",
@@ -11075,9 +11592,10 @@
      "game_text": "b6d79f22829eb289"
     }
    ],
+   "gain_db": -1.3,
    "duration": 1.04,
-   "sha256": "f43dadb41789b281c29b55e76e70257118a5d091af43443a55feaed222ccb3f8",
-   "bytes": 6326
+   "sha256": "e8eac9a73daa43672d21be003497ab1cdbec2400b9d4ff4c7d26d6ac29fc1721",
+   "bytes": 6324
   },
   {
    "speaker": "Lion",
@@ -11093,9 +11611,10 @@
      "game_text": "0769724ff759f427"
     }
    ],
+   "gain_db": 3.1,
    "duration": 1.52,
-   "sha256": "3a828d8434f9c4c0b9ce0c6d5e1e0a64f3b4028109cd3b8930042a5688770bcd",
-   "bytes": 8881
+   "sha256": "3a69d84ea21a45cfcaf9a966bbb01b51a2035d097bcd062909cc032dcab071fd",
+   "bytes": 9087
   },
   {
    "speaker": "Lion",
@@ -11111,9 +11630,10 @@
      "game_text": "fd5ac1aaa6844cee"
     }
    ],
+   "gain_db": 6.3,
    "duration": 1.68,
-   "sha256": "4af0ab9b63879398b9abfdfb2ee3d5e562199775a3113965e4292f36edc8ae98",
-   "bytes": 8990
+   "sha256": "d980a828643e689c690978340cb412c09af9a48de2401b35ecf32e087a549898",
+   "bytes": 9213
   },
   {
    "speaker": "Lion",
@@ -11129,9 +11649,10 @@
      "game_text": "ef8d0b50deef81d7"
     }
    ],
+   "gain_db": 6.5,
    "duration": 3.12,
-   "sha256": "f6657e002802dfd4615c0a405dfaa4745c744f9a945dc573ad17dda927b94565",
-   "bytes": 18069
+   "sha256": "c043deb19e470b4c9b717d2a9f61fccad33d4fdf540a3e92aec99ad017ffae9e",
+   "bytes": 18355
   },
   {
    "speaker": "Lion",
@@ -11147,9 +11668,10 @@
      "game_text": "4caf29283ca4c630"
     }
    ],
+   "gain_db": 7.8,
    "duration": 8.16,
-   "sha256": "30ef188a28ea0ae2d2c56edacc9af0c0d6bfb3fc753f3db7ac0ec5de4eea3be5",
-   "bytes": 49257
+   "sha256": "9a6a865820b3caa7d324b327edc710b1a951a9c245e143baa9e1c480db7f732f",
+   "bytes": 49768
   },
   {
    "speaker": "Lion",
@@ -11165,9 +11687,10 @@
      "game_text": "dbb7cd3437b195f8"
     }
    ],
+   "gain_db": 6.5,
    "duration": 4.08,
-   "sha256": "331ca132300182bb7415ae027a2e32315ab924b2da1d139dd1faee114c2d20b3",
-   "bytes": 25278
+   "sha256": "fb7aacd3fdd8203d68497b88113109ac491c612478b24ce4b5ccd318c70a7d3c",
+   "bytes": 25448
   },
   {
    "speaker": "Lion",
@@ -11183,9 +11706,10 @@
      "game_text": "3810886bfb8d5bfc"
     }
    ],
+   "gain_db": 4.9,
    "duration": 2.0,
-   "sha256": "0c7ada603c797fb7e60757b9bef8c34ef077c01b3d45124c785fc56a715904e5",
-   "bytes": 11197
+   "sha256": "16bb571891404c0263f18e000295f85b33254736cfdaaf9a7968ddaa418ea76a",
+   "bytes": 11397
   },
   {
    "speaker": "Zeid",
@@ -11201,9 +11725,10 @@
      "game_text": "78ffc4b28962f1ce"
     }
    ],
+   "gain_db": 6.0,
    "duration": 8.24,
-   "sha256": "c43deab67797be7dc387034ec52d3734635a768dd4cb9f250e5a096e56a449ce",
-   "bytes": 49038
+   "sha256": "a1c220ac055e07e4e825884d7325bdafadfef1ad4b80ba39e2e7388a9b6e1486",
+   "bytes": 50196
   },
   {
    "speaker": "Iroha",
@@ -11219,9 +11744,10 @@
      "game_text": "4dd635a3e69300b7"
     }
    ],
+   "gain_db": 1.7,
    "duration": 2.24,
-   "sha256": "71a8afb64a4d333c5ee9bc92997b342ac4bfcf978e1dd5c8399db6e998f854ca",
-   "bytes": 13656
+   "sha256": "c487a98f33a85e6b0287037b5e2c807a44311c3bcf87f5de71ed8d9e8baee61e",
+   "bytes": 13799
   },
   {
    "speaker": "Zeid",
@@ -11237,9 +11763,10 @@
      "game_text": "a194077610e549dd"
     }
    ],
+   "gain_db": 5.6,
    "duration": 6.48,
-   "sha256": "c8cecb81ab8e0dec40591ab99cd606770de8ca01c0f085506bd91f55d67c0f20",
-   "bytes": 38135
+   "sha256": "8c0d15283a5f1cdd36a7d419a2bfcb0fb977b199310a1b52e3ab435e5515b6ab",
+   "bytes": 39089
   },
   {
    "speaker": "Zeid",
@@ -11255,9 +11782,10 @@
      "game_text": "4abae0b71d532402"
     }
    ],
+   "gain_db": 3.6,
    "duration": 4.4,
-   "sha256": "76e806556e63d494257f4a592fcacb4754519902857956df7ca8af3e7fce05f2",
-   "bytes": 28676
+   "sha256": "d3dc14593093afaabfb09a27c41e9b7158ddbe3007758f12c562c461ce58bece",
+   "bytes": 29719
   },
   {
    "speaker": "Lion",
@@ -11273,9 +11801,10 @@
      "game_text": "9102678de2f5d593"
     }
    ],
+   "gain_db": 6.3,
    "duration": 2.96,
-   "sha256": "6352fc2ff00c4bef2edbdecb9e7d191eb5e2a3081ddbca717056dec17fd89bb1",
-   "bytes": 18270
+   "sha256": "06f858945ff5bd0b9a1bc974f6cfa4d2914ae0af9a66c6d78a73f7e99e546664",
+   "bytes": 18400
   },
   {
    "speaker": "Iroha",
@@ -11291,9 +11820,10 @@
      "game_text": "4aead9063fb2a2b3"
     }
    ],
+   "gain_db": 1.8,
    "duration": 2.24,
-   "sha256": "394e8532334751744a3473f8a927c0213de5333d35d704f62e9fe5b12164ad9c",
-   "bytes": 12719
+   "sha256": "3074b8eb736033b160ed9abcbe36b946a2aaa7816a12364e10a3389a8476025c",
+   "bytes": 12791
   },
   {
    "speaker": "Lion",
@@ -11309,9 +11839,10 @@
      "game_text": "f3298f16f6dbb75e"
     }
    ],
+   "gain_db": 8.5,
    "duration": 4.8,
-   "sha256": "d4d83ea7ac9e41097812445547804308773e6e0c6b8a4aa43d04d58d899043e1",
-   "bytes": 28823
+   "sha256": "3ea59eba130f9ce237720081b2f32229879bf0dd2f2378e6ce815436c6e6ec26",
+   "bytes": 29245
   },
   {
    "speaker": "Zeid",
@@ -11327,9 +11858,10 @@
      "game_text": "f990b0226aa0d211"
     }
    ],
+   "gain_db": 1.5,
    "duration": 1.92,
-   "sha256": "c64bdce558d8531df2e9e4a76cf3135cdbcece47466a4716257edf4ad1da4fc4",
-   "bytes": 11049
+   "sha256": "22a92856ebf612eb5d5f4fca39935406cc4a6eade694e1ae3c8f013bc04623dd",
+   "bytes": 11159
   },
   {
    "speaker": "Iroha",
@@ -11345,9 +11877,10 @@
      "game_text": "ea57c8d6fe3f464a"
     }
    ],
+   "gain_db": 3.4,
    "duration": 6.8,
-   "sha256": "b6a458da2c3e4cdbd1ea69c6d14500ed5636591f4b784c7b454a9f22d5cdef35",
-   "bytes": 38186
+   "sha256": "c12b3410d64d621df44b15b27f1f9cfe08aedc1c76c74fac9e556f7104aa9299",
+   "bytes": 38429
   },
   {
    "speaker": "Iroha",
@@ -11363,9 +11896,10 @@
      "game_text": "4a780c6796877b37"
     }
    ],
+   "gain_db": 4.6,
    "duration": 3.52,
-   "sha256": "7ba05762c0993f5a61355ed4ae860a1a9a2bc5634bcb9fd8d48cf00a44d273d7",
-   "bytes": 19985
+   "sha256": "009b41d123767a64354a19897f513fa5e305957ee9cd384e9240ebd6f338d394",
+   "bytes": 20271
   },
   {
    "speaker": "Iroha",
@@ -11381,9 +11915,10 @@
      "game_text": "58704ec122e386ed"
     }
    ],
+   "gain_db": 3.3,
    "duration": 1.04,
-   "sha256": "7fa61448548c33b15c687fbd100342edef25d2c65ba5c6eab673e887e0ff2ddd",
-   "bytes": 6325
+   "sha256": "34626c3b49dd8331911a2977278cca5ca01b2a70fc4dad9e48326dee57f181a1",
+   "bytes": 6425
   },
   {
    "speaker": "Zeid",
@@ -11399,9 +11934,10 @@
      "game_text": "c5f5dc91e8d2fd2a"
     }
    ],
+   "gain_db": 5.4,
    "duration": 4.72,
-   "sha256": "08ea9deb7bafaa83c28d8f4b02f875ec5ec2d8aba44577302d8bd27ee7e3f815",
-   "bytes": 26807
+   "sha256": "41bee7f63d1689af9b619fd684297365e6619974f4a082ac3e05b95e37d35297",
+   "bytes": 27816
   },
   {
    "speaker": "Iroha",
@@ -11417,9 +11953,10 @@
      "game_text": "21893c3531a32fa2"
     }
    ],
+   "gain_db": 4.6,
    "duration": 5.76,
-   "sha256": "1bf389988adfa40d31634e8133bdcbca0b5604523d80e4ccb4564ceb1fa9d6d4",
-   "bytes": 32400
+   "sha256": "e09747d6c3a1fc45b04f3226e1b857835f76922121be1dc76fe8d128101eb213",
+   "bytes": 32966
   },
   {
    "speaker": "Zeid",
@@ -11435,9 +11972,10 @@
      "game_text": "8845d58406d1ba1e"
     }
    ],
+   "gain_db": 5.2,
    "duration": 1.36,
-   "sha256": "ce7957de27a9ef7d7ba7e6233efa5e11589f415987d81d535c191359fc3e9b7e",
-   "bytes": 7397
+   "sha256": "56a9aac3703c492806d4c8cb1d935667c776b454647f924dfb0fed4827699c39",
+   "bytes": 7688
   },
   {
    "speaker": "Iroha",
@@ -11453,9 +11991,10 @@
      "game_text": "5fde563ff6ea7a71"
     }
    ],
+   "gain_db": 3.0,
    "duration": 5.36,
-   "sha256": "1754bf3f292d48ec3eab6c5e43c5ee9c4b3bb1c7071dd965f2d763a1a4c6dcce",
-   "bytes": 32198
+   "sha256": "6f837e13c50555db2046152019e427114127c0bd2b853eee388f574fed09510d",
+   "bytes": 32704
   },
   {
    "speaker": "Iroha",
@@ -11471,9 +12010,10 @@
      "game_text": "09a2e4023b7a8206"
     }
    ],
+   "gain_db": 4.2,
    "duration": 6.4,
-   "sha256": "5b8e289a8e734be51cdc5fe54d8cdb5a4b7fce2061a8491f2b323738c3c4804b",
-   "bytes": 36733
+   "sha256": "089c6563078cbd97e07d7d8903e0688320329f3cbecbb3a2f7ad85d24d6f84dc",
+   "bytes": 37085
   },
   {
    "speaker": "Iroha",
@@ -11489,9 +12029,10 @@
      "game_text": "e855870dbcc28e2b"
     }
    ],
+   "gain_db": 3.5,
    "duration": 2.88,
-   "sha256": "70546ad4c46a9064fee4a01d4f48dbc270fc4506210731acbf8fab48c43338fa",
-   "bytes": 16065
+   "sha256": "b5606ccb6db956c3c9a841b2a0f1e0110a45a67dbcf713bb04b54a73bdf4dba6",
+   "bytes": 16195
   },
   {
    "speaker": "Iroha",
@@ -11507,9 +12048,10 @@
      "game_text": "e6e039a7d4ca1fbe"
     }
    ],
+   "gain_db": 0.9,
    "duration": 2.24,
-   "sha256": "8ed6bfed076254f1f1a5031e5b3d63e936b1bffb7d473d16af4fff73d11c4231",
-   "bytes": 12549
+   "sha256": "9bd7825b373330cf9351c4170a744d83d1de9a058ab37412a5e73355d641d262",
+   "bytes": 12633
   },
   {
    "speaker": "Zeid",
@@ -11525,9 +12067,10 @@
      "game_text": "4675e650968d2a27"
     }
    ],
+   "gain_db": 1.4,
    "duration": 1.6,
-   "sha256": "1523fd1df8e0e1eac7d13b2e1a24ac022a91b5fb967a3f34d8dd7533a03e451f",
-   "bytes": 9589
+   "sha256": "a20971d7d289cc76deb220b8647bc4374c682637e179eacc52927b367f43183d",
+   "bytes": 9617
   }
  ],
  "skipped": {
@@ -11538,6 +12081,6 @@
   "system: told to the player about the player": 1,
   "system: an instruction or prompt": 1
  },
- "duration": 2731.6,
- "bytes": 16300696
+ "duration": 2730.4,
+ "bytes": 16554609
 }
