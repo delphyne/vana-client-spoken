@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 3572,
-   "chars": 268981
+   "lines": 3570,
+   "chars": 268832
   },
   "narration": {
    "lines": 15,
    "chars": 657
   },
   "unattributed": {
-   "lines": 14,
-   "chars": 410
+   "lines": 16,
+   "chars": 559
   },
   "system": {
    "lines": 18,
@@ -41,12 +41,12 @@
   }
  },
  "voiced": {
-  "lines": 3587,
-  "chars": 269638
+  "lines": 3585,
+  "chars": 269489
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 14
+   "no speaker": 16
   },
   "system": {
    "told to the player about the player": 18
@@ -69,28 +69,28 @@
    "chars": 43133
   },
   "Cait Sith": {
-   "lines": 527,
-   "chars": 39536
+   "lines": 499,
+   "chars": 36706
   },
   "Ragelise": {
-   "lines": 355,
-   "chars": 28986
+   "lines": 354,
+   "chars": 28799
   },
   "Mayakov": {
    "lines": 195,
    "chars": 19155
   },
   "Lady Lilith": {
-   "lines": 153,
-   "chars": 11453
+   "lines": 181,
+   "chars": 14283
   },
   "Portia": {
    "lines": 152,
    "chars": 8673
   },
   "Larzos": {
-   "lines": 98,
-   "chars": 8119
+   "lines": 99,
+   "chars": 8167
   },
   "Haudrale": {
    "lines": 90,
@@ -156,21 +156,21 @@
    "lines": 27,
    "chars": 2951
   },
+  "Robel-Akbel": {
+   "lines": 24,
+   "chars": 1336
+  },
   "Tanja": {
    "lines": 22,
    "chars": 1389
-  },
-  "Robel-Akbel": {
-   "lines": 21,
-   "chars": 1044
   },
   "Flit": {
    "lines": 20,
    "chars": 1514
   },
   "Lysithea": {
-   "lines": 20,
-   "chars": 2031
+   "lines": 18,
+   "chars": 1882
   },
   "Cait Sith Coig": {
    "lines": 17,
@@ -316,10 +316,6 @@
    "lines": 6,
    "chars": 421
   },
-  "Clovis": {
-   "lines": 6,
-   "chars": 500
-  },
   "Elnonde": {
    "lines": 6,
    "chars": 574
@@ -351,6 +347,10 @@
   "Merfanont": {
    "lines": 5,
    "chars": 668
+  },
+  "Odin": {
+   "lines": 5,
+   "chars": 286
   },
   "Radford": {
    "lines": 5,
@@ -408,13 +408,13 @@
    "lines": 4,
    "chars": 397
   },
-  "2": {
-   "lines": 3,
-   "chars": 130
-  },
   "Andagge": {
    "lines": 3,
    "chars": 238
+  },
+  "Clovis": {
+   "lines": 3,
+   "chars": 208
   },
   "Klara": {
    "lines": 3,
@@ -436,14 +436,6 @@
    "lines": 3,
    "chars": 294
   },
-  "1": {
-   "lines": 2,
-   "chars": 156
-  },
-  "4": {
-   "lines": 2,
-   "chars": 68
-  },
   "Atomos": {
    "lines": 2,
    "chars": 44
@@ -459,6 +451,10 @@
   "Demon Suppressor": {
    "lines": 2,
    "chars": 41
+  },
+  "Elpido-Copido": {
+   "lines": 2,
+   "chars": 207
   },
   "Eusmard": {
    "lines": 2,
@@ -562,6 +558,11 @@
    "zone": 85,
    "event": 6,
    "lines": 4
+  },
+  {
+   "zone": 89,
+   "event": 39,
+   "lines": 2
   },
   {
    "zone": 136,

@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 101,
-   "chars": 8736
+   "lines": 108,
+   "chars": 9226
   },
   "narration": {
    "lines": 4,
    "chars": 186
   },
   "unattributed": {
-   "lines": 7,
-   "chars": 490
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 2,
@@ -41,13 +41,10 @@
   }
  },
  "voiced": {
-  "lines": 105,
-  "chars": 8922
+  "lines": 112,
+  "chars": 9412
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 7
-  },
   "system": {
    "an instruction or prompt": 1,
    "told to the player about the player": 1
@@ -63,40 +60,38 @@
   }
  },
  "speakers": {
-  "Shantotto": {
-   "lines": 58,
-   "chars": 4698
+  "D. Shantotto": {
+   "lines": 39,
+   "chars": 3303
   },
   "Moogle": {
-   "lines": 16,
-   "chars": 1125
+   "lines": 22,
+   "chars": 1604
+  },
+  "Shantotto": {
+   "lines": 15,
+   "chars": 1073
   },
   "Andrause": {
    "lines": 12,
    "chars": 1097
   },
+  "Koru-Moru": {
+   "lines": 6,
+   "chars": 707
+  },
   "Yoran-Oran": {
    "lines": 6,
    "chars": 865
   },
-  "Koru-Moru": {
-   "lines": 4,
-   "chars": 414
+  "PrevName": {
+   "lines": 5,
+   "chars": 333
   },
   "9": {
    "lines": 3,
    "chars": 244
-  },
-  "10": {
-   "lines": 2,
-   "chars": 293
   }
  },
- "unattributed": [
-  {
-   "zone": 126,
-   "event": 45,
-   "lines": 7
-  }
- ]
+ "unattributed": []
 }

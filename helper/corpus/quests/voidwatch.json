@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 8,
-   "chars": 1301
+   "lines": 20,
+   "chars": 2999
   },
   "narration": {
    "lines": 0,
    "chars": 0
   },
   "unattributed": {
-   "lines": 12,
-   "chars": 1698
+   "lines": 0,
+   "chars": 0
   },
   "system": {
    "lines": 0,
@@ -41,28 +41,23 @@
   }
  },
  "voiced": {
-  "lines": 8,
-  "chars": 1301
+  "lines": 20,
+  "chars": 2999
  },
  "reasons": {
-  "unattributed": {
-   "no speaker": 12
-  },
   "unvoiceable": {
    "empty text": 1
   }
  },
  "speakers": {
+  "Cait Sith": {
+   "lines": 12,
+   "chars": 1698
+  },
   "Gilgamesh": {
    "lines": 8,
    "chars": 1301
   }
  },
- "unattributed": [
-  {
-   "zone": 252,
-   "event": 262,
-   "lines": 12
-  }
- ]
+ "unattributed": []
 }

@@ -48,22 +48,10 @@
    "rotz": 50,
    "rov": 4,
    "sandoria": 19,
-   "soa": 167,
+   "soa": 163,
    "toau": 18,
    "windurst": 14,
    "wotg": 14
-  },
-  "1": {
-   "wotg": 2
-  },
-  "10": {
-   "asa": 2
-  },
-  "2": {
-   "wotg": 3
-  },
-  "4": {
-   "wotg": 2
   },
   "6": {
    "amk": 1
@@ -185,6 +173,9 @@
   "Alainasion": {
    "q-wotg": 15
   },
+  "Alaixion": {
+   "soa": 24
+  },
   "Albanus": {
    "q-other": 19
   },
@@ -247,7 +238,7 @@
    "q-bastok": 29
   },
   "Alphonimile": {
-   "q-wotg": 80
+   "q-wotg": 83
   },
   "Altair": {
    "bastok": 17
@@ -343,6 +334,7 @@
   },
   "Aphmau": {
    "q-toau": 45,
+   "rov": 88,
    "toau": 296
   },
   "Apolliane": {
@@ -352,6 +344,7 @@
    "q-sandoria": 2
   },
   "Apururu": {
+   "acp": 4,
    "q-windurst": 14,
    "windurst": 73
   },
@@ -373,7 +366,7 @@
    "q-hidden": 6
   },
   "Arciela": {
-   "soa": 1148
+   "soa": 1129
   },
   "Arcuhbah": {
    "q-toau": 54
@@ -411,7 +404,7 @@
    "q-wotg": 1
   },
   "Ashrakk": {
-   "soa": 3
+   "soa": 9
   },
   "Ashzal": {
    "q-toau": 14
@@ -469,6 +462,7 @@
    "toau": 6
   },
   "Ayame": {
+   "acp": 1,
    "bastok": 55,
    "cop": 5,
    "q-bastok": 138,
@@ -510,7 +504,7 @@
   },
   "Balamor": {
    "rov": 34,
-   "soa": 65
+   "soa": 107
   },
   "Balasiel": {
    "q-sandoria": 60
@@ -710,8 +704,8 @@
    "toau": 35
   },
   "Cait Sith": {
-   "rov": 77,
-   "wotg": 522
+   "rov": 1,
+   "wotg": 494
   },
   "Cait Sith Aon": {
    "wotg": 7
@@ -726,6 +720,7 @@
    "wotg": 6
   },
   "Cait Sith Naoi": {
+   "rov": 76,
    "wotg": 55
   },
   "Cait Sith Ochd": {
@@ -784,7 +779,7 @@
    "windurst": 6
   },
   "Chacharoon": {
-   "mog-garden": 183
+   "mog-garden": 184
   },
   "Chalvatot": {
    "q-jeuno": 32,
@@ -895,11 +890,13 @@
    "q-windurst": 4
   },
   "Cid": {
+   "acp": 2,
    "bastok": 89,
    "cop": 290,
    "q-bastok": 49
   },
   "Claidie": {
+   "acp": 1,
    "q-hidden": 5,
    "sandoria": 51
   },
@@ -920,7 +917,7 @@
    "wotg": 12
   },
   "Clovis": {
-   "wotg": 6
+   "wotg": 3
   },
   "Cochal-Monchal": {
    "q-bastok": 8
@@ -993,8 +990,8 @@
    "q-wotg": 104,
    "sandoria": 7
   },
-  "DIRECTOR2": {
-   "mog-garden": 13
+  "D. Shantotto": {
+   "asa": 39
   },
   "Daa Bola the Seer": {
    "q-other": 6
@@ -1044,7 +1041,7 @@
    "q-bastok": 27
   },
   "Darrcuiln": {
-   "soa": 56
+   "soa": 72
   },
   "Darvylle": {
    "q-wotg": 10
@@ -1144,7 +1141,7 @@
    "q-hidden": 25
   },
   "Dhokmak": {
-   "soa": 20
+   "soa": 15
   },
   "Diabolos": {
    "cop": 73,
@@ -1263,6 +1260,9 @@
    "q-wotg": 1,
    "wotg": 3
   },
+  "Elpido-Copido": {
+   "wotg": 2
+  },
   "Elysia": {
    "q-other": 47
   },
@@ -1328,6 +1328,7 @@
   },
   "Esha'ntarl": {
    "cop": 164,
+   "q-abyssea": 111,
    "q-jeuno": 42
   },
   "Estavoille": {
@@ -1520,7 +1521,7 @@
    "bastok": 14
   },
   "Fremilla": {
-   "soa": 180
+   "soa": 189
   },
   "Frescheque": {
    "q-other": 39
@@ -1538,6 +1539,9 @@
   "Furakku-Norakku": {
    "q-windurst": 8,
    "windurst": 4
+  },
+  "Fusilton": {
+   "soa": 3
   },
   "Fyi Chalmwoh": {
    "q-other": 42
@@ -1569,6 +1573,9 @@
   },
   "Gambilox Wanderling": {
    "q-windurst": 7
+  },
+  "Gami Hiirahj": {
+   "mog-garden": 13
   },
   "Ganan": {
    "q-outlands": 2
@@ -1663,6 +1670,7 @@
   "Gilgamesh": {
    "bastok": 15,
    "cop": 14,
+   "q-abyssea": 135,
    "q-jeuno": 15,
    "q-outlands": 32,
    "rotz": 85,
@@ -1707,9 +1715,6 @@
   "Gold Skull": {
    "bastok": 7
   },
-  "Goldpelt": {
-   "soa": 6
-  },
   "Gomada-Vulmada": {
    "q-hidden": 1,
    "q-windurst": 22
@@ -1733,7 +1738,7 @@
    "q-windurst": 7
   },
   "Gratzigg": {
-   "soa": 46
+   "soa": 55
   },
   "Grav'iton": {
    "cop": 5,
@@ -1827,7 +1832,7 @@
    "q-toau": 19
   },
   "Hades": {
-   "soa": 123
+   "soa": 129
   },
   "Hae Jakhya": {
    "q-windurst": 4
@@ -1928,7 +1933,7 @@
    "q-outlands": 6
   },
   "Heartwing": {
-   "soa": 23
+   "soa": 40
   },
   "Hegouard": {
    "wotg": 12
@@ -2115,6 +2120,9 @@
   "Izabele": {
    "q-bastok": 7
   },
+  "Izunana": {
+   "mog-garden": 16
+  },
   "Jabbar": {
    "q-jeuno": 1
   },
@@ -2279,6 +2287,7 @@
    "q-jeuno": 3
   },
   "Karst": {
+   "acp": 1,
    "bastok": 85,
    "q-toau": 13
   },
@@ -2387,7 +2396,7 @@
    "q-windurst": 12
   },
   "Koru-Moru": {
-   "asa": 4,
+   "asa": 6,
    "cop": 5,
    "q-windurst": 18,
    "q-wotg": 36
@@ -2447,7 +2456,7 @@
    "amk": 4
   },
   "Kupivolo": {
-   "mog-garden": 24
+   "mog-garden": 8
   },
   "Kupuckl": {
    "amk": 3
@@ -2484,7 +2493,7 @@
    "windurst": 2
   },
   "Lady Lilith": {
-   "wotg": 152
+   "wotg": 180
   },
   "Lago-Charago": {
    "q-windurst": 2
@@ -2512,7 +2521,7 @@
   },
   "Larzos": {
    "q-wotg": 16,
-   "wotg": 92
+   "wotg": 93
   },
   "Lathuya": {
    "q-hidden": 6,
@@ -2668,7 +2677,7 @@
    "wotg": 3
   },
   "Lysithea": {
-   "wotg": 20
+   "wotg": 18
   },
   "Maabu-Sonbu": {
    "q-windurst": 2
@@ -2833,7 +2842,7 @@
    "windurst": 6
   },
   "Maxcimille": {
-   "q-wotg": 51
+   "q-wotg": 48
   },
   "Maximilian Berger": {
    "wotg": 10
@@ -2855,7 +2864,7 @@
    "bastok": 5
   },
   "Melvien": {
-   "soa": 75
+   "soa": 91
   },
   "Mengrenaux": {
    "cop": 4,
@@ -2967,6 +2976,9 @@
   "Mitsunari": {
    "q-outlands": 3
   },
+  "Miyu Kupovella": {
+   "mog-garden": 13
+  },
   "Mnejing": {
    "q-hidden": 2,
    "q-toau": 7,
@@ -3003,11 +3015,11 @@
    "q-abyssea": 37
   },
   "Monsieur Kupont": {
-   "mog-garden": 21
+   "mog-garden": 4
   },
   "Moogle": {
    "amk": 163,
-   "asa": 16,
+   "asa": 22,
    "mog-house": 452
   },
   "Morefie": {
@@ -3018,7 +3030,7 @@
    "windurst": 33
   },
   "Morimar": {
-   "soa": 294
+   "soa": 309
   },
   "Morjean": {
    "q-sandoria": 2,
@@ -3049,6 +3061,9 @@
    "sandoria": 18,
    "windurst": 18
   },
+  "Mufeh Hajrrha": {
+   "soa": 46
+  },
   "Muhk Johldy": {
    "cop": 3,
    "q-windurst": 6
@@ -3070,21 +3085,6 @@
   },
   "Mydon": {
    "bastok": 1
-  },
-  "NPC01": {
-   "acp": 10
-  },
-  "NPC02": {
-   "acp": 8
-  },
-  "NPC03": {
-   "acp": 5
-  },
-  "NPC04": {
-   "acp": 3
-  },
-  "NPC05": {
-   "acp": 1
   },
   "Nabitham": {
    "q-toau": 3
@@ -3133,6 +3133,7 @@
    "rotz": 1
   },
   "Naji": {
+   "acp": 1,
    "bastok": 65,
    "cop": 1,
    "q-bastok": 73,
@@ -3173,7 +3174,6 @@
   "Nashmeira": {
    "q-hidden": 42,
    "q-toau": 56,
-   "rov": 88,
    "toau": 236
   },
   "Nasshawan": {
@@ -3240,7 +3240,7 @@
    "q-other": 4
   },
   "Noble Warrior": {
-   "soa": 19
+   "soa": 9
   },
   "Nogelle": {
    "q-sandoria": 7
@@ -3304,7 +3304,8 @@
    "q-toau": 19
   },
   "Odin": {
-   "toau": 9
+   "toau": 9,
+   "wotg": 5
   },
   "Odin Prime": {
    "toau": 5
@@ -3358,6 +3359,9 @@
   "One-eyed Gwajboj": {
    "wotg": 12
   },
+  "Ophij Akiivo": {
+   "soa": 2
+  },
   "Orcish Bloodletter": {
    "q-wotg": 1
   },
@@ -3375,6 +3379,9 @@
   },
   "Oscairn": {
    "soa": 17
+  },
+  "Oshasha": {
+   "soa": 8
   },
   "Osker": {
    "q-jeuno": 38
@@ -3550,6 +3557,7 @@
    "q-windurst": 25
   },
   "Pieuje": {
+   "acp": 2,
    "bastok": 2,
    "q-hidden": 4,
    "q-jeuno": 2,
@@ -3614,6 +3622,9 @@
   "Premas-Lamas": {
    "q-wotg": 1
   },
+  "PrevName": {
+   "asa": 4
+  },
   "Prien": {
    "q-wotg": 96,
    "wotg": 9
@@ -3650,9 +3661,6 @@
   },
   "Putori-Tutori": {
    "wotg": 2
-  },
-  "Pwyll": {
-   "soa": 6
   },
   "Pyo Nzon": {
    "q-windurst": 21
@@ -3717,7 +3725,7 @@
   },
   "Ragelise": {
    "q-wotg": 9,
-   "wotg": 348
+   "wotg": 347
   },
   "Ragemont": {
    "q-abyssea": 33
@@ -3919,7 +3927,7 @@
   },
   "Robel-Akbel": {
    "q-wotg": 31,
-   "wotg": 21
+   "wotg": 24
   },
   "Roberta": {
    "q-windurst": 4
@@ -3983,7 +3991,7 @@
    "q-sandoria": 18
   },
   "Rosulatia": {
-   "soa": 16
+   "soa": 97
   },
   "Rotih Moalghett": {
    "q-wotg": 3
@@ -4070,7 +4078,7 @@
    "q-toau": 1
   },
   "Sajj'aka": {
-   "soa": 218
+   "soa": 244
   },
   "Salabwahn": {
    "toau": 7
@@ -4176,6 +4184,7 @@
    "q-jeuno": 1
   },
   "Semih Lafihna": {
+   "acp": 7,
    "bastok": 1,
    "q-hidden": 4,
    "q-windurst": 8,
@@ -4230,8 +4239,9 @@
    "q-windurst": 16
   },
   "Shantotto": {
+   "acp": 2,
    "amk": 24,
-   "asa": 57,
+   "asa": 15,
    "cop": 13,
    "q-hidden": 69,
    "q-windurst": 60,
@@ -4352,6 +4362,7 @@
    "windurst": 6
   },
   "Star Sibyl": {
+   "acp": 4,
    "q-toau": 6,
    "windurst": 77
   },
@@ -4377,6 +4388,9 @@
   "Suibhne": {
    "q-hidden": 5,
    "q-other": 1
+  },
+  "Sukasha Hiramdh": {
+   "mog-garden": 17
   },
   "Suldiran": {
    "q-toau": 7
@@ -4411,6 +4425,9 @@
   "Swipostik": {
    "cop": 8,
    "q-bastok": 4
+  },
+  "Swordmaiden": {
+   "soa": 21
   },
   "Sylvie": {
    "q-soa": 96
@@ -4495,7 +4512,7 @@
   },
   "Teodor": {
    "q-soa": 18,
-   "soa": 323
+   "soa": 342
   },
   "Tete": {
    "q-bastok": 1
@@ -4503,8 +4520,11 @@
   "Teyrnon": {
    "q-other": 2
   },
+  "The Briars": {
+   "soa": 4
+  },
   "The Great Kupellion": {
-   "mog-garden": 52
+   "mog-garden": 39
   },
   "The Keeper": {
    "soa": 12
@@ -4529,7 +4549,7 @@
    "q-other": 17
   },
   "Tiana": {
-   "soa": 52
+   "soa": 53
   },
   "Tiger Tooth": {
    "bastok": 2,
@@ -4601,6 +4621,7 @@
    "q-bastok": 7
   },
   "Trion": {
+   "acp": 2,
    "bastok": 7,
    "q-hidden": 6,
    "q-jeuno": 7,
@@ -4774,6 +4795,9 @@
    "q-wotg": 5,
    "wotg": 72
   },
+  "Vhim Puralghi": {
+   "soa": 9
+  },
   "Vhino Delkahngo": {
    "wotg": 2
   },
@@ -4814,7 +4838,7 @@
    "bastok": 76,
    "q-bastok": 38,
    "q-toau": 7,
-   "q-wotg": 212,
+   "q-wotg": 224,
    "sandoria": 9,
    "toau": 57,
    "windurst": 9,
@@ -4827,7 +4851,7 @@
    "soa": 49
   },
   "Voshekglok": {
-   "q-wotg": 7
+   "q-wotg": 5
   },
   "Vukki-Chebukki": {
    "cop": 43
@@ -4892,6 +4916,9 @@
   "Wazyih": {
    "q-toau": 78
   },
+  "Weeping Girl": {
+   "soa": 3
+  },
   "Wegellion": {
    "soa": 10
   },
@@ -4922,7 +4949,7 @@
    "q-wotg": 4
   },
   "Winged Scourge": {
-   "soa": 30
+   "soa": 5
   },
   "Wise Owl": {
    "q-wotg": 19
@@ -5026,7 +5053,7 @@
    "soa": 3
   },
   "Ygnas": {
-   "soa": 32
+   "soa": 49
   },
   "Yin Pocanakhu": {
    "q-jeuno": 6,
@@ -5045,6 +5072,9 @@
   },
   "Yoriri": {
    "q-windurst": 2
+  },
+  "Young Aldo": {
+   "acp": 2
   },
   "Yrvaulair S Cousseraux": {
    "q-wotg": 7
@@ -5155,6 +5185,9 @@
   },
   "Zoriboh": {
    "q-outlands": 19
+  },
+  "Zragdrad": {
+   "q-wotg": 2
   },
   "Zubaba": {
    "q-wotg": 2,

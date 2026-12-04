@@ -13,7 +13,7 @@
   },
   "narration": {
    "lines": 4,
-   "chars": 205
+   "chars": 203
   },
   "unattributed": {
    "lines": 3,
@@ -42,7 +42,7 @@
  },
  "voiced": {
   "lines": 1544,
-  "chars": 104201
+  "chars": 104199
  },
  "reasons": {
   "unattributed": {
@@ -76,7 +76,7 @@
    "lines": 109,
    "chars": 7595
   },
-  "Nashmeira": {
+  "Aphmau": {
    "lines": 95,
    "chars": 5346
   },
@@ -84,13 +84,13 @@
    "lines": 91,
    "chars": 6118
   },
-  "Cait Sith": {
-   "lines": 79,
-   "chars": 5327
-  },
   "Lilisette": {
    "lines": 79,
    "chars": 4867
+  },
+  "Cait Sith Naoi": {
+   "lines": 78,
+   "chars": 5283
   },
   "Lion": {
    "lines": 70,
@@ -215,6 +215,10 @@
   "Ulmia": {
    "lines": 2,
    "chars": 112
+  },
+  "Cait Sith": {
+   "lines": 1,
+   "chars": 44
   },
   "Cavernous Maw": {
    "lines": 1,

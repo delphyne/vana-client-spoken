@@ -8,16 +8,16 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 615,
-   "chars": 69699
+   "lines": 863,
+   "chars": 100962
   },
   "narration": {
    "lines": 2,
    "chars": 101
   },
   "unattributed": {
-   "lines": 257,
-   "chars": 32114
+   "lines": 9,
+   "chars": 851
   },
   "system": {
    "lines": 8,
@@ -32,8 +32,8 @@
    "chars": 1576
   },
   "unvoiceable": {
-   "lines": 59,
-   "chars": 28
+   "lines": 60,
+   "chars": 31
   },
   "silent": {
    "lines": 0,
@@ -41,12 +41,12 @@
   }
  },
  "voiced": {
-  "lines": 617,
-  "chars": 69800
+  "lines": 865,
+  "chars": 101063
  },
  "reasons": {
   "unattributed": {
-   "no speaker": 257
+   "no speaker": 9
   },
   "system": {
    "an instruction or prompt": 1,
@@ -61,13 +61,21 @@
    "live-only: item": 31,
    "live-only: item, number": 6,
    "live-only: number": 3,
-   "punctuation only": 7
+   "punctuation only": 8
   }
  },
  "speakers": {
   "Joachim": {
    "lines": 203,
    "chars": 22527
+  },
+  "Gilgamesh": {
+   "lines": 136,
+   "chars": 17910
+  },
+  "Esha'ntarl": {
+   "lines": 112,
+   "chars": 13353
   },
   "Prishe": {
    "lines": 73,
@@ -134,12 +142,7 @@
   {
    "zone": 102,
    "event": 11,
-   "lines": 42
-  },
-  {
-   "zone": 102,
-   "event": 12,
-   "lines": 25
+   "lines": 7
   },
   {
    "zone": 117,
@@ -149,22 +152,7 @@
   {
    "zone": 251,
    "event": 6,
-   "lines": 70
-  },
-  {
-   "zone": 251,
-   "event": 7,
-   "lines": 67
-  },
-  {
-   "zone": 251,
-   "event": 8,
-   "lines": 28
-  },
-  {
-   "zone": 251,
-   "event": 9,
-   "lines": 24
+   "lines": 1
   }
  ]
 }
