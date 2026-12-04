@@ -8,8 +8,8 @@
  },
  "classes": {
   "dialogue": {
-   "lines": 1528,
-   "chars": 103030
+   "lines": 1540,
+   "chars": 103996
   },
   "narration": {
    "lines": 4,
@@ -36,13 +36,13 @@
    "chars": 31
   },
   "silent": {
-   "lines": 15,
-   "chars": 1075
+   "lines": 3,
+   "chars": 109
   }
  },
  "voiced": {
-  "lines": 1532,
-  "chars": 103235
+  "lines": 1544,
+  "chars": 104201
  },
  "reasons": {
   "system": {
@@ -60,7 +60,7 @@
    "stage direction only": 2
   },
   "silent": {
-   "silent speaker: ???": 15
+   "silent speaker: ???": 3
   }
  },
  "speakers": {
@@ -145,8 +145,12 @@
    "chars": 1249
   },
   "Volto Oscuro": {
-   "lines": 14,
-   "chars": 434
+   "lines": 15,
+   "chars": 461
+  },
+  "Mothercrystal": {
+   "lines": 9,
+   "chars": 848
   },
   "Mnejing": {
    "lines": 6,
@@ -191,6 +195,10 @@
   "Tonasav": {
    "lines": 3,
    "chars": 151
+  },
+  "Altana": {
+   "lines": 2,
+   "chars": 91
   },
   "Gottna": {
    "lines": 2,
