@@ -64,6 +64,15 @@ class Classes(unittest.TestCase):
 
 
 class Silent(unittest.TestCase):
+    def test_a_speaker_the_scene_renamed_to_nothing_is_who_the_list_says(self):
+        hidden = dict(row("???", ["Vana'diel...in the year 898?"]), renamed_from="Iroha")
+        self.assertEqual(corpus.spoken_by(hidden, None), "Iroha")
+        self.assertEqual(corpus.spoken_by(hidden, FakeCast({(1, 5): "Lion"})), "Lion", "cast_as.yaml wins")
+        self.assertIsNone(corpus.spoken_by(dict(row("Iroha", ["x"]), renamed_from=""), None), "a blank actor given a name")
+        self.assertIsNone(corpus.spoken_by(dict(row("???", ["x"]), renamed_from=""), None), "nobody the list knows")
+        lines, _ = corpus.extract([hidden])
+        self.assertEqual([(r["class"], r["speaker"], r["as"]) for r in lines], [("dialogue", "???", "Iroha")])
+
     def test_a_silent_speaker_is_never_voiced_and_blocks_nothing(self):
         quiet = corpus.Exclude(silent={"DIRECTOR2", "???"})
         self.assertEqual(corpus.classify(row("DIRECTOR2", ["Hop to it!"]), "Hop to it!", quiet),

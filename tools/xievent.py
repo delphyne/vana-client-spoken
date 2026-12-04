@@ -417,6 +417,14 @@ STRING_LITERAL, RENAME = {(0xB4, 0), (0xB4, 0x13)}, (0xB5, 0)
 # slots, which the server's start packet can set: not in the DATs.
 STRING_FROM_SLOT = (0xB4, 1)
 WILDCARD = 0xFFFE   # an entry the client runs for any event id
+# 0x27 / 0x28 / 0x29 start a thread on another actor: the actor at +2, and at +6 which of that actor's block's
+# entries it starts at, by its place in the block's entry table (not an event number). Retail: op 0x29 is
+# FUN_100b3ff0 -> FUN_100b39a0 -> FUN_100b3720, which takes the new thread's start from the block's table of
+# entry offsets at that index; vana-client's event_vm.rs thread_call / start_thread do the same. A scene renames
+# an actor this way: Windurst Waters' event 30035 has `29 10 <Iroha> 0a`, and entry 10 of Iroha's block is
+# `b4 00 00 00 "???"`, `b5 00 00 00`: she is "???" until event 30036 calls entry 11, which names her Iroha again.
+THREADS = {0x27, 0x28, 0x29}
+THREAD_DEPTH = 3    # a started thread may start another; no scene is known to go further
 
 
 def string_literal(ins):
@@ -445,9 +453,15 @@ def renames(block, cs):
     event string slot, or never written here). Variables are the block's
     own, so the literals are collected over the same walk as the renames;
     two literals for one variable give two names, and the caller decides."""
+    return renames_from(block, event_entries(block, cs))[0]
+
+
+def renames_from(block, starts):
+    """(renames, threads) of a block walked from the offsets `starts`: {entity: set of names} as `renames`
+    gives them, and [(offset, actor, entry)] for each thread it starts on another actor (THREADS)."""
     code = block["code"]
-    literals, slots, uses = {}, set(), []
-    seen, work = set(), [(start, block["actor"]) for start in event_entries(block, cs)]
+    literals, slots, uses, threads = {}, set(), [], []
+    seen, work = set(), [(start, block["actor"]) for start in starts]
     while work:
         pos, entity = work.pop()
         if (pos, entity) in seen or pos >= len(code):
@@ -468,6 +482,10 @@ def renames(block, cs):
             entity = resolve_actor(ins.u32(2), entity)[0]
         elif key == ENTITY_RESET:
             entity = block["actor"]
+        elif ins.op in THREADS:
+            target = resolve_actor(ins.u32(2), entity)[0]
+            if isinstance(target, int):
+                threads.append((pos, target, ins.data[6]))
         for kind, arg in ins.flow():
             if kind == "next":
                 work.append((ins.end, entity))
@@ -479,7 +497,77 @@ def renames(block, cs):
         if var in slots or not names:
             names.add(None)
         out.setdefault(entity, set()).update(names)
-    return out
+    return out, threads
+
+
+def all_renames(blocks, cs):
+    """(shown, doubt, ordered) for event cs over every block that takes part.
+
+    `shown` is {entity: name} where one literal name is all the event gives an entity, and `doubt` {entity:
+    names} where it gives more than one or one the DATs do not hold, as `event_renames` returns them. An empty
+    name is no rename: the client then falls back to the zone's name list.
+
+    An entity that a thread started on its actor renames (THREADS) is in `ordered`, because when it happens
+    then matters: {entity: (first, [(the starting block's actor, the offset it starts the thread at, the
+    name)])}. `first` is the name the entity's own block gives it as the event starts, "" for the list's, or
+    None when that is in doubt; the names after it are in the order of the offsets, "" again being the
+    list's (a scene names its cast as it starts and clears the names as it ends; Iroha is "???" from one
+    scene's thread until a later scene's names her). renamed_lines gives each line the name that stands where
+    it is said. Such an entity is also in `shown` when all of that comes to one name, else in `doubt`. A thread
+    started from a thread counts as started where the first was."""
+    by_actor = {}
+    for block in blocks:
+        by_actor.setdefault(block["actor"], block)
+    found, calls = {}, {}
+
+    def follow(caller, at, target, entry, depth, seen):
+        block = by_actor.get(target)
+        tags = (block or {}).get("tags") or []
+        if entry >= len(tags) or depth > THREAD_DEPTH or (target, entry) in seen:
+            return
+        made, threads = renames_from(block, [tags[entry]])
+        for entity, names in made.items():
+            calls.setdefault(entity, []).append((caller, at, names))
+        for _, further, its_entry in threads:
+            follow(caller, at, further, its_entry, depth + 1, seen | {(target, entry)})
+
+    for block in blocks:
+        made, threads = renames_from(block, event_entries(block, cs))
+        for entity, names in made.items():
+            found.setdefault(entity, set()).update(names)
+        for at, target, entry in threads:
+            follow(block["actor"], at, target, entry, 1, frozenset())
+    shown, doubt, ordered = {}, {}, {}
+    for entity in set(found) | set(calls):
+        own = found.get(entity, set()) - {""}
+        names = set(own)
+        for _, _, given in calls.get(entity, ()):
+            names |= given - {""}
+        if len(names) == 1 and None not in names:
+            shown[entity] = next(iter(names))
+        elif names:
+            doubt[entity] = sorted(n if n is not None else "?" for n in names)
+        if entity in calls:
+            first = "" if not own else next(iter(own)) if len(own) == 1 and None not in own else None
+            ordered[entity] = (first, sorted(
+                (caller, at, next(iter(given)) if len(given) == 1 else None) for caller, at, given in calls[entity]))
+    return shown, doubt, ordered
+
+
+def name_at(ordered, block_actor, offset):
+    """The name an `ordered` entity (all_renames) has where a line of block `block_actor` is said at `offset`:
+    a str ("" for the list's), or None when it cannot be told. The names a thread gives count in the order of
+    the offsets the line's own block starts them at; a thread another block starts cannot be placed, so it
+    leaves the name in doubt unless every name agrees."""
+    first, calls = ordered
+    if any(caller != block_actor for caller, _, _ in calls):
+        names = {first} | {name for _, _, name in calls}
+        return next(iter(names)) if len(names) == 1 else None
+    name = first
+    for _, at, given in calls:
+        if at < offset:
+            name = given
+    return name
 
 
 def event_renames(blocks, cs):
@@ -487,18 +575,7 @@ def event_renames(blocks, cs):
     `shown` ({entity: name}, one literal name each) and `doubt` ({entity:
     names}, more than one name or one the DATs do not hold). An empty name
     is no rename: the client then falls back to the zone's name list."""
-    found = {}
-    for block in blocks:
-        for entity, names in renames(block, cs).items():
-            found.setdefault(entity, set()).update(names)
-    shown, doubt = {}, {}
-    for entity, names in found.items():
-        names.discard("")
-        if len(names) == 1 and None not in names:
-            shown[entity] = next(iter(names))
-        elif names:
-            doubt[entity] = sorted(n if n is not None else "?" for n in names)
-    return shown, doubt
+    return all_renames(blocks, cs)[:2]
 
 
 def event_bounds(block, cs):
@@ -625,11 +702,15 @@ def renamed_lines(blocks, cs, names, strs, zone=None, undecoded=None):
     be settled keeps the list's name and carries `rename_doubt`, the names
     it may take ("?" for one the DATs do not hold). A rename is applied to
     every line of the event, though the game applies it when the opcode
-    runs: a line said before it shows the old name. With `undecoded` (a
+    runs: a line said before it shows the old name. The exception is an
+    entity a thread renames (all_renames' `ordered`: Iroha is "???" and
+    then Iroha; a cast named as a scene starts and cleared as it ends):
+    each of its lines takes the name that stands where it is said
+    (name_at), and is left in doubt where that cannot be told. With `undecoded` (a
     list), a block the decoder cannot walk is skipped and (zone, cs) is
     appended to it, rather than the error ending the event's other blocks."""
-    shown, doubt = event_renames(blocks, cs)
-    as_shown = {**names, **shown}
+    shown, doubt, ordered = all_renames(blocks, cs)
+    as_shown = {**names, **{who: name for who, name in shown.items() if who not in ordered}}
     for block in blocks:
         if cs not in block["events"]:
             continue
@@ -642,8 +723,17 @@ def renamed_lines(blocks, cs, names, strs, zone=None, undecoded=None):
             continue
         for row in rows:
             who = row["speaker_id"]
-            if who in shown:
-                row["renamed_from"] = names.get(who, "")
+            listed = names.get(who, "")
+            if who in ordered:
+                name = name_at(ordered[who], row["block_actor"], row["offset"])
+                row["speaker"] = name or listed
+                if name is None:
+                    row["rename_doubt"] = doubt.get(who) or [shown.get(who) or "?"]
+                elif name and name != listed:
+                    row["renamed_from"] = listed
+            elif who in shown:
+                if shown[who] != listed:
+                    row["renamed_from"] = listed
             elif who in doubt:
                 row["rename_doubt"] = doubt[who]
             yield row

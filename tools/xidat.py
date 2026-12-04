@@ -156,7 +156,11 @@ class Client:
             imm = struct.unpack_from(f"<{imm_count}I", e, q + 4)
             q2 = q + 4 + 4 * imm_count
             size = struct.unpack_from("<I", e, q2)[0]
-            yield {"actor": actor, "events": dict(zip(exec_num, tag_off)), "imm": imm, "code": e[q2 + 4:q2 + 4 + size]}
+            # `tags`: every entry's offset in the file's order. An op that starts a thread on another actor
+            # names the entry by its place in this list (xievent.THREADS), and many share the number 0xFFFF,
+            # so `events` (by number) cannot find them
+            yield {"actor": actor, "events": dict(zip(exec_num, tag_off)), "tags": list(tag_off), "imm": imm,
+                   "code": e[q2 + 4:q2 + 4 + size]}
             off += s
 
 

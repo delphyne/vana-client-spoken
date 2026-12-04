@@ -369,6 +369,47 @@ class Renames(unittest.TestCase):
         rows = list(xievent.renamed_lines([bad, good], 7, self.NAMES, self.STRS, 16, undecoded))
         self.assertEqual(([r["speaker"] for r in rows], undecoded), (["Iroha"], [(16, 7)]))
 
+    def test_a_thread_started_on_another_actor_renames_it(self):
+        # Windurst Waters' event 30035: the scene's block starts entry 1 of Iroha's block, which names her "???"
+        hidden, named = STRING("???") + RENAME() + END, STRING("Iroha") + RENAME() + END
+        iroha = dict(self.block(END + hidden + named, actor=0x1000002, events={0xFFFF: 1 + len(hidden)}),
+                     tags=[0, 1, 1 + len(hidden)])
+        names = {0x1000001: "", 0x1000002: "Iroha"}
+        say = b"\x2b" + actor(0x1000002) + u16(0x8000)
+
+        def start(entry, op=0x29):
+            return bytes([op, 0x10]) + actor(0x1000002) + bytes([entry])
+        self.assertEqual(decode(start(1)).size, 7)
+
+        def rows(code):
+            scene = dict(self.block(code), tags=[0])
+            return [(r["speaker"], r.get("renamed_from"), r.get("rename_doubt"))
+                    for r in xievent.renamed_lines([scene, iroha], 7, names, self.STRS)]
+        self.assertEqual(rows(start(1) + say + END), [("???", "Iroha", None)], "the list's name is who really speaks")
+        self.assertEqual(rows(start(1, 0x27) + say + END), [("???", "Iroha", None)], "0x27 starts one too")
+        self.assertEqual(rows(start(2) + say + END), [("Iroha", None, None)], "named as the list names her: no rename")
+        self.assertEqual(rows(start(1) + say + start(2) + say + END), [("???", "Iroha", None), ("Iroha", None, None)],
+                         "each line takes the name given last before it")
+        self.assertEqual(rows(say + start(1) + say + start(2) + END), [("Iroha", None, None), ("???", "Iroha", None)],
+                         "before the first she is as the list has her")
+        self.assertEqual(rows(start(9) + say + END), [("Iroha", None, None)], "an entry the block does not have")
+        # another block starts the thread: where it falls among these lines cannot be told
+        other = dict(self.block(start(1) + END, actor=0x1000003), tags=[0])
+        scene = dict(self.block(say + END), tags=[0])
+        got = list(xievent.renamed_lines([scene, other, iroha], 7, names, self.STRS))
+        self.assertEqual((got[0]["speaker"], got[0]["rename_doubt"]), ("Iroha", ["???"]))
+
+    def test_a_cast_named_as_the_scene_starts_and_cleared_as_it_ends(self):
+        # Seekers of Adoulin: the actor's own block names it, and the scene's block starts a thread that clears it
+        clear = STRING("") + RENAME() + END
+        own = STRING("Morimar") + RENAME() + END
+        morimar = dict(self.block(own + clear, actor=0x1000002), tags=[0, len(own)])
+        say = b"\x2b" + actor(0x1000002) + u16(0x8000)
+        scene = dict(self.block(say + bytes([0x29, 0x10]) + actor(0x1000002) + b"\x01" + say + END), tags=[0])
+        rows = list(xievent.renamed_lines([scene, morimar], 7, {0x1000001: "", 0x1000002: ""}, self.STRS))
+        self.assertEqual([(r["speaker"], r.get("renamed_from")) for r in rows], [("Morimar", ""), ("", None)])
+        self.assertEqual(xievent.event_renames([scene, morimar], 7), ({0x1000002: "Morimar"}, {}))
+
     def test_renames_follow_a_retarget(self):
         code = b"\x7a\x02" + actor(0x1000002) + STRING("Tenzen") + RENAME() + END
         self.assertEqual(xievent.renames(self.block(code), 7), {0x1000002: {"Tenzen"}})

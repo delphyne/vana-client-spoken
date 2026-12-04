@@ -192,8 +192,14 @@ class Exclude:
 
 def spoken_by(row, cast_as):
     """The character cast_as.yaml gives a line whose shown name says
-    nothing, or None."""
-    return cast_as.who(row) if cast_as else None
+    nothing; failing that, the name the game's own list has for a speaker
+    the scene renamed to nothing (Iroha, shown as "???" until she gives her
+    name: the row's `renamed_from`); or None."""
+    who = cast_as.who(row) if cast_as else None
+    if who:
+        return who
+    was = row.get("renamed_from") or ""
+    return was if unnamed(row.get("speaker") or "") and was and not unnamed(was) else None
 
 
 def unnamed(speaker):
